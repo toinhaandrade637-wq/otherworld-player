@@ -1,0 +1,208 @@
+{
+  "phase": "restored-held",
+  "blocked": true,
+  "canResume": false,
+  "wall": 178825,
+  "checkpoint": {
+    "wall": 151951.2,
+    "kind": "renderer-returned-visible-source",
+    "serial": 7
+  },
+  "incident": {
+    "reason": "actual-webglcontextlost-event",
+    "detectedAt": 169110.90000000224,
+    "checkpoint": {
+      "wall": 151951.2,
+      "kind": "renderer-returned-visible-source",
+      "serial": 7,
+      "ruleBeforeInterruption": {
+        "phase": "running",
+        "elapsed": 79.32350000000075,
+        "remaining": 1720.6764999999994,
+        "prepLeft": 0,
+        "gapLeft": 0,
+        "clock": "01:19",
+        "chips": [
+          false,
+          false,
+          false
+        ],
+        "chipsIn": 0,
+        "keyReady": false,
+        "keyTakenBy": null,
+        "keyInserted": false,
+        "keyInsertedBy": null,
+        "palms": {
+          "aye": null,
+          "zhou": null,
+          "cheng": null,
+          "ji": null,
+          "chen": null,
+          "lin": null
+        },
+        "palmCount": 0,
+        "out": {
+          "aye": false,
+          "zhou": false,
+          "cheng": false,
+          "ji": false,
+          "chen": false,
+          "lin": false
+        },
+        "outCount": 0,
+        "rescue": {
+          "holder": null,
+          "progress": 0,
+          "active": false,
+          "completed": 0,
+          "lastCompletedAt": null,
+          "required": 45
+        },
+        "successAt": null,
+        "failReason": null,
+        "limit": 1800,
+        "events": 3
+      }
+    },
+    "rawAtLoss": {
+      "phase": "running",
+      "elapsed": 79.32350000000075,
+      "remaining": 1720.6764999999994,
+      "prepLeft": 0,
+      "gapLeft": 0,
+      "clock": "01:19",
+      "chips": [
+        false,
+        false,
+        false
+      ],
+      "chipsIn": 0,
+      "keyReady": false,
+      "keyTakenBy": null,
+      "keyInserted": false,
+      "keyInsertedBy": null,
+      "palms": {
+        "aye": null,
+        "zhou": null,
+        "cheng": null,
+        "ji": null,
+        "chen": null,
+        "lin": null
+      },
+      "palmCount": 0,
+      "out": {
+        "aye": false,
+        "zhou": false,
+        "cheng": false,
+        "ji": false,
+        "chen": false,
+        "lin": false
+      },
+      "outCount": 0,
+      "rescue": {
+        "holder": null,
+        "progress": 0,
+        "active": false,
+        "completed": 0,
+        "lastCompletedAt": null,
+        "required": 45
+      },
+      "successAt": null,
+      "failReason": null,
+      "limit": 1800,
+      "events": 3
+    },
+    "canceled": {
+      "final": null,
+      "rescue": null,
+      "pending": null,
+      "transfer": null,
+      "deposit": null,
+      "heldHands": [],
+      "heldCloth": [],
+      "spoolMotion": false,
+      "spoolHolder": null,
+      "keyHolder": null,
+      "keyDrop": false,
+      "reshape": false,
+      "skill": false,
+      "secondDrive": false,
+      "thirdDrive": false,
+      "thirdSnag": false,
+      "catRoute": 0,
+      "walks": [],
+      "podExit": []
+    },
+    "contactStatus": "all in-flight physical operations invalidated; native source frozen, no resume",
+    "unverifiedRawOutcome": "not accepted unless present in last renderer-returned checkpoint"
+  },
+  "acceptedRule": {
+    "phase": "running",
+    "elapsed": 106.19730000000074,
+    "remaining": 1693.8026999999993,
+    "prepLeft": 0,
+    "gapLeft": 0,
+    "clock": "01:46",
+    "chips": [
+      false,
+      false,
+      false
+    ],
+    "chipsIn": 0,
+    "keyReady": false,
+    "keyTakenBy": null,
+    "keyInserted": false,
+    "keyInsertedBy": null,
+    "palms": {
+      "aye": null,
+      "zhou": null,
+      "cheng": null,
+      "ji": null,
+      "chen": null,
+      "lin": null
+    },
+    "palmCount": 0,
+    "out": {
+      "aye": false,
+      "zhou": false,
+      "cheng": false,
+      "ji": false,
+      "chen": false,
+      "lin": false
+    },
+    "outCount": 0,
+    "rescue": {
+      "holder": null,
+      "progress": 0,
+      "active": false,
+      "completed": 0,
+      "lastCompletedAt": null,
+      "required": 45
+    },
+    "successAt": null,
+    "failReason": null,
+    "limit": 1800,
+    "events": 3
+  },
+  "acceptedEvents": [
+    {
+      "seq": 1,
+      "t": 0,
+      "phase": "idle",
+      "type": "reset"
+    },
+    {
+      "seq": 2,
+      "t": 0,
+      "phase": "prep",
+      "type": "prep",
+      "seconds": 10
+    },
+    {
+      "seq": 3,
+      "t": 0,
+      "phase": "running",
+      "type": "start"
+    }
+  ]
+}

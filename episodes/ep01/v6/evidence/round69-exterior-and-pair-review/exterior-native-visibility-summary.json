@@ -1,0 +1,330 @@
+{
+  "scope": "R67 actual native source stage replay 61 sequential steps; selected source indices match actual browser receipts; nearest original opaque world mesh (unrelated native cat stub, no GPU). No full-contact visibility, no score, no production camera change.",
+  "sourceCommit": "8d685d986e16c1dd46c0ed0e2e95c0885ffed44f",
+  "sourceMatched": true,
+  "sourceTicks": 18,
+  "selected": [
+    0,
+    32,
+    60
+  ],
+  "sourceMeshIdentity": "chen-left-lace",
+  "sourceLaceDiameterM": 0.00009886363973082758,
+  "search": {
+    "broad": 648,
+    "broadLegal": 468,
+    "compact": 96,
+    "compactLegal": 66
+  },
+  "camera": {
+    "position": [
+      4.4068,
+      0.018,
+      1.6209
+    ],
+    "lookTarget": [
+      4.264,
+      0.005,
+      1.618
+    ],
+    "fov": 8,
+    "near": 0.00035,
+    "radius": 0.014
+  },
+  "frames": [
+    {
+      "index": 0,
+      "planClearanceM": 0.020846298768854576,
+      "keeperWitnessRay": {
+        "ok": false,
+        "hit": "EP01_World/Chen actual same left lace diagnostic",
+        "errorMm": 0.027291746713550478,
+        "hitDistance": 0.1298868073152526,
+        "target": [
+          4.278011917637556,
+          0.0009326565374380907,
+          1.6209936141967773
+        ]
+      },
+      "nearRopeRay": {
+        "ok": true,
+        "hit": "EP01_World/Chen actual same left lace diagnostic",
+        "errorMm": 0.04793612012561685,
+        "hitDistance": 0.1298478425596774,
+        "target": [
+          4.278023719787598,
+          0.0009831198549363762,
+          1.6209936141967773
+        ]
+      },
+      "tailRay": {
+        "ok": true,
+        "hit": "EP01_World/Chen actual same left lace diagnostic",
+        "errorMm": 1.1587410718438829e-15,
+        "hitDistance": 0.12844881015706067,
+        "target": [
+          4.2796149253845215,
+          0.00005143181958070878,
+          1.6218500137329102
+        ]
+      },
+      "tailWithin0_7mm": 41,
+      "tailWithin0_15mm": 29,
+      "tailSamples": 41,
+      "pocketStrict0_15mm": 0,
+      "pocketHits": []
+    },
+    {
+      "index": 32,
+      "planClearanceM": 0.020846298768854576,
+      "keeperWitnessRay": {
+        "ok": false,
+        "hit": "EP01_World/Chen actual same left lace diagnostic",
+        "errorMm": 0.07975588518022303,
+        "hitDistance": 0.13139048505381082,
+        "target": [
+          4.27634539165024,
+          0.0016918533724372665,
+          1.6211525201797485
+        ]
+      },
+      "nearRopeRay": {
+        "ok": true,
+        "hit": "EP01_World/Chen actual same left lace diagnostic",
+        "errorMm": 0.04861219008747386,
+        "hitDistance": 0.13137947197711833,
+        "target": [
+          4.276383558909098,
+          0.0017264191216478744,
+          1.6211525201797485
+        ]
+      },
+      "tailRay": {
+        "ok": true,
+        "hit": "EP01_World/Chen actual same left lace diagnostic",
+        "errorMm": 0.0478458849282723,
+        "hitDistance": 0.13107415509995987,
+        "target": [
+          4.276885191599527,
+          0.0002737715670567316,
+          1.6218500137329102
+        ]
+      },
+      "tailWithin0_7mm": 37,
+      "tailWithin0_15mm": 33,
+      "tailSamples": 37,
+      "pocketStrict0_15mm": 3,
+      "pocketHits": [
+        {
+          "ok": true,
+          "hit": "EP01_World/Chen actual same left lace diagnostic",
+          "errorMm": 4.9439619065339e-14,
+          "hitDistance": 0.1313860468256676,
+          "target": [
+            4.276426076173067,
+            0.0017481297554515053,
+            1.62
+          ]
+        },
+        {
+          "ok": true,
+          "hit": "EP01_World/Chen actual same left lace diagnostic",
+          "errorMm": 3.469446951953614e-15,
+          "hitDistance": 0.1314101249717393,
+          "target": [
+            4.276398658752441,
+            0.0017734431894496083,
+            1.62
+          ]
+        },
+        {
+          "ok": true,
+          "hit": "EP01_World/Chen actual same left lace diagnostic",
+          "errorMm": 0.036596939878541596,
+          "hitDistance": 0.13141051941350348,
+          "target": [
+            4.276361940916594,
+            0.0017689451922078183,
+            1.62
+          ]
+        }
+      ]
+    },
+    {
+      "index": 60,
+      "planClearanceM": 0.020846298768854576,
+      "keeperWitnessRay": {
+        "ok": false,
+        "hit": "Group/Group/bored source keeper",
+        "errorMm": 3.4821742196771406,
+        "hitDistance": 0.12798344345146975,
+        "target": [
+          4.276326145859877,
+          0.001882896890855121,
+          1.6207550764083862
+        ]
+      },
+      "nearRopeRay": {
+        "ok": false,
+        "hit": "Group/Group/bored source keeper",
+        "errorMm": 3.424686342781116,
+        "hitDistance": 0.12799318545881885,
+        "target": [
+          4.2763759295145665,
+          0.0018693501673017938,
+          1.6207550764083862
+        ]
+      },
+      "tailRay": {
+        "ok": true,
+        "hit": "EP01_World/Chen actual same left lace diagnostic",
+        "errorMm": 0.00005851608193805289,
+        "hitDistance": 0.13095988919332233,
+        "target": [
+          4.276861707369486,
+          0.0017023047354693213,
+          1.621849993864695
+        ]
+      },
+      "tailWithin0_7mm": 19,
+      "tailWithin0_15mm": 13,
+      "tailSamples": 27,
+      "pocketStrict0_15mm": 0,
+      "pocketHits": [
+        {
+          "ok": false,
+          "hit": "Group/Group/bored source keeper",
+          "errorMm": 3.4751886114181985,
+          "hitDistance": 0.12799315968404731,
+          "target": [
+            4.276328086853027,
+            0.0018693929653357793,
+            1.62
+          ]
+        },
+        {
+          "ok": false,
+          "hit": "Group/Group/bored source keeper",
+          "errorMm": 3.407166629777894,
+          "hitDistance": 0.1280197322863972,
+          "target": [
+            4.276375772115347,
+            0.0018216026932638772,
+            1.62
+          ]
+        },
+        {
+          "ok": false,
+          "hit": "Group/Group/bored source keeper",
+          "errorMm": 3.374421982834888,
+          "hitDistance": 0.12799905609014103,
+          "target": [
+            4.2764236927318855,
+            0.001869307388677354,
+            1.62
+          ]
+        },
+        {
+          "ok": false,
+          "hit": "Group/Group/bored source keeper",
+          "errorMm": 3.442440079842353,
+          "hitDistance": 0.12797250418870232,
+          "target": [
+            4.276376007469567,
+            0.0019170976025346034,
+            1.62
+          ]
+        },
+        {
+          "ok": false,
+          "hit": "Group/Group/bored source keeper",
+          "errorMm": 3.4746150524443498,
+          "hitDistance": 0.1279766730066895,
+          "target": [
+            4.276340961456299,
+            0.0019043361535295844,
+            1.62
+          ]
+        }
+      ]
+    }
+  ],
+  "projection": [
+    {
+      "width": 1363,
+      "height": 535,
+      "maxNDC": 0.7081439879622508,
+      "frames": [
+        {
+          "index": 0,
+          "nearToTailPx": 42.40606129990354,
+          "keeperWitnessToSourceExitPx": 144.15223043862161,
+          "estimatedLaceDiameterPx": 2.9145722311123587
+        },
+        {
+          "index": 32,
+          "nearToTailPx": 48.46873323624539,
+          "keeperWitnessToSourceExitPx": 188.71875357181094,
+          "estimatedLaceDiameterPx": 2.8798945193175003
+        },
+        {
+          "index": 60,
+          "nearToTailPx": 32.681049074620574,
+          "keeperWitnessToSourceExitPx": 199.3905878617611,
+          "estimatedLaceDiameterPx": 2.8798358102193533
+        }
+      ]
+    },
+    {
+      "width": 1363,
+      "height": 597,
+      "maxNDC": 0.7081439879622508,
+      "frames": [
+        {
+          "index": 0,
+          "nearToTailPx": 47.320408590733486,
+          "keeperWitnessToSourceExitPx": 160.85772256421888,
+          "estimatedLaceDiameterPx": 3.252335742007623
+        },
+        {
+          "index": 32,
+          "nearToTailPx": 54.085670545866364,
+          "keeperWitnessToSourceExitPx": 210.5889642661142,
+          "estimatedLaceDiameterPx": 3.2136393047337344
+        },
+        {
+          "index": 60,
+          "nearToTailPx": 36.468385602894365,
+          "keeperWitnessToSourceExitPx": 222.4975344924698,
+          "estimatedLaceDiameterPx": 3.2135737919644
+        }
+      ]
+    },
+    {
+      "width": 1363,
+      "height": 766,
+      "maxNDC": 0.7081439879622508,
+      "frames": [
+        {
+          "index": 0,
+          "nearToTailPx": 60.71596814154414,
+          "keeperWitnessToSourceExitPx": 206.3936607775405,
+          "estimatedLaceDiameterPx": 4.173013699125359
+        },
+        {
+          "index": 32,
+          "nearToTailPx": 69.39635450273639,
+          "keeperWitnessToSourceExitPx": 270.2029256747797,
+          "estimatedLaceDiameterPx": 4.123362994013468
+        },
+        {
+          "index": 60,
+          "nearToTailPx": 46.79193194609225,
+          "keeperWitnessToSourceExitPx": 285.48259869553084,
+          "estimatedLaceDiameterPx": 4.123278935753317
+        }
+      ]
+    }
+  ],
+  "caveat": "end closer keeper surface hides contact slices by 3.37–3.47mm; onset/entry nearer rope and partial end tail visible. This is finite sampled evidence; not proof all viewpoints are occluded. No visual or final mechanism claim."
+}

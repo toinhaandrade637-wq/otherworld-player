@@ -1,0 +1,108 @@
+{
+  "scope": "Exact R68 source gate only; actual prior R68 browser explicit bounded vs original proof, actual native current default/legacy same physical key and rule/contact parity. No default full browser performed here, no measured FPS or overall realtime performance claim. Explicit legacy remains original. Hybrid held.",
+  "baseMainSha": "d2d8a67c96fc6fde5a8cbd3fec48ab9e766f55580ea91b957620cb39106df585",
+  "candidateMainSha": "43a90c7048f37c4ba98c31e77d0cdcaeea946281a2a2fb105a1048a57337084c",
+  "sourcePatchSha": "868f267d5bd6e7ac4a8a15c859f67cdeedaa0bdbfc1a68761bc7b5f8e6592f57",
+  "browserExistingEvidence": {
+    "sha": "fdc0520fd40040d843ebea9fe5361f5388aa5aa8f0b90fb2fc2d30850fefc846",
+    "ordinaryRows": 16,
+    "fasterMedianRows": 11,
+    "slowerMedianRows": 5,
+    "sumOriginalMediansMs": 401.1499999947846,
+    "sumBoundedMediansMs": 84.05000000074506,
+    "largestRegressionMs": 1.9999999981373549,
+    "all12Exact": true
+  },
+  "nativeRegression": {
+    "variationChecks": 156,
+    "blocked": 50,
+    "exactQueryGate": [
+      {
+        "search": "",
+        "calls": 2276,
+        "specialCalls": 2647
+      },
+      {
+        "search": "?ordinaryLOS=legacy",
+        "calls": 2647,
+        "specialCalls": 2647
+      },
+      {
+        "search": "?ordinaryLOS=bad",
+        "calls": 2647,
+        "specialCalls": 2647
+      },
+      {
+        "search": "?ordinaryLOS=bounded&ordinaryLOS=bounded",
+        "calls": 2647,
+        "specialCalls": 2647
+      },
+      {
+        "search": "?ordinaryLOS=bounded&ordinaryLOS=bad",
+        "calls": 2647,
+        "specialCalls": 2647
+      },
+      {
+        "search": "?ordinaryLOS=legacy&ordinaryLOS=bounded",
+        "calls": 2647,
+        "specialCalls": 2647
+      },
+      {
+        "search": "?ordinaryLOS=bounded",
+        "calls": 2276,
+        "specialCalls": 2647
+      }
+    ],
+    "currentRugPositive": true,
+    "currentRugTransformExact": true,
+    "unknownCustomFullFallbackExact": true,
+    "sourceLengthChecks": 9,
+    "defaultAllExact": true
+  },
+  "sameSourceSameTokenTerminal": {
+    "samePhysicalKeyAcrossBothRoutes": true,
+    "exact": {
+      "result": true,
+      "events": true,
+      "clockAudit": true
+    },
+    "clockAudit": {
+      "manualSeconds": 28.1309999999998,
+      "actualGameSeconds": 18.08100000000003,
+      "manualGameSeconds": 18.08100000000003,
+      "maxError": 1.0685896612017132e-15
+    },
+    "roomGeometry": {
+      "legacyRoom": false,
+      "joinedChair": true,
+      "speakerStandCount": 2,
+      "layoutSpeakerEnabled": true
+    },
+    "nativeCpuStep": [
+      {
+        "label": "legacy-original",
+        "scope": "actual manual tick/geometry/probes only, not GPU FPS",
+        "count": 525,
+        "median": 13.615818999998737,
+        "max": 636.5674010000075
+      },
+      {
+        "label": "candidate-default",
+        "scope": "actual manual tick/geometry/probes only, not GPU FPS",
+        "count": 525,
+        "median": 6.559731999994256,
+        "max": 794.8404819999996
+      }
+    ]
+  },
+  "existingExplicitQA": {
+    "nativeActualCases": 19,
+    "negativeGateCases": 8,
+    "fullHitsExact": true
+  },
+  "evidence": {
+    "native-default.json": "110b11bd13a2f2afc70bd9caace8f85bca2277c097357169a06db4cfcf0c3004",
+    "terminal-same-token-native.json": "26502abaff4cc5cefa0af6290e63bcdc2a6c6b4aa03ffcb78b767b712ac2cd7a",
+    "native-qa-hook.json": "9afbe71850235d385faca0c79ac9f2fa0ff581f42231508626172cfd0c06544b"
+  }
+}

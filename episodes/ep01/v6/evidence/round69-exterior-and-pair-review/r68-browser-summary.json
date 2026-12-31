@@ -1,0 +1,156 @@
+{
+  "release": "EP01 R68",
+  "commit": "b81dad5229a527144c275b7b4bc053b084c87d91",
+  "tree": "5d7a52663b6d6c1fb33b65b64d9e1b2873185552",
+  "officialPages": "52968249570 completed/success",
+  "actualSourceSha256": {
+    "root": "a69d71316a565602a5ffed624804f943ed9c7570adb7a8737cb1b9f7ca9e848b",
+    "catalog": "30e0253dbe613e3cb8ef62afb94f54e4b1e608e28ec42dfaa45cc9a268225dd8",
+    "child": "1e4bd165a44bd9e47c7bac040638ad06f5a5a88090faa77e776a68a7abe5e86d",
+    "main": "d2d8a67c96fc6fde5a8cbd3fec48ab9e766f55580ea91b957620cb39106df585",
+    "world": "7cd46ca1820defb99d1d4f1fc659ea65728e39b266e71a2f64aaa5b6f788a2d5",
+    "grade4": "c0584acd1525b91366c3249e2a3bcca7f5acded3996aaedddfbf07b276f54deb",
+    "grade": "3375a90c88c81112df61a58f371891b97df98f0a0abbec7f33f3dea386418314",
+    "liveLoss": "0eb9fbcbb379dc605586f92464db97f0c578209e6bbf11d4ccded8fa6af495f4",
+    "manifest": "112cd4907172e630d274845c52fc9295eb8069e51eb93eb5fd9269b53154ad4e",
+    "losHtml": "2b7f197a11c0b2fc7ef910dea7e9e4ada7c8fc19bd502f4e8d4e21aab69fcd8b",
+    "losJs": "4808456d9be34b1949f6ba66ac0825cd159f0868d86548f300433dabde16e882"
+  },
+  "los": {
+    "url": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/qa-ordinary-los.html?v=ep01-r68-20261231&ordinaryLosQA=1&mainSha=d2d8a67c96fc6fde5a8cbd3fec48ab9e766f55580ea91b957620cb39106df585",
+    "raw": "r68-ordinary-los-browser-export-actual.json",
+    "sha256": "fdc0520fd40040d843ebea9fe5361f5388aa5aa8f0b90fb2fc2d30850fefc846",
+    "result": "actual-browser-native-cpu-parity",
+    "actualCanvas": [
+      1363,
+      605
+    ],
+    "footerHeight": 168,
+    "sourceTimes": [
+      70,
+      720,
+      1200,
+      1755,
+      1762.98,
+      1766.84,
+      1780
+    ],
+    "renderFrames": [
+      40,
+      42,
+      44,
+      46,
+      48,
+      50,
+      52
+    ],
+    "all19RowsAll12Exact": true,
+    "ordinaryRows": 16,
+    "actualBlocked": 3,
+    "actualClear": 13,
+    "specialOriginal": 3,
+    "unknownCustomExercises": 0,
+    "gameRuleUnchanged": true,
+    "allEpochs": 0,
+    "ordinaryMedianSumMs": [
+      401.15,
+      84.05
+    ],
+    "ordinaryMedianRowRatio": 3.19283356805967,
+    "ordinaryFasterRows": 11,
+    "ordinarySlowerRows": 5,
+    "shortRayRegressionsMs": {
+      "takeSecondChip2": [
+        1.55,
+        2.3
+      ],
+      "takeSecondNear": [
+        1.05,
+        2.0
+      ],
+      "takePhysicalKeyNear": [
+        2.6,
+        4.6
+      ],
+      "handoffNear": [
+        2.5,
+        4.1
+      ],
+      "pressOwnPalmNear": [
+        2.65,
+        4.25
+      ]
+    },
+    "largestImprovementsMs": {
+      "takeThirdChip3": [
+        146.9,
+        7.95
+      ],
+      "depositThirdSlot2": [
+        84.15,
+        11.35
+      ]
+    },
+    "specialRepeatedOriginalPathMs": {
+      "notch": [
+        14.3,
+        16.8
+      ],
+      "cup": [
+        10.6,
+        10.3
+      ],
+      "loop": [
+        97.95,
+        117.75
+      ]
+    },
+    "scope": "Actual same-instance CPU ray parity frozen director poses. Descriptive equal-row median summary, not frame timing, gameplay performance, optics or unknown-custom fallback proof. Special original path timing variance not optimization."
+  },
+  "liveLoss": {
+    "url": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r68-20261231&liveLoss=hold&liveLossTest=1",
+    "rawFirst": "r68-live-loss-first-actual.json",
+    "shaFirst": "4b68366810e94919c6279ce30e1a6b68151e4802f108f258f16b35b5d3312f03",
+    "rawSecond": "r68-live-loss-second-actual.json",
+    "shaSecond": "20deb9e9425396b9e129db81f22d1aaf747bffa974c91ef9",
+    "reason": "actual-webglcontextlost-event",
+    "detectedAtMs": 169110.9,
+    "acceptedCheckpoint": {
+      "kind": "renderer-returned-visible-source",
+      "serial": 7,
+      "wallMs": 151951.2,
+      "sourceElapsed": 79.3235
+    },
+    "bothRestoredHeld": true,
+    "bothBlocked": true,
+    "bothCanResume": false,
+    "identicalIncidentAndCheckpoint": true,
+    "wallMs": [
+      178825,
+      187019.4
+    ],
+    "clockSeconds": [
+      106.1973,
+      114.3917
+    ],
+    "elapsedDeltaExactlyWall": true,
+    "allScoreAndRescueUnchanged": true,
+    "acceptedEvents": 3,
+    "scope": "Actual context loss event and restored-held state, force request not evidenced; button text unchanged, explicit restore disabled. No live resume, no source score. No in-flight operations at incident, no actual physical mesh UUID export, no proof of forced loss or active key/rescue cancellation in browser. Natural loss around click; no retry."
+  },
+  "chairCloth": {
+    "Aurl": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r68-20261231",
+    "Bquery": "eggSeatClothUV=metric",
+    "camera": "egg_seat",
+    "sourceTime": -21,
+    "quality": "standard",
+    "viewport": [
+      1363,
+      936
+    ],
+    "observation": "Healthy matched same-camera A/B. Candidate weave alignment top/front rounded edge subtly more consistent; no adverse seam seen at this resolution but no meaningful realism improvement. Recommend hold opt-in unless separate native UV correctness grounds and closer visual review; no geometry/route/performance claim."
+  },
+  "catEye": {
+    "status": "default healthy portrait t0 standard captured, candidate B deferred to avoid mixed source"
+  }
+}

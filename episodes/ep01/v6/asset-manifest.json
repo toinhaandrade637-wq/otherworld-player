@@ -375,6 +375,41 @@
     "sha256": "19ce6adb5ff2ca89ee8414e488421d5e5c8b9cf04ecec7dc1f77a7acc2c42f6b"
   },
   {
+    "path": "assets/pbr/floor-color.jpg",
+    "bytes": 250972,
+    "sha256": "d843b9d4a59f02df7664c4a484f323bfe42a344b3164e7580f155b0f8749e6cd"
+  },
+  {
+    "path": "assets/pbr/oak-map.jpg",
+    "bytes": 336305,
+    "sha256": "d171f45ef01bc6e239b00dfaa4961bcd27f7d8e93e3962da3bd3d0ce703d802c"
+  },
+  {
+    "path": "assets/pbr/oak-normalMap.webp",
+    "bytes": 715638,
+    "sha256": "fa12b816262541f3a795232ce73dd818ba0fef405708ce31081b5c4288ee8b63"
+  },
+  {
+    "path": "assets/pbr/oak-roughnessMap.webp",
+    "bytes": 376114,
+    "sha256": "2195fadb76492c4ab030664e4ac36f1aa8b79a8018d35c91fa8360611029a565"
+  },
+  {
+    "path": "assets/pbr/planks-map.jpg",
+    "bytes": 334200,
+    "sha256": "fda6019406a61ce5eb0ccb1cb92fd8f196eca6421cb2e118791ffa51ea005d45"
+  },
+  {
+    "path": "assets/pbr/planks-normalMap.webp",
+    "bytes": 1600112,
+    "sha256": "9f14160bf35606d51259f04396951787b3e7395d2d29404f462fe5e61f6613be"
+  },
+  {
+    "path": "assets/pbr/planks-roughnessMap.webp",
+    "bytes": 373614,
+    "sha256": "3608726c774442b70f05df3b26fe9f714dc7cd16891710ae698b7b605527b4b4"
+  },
+  {
     "path": "assets/pbr-v6/board_diff.jpg",
     "bytes": 92537,
     "sha256": "2c7fe1fe361e0fb9b1a30d17ca526f02a17bf4310ada1b82d9a8954ee30bb448"
@@ -493,41 +528,6 @@
     "path": "assets/pbr-v6/wood_floor_rough.jpg",
     "bytes": 217151,
     "sha256": "2c819e71ec8a3342ecd123cac3ebf0014166389b0aac7e6f4468b902e2601599"
-  },
-  {
-    "path": "assets/pbr/floor-color.jpg",
-    "bytes": 250972,
-    "sha256": "d843b9d4a59f02df7664c4a484f323bfe42a344b3164e7580f155b0f8749e6cd"
-  },
-  {
-    "path": "assets/pbr/oak-map.jpg",
-    "bytes": 336305,
-    "sha256": "d171f45ef01bc6e239b00dfaa4961bcd27f7d8e93e3962da3bd3d0ce703d802c"
-  },
-  {
-    "path": "assets/pbr/oak-normalMap.webp",
-    "bytes": 715638,
-    "sha256": "fa12b816262541f3a795232ce73dd818ba0fef405708ce31081b5c4288ee8b63"
-  },
-  {
-    "path": "assets/pbr/oak-roughnessMap.webp",
-    "bytes": 376114,
-    "sha256": "2195fadb76492c4ab030664e4ac36f1aa8b79a8018d35c91fa8360611029a565"
-  },
-  {
-    "path": "assets/pbr/planks-map.jpg",
-    "bytes": 334200,
-    "sha256": "fda6019406a61ce5eb0ccb1cb92fd8f196eca6421cb2e118791ffa51ea005d45"
-  },
-  {
-    "path": "assets/pbr/planks-normalMap.webp",
-    "bytes": 1600112,
-    "sha256": "9f14160bf35606d51259f04396951787b3e7395d2d29404f462fe5e61f6613be"
-  },
-  {
-    "path": "assets/pbr/planks-roughnessMap.webp",
-    "bytes": 373614,
-    "sha256": "3608726c774442b70f05df3b26fe9f714dc7cd16891710ae698b7b605527b4b4"
   },
   {
     "path": "assets/room/color.jpg",
@@ -811,8 +811,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 136933,
-    "sha256": "d2d8a67c96fc6fde5a8cbd3fec48ab9e766f55580ea91b957620cb39106df585"
+    "bytes": 137760,
+    "sha256": "dc45a795f1228e3b28840dad4164ffbb583e8e62de9f7234c960bac0b70db3b3"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -886,8 +886,8 @@
   },
   {
     "path": "src/qa-chen-snag.js",
-    "bytes": 8490,
-    "sha256": "45369e199f280a973a09f17dfb168dc032ca03cbf48a55ff2da5396b8498ce8c"
+    "bytes": 9304,
+    "sha256": "98277a9c6765ba20042aba2e58cf56d737a103e5ce9da9fc43cb20bcf6312a44"
   },
   {
     "path": "src/qa-chip-safety.js",
@@ -1031,8 +1031,8 @@
   },
   {
     "path": "src/third-chen-snag-diagnostic-held.js",
-    "bytes": 64005,
-    "sha256": "3978cbda2f4667f24a7c0116e53f61977647fa61248c2b5099df8619ac4cfca2"
+    "bytes": 65045,
+    "sha256": "534d4fd504fde872577efe46c1fe63d8bef801b56d27f1f02125dc9e546bd751"
   },
   {
     "path": "src/third-mechanism.js",

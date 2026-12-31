@@ -416,12 +416,13 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
 
   // Separate noindex observed physical-lace review. Exact same-origin
   // sibling and explicit single query values; never an ordinary game path.
-  let qaSnagDraw=false;
+  let qaSnagDraw=false,qaSnagExterior=false;
   try{
     const one=(params,name,value)=>{const v=params.getAll(name);return v.length===1&&v[0]===value;},parentURL=new URL(window.parent.location.href),expected=new URL('qa-chen-snag.html',location.href);
     qaSnagDraw=qaManual&&window.self!==window.top&&parentURL.origin===location.origin&&parentURL.pathname===expected.pathname&&
       one(finishQuery,'qa','1')&&one(finishQuery,'physicalSnagDiagnostic','1')&&one(finishQuery,'snagDiagnosticDraw','observed')&&one(parentURL.searchParams,'physicalSnagDiagnostic','1')&&
       !finishQuery.has('stills')&&!finishQuery.has('ruleDemoDraw')&&!finishQuery.has('keyTerminalDraw');
+    qaSnagExterior=qaSnagDraw&&one(finishQuery,'snagInsert','exterior')&&one(parentURL.searchParams,'snagInsert','exterior');
   }catch(_){}
   let liveMode=false,liveActor='aye',liveReceiver='zhou',liveEnabled=true;
   let storyMode=true,storyT=-11,storyEnd=1800,storyPlaying=false,storyActor="",coldOpen=false;
@@ -446,7 +447,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
   // query (custom code could inspect accumulated hits). Guard Three version.
   // No cached scene geometry or transforms.
   const ordinaryLOSValues=new URLSearchParams(location.search).getAll('ordinaryLOS');
-  const ordinaryLOSBounded=ordinaryLOSValues.length===1&&ordinaryLOSValues[0]==='bounded';
+  const ordinaryLOSBounded=ordinaryLOSValues.length===0||(ordinaryLOSValues.length===1&&ordinaryLOSValues[0]==='bounded');
   const ordinaryLOSRaycasts=new Set([T.Mesh.prototype.raycast,T.SkinnedMesh.prototype.raycast,T.InstancedMesh.prototype.raycast,T.Line.prototype.raycast,T.Points.prototype.raycast,T.Sprite.prototype.raycast]);
   function ordinaryLOSIntersections(ray,root,accept,review=null){
     if(String(T.REVISION)!=='160'){if(review)review.path='revision-full-tree';return ray.intersectObject(root,true).filter(h=>accept(h.object));}
@@ -1324,7 +1325,13 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     const size=renderer.getDrawingBufferSize(new T.Vector2()),rect=renderer.domElement.getBoundingClientRect();
     if(size.x<=0||size.y<=0||rect.width<=0||rect.height<=0)throw Error('实际可见画布为空');
     const before=snagObservedState(),started=performance.now();
-    try{if(gl.getError()!==gl.NO_ERROR)throw Error('绘制前已有 WebGL 错误');renderTrace.begin?.(scene,camera,photo,renderDiagnostic.state().mode);updateNativeContact();photo.draw();gl.finish();renderTrace.finish?.();if(gl.getError()!==gl.NO_ERROR)throw Error('实体诊断绘制 WebGL 错误');}
+    // Distinct exterior-only diagnostic angle, after the actual source state
+    // and native contact setup. No camera change during normal play or route setup.
+    const exterior=qaSnagExterior&&before.latestSimulation.verified>0;
+    try{if(gl.getError()!==gl.NO_ERROR)throw Error('绘制前已有 WebGL 错误');
+      if(exterior){updateNativeContact();camera.position.set(4.4068,.018,1.6209);camera.lookAt(4.264,.005,1.618);camera.fov=8;camera.near=.00035;camera.userData.cutaway=false;camera.updateProjectionMatrix();camera.updateMatrixWorld(true);renderTrace.begin?.(scene,camera,photo,renderDiagnostic.state().mode);}
+      else{renderTrace.begin?.(scene,camera,photo,renderDiagnostic.state().mode);updateNativeContact();}
+      photo.draw();gl.finish();renderTrace.finish?.();if(gl.getError()!==gl.NO_ERROR)throw Error('实体诊断绘制 WebGL 错误');}
     catch(err){renderTrace.finish?.(err);snagIncident('draw-failed:'+String(err));throw err;}
     const after=snagObservedState();if(after.halted||!after.contextOK||!after.visible||after.contextEpoch!==before.contextEpoch||after.visibilityEpoch!==before.visibilityEpoch||after.sourceStamp!==before.sourceStamp){snagIncident('draw-continuity-lost');throw Error('观察绘制失去上下文、可见性或改变规则状态');}
     dirty=false;renderMs=performance.now()-started;graphicsQuality.recordFrame(renderMs);
@@ -1332,7 +1339,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     let actualVisibleMesh=false,actualMeshInFrustum=false;
     if(h?.verified){const mesh=stageView.thirdView?.physicalSnagObservedMesh?.();actualVisibleMesh=!!mesh&&mesh.uuid===proof?.actualMeshUuid;for(let o=mesh;o;o=o.parent)if(!o.visible)actualVisibleMesh=false;camera.updateMatrixWorld(true);mesh?.updateWorldMatrix(true,false);if(mesh){const frustum=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));actualMeshInFrustum=frustum.intersectsObject(mesh);}
      if(!proof||proof.token!==h.token||proof.index!==h.lastVerified?.index||!actualVisibleMesh||!actualMeshInFrustum){snagIncident('draw-source-or-frustum-mismatch');throw Error('实际绘制证据、原鞋带可见网格或摄像机视锥不一致');}}
-    qaSnagFrameSerial++;const observed=snagObservedState();return {actualVisibleMesh,actualMeshInFrustum,serial:qaSnagFrameSerial,drawMs:renderMs,width:size.x,height:size.y,contextOK:true,visibleCanvas:true,proof,verified:h?.verified||0,status:h?.status||'approach',hook:{...live.third.hook},chips:live.game.getState().chips.slice(),key:snagKeyState(),sourceId:observed.sourceId,sourceStamp:observed.sourceStamp,contextEpoch:observed.contextEpoch,childVisibilityEpoch:observed.visibilityEpoch};
+    qaSnagFrameSerial++;const observed=snagObservedState();return {actualVisibleMesh,actualMeshInFrustum,...(exterior?{reviewView:'fixed-low-exterior; internal keeper partly occluded'}:{}),serial:qaSnagFrameSerial,drawMs:renderMs,width:size.x,height:size.y,contextOK:true,visibleCanvas:true,proof,verified:h?.verified||0,status:h?.status||'approach',hook:{...live.third.hook},chips:live.game.getState().chips.slice(),key:snagKeyState(),sourceId:observed.sourceId,sourceStamp:observed.sourceStamp,contextEpoch:observed.contextEpoch,childVisibilityEpoch:observed.visibilityEpoch};
   }
   function snagReviewStepAndDraw(){
     requireSnagReview();if(!qaSnagCheckpointSet||live.mode!=='third')throw Error('无独立检查点');

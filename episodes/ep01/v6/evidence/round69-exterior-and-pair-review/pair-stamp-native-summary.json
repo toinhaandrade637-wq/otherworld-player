@@ -1,0 +1,74 @@
+{
+  "scope": "Exact R67 actual native room/stage/shoe/keeper geometry, texture/DOM stubs and fixed cat stub; source physical isolated 61-frame proof. Same-frame CPU pair traversal only, no actual browser or FPS/realtime, no full-frame speed claim under different competing load. Controlled translated actual rope negative tests, no gameplay mutations.",
+  "originalProviderSha": "3978cbda2f4667f24a7c0116e53f61977647fa61248c2b5099df8619ac4cfca2",
+  "candidateProviderSha": "534d4fd504fde872577efe46c1fe63d8bef801b56d27f1f02125dc9e546bd751",
+  "patchSha": "e73b225f35f118ca7f377dc0fff863f498e8345599a141e54e797e961499b3cf",
+  "nativeCpuProfile": {
+    "sampledSeconds": 150.694246,
+    "physicalProviderFeedbackSeconds": 119.835,
+    "inspectSeconds": 112.017,
+    "pairTraversalSeconds": 96.432,
+    "pairSelfSeconds": 93.928
+  },
+  "actualSameFrame": {
+    "ropeTriangles": 16724,
+    "keeperTriangles": 406,
+    "alternatingPairs": 6,
+    "originalMedianMs": 3049.8599575000007,
+    "stampMedianMs": 855.9436734999981,
+    "ratio": 3.563154973771773,
+    "allExact": true,
+    "actualKeeperControlledCrossings": [
+      0,
+      0,
+      202,
+      0,
+      0,
+      0,
+      48,
+      72,
+      124,
+      0
+    ],
+    "gate": [
+      {
+        "query": "",
+        "selected": false
+      },
+      {
+        "query": "?snagPairBins=bad",
+        "selected": false
+      },
+      {
+        "query": "?snagPairBins=stamp&snagPairBins=stamp",
+        "selected": false
+      },
+      {
+        "query": "?snagPairBins=stamp&snagPairBins=bad",
+        "selected": false
+      },
+      {
+        "query": "?snagPairBins=stamp",
+        "selected": true
+      }
+    ]
+  },
+  "fullNative": {
+    "frames": 61,
+    "approachSteps": 18,
+    "allProofFieldsExactAfterIndependentMeshUUIDNormalization": true,
+    "allActualMeshByteAndPoseDigestsExact": true,
+    "negativeParity": true,
+    "markerOrRuleChanged": false,
+    "wholeNativeTimingNotClaimed": true,
+    "originalMedianFeedbackMs": 1576.9954399999988,
+    "candidateMedianFeedbackMs": 2052.1237649999966,
+    "competingLoadEvidenceOriginalStageMedianMs": 23.34327100000519,
+    "competingLoadEvidenceCandidateStageMedianMs": 74.07029899999907
+  },
+  "evidenceSha": {
+    "pair-sameframe-bench.json": "dc7402b6b0249f8c5910b905fcb8a600aff275ca3dc30e09082c21f51f708497",
+    "pocket-A1.json": "812a2f6cbc3d68ef8d4c9ec53216848460c35c035b38ca441e7f73f66086aee7",
+    "pair-stamp-B1.json": "be8ad64272f8c0c3d7052e1942192a9df0ae406e6d968e4a56fd136301301309"
+  }
+}

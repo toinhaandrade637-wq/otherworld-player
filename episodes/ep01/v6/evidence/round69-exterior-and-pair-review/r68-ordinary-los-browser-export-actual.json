@@ -1,0 +1,5142 @@
+{
+  "scope": "Actual same-instance native ordinary LOS CPU A/B, fixed director poses only; no game tick, scores, artificial mesh, FPS or GPU performance claim. Optical tags are original path controls, not optical success proof.",
+  "result": "actual-browser-native-cpu-parity",
+  "groups": [
+    {
+      "pose": {
+        "contextOK": true,
+        "contextEpoch": 0,
+        "visibilityEpoch": 0,
+        "visible": true,
+        "bootReady": true,
+        "bootAt": 79924.39999999851,
+        "buffer": [
+          1363,
+          605
+        ],
+        "canvas": [
+          1363,
+          605
+        ],
+        "quality": "standard",
+        "pixelRatio": 1,
+        "renderCalls": 1,
+        "renderFrame": 40,
+        "storyT": 70,
+        "storyMode": true,
+        "storyPlaying": false,
+        "liveMode": false,
+        "clockOn": false,
+        "walking": false,
+        "preview": false,
+        "dirty": false,
+        "game": {
+          "phase": "idle",
+          "elapsed": 0,
+          "remaining": 1800,
+          "prepLeft": 10,
+          "gapLeft": 0,
+          "clock": "00:00",
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "chipsIn": 0,
+          "keyReady": false,
+          "keyTakenBy": null,
+          "keyInserted": false,
+          "keyInsertedBy": null,
+          "palms": {
+            "aye": null,
+            "zhou": null,
+            "cheng": null,
+            "ji": null,
+            "chen": null,
+            "lin": null
+          },
+          "palmCount": 0,
+          "out": {
+            "aye": false,
+            "zhou": false,
+            "cheng": false,
+            "ji": false,
+            "chen": false,
+            "lin": false
+          },
+          "outCount": 0,
+          "rescue": {
+            "holder": null,
+            "progress": 0,
+            "active": false,
+            "completed": 0,
+            "lastCompletedAt": null,
+            "required": 45
+          },
+          "successAt": null,
+          "failReason": null,
+          "limit": 1800,
+          "events": 1
+        },
+        "liveRule": {
+          "phase": "running",
+          "elapsed": 0,
+          "remaining": 1800,
+          "prepLeft": 0,
+          "gapLeft": 0,
+          "clock": "00:00",
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "chipsIn": 0,
+          "keyReady": false,
+          "keyTakenBy": null,
+          "keyInserted": false,
+          "keyInsertedBy": null,
+          "palms": {
+            "aye": null,
+            "zhou": null,
+            "cheng": null,
+            "ji": null,
+            "chen": null,
+            "lin": null
+          },
+          "palmCount": 0,
+          "out": {
+            "aye": false,
+            "zhou": false,
+            "cheng": false,
+            "ji": false,
+            "chen": false,
+            "lin": false
+          },
+          "outCount": 0,
+          "rescue": {
+            "holder": null,
+            "progress": 0,
+            "active": false,
+            "completed": 0,
+            "lastCompletedAt": null,
+            "required": 45
+          },
+          "successAt": null,
+          "failReason": null,
+          "limit": 1800,
+          "events": 3
+        },
+        "key": {
+          "uuid": "a15908a0-bd2b-40d9-a151-34e81e3b3c2e",
+          "visible": false,
+          "position": [
+            -3.72,
+            0.012060000000000001,
+            2.86
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "directorT": 70,
+        "actors": [
+          {
+            "id": "aye",
+            "uuid": "724a9308-1cec-4099-9090-7058046314bf",
+            "position": [
+              -3.8226153846153843,
+              0.006,
+              0.3193846153846154
+            ],
+            "quaternion": [
+              0,
+              -0.14381273975814393,
+              0,
+              0.9896049190880452
+            ]
+          },
+          {
+            "id": "zhou",
+            "uuid": "cd7595d1-e2e6-4d77-9d32-26bff1fad557",
+            "position": [
+              -3.782,
+              0.006,
+              0.314
+            ],
+            "quaternion": [
+              0,
+              -0.38900195384891434,
+              0,
+              0.9212369292976303
+            ]
+          },
+          {
+            "id": "cheng",
+            "uuid": "8e2da6fe-2297-443e-bed0-f4f6647b7148",
+            "position": [
+              -3.849,
+              0.006,
+              0.35
+            ],
+            "quaternion": [
+              0,
+              -0.7071067811865475,
+              0,
+              0.7071067811865476
+            ]
+          },
+          {
+            "id": "ji",
+            "uuid": "cc1bf2d8-4188-48e3-bec8-1ae1c23a021f",
+            "position": [
+              -3.782,
+              0.006,
+              0.35
+            ],
+            "quaternion": [
+              0,
+              -0.7071067811865475,
+              0,
+              0.7071067811865476
+            ]
+          },
+          {
+            "id": "chen",
+            "uuid": "e360e064-08d7-4997-8340-17c0b828ed9c",
+            "position": [
+              -3.847,
+              0.006,
+              0.389
+            ],
+            "quaternion": [
+              0,
+              0.9519253472808651,
+              0,
+              0.30633010495902036
+            ]
+          },
+          {
+            "id": "lin",
+            "uuid": "7f3126bf-aa8c-4fe2-a628-41e3b7570a76",
+            "position": [
+              -3.782,
+              0.006,
+              0.38599999999999995
+            ],
+            "quaternion": [
+              0,
+              -0.8397513552620196,
+              0,
+              0.5429711422678016
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            -4.013999999999999,
+            0.09,
+            3.678
+          ],
+          "quaternion": [
+            0.16013402911186642,
+            -0.005840491059190624,
+            0.0009475054601594759,
+            0.9870775469120906
+          ],
+          "fov": 60,
+          "near": 0.0004,
+          "far": 300
+        },
+        "lastBlock": null
+      },
+      "previousRenderFrame": 38,
+      "inventory": {
+        "threeRevision": "160",
+        "authoredNoop": [],
+        "unknown": [],
+        "cat": "0ab07bdd-a51d-430a-8cce-9d240678136f",
+        "people": "7455899c-add0-4f09-bde7-5b177ba73a38",
+        "root": "28251664-b298-483e-8d6d-5c4687d42edd"
+      },
+      "rows": [
+        {
+          "id": "aye",
+          "tag": "takeChip",
+          "anchor": "chip1",
+          "target": [
+            -3.94,
+            0.009000000000000001,
+            0.35
+          ],
+          "original": {
+            "samples": [
+              50.80000000074506,
+              17,
+              16.400000002235174,
+              17.300000000745058,
+              19.400000002235174,
+              21.100000001490116,
+              17.899999998509884,
+              18.5,
+              20.5,
+              24.300000000745058,
+              18.099999997764826,
+              15.199999999254942
+            ],
+            "min": 15.199999999254942,
+            "median": 18.299999998882413,
+            "max": 50.80000000074506
+          },
+          "bounded": {
+            "samples": [
+              5.300000000745058,
+              10.100000001490116,
+              5.5,
+              6.100000001490116,
+              5.100000001490116,
+              5,
+              4.699999999254942,
+              6.400000002235174,
+              3.099999997764826,
+              3.099999997764826,
+              3.300000000745058,
+              4.300000000745058
+            ],
+            "min": 3.099999997764826,
+            "median": 5.050000000745058,
+            "max": 10.100000001490116
+          },
+          "orders": [
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original"
+          ],
+          "originalPath": "original-full-tree",
+          "boundedPath": "bounded-native",
+          "fullOriginal": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              -3.8226153846153843,
+              0.033,
+              0.3193846153846154
+            ],
+            "point": [
+              -3.94,
+              0.009000000000000001,
+              0.35
+            ]
+          },
+          "fullBounded": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              -3.8226153846153843,
+              0.033,
+              0.3193846153846154
+            ],
+            "point": [
+              -3.94,
+              0.009000000000000001,
+              0.35
+            ]
+          },
+          "all12Exact": true
+        },
+        {
+          "id": "aye",
+          "tag": "takeChip",
+          "anchor": "down",
+          "target": [
+            -3.8226153846153843,
+            -0.045,
+            0.3193846153846154
+          ],
+          "original": {
+            "samples": [
+              26.399999998509884,
+              21.599999997764826,
+              30.899999998509884,
+              20.299999997019768,
+              23.699999999254942,
+              21.199999999254942,
+              33.400000002235174,
+              21.300000000745058,
+              18.699999999254942,
+              20.599999997764826,
+              16,
+              18.799999997019768
+            ],
+            "min": 16,
+            "median": 21.25,
+            "max": 33.400000002235174
+          },
+          "bounded": {
+            "samples": [
+              13.899999998509884,
+              18.899999998509884,
+              10.5,
+              11.5,
+              18,
+              14.799999997019768,
+              12.899999998509884,
+              11.699999999254942,
+              15,
+              12.900000002235174,
+              14.399999998509884,
+              14.699999999254942
+            ],
+            "min": 10.5,
+            "median": 14.149999998509884,
+            "max": 18.899999998509884
+          },
+          "orders": [
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original"
+          ],
+          "originalPath": "original-full-tree",
+          "boundedPath": "bounded-native",
+          "fullOriginal": {
+            "ok": false,
+            "block": {
+              "tag": "takeChip",
+              "object": "rug",
+              "distance": 0.02699999999999998,
+              "total": 0.078
+            },
+            "hits": [
+              {
+                "uuid": "971bbaf7-c34b-4e3e-8018-a7fadf2b45de",
+                "name": "rug",
+                "parent": "EP01_World",
+                "distance": 0.02699999999999998,
+                "point": [
+                  -3.8226153846153843,
+                  0.006000000000000022,
+                  0.3193846153846154
+                ],
+                "faceIndex": 24593,
+                "instanceId": null,
+                "uv": [
+                  0.11862538853143724,
+                  0.5162859210878346
+                ],
+                "uv1": [
+                  0.26108654442200296,
+                  0.4645128148029599
+                ],
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "face": {
+                  "a": 12564,
+                  "b": 12565,
+                  "c": 12356,
+                  "normal": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "materialIndex": 0
+                }
+              },
+              {
+                "uuid": "cc4ea085-b09e-4ce5-bfba-dbc534daf797",
+                "name": "floor12cmBoards",
+                "parent": "EP01_World",
+                "distance": 0.033,
+                "point": [
+                  -3.8226153846153843,
+                  0,
+                  0.3193846153846154
+                ],
+                "faceIndex": 579,
+                "instanceId": null,
+                "uv": [
+                  0.014352404188781542,
+                  1.6812636807911328
+                ],
+                "uv1": [
+                  0.26108654119114133,
+                  0.464512809693303
+                ],
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "face": {
+                  "a": 1156,
+                  "b": 1158,
+                  "c": 1159,
+                  "normal": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "materialIndex": 0
+                }
+              },
+              {
+                "uuid": "e8558df3-dba8-4952-b238-c06b3405bd6e",
+                "name": "floorSupport",
+                "parent": "EP01_World",
+                "distance": 0.035100000000000076,
+                "point": [
+                  -3.8226153846153843,
+                  -0.002100000000000071,
+                  0.3193846153846154
+                ],
+                "faceIndex": 0,
+                "instanceId": null,
+                "uv": [
+                  0.2610865384615385,
+                  0.4645128205128205
+                ],
+                "uv1": null,
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "face": {
+                  "a": 0,
+                  "b": 2,
+                  "c": 1,
+                  "normal": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "materialIndex": 0
+                }
+              }
+            ],
+            "origin": [
+              -3.8226153846153843,
+              0.033,
+              0.3193846153846154
+            ],
+            "point": [
+              -3.8226153846153843,
+              -0.045,
+              0.3193846153846154
+            ]
+          },
+          "fullBounded": {
+            "ok": false,
+            "block": {
+              "tag": "takeChip",
+              "object": "rug",
+              "distance": 0.02699999999999998,
+              "total": 0.078
+            },
+            "hits": [
+              {
+                "uuid": "971bbaf7-c34b-4e3e-8018-a7fadf2b45de",
+                "name": "rug",
+                "parent": "EP01_World",
+                "distance": 0.02699999999999998,
+                "point": [
+                  -3.8226153846153843,
+                  0.006000000000000022,
+                  0.3193846153846154
+                ],
+                "faceIndex": 24593,
+                "instanceId": null,
+                "uv": [
+                  0.11862538853143724,
+                  0.5162859210878346
+                ],
+                "uv1": [
+                  0.26108654442200296,
+                  0.4645128148029599
+                ],
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "face": {
+                  "a": 12564,
+                  "b": 12565,
+                  "c": 12356,
+                  "normal": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "materialIndex": 0
+                }
+              },
+              {
+                "uuid": "cc4ea085-b09e-4ce5-bfba-dbc534daf797",
+                "name": "floor12cmBoards",
+                "parent": "EP01_World",
+                "distance": 0.033,
+                "point": [
+                  -3.8226153846153843,
+                  0,
+                  0.3193846153846154
+                ],
+                "faceIndex": 579,
+                "instanceId": null,
+                "uv": [
+                  0.014352404188781542,
+                  1.6812636807911328
+                ],
+                "uv1": [
+                  0.26108654119114133,
+                  0.464512809693303
+                ],
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "face": {
+                  "a": 1156,
+                  "b": 1158,
+                  "c": 1159,
+                  "normal": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "materialIndex": 0
+                }
+              },
+              {
+                "uuid": "e8558df3-dba8-4952-b238-c06b3405bd6e",
+                "name": "floorSupport",
+                "parent": "EP01_World",
+                "distance": 0.035100000000000076,
+                "point": [
+                  -3.8226153846153843,
+                  -0.002100000000000071,
+                  0.3193846153846154
+                ],
+                "faceIndex": 0,
+                "instanceId": null,
+                "uv": [
+                  0.2610865384615385,
+                  0.4645128205128205
+                ],
+                "uv1": null,
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "face": {
+                  "a": 0,
+                  "b": 2,
+                  "c": 1,
+                  "normal": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "materialIndex": 0
+                }
+              }
+            ],
+            "origin": [
+              -3.8226153846153843,
+              0.033,
+              0.3193846153846154
+            ],
+            "point": [
+              -3.8226153846153843,
+              -0.045,
+              0.3193846153846154
+            ]
+          },
+          "all12Exact": true
+        },
+        {
+          "id": "aye",
+          "tag": "takeChip",
+          "anchor": "near",
+          "target": [
+            -3.8046153846153845,
+            0.028999999999999998,
+            0.3313846153846154
+          ],
+          "original": {
+            "samples": [
+              18.100000001490116,
+              13.200000002980232,
+              14.200000002980232,
+              18.899999998509884,
+              32.400000002235174,
+              17.600000001490116,
+              22.600000001490116,
+              19.699999999254942,
+              14.800000000745058,
+              24.799999997019768,
+              32.899999998509884,
+              23.800000000745058
+            ],
+            "min": 13.200000002980232,
+            "median": 19.299999998882413,
+            "max": 32.899999998509884
+          },
+          "bounded": {
+            "samples": [
+              4.899999998509884,
+              3.300000000745058,
+              3.099999997764826,
+              2.800000000745058,
+              3.399999998509884,
+              3.699999999254942,
+              7.599999997764826,
+              3.100000001490116,
+              3.400000002235174,
+              3.199999999254942,
+              3.800000000745058,
+              5.100000001490116
+            ],
+            "min": 2.800000000745058,
+            "median": 3.400000000372529,
+            "max": 7.599999997764826
+          },
+          "orders": [
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original"
+          ],
+          "originalPath": "original-full-tree",
+          "boundedPath": "bounded-native",
+          "fullOriginal": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              -3.8226153846153843,
+              0.033,
+              0.3193846153846154
+            ],
+            "point": [
+              -3.8046153846153845,
+              0.028999999999999998,
+              0.3313846153846154
+            ]
+          },
+          "fullBounded": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              -3.8226153846153843,
+              0.033,
+              0.3193846153846154
+            ],
+            "point": [
+              -3.8046153846153845,
+              0.028999999999999998,
+              0.3313846153846154
+            ]
+          },
+          "all12Exact": true
+        },
+        {
+          "id": "aye",
+          "tag": "notch",
+          "anchor": "sofa",
+          "target": [
+            -3.8,
+            0.009000000000000001,
+            0.35
+          ],
+          "original": {
+            "samples": [
+              9.599999997764826,
+              13.800000000745058,
+              14.599999997764826,
+              14,
+              9.5,
+              8.900000002235174,
+              10.5,
+              19,
+              24.699999999254942,
+              30.200000002980232,
+              21.100000001490116,
+              40
+            ],
+            "min": 8.900000002235174,
+            "median": 14.299999998882413,
+            "max": 40
+          },
+          "bounded": {
+            "samples": [
+              16.599999997764826,
+              19.400000002235174,
+              14.899999998509884,
+              10,
+              12.800000000745058,
+              10.400000002235174,
+              17,
+              17.600000001490116,
+              48.899999998509884,
+              91.19999999925494,
+              13.899999998509884,
+              25.800000000745058
+            ],
+            "min": 10,
+            "median": 16.799999998882413,
+            "max": 91.19999999925494
+          },
+          "orders": [
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original"
+          ],
+          "originalPath": "special-full-tree",
+          "boundedPath": "special-full-tree",
+          "fullOriginal": {
+            "ok": false,
+            "block": {
+              "tag": "notch",
+              "object": "A15.03_underside",
+              "distance": 0.041651448098879135,
+              "total": 0.04499730432425588
+            },
+            "hits": [
+              {
+                "uuid": "bf727428-6f42-4bfe-8621-b775538f5a50",
+                "name": "",
+                "parent": "A15.03_underside",
+                "distance": 0.041651448098879135,
+                "point": [
+                  -3.801681607966099,
+                  0.010784563555860827,
+                  0.34772353751528007
+                ],
+                "faceIndex": 18,
+                "instanceId": null,
+                "uv": [
+                  0.9352493001349849,
+                  39.09505823399368
+                ],
+                "uv1": null,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "face": {
+                  "a": 54,
+                  "b": 55,
+                  "c": 56,
+                  "normal": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "materialIndex": 0
+                }
+              }
+            ],
+            "origin": [
+              -3.8226153846153843,
+              0.033,
+              0.3193846153846154
+            ],
+            "point": [
+              -3.8,
+              0.009000000000000001,
+              0.35
+            ]
+          },
+          "fullBounded": {
+            "ok": false,
+            "block": {
+              "tag": "notch",
+              "object": "A15.03_underside",
+              "distance": 0.041651448098879135,
+              "total": 0.04499730432425588
+            },
+            "hits": [
+              {
+                "uuid": "bf727428-6f42-4bfe-8621-b775538f5a50",
+                "name": "",
+                "parent": "A15.03_underside",
+                "distance": 0.041651448098879135,
+                "point": [
+                  -3.801681607966099,
+                  0.010784563555860827,
+                  0.34772353751528007
+                ],
+                "faceIndex": 18,
+                "instanceId": null,
+                "uv": [
+                  0.9352493001349849,
+                  39.09505823399368
+                ],
+                "uv1": null,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "face": {
+                  "a": 54,
+                  "b": 55,
+                  "c": 56,
+                  "normal": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "materialIndex": 0
+                }
+              }
+            ],
+            "origin": [
+              -3.8226153846153843,
+              0.033,
+              0.3193846153846154
+            ],
+            "point": [
+              -3.8,
+              0.009000000000000001,
+              0.35
+            ]
+          },
+          "all12Exact": true
+        }
+      ]
+    },
+    {
+      "pose": {
+        "contextOK": true,
+        "contextEpoch": 0,
+        "visibilityEpoch": 0,
+        "visible": true,
+        "bootReady": true,
+        "bootAt": 79924.39999999851,
+        "buffer": [
+          1363,
+          605
+        ],
+        "canvas": [
+          1363,
+          605
+        ],
+        "quality": "standard",
+        "pixelRatio": 1,
+        "renderCalls": 1,
+        "renderFrame": 42,
+        "storyT": 720,
+        "storyMode": true,
+        "storyPlaying": false,
+        "liveMode": false,
+        "clockOn": false,
+        "walking": false,
+        "preview": false,
+        "dirty": false,
+        "game": {
+          "phase": "idle",
+          "elapsed": 0,
+          "remaining": 1800,
+          "prepLeft": 10,
+          "gapLeft": 0,
+          "clock": "00:00",
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "chipsIn": 0,
+          "keyReady": false,
+          "keyTakenBy": null,
+          "keyInserted": false,
+          "keyInsertedBy": null,
+          "palms": {
+            "aye": null,
+            "zhou": null,
+            "cheng": null,
+            "ji": null,
+            "chen": null,
+            "lin": null
+          },
+          "palmCount": 0,
+          "out": {
+            "aye": false,
+            "zhou": false,
+            "cheng": false,
+            "ji": false,
+            "chen": false,
+            "lin": false
+          },
+          "outCount": 0,
+          "rescue": {
+            "holder": null,
+            "progress": 0,
+            "active": false,
+            "completed": 0,
+            "lastCompletedAt": null,
+            "required": 45
+          },
+          "successAt": null,
+          "failReason": null,
+          "limit": 1800,
+          "events": 1
+        },
+        "liveRule": {
+          "phase": "running",
+          "elapsed": 0,
+          "remaining": 1800,
+          "prepLeft": 0,
+          "gapLeft": 0,
+          "clock": "00:00",
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "chipsIn": 0,
+          "keyReady": false,
+          "keyTakenBy": null,
+          "keyInserted": false,
+          "keyInsertedBy": null,
+          "palms": {
+            "aye": null,
+            "zhou": null,
+            "cheng": null,
+            "ji": null,
+            "chen": null,
+            "lin": null
+          },
+          "palmCount": 0,
+          "out": {
+            "aye": false,
+            "zhou": false,
+            "cheng": false,
+            "ji": false,
+            "chen": false,
+            "lin": false
+          },
+          "outCount": 0,
+          "rescue": {
+            "holder": null,
+            "progress": 0,
+            "active": false,
+            "completed": 0,
+            "lastCompletedAt": null,
+            "required": 45
+          },
+          "successAt": null,
+          "failReason": null,
+          "limit": 1800,
+          "events": 3
+        },
+        "key": {
+          "uuid": "a15908a0-bd2b-40d9-a151-34e81e3b3c2e",
+          "visible": false,
+          "position": [
+            -3.72,
+            0.012060000000000001,
+            2.86
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "directorT": 720,
+        "actors": [
+          {
+            "id": "aye",
+            "uuid": "724a9308-1cec-4099-9090-7058046314bf",
+            "position": [
+              4.3229999999999995,
+              0.005,
+              1.55
+            ],
+            "quaternion": [
+              0,
+              -0.7071067811865475,
+              0,
+              0.7071067811865476
+            ]
+          },
+          {
+            "id": "zhou",
+            "uuid": "cd7595d1-e2e6-4d77-9d32-26bff1fad557",
+            "position": [
+              4.098,
+              0,
+              1.544
+            ],
+            "quaternion": [
+              0,
+              0.6943732675901296,
+              0,
+              0.7196150118335541
+            ]
+          },
+          {
+            "id": "cheng",
+            "uuid": "8e2da6fe-2297-443e-bed0-f4f6647b7148",
+            "position": [
+              4.062,
+              0,
+              1.58
+            ],
+            "quaternion": [
+              0,
+              0.7428344648235757,
+              0,
+              0.6694751361105742
+            ]
+          },
+          {
+            "id": "ji",
+            "uuid": "cc1bf2d8-4188-48e3-bec8-1ae1c23a021f",
+            "position": [
+              4.098,
+              0,
+              1.58
+            ],
+            "quaternion": [
+              0,
+              -0.8303959352715515,
+              0,
+              0.5571737526880509
+            ]
+          },
+          {
+            "id": "chen",
+            "uuid": "e360e064-08d7-4997-8340-17c0b828ed9c",
+            "position": [
+              4.266,
+              0.005,
+              1.55
+            ],
+            "quaternion": [
+              0,
+              0.7071067811865475,
+              0,
+              0.7071067811865476
+            ]
+          },
+          {
+            "id": "lin",
+            "uuid": "7f3126bf-aa8c-4fe2-a628-41e3b7570a76",
+            "position": [
+              4.098,
+              0,
+              1.616
+            ],
+            "quaternion": [
+              0,
+              -0.8441820775190112,
+              0,
+              0.5360565455207932
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            -4.013999999999999,
+            0.09,
+            3.678
+          ],
+          "quaternion": [
+            0.16013402911186642,
+            -0.005840491059190624,
+            0.0009475054601594759,
+            0.9870775469120906
+          ],
+          "fov": 60,
+          "near": 0.0004,
+          "far": 300
+        },
+        "lastBlock": null
+      },
+      "previousRenderFrame": 40,
+      "inventory": {
+        "threeRevision": "160",
+        "authoredNoop": [],
+        "unknown": [],
+        "cat": "0ab07bdd-a51d-430a-8cce-9d240678136f",
+        "people": "7455899c-add0-4f09-bde7-5b177ba73a38",
+        "root": "28251664-b298-483e-8d6d-5c4687d42edd"
+      },
+      "rows": [
+        {
+          "id": "chen",
+          "tag": "pressRescue",
+          "anchor": "lever",
+          "target": [
+            4.2749999999999995,
+            0.003,
+            1.55
+          ],
+          "original": {
+            "samples": [
+              6.399999998509884,
+              6.100000001490116,
+              6.199999999254942,
+              10.300000000745058,
+              5.899999998509884,
+              12.800000000745058,
+              10.199999999254942,
+              9.799999997019768,
+              7.699999999254942,
+              5.299999997019768,
+              5.699999999254942,
+              4.699999999254942
+            ],
+            "min": 4.699999999254942,
+            "median": 6.299999998882413,
+            "max": 12.800000000745058
+          },
+          "bounded": {
+            "samples": [
+              3.300000000745058,
+              2.300000000745058,
+              3.100000001490116,
+              2,
+              1.800000000745058,
+              2.5,
+              2.300000000745058,
+              2.400000002235174,
+              2,
+              2.2999999970197678,
+              1.8999999985098839,
+              2.100000001490116
+            ],
+            "min": 1.800000000745058,
+            "median": 2.299999998882413,
+            "max": 3.300000000745058
+          },
+          "orders": [
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original"
+          ],
+          "originalPath": "original-full-tree",
+          "boundedPath": "bounded-native",
+          "fullOriginal": {
+            "ok": false,
+            "block": {
+              "tag": "pressRescue",
+              "object": "rescueLeverPivot",
+              "distance": 0.01713215588241226,
+              "total": 0.030364452901377792
+            },
+            "hits": [
+              {
+                "uuid": "b8161e38-3110-415a-831d-980d69bb2a9c",
+                "name": "",
+                "parent": "rescueLeverPivot",
+                "distance": 0.01713215588241226,
+                "point": [
+                  4.271077957552619,
+                  0.01563769233044836,
+                  1.55
+                ],
+                "faceIndex": 19,
+                "instanceId": null,
+                "uv": [
+                  0.10318005365194627,
+                  0.33372450619935995
+                ],
+                "uv1": null,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "face": {
+                  "a": 57,
+                  "b": 58,
+                  "c": 59,
+                  "normal": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "materialIndex": 0
+                }
+              },
+              {
+                "uuid": "ed1abf4f-67b0-4368-ac2d-f69176e67255",
+                "name": "",
+                "parent": "rescueLeverPivot",
+                "distance": 0.01805172332626746,
+                "point": [
+                  4.271350516621001,
+                  0.01475944644344329,
+                  1.55
+                ],
+                "faceIndex": 19,
+                "instanceId": null,
+                "uv": [
+                  -0.4888635572201916,
+                  0.5466620698571204
+                ],
+                "uv1": null,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "face": {
+                  "a": 57,
+                  "b": 58,
+                  "c": 59,
+                  "normal": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "materialIndex": 0
+                }
+              },
+              {
+                "uuid": "ed1abf4f-67b0-4368-ac2d-f69176e67255",
+                "name": "",
+                "parent": "rescueLeverPivot",
+                "distance": 0.02070825137488418,
+                "point": [
+                  4.272137909448897,
+                  0.01222229177577622,
+                  1.55
+                ],
+                "faceIndex": 38,
+                "instanceId": null,
+                "uv": [
+                  -0.42318806149111654,
+                  0.5466620698571205
+                ],
+                "uv1": null,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "face": {
+                  "a": 114,
+                  "b": 115,
+                  "c": 116,
+                  "normal": [
+                    0,
+                    -1,
+                    0
+                  ],
+                  "materialIndex": 0
+                }
+              }
+            ],
+            "origin": [
+              4.266,
+              0.032,
+              1.55
+            ],
+            "point": [
+              4.2749999999999995,
+              0.003,
+              1.55
+            ]
+          },
+          "fullBounded": {
+            "ok": false,
+            "block": {
+              "tag": "pressRescue",
+              "object": "rescueLeverPivot",
+              "distance": 0.01713215588241226,
+              "total": 0.030364452901377792
+            },
+            "hits": [
+              {
+                "uuid": "b8161e38-3110-415a-831d-980d69bb2a9c",
+                "name": "",
+                "parent": "rescueLeverPivot",
+                "distance": 0.01713215588241226,
+                "point": [
+                  4.271077957552619,
+                  0.01563769233044836,
+                  1.55
+                ],
+                "faceIndex": 19,
+                "instanceId": null,
+                "uv": [
+                  0.10318005365194627,
+                  0.33372450619935995
+                ],
+                "uv1": null,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "face": {
+                  "a": 57,
+                  "b": 58,
+                  "c": 59,
+                  "normal": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "materialIndex": 0
+                }
+              },
+              {
+                "uuid": "ed1abf4f-67b0-4368-ac2d-f69176e67255",
+                "name": "",
+                "parent": "rescueLeverPivot",
+                "distance": 0.01805172332626746,
+                "point": [
+                  4.271350516621001,
+                  0.01475944644344329,
+                  1.55
+                ],
+                "faceIndex": 19,
+                "instanceId": null,
+                "uv": [
+                  -0.4888635572201916,
+                  0.5466620698571204
+                ],
+                "uv1": null,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "face": {
+                  "a": 57,
+                  "b": 58,
+                  "c": 59,
+                  "normal": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "materialIndex": 0
+                }
+              },
+              {
+                "uuid": "ed1abf4f-67b0-4368-ac2d-f69176e67255",
+                "name": "",
+                "parent": "rescueLeverPivot",
+                "distance": 0.02070825137488418,
+                "point": [
+                  4.272137909448897,
+                  0.01222229177577622,
+                  1.55
+                ],
+                "faceIndex": 38,
+                "instanceId": null,
+                "uv": [
+                  -0.42318806149111654,
+                  0.5466620698571205
+                ],
+                "uv1": null,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "face": {
+                  "a": 114,
+                  "b": 115,
+                  "c": 116,
+                  "normal": [
+                    0,
+                    -1,
+                    0
+                  ],
+                  "materialIndex": 0
+                }
+              }
+            ],
+            "origin": [
+              4.266,
+              0.032,
+              1.55
+            ],
+            "point": [
+              4.2749999999999995,
+              0.003,
+              1.55
+            ]
+          },
+          "all12Exact": true
+        },
+        {
+          "id": "chen",
+          "tag": "takeSecond",
+          "anchor": "chip2",
+          "target": [
+            4.52,
+            0.003,
+            1.3
+          ],
+          "original": {
+            "samples": [
+              1.5,
+              1.300000000745058,
+              1.300000000745058,
+              1.6000000014901161,
+              1.199999999254942,
+              3.2000000029802322,
+              2.400000002235174,
+              3.099999997764826,
+              2.600000001490116,
+              1.3999999985098839,
+              1.300000000745058,
+              4.400000002235174
+            ],
+            "min": 1.199999999254942,
+            "median": 1.550000000745058,
+            "max": 4.400000002235174
+          },
+          "bounded": {
+            "samples": [
+              1.8999999985098839,
+              2.2999999970197678,
+              2.300000000745058,
+              1.8999999985098839,
+              2.300000000745058,
+              2.900000002235174,
+              3.800000000745058,
+              3.599999997764826,
+              3,
+              2.100000001490116,
+              1.800000000745058,
+              2
+            ],
+            "min": 1.800000000745058,
+            "median": 2.299999998882413,
+            "max": 3.800000000745058
+          },
+          "orders": [
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original"
+          ],
+          "originalPath": "original-full-tree",
+          "boundedPath": "bounded-native",
+          "fullOriginal": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              4.266,
+              0.032,
+              1.55
+            ],
+            "point": [
+              4.52,
+              0.003,
+              1.3
+            ]
+          },
+          "fullBounded": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              4.266,
+              0.032,
+              1.55
+            ],
+            "point": [
+              4.52,
+              0.003,
+              1.3
+            ]
+          },
+          "all12Exact": true
+        },
+        {
+          "id": "chen",
+          "tag": "takeSecond",
+          "anchor": "near",
+          "target": [
+            4.284,
+            0.028,
+            1.562
+          ],
+          "original": {
+            "samples": [
+              2.7999999970197678,
+              1.5,
+              1,
+              1.0999999977648258,
+              1.6000000014901161,
+              1.1000000014901161,
+              0.9000000022351742,
+              0.9000000022351742,
+              1.199999999254942,
+              1,
+              1,
+              0.8999999985098839
+            ],
+            "min": 0.8999999985098839,
+            "median": 1.049999998882413,
+            "max": 2.7999999970197678
+          },
+          "bounded": {
+            "samples": [
+              2.300000000745058,
+              2.300000000745058,
+              2,
+              1.800000000745058,
+              2,
+              1.8999999985098839,
+              1.800000000745058,
+              2.800000000745058,
+              1.800000000745058,
+              2.199999999254942,
+              2.199999999254942,
+              1.7000000029802322
+            ],
+            "min": 1.7000000029802322,
+            "median": 2,
+            "max": 2.800000000745058
+          },
+          "orders": [
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original"
+          ],
+          "originalPath": "original-full-tree",
+          "boundedPath": "bounded-native",
+          "fullOriginal": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              4.266,
+              0.032,
+              1.55
+            ],
+            "point": [
+              4.284,
+              0.028,
+              1.562
+            ]
+          },
+          "fullBounded": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              4.266,
+              0.032,
+              1.55
+            ],
+            "point": [
+              4.284,
+              0.028,
+              1.562
+            ]
+          },
+          "all12Exact": true
+        }
+      ]
+    },
+    {
+      "pose": {
+        "contextOK": true,
+        "contextEpoch": 0,
+        "visibilityEpoch": 0,
+        "visible": true,
+        "bootReady": true,
+        "bootAt": 79924.39999999851,
+        "buffer": [
+          1363,
+          605
+        ],
+        "canvas": [
+          1363,
+          605
+        ],
+        "quality": "standard",
+        "pixelRatio": 1,
+        "renderCalls": 1,
+        "renderFrame": 44,
+        "storyT": 1200,
+        "storyMode": true,
+        "storyPlaying": false,
+        "liveMode": false,
+        "clockOn": false,
+        "walking": false,
+        "preview": false,
+        "dirty": false,
+        "game": {
+          "phase": "idle",
+          "elapsed": 0,
+          "remaining": 1800,
+          "prepLeft": 10,
+          "gapLeft": 0,
+          "clock": "00:00",
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "chipsIn": 0,
+          "keyReady": false,
+          "keyTakenBy": null,
+          "keyInserted": false,
+          "keyInsertedBy": null,
+          "palms": {
+            "aye": null,
+            "zhou": null,
+            "cheng": null,
+            "ji": null,
+            "chen": null,
+            "lin": null
+          },
+          "palmCount": 0,
+          "out": {
+            "aye": false,
+            "zhou": false,
+            "cheng": false,
+            "ji": false,
+            "chen": false,
+            "lin": false
+          },
+          "outCount": 0,
+          "rescue": {
+            "holder": null,
+            "progress": 0,
+            "active": false,
+            "completed": 0,
+            "lastCompletedAt": null,
+            "required": 45
+          },
+          "successAt": null,
+          "failReason": null,
+          "limit": 1800,
+          "events": 1
+        },
+        "liveRule": {
+          "phase": "running",
+          "elapsed": 0,
+          "remaining": 1800,
+          "prepLeft": 0,
+          "gapLeft": 0,
+          "clock": "00:00",
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "chipsIn": 0,
+          "keyReady": false,
+          "keyTakenBy": null,
+          "keyInserted": false,
+          "keyInsertedBy": null,
+          "palms": {
+            "aye": null,
+            "zhou": null,
+            "cheng": null,
+            "ji": null,
+            "chen": null,
+            "lin": null
+          },
+          "palmCount": 0,
+          "out": {
+            "aye": false,
+            "zhou": false,
+            "cheng": false,
+            "ji": false,
+            "chen": false,
+            "lin": false
+          },
+          "outCount": 0,
+          "rescue": {
+            "holder": null,
+            "progress": 0,
+            "active": false,
+            "completed": 0,
+            "lastCompletedAt": null,
+            "required": 45
+          },
+          "successAt": null,
+          "failReason": null,
+          "limit": 1800,
+          "events": 3
+        },
+        "key": {
+          "uuid": "a15908a0-bd2b-40d9-a151-34e81e3b3c2e",
+          "visible": false,
+          "position": [
+            -3.72,
+            0.012060000000000001,
+            2.86
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "directorT": 1200,
+        "actors": [
+          {
+            "id": "aye",
+            "uuid": "724a9308-1cec-4099-9090-7058046314bf",
+            "position": [
+              0.9219999999999999,
+              0.006,
+              1.554
+            ],
+            "quaternion": [
+              0,
+              0.3826834323650898,
+              0,
+              0.9238795325112867
+            ]
+          },
+          {
+            "id": "zhou",
+            "uuid": "cd7595d1-e2e6-4d77-9d32-26bff1fad557",
+            "position": [
+              0.958,
+              0.006,
+              1.554
+            ],
+            "quaternion": [
+              0,
+              -0.22975292054736118,
+              0,
+              0.9732489894677302
+            ]
+          },
+          {
+            "id": "cheng",
+            "uuid": "8e2da6fe-2297-443e-bed0-f4f6647b7148",
+            "position": [
+              0.9219999999999999,
+              0.006,
+              1.59
+            ],
+            "quaternion": [
+              0,
+              0.5882165783454372,
+              0,
+              0.8087034419115491
+            ]
+          },
+          {
+            "id": "ji",
+            "uuid": "cc1bf2d8-4188-48e3-bec8-1ae1c23a021f",
+            "position": [
+              0.958,
+              0.006,
+              1.59
+            ],
+            "quaternion": [
+              0,
+              0.6738468401987502,
+              0,
+              0.7388710550252731
+            ]
+          },
+          {
+            "id": "chen",
+            "uuid": "e360e064-08d7-4997-8340-17c0b828ed9c",
+            "position": [
+              0.9219999999999999,
+              0.006,
+              1.6260000000000001
+            ],
+            "quaternion": [
+              0,
+              0.9732489894677302,
+              0,
+              0.22975292054736127
+            ]
+          },
+          {
+            "id": "lin",
+            "uuid": "7f3126bf-aa8c-4fe2-a628-41e3b7570a76",
+            "position": [
+              0.958,
+              0.006,
+              1.6260000000000001
+            ],
+            "quaternion": [
+              0,
+              0.697917743860622,
+              0,
+              0.7161779267783246
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            -4.013999999999999,
+            0.09,
+            3.678
+          ],
+          "quaternion": [
+            0.16013402911186642,
+            -0.005840491059190624,
+            0.0009475054601594759,
+            0.9870775469120906
+          ],
+          "fov": 60,
+          "near": 0.0004,
+          "far": 300
+        },
+        "lastBlock": null
+      },
+      "previousRenderFrame": 42,
+      "inventory": {
+        "threeRevision": "160",
+        "authoredNoop": [],
+        "unknown": [],
+        "cat": "0ab07bdd-a51d-430a-8cce-9d240678136f",
+        "people": "7455899c-add0-4f09-bde7-5b177ba73a38",
+        "root": "28251664-b298-483e-8d6d-5c4687d42edd"
+      },
+      "rows": [
+        {
+          "id": "cheng",
+          "tag": "cupSight",
+          "anchor": "cups",
+          "target": [
+            0.7,
+            0.009000000000000001,
+            1.32
+          ],
+          "original": {
+            "samples": [
+              10.899999998509884,
+              8.699999999254942,
+              12.899999998509884,
+              9.600000001490116,
+              6.899999998509884,
+              8.599999997764826,
+              6.399999998509884,
+              10.299999997019768,
+              13.900000002235174,
+              14,
+              13.300000000745058,
+              21.300000000745058
+            ],
+            "min": 6.399999998509884,
+            "median": 10.599999997764826,
+            "max": 21.300000000745058
+          },
+          "bounded": {
+            "samples": [
+              8.099999997764826,
+              8.399999998509884,
+              12.199999999254942,
+              7.800000000745058,
+              7.599999997764826,
+              7.099999997764826,
+              7.700000002980232,
+              14.099999997764826,
+              15.199999999254942,
+              14.300000000745058,
+              19.800000000745058,
+              15.899999998509884
+            ],
+            "min": 7.099999997764826,
+            "median": 10.299999998882413,
+            "max": 19.800000000745058
+          },
+          "orders": [
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original"
+          ],
+          "originalPath": "special-full-tree",
+          "boundedPath": "special-full-tree",
+          "fullOriginal": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              0.9219999999999999,
+              0.033,
+              1.59
+            ],
+            "point": [
+              0.7,
+              0.009000000000000001,
+              1.32
+            ]
+          },
+          "fullBounded": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              0.9219999999999999,
+              0.033,
+              1.59
+            ],
+            "point": [
+              0.7,
+              0.009000000000000001,
+              1.32
+            ]
+          },
+          "all12Exact": true
+        },
+        {
+          "id": "ji",
+          "tag": "loopAbility",
+          "anchor": "hook",
+          "target": [
+            4.2749999999999995,
+            0.003,
+            1.62
+          ],
+          "original": {
+            "samples": [
+              448.69999999925494,
+              501.19999999925494,
+              96.90000000223517,
+              87,
+              80.80000000074506,
+              78.90000000223517,
+              98.60000000149012,
+              97.30000000074506,
+              108.70000000298023,
+              128.40000000223517,
+              275.30000000074506,
+              72.89999999850988
+            ],
+            "min": 72.89999999850988,
+            "median": 97.95000000111759,
+            "max": 501.19999999925494
+          },
+          "bounded": {
+            "samples": [
+              670.8000000007451,
+              685.1000000014901,
+              79.60000000149012,
+              83.60000000149012,
+              80,
+              113.5,
+              97.59999999776483,
+              122,
+              87.09999999776483,
+              152.89999999850988,
+              784.1999999992549,
+              259.0999999977648
+            ],
+            "min": 79.60000000149012,
+            "median": 117.75,
+            "max": 784.1999999992549
+          },
+          "orders": [
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original"
+          ],
+          "originalPath": "special-full-tree",
+          "boundedPath": "special-full-tree",
+          "fullOriginal": {
+            "ok": false,
+            "block": {
+              "tag": "loopAbility",
+              "object": "laceReleaseHook",
+              "distance": 3.3047702962696013,
+              "total": 3.3172713184181957
+            },
+            "hits": [
+              {
+                "uuid": "12fa9512-7565-4a96-aaac-c78c8f556a1d",
+                "name": "",
+                "parent": "laceReleaseHook",
+                "distance": 3.3047702962696013,
+                "point": [
+                  4.262500000305473,
+                  0.0031130539616628866,
+                  1.6198869460383372
+                ],
+                "faceIndex": 28,
+                "instanceId": null,
+                "uv": [
+                  0.5028263485677684,
+                  0.4971736363127491
+                ],
+                "uv1": null,
+                "normal": [
+                  -1,
+                  0,
+                  0
+                ],
+                "face": {
+                  "a": 84,
+                  "b": 85,
+                  "c": 86,
+                  "normal": [
+                    -1,
+                    0,
+                    0
+                  ],
+                  "materialIndex": 1
+                }
+              }
+            ],
+            "origin": [
+              0.958,
+              0.033,
+              1.59
+            ],
+            "point": [
+              4.2749999999999995,
+              0.003,
+              1.62
+            ]
+          },
+          "fullBounded": {
+            "ok": false,
+            "block": {
+              "tag": "loopAbility",
+              "object": "laceReleaseHook",
+              "distance": 3.3047702962696013,
+              "total": 3.3172713184181957
+            },
+            "hits": [
+              {
+                "uuid": "12fa9512-7565-4a96-aaac-c78c8f556a1d",
+                "name": "",
+                "parent": "laceReleaseHook",
+                "distance": 3.3047702962696013,
+                "point": [
+                  4.262500000305473,
+                  0.0031130539616628866,
+                  1.6198869460383372
+                ],
+                "faceIndex": 28,
+                "instanceId": null,
+                "uv": [
+                  0.5028263485677684,
+                  0.4971736363127491
+                ],
+                "uv1": null,
+                "normal": [
+                  -1,
+                  0,
+                  0
+                ],
+                "face": {
+                  "a": 84,
+                  "b": 85,
+                  "c": 86,
+                  "normal": [
+                    -1,
+                    0,
+                    0
+                  ],
+                  "materialIndex": 1
+                }
+              }
+            ],
+            "origin": [
+              0.958,
+              0.033,
+              1.59
+            ],
+            "point": [
+              4.2749999999999995,
+              0.003,
+              1.62
+            ]
+          },
+          "all12Exact": true
+        },
+        {
+          "id": "cheng",
+          "tag": "takeThird",
+          "anchor": "chip3",
+          "target": [
+            1.2,
+            0.009000000000000001,
+            1.68
+          ],
+          "original": {
+            "samples": [
+              127.09999999776483,
+              107.20000000298023,
+              100.69999999925494,
+              130.39999999850988,
+              163.69999999925494,
+              218.59999999776483,
+              123.70000000298023,
+              154.39999999850988,
+              174.79999999701977,
+              232.69999999925494,
+              324.5,
+              139.40000000223517
+            ],
+            "min": 100.69999999925494,
+            "median": 146.90000000037253,
+            "max": 324.5
+          },
+          "bounded": {
+            "samples": [
+              7.400000002235174,
+              4.900000002235174,
+              2.900000002235174,
+              2,
+              27.599999997764826,
+              26.399999998509884,
+              8.5,
+              4.100000001490116,
+              8.600000001490116,
+              5.699999999254942,
+              124.90000000223517,
+              13
+            ],
+            "min": 2,
+            "median": 7.950000001117587,
+            "max": 124.90000000223517
+          },
+          "orders": [
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original"
+          ],
+          "originalPath": "original-full-tree",
+          "boundedPath": "bounded-native",
+          "fullOriginal": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              0.9219999999999999,
+              0.033,
+              1.59
+            ],
+            "point": [
+              1.2,
+              0.009000000000000001,
+              1.68
+            ]
+          },
+          "fullBounded": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              0.9219999999999999,
+              0.033,
+              1.59
+            ],
+            "point": [
+              1.2,
+              0.009000000000000001,
+              1.68
+            ]
+          },
+          "all12Exact": true
+        }
+      ]
+    },
+    {
+      "pose": {
+        "contextOK": true,
+        "contextEpoch": 0,
+        "visibilityEpoch": 0,
+        "visible": true,
+        "bootReady": true,
+        "bootAt": 79924.39999999851,
+        "buffer": [
+          1363,
+          605
+        ],
+        "canvas": [
+          1363,
+          605
+        ],
+        "quality": "standard",
+        "pixelRatio": 1,
+        "renderCalls": 1,
+        "renderFrame": 46,
+        "storyT": 1755,
+        "storyMode": true,
+        "storyPlaying": false,
+        "liveMode": false,
+        "clockOn": false,
+        "walking": false,
+        "preview": false,
+        "dirty": false,
+        "game": {
+          "phase": "idle",
+          "elapsed": 0,
+          "remaining": 1800,
+          "prepLeft": 10,
+          "gapLeft": 0,
+          "clock": "00:00",
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "chipsIn": 0,
+          "keyReady": false,
+          "keyTakenBy": null,
+          "keyInserted": false,
+          "keyInsertedBy": null,
+          "palms": {
+            "aye": null,
+            "zhou": null,
+            "cheng": null,
+            "ji": null,
+            "chen": null,
+            "lin": null
+          },
+          "palmCount": 0,
+          "out": {
+            "aye": false,
+            "zhou": false,
+            "cheng": false,
+            "ji": false,
+            "chen": false,
+            "lin": false
+          },
+          "outCount": 0,
+          "rescue": {
+            "holder": null,
+            "progress": 0,
+            "active": false,
+            "completed": 0,
+            "lastCompletedAt": null,
+            "required": 45
+          },
+          "successAt": null,
+          "failReason": null,
+          "limit": 1800,
+          "events": 1
+        },
+        "liveRule": {
+          "phase": "running",
+          "elapsed": 0,
+          "remaining": 1800,
+          "prepLeft": 0,
+          "gapLeft": 0,
+          "clock": "00:00",
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "chipsIn": 0,
+          "keyReady": false,
+          "keyTakenBy": null,
+          "keyInserted": false,
+          "keyInsertedBy": null,
+          "palms": {
+            "aye": null,
+            "zhou": null,
+            "cheng": null,
+            "ji": null,
+            "chen": null,
+            "lin": null
+          },
+          "palmCount": 0,
+          "out": {
+            "aye": false,
+            "zhou": false,
+            "cheng": false,
+            "ji": false,
+            "chen": false,
+            "lin": false
+          },
+          "outCount": 0,
+          "rescue": {
+            "holder": null,
+            "progress": 0,
+            "active": false,
+            "completed": 0,
+            "lastCompletedAt": null,
+            "required": 45
+          },
+          "successAt": null,
+          "failReason": null,
+          "limit": 1800,
+          "events": 3
+        },
+        "key": {
+          "uuid": "a15908a0-bd2b-40d9-a151-34e81e3b3c2e",
+          "visible": false,
+          "position": [
+            -3.72,
+            0.012060000000000001,
+            2.86
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "directorT": 1755,
+        "actors": [
+          {
+            "id": "aye",
+            "uuid": "724a9308-1cec-4099-9090-7058046314bf",
+            "position": [
+              -3.6735,
+              0.0144,
+              2.95
+            ],
+            "quaternion": [
+              0,
+              -0.9774247353219585,
+              0,
+              0.2112839009030253
+            ]
+          },
+          {
+            "id": "zhou",
+            "uuid": "cd7595d1-e2e6-4d77-9d32-26bff1fad557",
+            "position": [
+              -3.64,
+              0.0144,
+              2.84
+            ],
+            "quaternion": [
+              0,
+              -0.7645234055208769,
+              0,
+              0.6445959683482054
+            ]
+          },
+          {
+            "id": "cheng",
+            "uuid": "8e2da6fe-2297-443e-bed0-f4f6647b7148",
+            "position": [
+              -3.668,
+              0.0144,
+              2.804
+            ],
+            "quaternion": [
+              0,
+              1,
+              0,
+              6.123233995736766e-17
+            ]
+          },
+          {
+            "id": "ji",
+            "uuid": "cc1bf2d8-4188-48e3-bec8-1ae1c23a021f",
+            "position": [
+              -3.7045000000000003,
+              0.0144,
+              2.95
+            ],
+            "quaternion": [
+              0,
+              0.9992394977568552,
+              0,
+              0.038992641903669134
+            ]
+          },
+          {
+            "id": "chen",
+            "uuid": "e360e064-08d7-4997-8340-17c0b828ed9c",
+            "position": [
+              -3.738,
+              0.0144,
+              2.896
+            ],
+            "quaternion": [
+              0,
+              0.2387547493916721,
+              0,
+              0.9710798986916164
+            ]
+          },
+          {
+            "id": "lin",
+            "uuid": "7f3126bf-aa8c-4fe2-a628-41e3b7570a76",
+            "position": [
+              -3.7020000000000004,
+              0.0144,
+              2.896
+            ],
+            "quaternion": [
+              0,
+              -0.9483038070473006,
+              0,
+              0.31736397013460144
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            -4.013999999999999,
+            0.09,
+            3.678
+          ],
+          "quaternion": [
+            0.16013402911186642,
+            -0.005840491059190624,
+            0.0009475054601594759,
+            0.9870775469120906
+          ],
+          "fov": 60,
+          "near": 0.0004,
+          "far": 300
+        },
+        "lastBlock": null
+      },
+      "previousRenderFrame": 44,
+      "inventory": {
+        "threeRevision": "160",
+        "authoredNoop": [],
+        "unknown": [],
+        "cat": "0ab07bdd-a51d-430a-8cce-9d240678136f",
+        "people": "7455899c-add0-4f09-bde7-5b177ba73a38",
+        "root": "28251664-b298-483e-8d6d-5c4687d42edd"
+      },
+      "rows": [
+        {
+          "id": "cheng",
+          "tag": "depositThird",
+          "anchor": "slot2",
+          "target": [
+            -3.668,
+            0.0174,
+            2.792
+          ],
+          "original": {
+            "samples": [
+              128.59999999776483,
+              125.89999999850988,
+              106.30000000074506,
+              84.10000000149012,
+              122.80000000074506,
+              113.40000000223517,
+              84.19999999925494,
+              31.599999997764826,
+              31.600000001490116,
+              44.899999998509884,
+              40.29999999701977,
+              34.5
+            ],
+            "min": 31.599999997764826,
+            "median": 84.15000000037253,
+            "max": 128.59999999776483
+          },
+          "bounded": {
+            "samples": [
+              36.100000001490116,
+              26.400000002235174,
+              18.100000001490116,
+              14.699999999254942,
+              19.699999999254942,
+              20.100000001490116,
+              8,
+              6.199999999254942,
+              4.699999999254942,
+              4.899999998509884,
+              5.800000000745058,
+              4.800000000745058
+            ],
+            "min": 4.699999999254942,
+            "median": 11.349999999627471,
+            "max": 36.100000001490116
+          },
+          "orders": [
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original"
+          ],
+          "originalPath": "original-full-tree",
+          "boundedPath": "bounded-native",
+          "fullOriginal": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              -3.668,
+              0.0414,
+              2.804
+            ],
+            "point": [
+              -3.668,
+              0.0174,
+              2.792
+            ]
+          },
+          "fullBounded": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              -3.668,
+              0.0414,
+              2.804
+            ],
+            "point": [
+              -3.668,
+              0.0174,
+              2.792
+            ]
+          },
+          "all12Exact": true
+        },
+        {
+          "id": "zhou",
+          "tag": "takePhysicalKey",
+          "anchor": "key",
+          "target": [
+            -3.72,
+            0.0174,
+            2.86
+          ],
+          "original": {
+            "samples": [
+              17,
+              18.599999997764826,
+              18,
+              26,
+              22,
+              45.30000000074506,
+              27.400000002235174,
+              19.700000002980232,
+              15.300000000745058,
+              17.300000000745058,
+              17.699999999254942,
+              19.300000000745058
+            ],
+            "min": 15.300000000745058,
+            "median": 18.949999999254942,
+            "max": 45.30000000074506
+          },
+          "bounded": {
+            "samples": [
+              5.300000000745058,
+              4.699999999254942,
+              4.899999998509884,
+              4.600000001490116,
+              7.5,
+              17.100000001490116,
+              12.199999999254942,
+              9,
+              4.699999999254942,
+              4.700000002980232,
+              4.900000002235174,
+              4.300000000745058
+            ],
+            "min": 4.300000000745058,
+            "median": 4.900000000372529,
+            "max": 17.100000001490116
+          },
+          "orders": [
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original"
+          ],
+          "originalPath": "original-full-tree",
+          "boundedPath": "bounded-native",
+          "fullOriginal": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              -3.64,
+              0.0414,
+              2.84
+            ],
+            "point": [
+              -3.72,
+              0.0174,
+              2.86
+            ]
+          },
+          "fullBounded": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              -3.64,
+              0.0414,
+              2.84
+            ],
+            "point": [
+              -3.72,
+              0.0174,
+              2.86
+            ]
+          },
+          "all12Exact": true
+        },
+        {
+          "id": "zhou",
+          "tag": "takePhysicalKey",
+          "anchor": "near",
+          "target": [
+            -3.6220000000000003,
+            0.0374,
+            2.852
+          ],
+          "original": {
+            "samples": [
+              2.599999997764826,
+              2.600000001490116,
+              2.5,
+              3.5,
+              2.600000001490116,
+              2.399999998509884,
+              2.300000000745058,
+              2.600000001490116,
+              2.5,
+              2.7999999970197678,
+              12,
+              5.300000000745058
+            ],
+            "min": 2.300000000745058,
+            "median": 2.600000001490116,
+            "max": 12
+          },
+          "bounded": {
+            "samples": [
+              5.300000000745058,
+              4.200000002980232,
+              4.600000001490116,
+              5.599999997764826,
+              4.799999997019768,
+              4.5,
+              4.599999997764826,
+              4.300000000745058,
+              4.5,
+              4,
+              6.400000002235174,
+              7.199999999254942
+            ],
+            "min": 4,
+            "median": 4.599999999627471,
+            "max": 7.199999999254942
+          },
+          "orders": [
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original"
+          ],
+          "originalPath": "original-full-tree",
+          "boundedPath": "bounded-native",
+          "fullOriginal": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              -3.64,
+              0.0414,
+              2.84
+            ],
+            "point": [
+              -3.6220000000000003,
+              0.0374,
+              2.852
+            ]
+          },
+          "fullBounded": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              -3.64,
+              0.0414,
+              2.84
+            ],
+            "point": [
+              -3.6220000000000003,
+              0.0374,
+              2.852
+            ]
+          },
+          "all12Exact": true
+        }
+      ]
+    },
+    {
+      "pose": {
+        "contextOK": true,
+        "contextEpoch": 0,
+        "visibilityEpoch": 0,
+        "visible": true,
+        "bootReady": true,
+        "bootAt": 79924.39999999851,
+        "buffer": [
+          1363,
+          605
+        ],
+        "canvas": [
+          1363,
+          605
+        ],
+        "quality": "standard",
+        "pixelRatio": 1,
+        "renderCalls": 1,
+        "renderFrame": 48,
+        "storyT": 1762.98,
+        "storyMode": true,
+        "storyPlaying": false,
+        "liveMode": false,
+        "clockOn": false,
+        "walking": false,
+        "preview": false,
+        "dirty": false,
+        "game": {
+          "phase": "idle",
+          "elapsed": 0,
+          "remaining": 1800,
+          "prepLeft": 10,
+          "gapLeft": 0,
+          "clock": "00:00",
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "chipsIn": 0,
+          "keyReady": false,
+          "keyTakenBy": null,
+          "keyInserted": false,
+          "keyInsertedBy": null,
+          "palms": {
+            "aye": null,
+            "zhou": null,
+            "cheng": null,
+            "ji": null,
+            "chen": null,
+            "lin": null
+          },
+          "palmCount": 0,
+          "out": {
+            "aye": false,
+            "zhou": false,
+            "cheng": false,
+            "ji": false,
+            "chen": false,
+            "lin": false
+          },
+          "outCount": 0,
+          "rescue": {
+            "holder": null,
+            "progress": 0,
+            "active": false,
+            "completed": 0,
+            "lastCompletedAt": null,
+            "required": 45
+          },
+          "successAt": null,
+          "failReason": null,
+          "limit": 1800,
+          "events": 1
+        },
+        "liveRule": {
+          "phase": "running",
+          "elapsed": 0,
+          "remaining": 1800,
+          "prepLeft": 0,
+          "gapLeft": 0,
+          "clock": "00:00",
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "chipsIn": 0,
+          "keyReady": false,
+          "keyTakenBy": null,
+          "keyInserted": false,
+          "keyInsertedBy": null,
+          "palms": {
+            "aye": null,
+            "zhou": null,
+            "cheng": null,
+            "ji": null,
+            "chen": null,
+            "lin": null
+          },
+          "palmCount": 0,
+          "out": {
+            "aye": false,
+            "zhou": false,
+            "cheng": false,
+            "ji": false,
+            "chen": false,
+            "lin": false
+          },
+          "outCount": 0,
+          "rescue": {
+            "holder": null,
+            "progress": 0,
+            "active": false,
+            "completed": 0,
+            "lastCompletedAt": null,
+            "required": 45
+          },
+          "successAt": null,
+          "failReason": null,
+          "limit": 1800,
+          "events": 3
+        },
+        "key": {
+          "uuid": "a15908a0-bd2b-40d9-a151-34e81e3b3c2e",
+          "visible": true,
+          "position": [
+            -3.7030992793732427,
+            0.028312168252503298,
+            2.8520160390979856
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "directorT": 1762.98,
+        "actors": [
+          {
+            "id": "aye",
+            "uuid": "724a9308-1cec-4099-9090-7058046314bf",
+            "position": [
+              -3.6739616807053608,
+              0.0144,
+              2.92045243485691
+            ],
+            "quaternion": [
+              0,
+              -0.9717975795918049,
+              0,
+              0.23581659038224956
+            ]
+          },
+          {
+            "id": "zhou",
+            "uuid": "cd7595d1-e2e6-4d77-9d32-26bff1fad557",
+            "position": [
+              -3.72,
+              0.0144,
+              2.852
+            ],
+            "quaternion": [
+              0,
+              0.7071067811865475,
+              0,
+              0.7071067811865476
+            ]
+          },
+          {
+            "id": "cheng",
+            "uuid": "8e2da6fe-2297-443e-bed0-f4f6647b7148",
+            "position": [
+              -3.7355,
+              0.0144,
+              2.95
+            ],
+            "quaternion": [
+              0,
+              0.9800095700030961,
+              0,
+              0.19895035235542252
+            ]
+          },
+          {
+            "id": "ji",
+            "uuid": "cc1bf2d8-4188-48e3-bec8-1ae1c23a021f",
+            "position": [
+              -3.7045000000000003,
+              0.0144,
+              2.95
+            ],
+            "quaternion": [
+              0,
+              0.9985762749834908,
+              0,
+              0.0533425068786208
+            ]
+          },
+          {
+            "id": "chen",
+            "uuid": "e360e064-08d7-4997-8340-17c0b828ed9c",
+            "position": [
+              -3.6425,
+              0.012,
+              2.99
+            ],
+            "quaternion": [
+              0,
+              -0.9840950151244865,
+              0,
+              0.1776429036216663
+            ]
+          },
+          {
+            "id": "lin",
+            "uuid": "7f3126bf-aa8c-4fe2-a628-41e3b7570a76",
+            "position": [
+              -3.694,
+              0.0144,
+              2.852
+            ],
+            "quaternion": [
+              0,
+              -0.7071067811865475,
+              0,
+              0.7071067811865476
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            -4.013999999999999,
+            0.09,
+            3.678
+          ],
+          "quaternion": [
+            0.16013402911186642,
+            -0.005840491059190624,
+            0.0009475054601594759,
+            0.9870775469120906
+          ],
+          "fov": 60,
+          "near": 0.0004,
+          "far": 300
+        },
+        "lastBlock": null
+      },
+      "previousRenderFrame": 46,
+      "inventory": {
+        "threeRevision": "160",
+        "authoredNoop": [],
+        "unknown": [],
+        "cat": "0ab07bdd-a51d-430a-8cce-9d240678136f",
+        "people": "7455899c-add0-4f09-bde7-5b177ba73a38",
+        "root": "28251664-b298-483e-8d6d-5c4687d42edd"
+      },
+      "rows": [
+        {
+          "id": "lin",
+          "tag": "handoffPhysicalKey",
+          "anchor": "key",
+          "target": [
+            -3.72,
+            0.0174,
+            2.86
+          ],
+          "original": {
+            "samples": [
+              21.199999999254942,
+              23.199999999254942,
+              19.300000000745058,
+              22.200000002980232,
+              27.599999997764826,
+              22.300000000745058,
+              19.800000000745058,
+              32.400000002235174,
+              46.20000000298023,
+              38.70000000298023,
+              59.399999998509884,
+              70.40000000223517
+            ],
+            "min": 19.300000000745058,
+            "median": 25.399999998509884,
+            "max": 70.40000000223517
+          },
+          "bounded": {
+            "samples": [
+              4.300000000745058,
+              4.5,
+              3.899999998509884,
+              4,
+              4.100000001490116,
+              6.099999997764826,
+              4.899999998509884,
+              3.7000000029802322,
+              11.199999999254942,
+              8,
+              11.900000002235174,
+              8.400000002235174
+            ],
+            "min": 3.7000000029802322,
+            "median": 4.699999999254942,
+            "max": 11.900000002235174
+          },
+          "orders": [
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original"
+          ],
+          "originalPath": "original-full-tree",
+          "boundedPath": "bounded-native",
+          "fullOriginal": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              -3.694,
+              0.0414,
+              2.852
+            ],
+            "point": [
+              -3.72,
+              0.0174,
+              2.86
+            ]
+          },
+          "fullBounded": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              -3.694,
+              0.0414,
+              2.852
+            ],
+            "point": [
+              -3.72,
+              0.0174,
+              2.86
+            ]
+          },
+          "all12Exact": true
+        },
+        {
+          "id": "lin",
+          "tag": "handoffPhysicalKey",
+          "anchor": "near",
+          "target": [
+            -3.676,
+            0.0374,
+            2.864
+          ],
+          "original": {
+            "samples": [
+              2.600000001490116,
+              2.600000001490116,
+              2.300000000745058,
+              2.5,
+              2.399999998509884,
+              3.300000000745058,
+              2.5,
+              2.899999998509884,
+              2.399999998509884,
+              3.100000001490116,
+              2.400000002235174,
+              2.2999999970197678
+            ],
+            "min": 2.2999999970197678,
+            "median": 2.5,
+            "max": 3.300000000745058
+          },
+          "bounded": {
+            "samples": [
+              7.400000002235174,
+              5,
+              4.100000001490116,
+              3.7999999970197678,
+              4.100000001490116,
+              4.099999997764826,
+              4,
+              3.899999998509884,
+              5.399999998509884,
+              6,
+              5,
+              4
+            ],
+            "min": 3.7999999970197678,
+            "median": 4.100000001490116,
+            "max": 7.400000002235174
+          },
+          "orders": [
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original"
+          ],
+          "originalPath": "original-full-tree",
+          "boundedPath": "bounded-native",
+          "fullOriginal": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              -3.694,
+              0.0414,
+              2.852
+            ],
+            "point": [
+              -3.676,
+              0.0374,
+              2.864
+            ]
+          },
+          "fullBounded": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              -3.694,
+              0.0414,
+              2.852
+            ],
+            "point": [
+              -3.676,
+              0.0374,
+              2.864
+            ]
+          },
+          "all12Exact": true
+        }
+      ]
+    },
+    {
+      "pose": {
+        "contextOK": true,
+        "contextEpoch": 0,
+        "visibilityEpoch": 0,
+        "visible": true,
+        "bootReady": true,
+        "bootAt": 79924.39999999851,
+        "buffer": [
+          1363,
+          605
+        ],
+        "canvas": [
+          1363,
+          605
+        ],
+        "quality": "standard",
+        "pixelRatio": 1,
+        "renderCalls": 1,
+        "renderFrame": 50,
+        "storyT": 1766.84,
+        "storyMode": true,
+        "storyPlaying": false,
+        "liveMode": false,
+        "clockOn": false,
+        "walking": false,
+        "preview": false,
+        "dirty": false,
+        "game": {
+          "phase": "idle",
+          "elapsed": 0,
+          "remaining": 1800,
+          "prepLeft": 10,
+          "gapLeft": 0,
+          "clock": "00:00",
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "chipsIn": 0,
+          "keyReady": false,
+          "keyTakenBy": null,
+          "keyInserted": false,
+          "keyInsertedBy": null,
+          "palms": {
+            "aye": null,
+            "zhou": null,
+            "cheng": null,
+            "ji": null,
+            "chen": null,
+            "lin": null
+          },
+          "palmCount": 0,
+          "out": {
+            "aye": false,
+            "zhou": false,
+            "cheng": false,
+            "ji": false,
+            "chen": false,
+            "lin": false
+          },
+          "outCount": 0,
+          "rescue": {
+            "holder": null,
+            "progress": 0,
+            "active": false,
+            "completed": 0,
+            "lastCompletedAt": null,
+            "required": 45
+          },
+          "successAt": null,
+          "failReason": null,
+          "limit": 1800,
+          "events": 1
+        },
+        "liveRule": {
+          "phase": "running",
+          "elapsed": 0,
+          "remaining": 1800,
+          "prepLeft": 0,
+          "gapLeft": 0,
+          "clock": "00:00",
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "chipsIn": 0,
+          "keyReady": false,
+          "keyTakenBy": null,
+          "keyInserted": false,
+          "keyInsertedBy": null,
+          "palms": {
+            "aye": null,
+            "zhou": null,
+            "cheng": null,
+            "ji": null,
+            "chen": null,
+            "lin": null
+          },
+          "palmCount": 0,
+          "out": {
+            "aye": false,
+            "zhou": false,
+            "cheng": false,
+            "ji": false,
+            "chen": false,
+            "lin": false
+          },
+          "outCount": 0,
+          "rescue": {
+            "holder": null,
+            "progress": 0,
+            "active": false,
+            "completed": 0,
+            "lastCompletedAt": null,
+            "required": 45
+          },
+          "successAt": null,
+          "failReason": null,
+          "limit": 1800,
+          "events": 3
+        },
+        "key": {
+          "uuid": "a15908a0-bd2b-40d9-a151-34e81e3b3c2e",
+          "visible": true,
+          "position": [
+            -3.7209999999999996,
+            0.02650000000000273,
+            2.8850000000000002
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.7071067811865475,
+            0.7071067811865476
+          ]
+        },
+        "directorT": 1766.84,
+        "actors": [
+          {
+            "id": "aye",
+            "uuid": "724a9308-1cec-4099-9090-7058046314bf",
+            "position": [
+              -3.7355,
+              0.0144,
+              2.923
+            ],
+            "quaternion": [
+              0,
+              0.9668566556960237,
+              0,
+              0.25531981383414154
+            ]
+          },
+          {
+            "id": "zhou",
+            "uuid": "cd7595d1-e2e6-4d77-9d32-26bff1fad557",
+            "position": [
+              -3.7975000000000003,
+              0.0144,
+              2.95
+            ],
+            "quaternion": [
+              0,
+              0.937488347221822,
+              0,
+              0.34801666457699504
+            ]
+          },
+          {
+            "id": "cheng",
+            "uuid": "8e2da6fe-2297-443e-bed0-f4f6647b7148",
+            "position": [
+              -3.7355,
+              0.0144,
+              2.95
+            ],
+            "quaternion": [
+              0,
+              0.9909929639956403,
+              0,
+              0.13391394741077414
+            ]
+          },
+          {
+            "id": "ji",
+            "uuid": "cc1bf2d8-4188-48e3-bec8-1ae1c23a021f",
+            "position": [
+              -3.7045000000000003,
+              0.0144,
+              2.95
+            ],
+            "quaternion": [
+              0,
+              -0.9926435862736084,
+              0,
+              0.12107316230226008
+            ]
+          },
+          {
+            "id": "chen",
+            "uuid": "e360e064-08d7-4997-8340-17c0b828ed9c",
+            "position": [
+              -3.6425,
+              0.012,
+              2.99
+            ],
+            "quaternion": [
+              0,
+              -0.9464866026948957,
+              0,
+              0.322743103596459
+            ]
+          },
+          {
+            "id": "lin",
+            "uuid": "7f3126bf-aa8c-4fe2-a628-41e3b7570a76",
+            "position": [
+              -3.72,
+              0.0144,
+              2.892
+            ],
+            "quaternion": [
+              0,
+              1,
+              0,
+              6.123233995736766e-17
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            -4.013999999999999,
+            0.09,
+            3.678
+          ],
+          "quaternion": [
+            0.16013402911186642,
+            -0.005840491059190624,
+            0.0009475054601594759,
+            0.9870775469120906
+          ],
+          "fov": 60,
+          "near": 0.0004,
+          "far": 300
+        },
+        "lastBlock": null
+      },
+      "previousRenderFrame": 48,
+      "inventory": {
+        "threeRevision": "160",
+        "authoredNoop": [],
+        "unknown": [],
+        "cat": "0ab07bdd-a51d-430a-8cce-9d240678136f",
+        "people": "7455899c-add0-4f09-bde7-5b177ba73a38",
+        "root": "28251664-b298-483e-8d6d-5c4687d42edd"
+      },
+      "rows": [
+        {
+          "id": "lin",
+          "tag": "insertPhysicalKey",
+          "anchor": "lock",
+          "target": [
+            -3.72,
+            0.0174,
+            2.885
+          ],
+          "original": {
+            "samples": [
+              17.5,
+              19,
+              16.900000002235174,
+              15.399999998509884,
+              28.899999998509884,
+              34.69999999925494,
+              20.100000001490116,
+              15.600000001490116,
+              28.5,
+              29.699999999254942,
+              25.699999999254942,
+              26.199999999254942
+            ],
+            "min": 15.399999998509884,
+            "median": 22.90000000037253,
+            "max": 34.69999999925494
+          },
+          "bounded": {
+            "samples": [
+              4.100000001490116,
+              4.699999999254942,
+              4.400000002235174,
+              4,
+              4.699999999254942,
+              4.599999997764826,
+              4.399999998509884,
+              4.699999999254942,
+              10.300000000745058,
+              6.699999999254942,
+              11,
+              13.399999998509884
+            ],
+            "min": 4,
+            "median": 4.699999999254942,
+            "max": 13.399999998509884
+          },
+          "orders": [
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original"
+          ],
+          "originalPath": "original-full-tree",
+          "boundedPath": "bounded-native",
+          "fullOriginal": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              -3.72,
+              0.0414,
+              2.892
+            ],
+            "point": [
+              -3.72,
+              0.0174,
+              2.885
+            ]
+          },
+          "fullBounded": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              -3.72,
+              0.0414,
+              2.892
+            ],
+            "point": [
+              -3.72,
+              0.0174,
+              2.885
+            ]
+          },
+          "all12Exact": true
+        },
+        {
+          "id": "lin",
+          "tag": "insertPhysicalKey",
+          "anchor": "down",
+          "target": [
+            -3.72,
+            -0.045,
+            2.892
+          ],
+          "original": {
+            "samples": [
+              18.600000001490116,
+              15.699999999254942,
+              15.800000000745058,
+              16.199999999254942,
+              15.599999997764826,
+              28.699999999254942,
+              15.699999999254942,
+              16.400000002235174,
+              15.099999997764826,
+              16.100000001490116,
+              15,
+              15.400000002235174
+            ],
+            "min": 15,
+            "median": 15.75,
+            "max": 28.699999999254942
+          },
+          "bounded": {
+            "samples": [
+              4.5,
+              4.099999997764826,
+              4.5,
+              3.5,
+              5.600000001490116,
+              3.899999998509884,
+              4.100000001490116,
+              7.300000000745058,
+              4,
+              4.199999999254942,
+              3.899999998509884,
+              3.900000002235174
+            ],
+            "min": 3.5,
+            "median": 4.099999999627471,
+            "max": 7.300000000745058
+          },
+          "orders": [
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original"
+          ],
+          "originalPath": "original-full-tree",
+          "boundedPath": "bounded-native",
+          "fullOriginal": {
+            "ok": false,
+            "block": {
+              "tag": "insertPhysicalKey",
+              "object": "rubber_pad_with_recesses",
+              "distance": 0.02709999999646097,
+              "total": 0.0864
+            },
+            "hits": [
+              {
+                "uuid": "1d02b306-f45e-4441-9433-4c2d5be6d75a",
+                "name": "rubber_pad_with_recesses",
+                "parent": "A16_036x024",
+                "distance": 0.02709999999646097,
+                "point": [
+                  -3.72,
+                  0.01430000000353903,
+                  2.892
+                ],
+                "faceIndex": 266,
+                "instanceId": null,
+                "uv": [
+                  0.5000000156758855,
+                  0.47922077502078403
+                ],
+                "uv1": null,
+                "normal": [
+                  0,
+                  1,
+                  6.123234262925839e-17
+                ],
+                "face": {
+                  "a": 798,
+                  "b": 799,
+                  "c": 800,
+                  "normal": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "materialIndex": 0
+                }
+              },
+              {
+                "uuid": "c61d7869-a69d-45a4-82db-a69fb0f62029",
+                "name": "",
+                "parent": "pressure_moulded_pad_base",
+                "distance": 0.028399999976251273,
+                "point": [
+                  -3.72,
+                  0.013000000023748726,
+                  2.892
+                ],
+                "faceIndex": 18,
+                "instanceId": null,
+                "uv": [
+                  0,
+                  53.685499555249976
+                ],
+                "uv1": null,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "face": {
+                  "a": 54,
+                  "b": 55,
+                  "c": 56,
+                  "normal": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "materialIndex": 0
+                }
+              },
+              {
+                "uuid": "339d9532-148e-48cd-8a2c-812160d3cb4a",
+                "name": "greenMat",
+                "parent": "EP01_World",
+                "distance": 0.029399999947845937,
+                "point": [
+                  -3.72,
+                  0.01200000005215406,
+                  2.892
+                ],
+                "faceIndex": 5,
+                "instanceId": null,
+                "uv": [
+                  0.5,
+                  0.4792207787060621
+                ],
+                "uv1": null,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "face": {
+                  "a": 10,
+                  "b": 11,
+                  "c": 9,
+                  "normal": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "materialIndex": 2
+                }
+              },
+              {
+                "uuid": "cc4ea085-b09e-4ce5-bfba-dbc534daf797",
+                "name": "floor12cmBoards",
+                "parent": "EP01_World",
+                "distance": 0.0414,
+                "point": [
+                  -3.72,
+                  0,
+                  2.892
+                ],
+                "faceIndex": 599,
+                "instanceId": null,
+                "uv": [
+                  0.4889281672291421,
+                  3.7171483343163167
+                ],
+                "uv1": [
+                  0.26750001490116115,
+                  0.17866666249785168
+                ],
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "face": {
+                  "a": 1196,
+                  "b": 1198,
+                  "c": 1199,
+                  "normal": [
+                    0,
+                    0.9999999999999999,
+                    0
+                  ],
+                  "materialIndex": 0
+                }
+              },
+              {
+                "uuid": "e8558df3-dba8-4952-b238-c06b3405bd6e",
+                "name": "floorSupport",
+                "parent": "EP01_World",
+                "distance": 0.04350000000000064,
+                "point": [
+                  -3.72,
+                  -0.002100000000000642,
+                  2.892
+                ],
+                "faceIndex": 1,
+                "instanceId": null,
+                "uv": [
+                  0.26749999999999985,
+                  0.17866666666666675
+                ],
+                "uv1": null,
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "face": {
+                  "a": 2,
+                  "b": 3,
+                  "c": 1,
+                  "normal": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "materialIndex": 0
+                }
+              }
+            ],
+            "origin": [
+              -3.72,
+              0.0414,
+              2.892
+            ],
+            "point": [
+              -3.72,
+              -0.045,
+              2.892
+            ]
+          },
+          "fullBounded": {
+            "ok": false,
+            "block": {
+              "tag": "insertPhysicalKey",
+              "object": "rubber_pad_with_recesses",
+              "distance": 0.02709999999646097,
+              "total": 0.0864
+            },
+            "hits": [
+              {
+                "uuid": "1d02b306-f45e-4441-9433-4c2d5be6d75a",
+                "name": "rubber_pad_with_recesses",
+                "parent": "A16_036x024",
+                "distance": 0.02709999999646097,
+                "point": [
+                  -3.72,
+                  0.01430000000353903,
+                  2.892
+                ],
+                "faceIndex": 266,
+                "instanceId": null,
+                "uv": [
+                  0.5000000156758855,
+                  0.47922077502078403
+                ],
+                "uv1": null,
+                "normal": [
+                  0,
+                  1,
+                  6.123234262925839e-17
+                ],
+                "face": {
+                  "a": 798,
+                  "b": 799,
+                  "c": 800,
+                  "normal": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "materialIndex": 0
+                }
+              },
+              {
+                "uuid": "c61d7869-a69d-45a4-82db-a69fb0f62029",
+                "name": "",
+                "parent": "pressure_moulded_pad_base",
+                "distance": 0.028399999976251273,
+                "point": [
+                  -3.72,
+                  0.013000000023748726,
+                  2.892
+                ],
+                "faceIndex": 18,
+                "instanceId": null,
+                "uv": [
+                  0,
+                  53.685499555249976
+                ],
+                "uv1": null,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "face": {
+                  "a": 54,
+                  "b": 55,
+                  "c": 56,
+                  "normal": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "materialIndex": 0
+                }
+              },
+              {
+                "uuid": "339d9532-148e-48cd-8a2c-812160d3cb4a",
+                "name": "greenMat",
+                "parent": "EP01_World",
+                "distance": 0.029399999947845937,
+                "point": [
+                  -3.72,
+                  0.01200000005215406,
+                  2.892
+                ],
+                "faceIndex": 5,
+                "instanceId": null,
+                "uv": [
+                  0.5,
+                  0.4792207787060621
+                ],
+                "uv1": null,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "face": {
+                  "a": 10,
+                  "b": 11,
+                  "c": 9,
+                  "normal": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "materialIndex": 2
+                }
+              },
+              {
+                "uuid": "cc4ea085-b09e-4ce5-bfba-dbc534daf797",
+                "name": "floor12cmBoards",
+                "parent": "EP01_World",
+                "distance": 0.0414,
+                "point": [
+                  -3.72,
+                  0,
+                  2.892
+                ],
+                "faceIndex": 599,
+                "instanceId": null,
+                "uv": [
+                  0.4889281672291421,
+                  3.7171483343163167
+                ],
+                "uv1": [
+                  0.26750001490116115,
+                  0.17866666249785168
+                ],
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "face": {
+                  "a": 1196,
+                  "b": 1198,
+                  "c": 1199,
+                  "normal": [
+                    0,
+                    0.9999999999999999,
+                    0
+                  ],
+                  "materialIndex": 0
+                }
+              },
+              {
+                "uuid": "e8558df3-dba8-4952-b238-c06b3405bd6e",
+                "name": "floorSupport",
+                "parent": "EP01_World",
+                "distance": 0.04350000000000064,
+                "point": [
+                  -3.72,
+                  -0.002100000000000642,
+                  2.892
+                ],
+                "faceIndex": 1,
+                "instanceId": null,
+                "uv": [
+                  0.26749999999999985,
+                  0.17866666666666675
+                ],
+                "uv1": null,
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "face": {
+                  "a": 2,
+                  "b": 3,
+                  "c": 1,
+                  "normal": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "materialIndex": 0
+                }
+              }
+            ],
+            "origin": [
+              -3.72,
+              0.0414,
+              2.892
+            ],
+            "point": [
+              -3.72,
+              -0.045,
+              2.892
+            ]
+          },
+          "all12Exact": true
+        }
+      ]
+    },
+    {
+      "pose": {
+        "contextOK": true,
+        "contextEpoch": 0,
+        "visibilityEpoch": 0,
+        "visible": true,
+        "bootReady": true,
+        "bootAt": 79924.39999999851,
+        "buffer": [
+          1363,
+          605
+        ],
+        "canvas": [
+          1363,
+          605
+        ],
+        "quality": "standard",
+        "pixelRatio": 1,
+        "renderCalls": 1,
+        "renderFrame": 52,
+        "storyT": 1780,
+        "storyMode": true,
+        "storyPlaying": false,
+        "liveMode": false,
+        "clockOn": false,
+        "walking": false,
+        "preview": false,
+        "dirty": false,
+        "game": {
+          "phase": "idle",
+          "elapsed": 0,
+          "remaining": 1800,
+          "prepLeft": 10,
+          "gapLeft": 0,
+          "clock": "00:00",
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "chipsIn": 0,
+          "keyReady": false,
+          "keyTakenBy": null,
+          "keyInserted": false,
+          "keyInsertedBy": null,
+          "palms": {
+            "aye": null,
+            "zhou": null,
+            "cheng": null,
+            "ji": null,
+            "chen": null,
+            "lin": null
+          },
+          "palmCount": 0,
+          "out": {
+            "aye": false,
+            "zhou": false,
+            "cheng": false,
+            "ji": false,
+            "chen": false,
+            "lin": false
+          },
+          "outCount": 0,
+          "rescue": {
+            "holder": null,
+            "progress": 0,
+            "active": false,
+            "completed": 0,
+            "lastCompletedAt": null,
+            "required": 45
+          },
+          "successAt": null,
+          "failReason": null,
+          "limit": 1800,
+          "events": 1
+        },
+        "liveRule": {
+          "phase": "running",
+          "elapsed": 0,
+          "remaining": 1800,
+          "prepLeft": 0,
+          "gapLeft": 0,
+          "clock": "00:00",
+          "chips": [
+            false,
+            false,
+            false
+          ],
+          "chipsIn": 0,
+          "keyReady": false,
+          "keyTakenBy": null,
+          "keyInserted": false,
+          "keyInsertedBy": null,
+          "palms": {
+            "aye": null,
+            "zhou": null,
+            "cheng": null,
+            "ji": null,
+            "chen": null,
+            "lin": null
+          },
+          "palmCount": 0,
+          "out": {
+            "aye": false,
+            "zhou": false,
+            "cheng": false,
+            "ji": false,
+            "chen": false,
+            "lin": false
+          },
+          "outCount": 0,
+          "rescue": {
+            "holder": null,
+            "progress": 0,
+            "active": false,
+            "completed": 0,
+            "lastCompletedAt": null,
+            "required": 45
+          },
+          "successAt": null,
+          "failReason": null,
+          "limit": 1800,
+          "events": 3
+        },
+        "key": {
+          "uuid": "a15908a0-bd2b-40d9-a151-34e81e3b3c2e",
+          "visible": true,
+          "position": [
+            -3.721,
+            0.0245,
+            2.885
+          ],
+          "quaternion": [
+            0,
+            0,
+            -0.7071067811865475,
+            0.7071067811865476
+          ]
+        },
+        "directorT": 1780,
+        "actors": [
+          {
+            "id": "aye",
+            "uuid": "724a9308-1cec-4099-9090-7058046314bf",
+            "position": [
+              -3.6735,
+              0.0144,
+              2.95
+            ],
+            "quaternion": [
+              0,
+              1,
+              0,
+              6.123233995736766e-17
+            ]
+          },
+          {
+            "id": "zhou",
+            "uuid": "cd7595d1-e2e6-4d77-9d32-26bff1fad557",
+            "position": [
+              -3.7975000000000003,
+              0.0144,
+              2.95
+            ],
+            "quaternion": [
+              0,
+              1,
+              0,
+              6.123233995736766e-17
+            ]
+          },
+          {
+            "id": "cheng",
+            "uuid": "8e2da6fe-2297-443e-bed0-f4f6647b7148",
+            "position": [
+              -3.7355,
+              0.0144,
+              2.95
+            ],
+            "quaternion": [
+              0,
+              1,
+              0,
+              6.123233995736766e-17
+            ]
+          },
+          {
+            "id": "ji",
+            "uuid": "cc1bf2d8-4188-48e3-bec8-1ae1c23a021f",
+            "position": [
+              -3.7045000000000003,
+              0.0144,
+              2.95
+            ],
+            "quaternion": [
+              0,
+              1,
+              0,
+              6.123233995736766e-17
+            ]
+          },
+          {
+            "id": "chen",
+            "uuid": "e360e064-08d7-4997-8340-17c0b828ed9c",
+            "position": [
+              -3.6425,
+              0.012,
+              2.99
+            ],
+            "quaternion": [
+              0,
+              1,
+              0,
+              6.123233995736766e-17
+            ]
+          },
+          {
+            "id": "lin",
+            "uuid": "7f3126bf-aa8c-4fe2-a628-41e3b7570a76",
+            "position": [
+              -3.7665,
+              0.0144,
+              2.95
+            ],
+            "quaternion": [
+              0,
+              1,
+              0,
+              6.123233995736766e-17
+            ]
+          }
+        ],
+        "camera": {
+          "position": [
+            -4.013999999999999,
+            0.09,
+            3.678
+          ],
+          "quaternion": [
+            0.16013402911186642,
+            -0.005840491059190624,
+            0.0009475054601594759,
+            0.9870775469120906
+          ],
+          "fov": 60,
+          "near": 0.0004,
+          "far": 300
+        },
+        "lastBlock": null
+      },
+      "previousRenderFrame": 50,
+      "inventory": {
+        "threeRevision": "160",
+        "authoredNoop": [],
+        "unknown": [],
+        "cat": "0ab07bdd-a51d-430a-8cce-9d240678136f",
+        "people": "7455899c-add0-4f09-bde7-5b177ba73a38",
+        "root": "28251664-b298-483e-8d6d-5c4687d42edd"
+      },
+      "rows": [
+        {
+          "id": "zhou",
+          "tag": "pressOwnPalm",
+          "anchor": "palm",
+          "target": [
+            -3.7975000000000003,
+            0.0174,
+            2.942
+          ],
+          "original": {
+            "samples": [
+              11.800000000745058,
+              11.599999997764826,
+              14.599999997764826,
+              11.599999997764826,
+              11.800000000745058,
+              11.400000002235174,
+              11.300000000745058,
+              10.5,
+              11.599999997764826,
+              10.800000000745058,
+              14.5,
+              12.300000000745058
+            ],
+            "min": 10.5,
+            "median": 11.599999997764826,
+            "max": 14.599999997764826
+          },
+          "bounded": {
+            "samples": [
+              4.199999999254942,
+              4.5,
+              4.300000000745058,
+              4.099999997764826,
+              4.300000000745058,
+              4,
+              3.800000000745058,
+              4,
+              4.099999997764826,
+              4.200000002980232,
+              4.300000000745058,
+              4.699999999254942
+            ],
+            "min": 3.800000000745058,
+            "median": 4.200000001117587,
+            "max": 4.699999999254942
+          },
+          "orders": [
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original"
+          ],
+          "originalPath": "original-full-tree",
+          "boundedPath": "bounded-native",
+          "fullOriginal": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              -3.7975000000000003,
+              0.0414,
+              2.95
+            ],
+            "point": [
+              -3.7975000000000003,
+              0.0174,
+              2.942
+            ]
+          },
+          "fullBounded": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              -3.7975000000000003,
+              0.0414,
+              2.95
+            ],
+            "point": [
+              -3.7975000000000003,
+              0.0174,
+              2.942
+            ]
+          },
+          "all12Exact": true
+        },
+        {
+          "id": "zhou",
+          "tag": "pressOwnPalm",
+          "anchor": "near",
+          "target": [
+            -3.7795000000000005,
+            0.0374,
+            2.962
+          ],
+          "original": {
+            "samples": [
+              2.800000000745058,
+              2.899999998509884,
+              8.5,
+              2.600000001490116,
+              2.5,
+              2.5,
+              3.100000001490116,
+              2.600000001490116,
+              2.900000002235174,
+              2.699999999254942,
+              2.100000001490116,
+              2.099999997764826
+            ],
+            "min": 2.099999997764826,
+            "median": 2.650000000372529,
+            "max": 8.5
+          },
+          "bounded": {
+            "samples": [
+              9.699999999254942,
+              4.100000001490116,
+              4.399999998509884,
+              3.900000002235174,
+              4.300000000745058,
+              4.200000002980232,
+              3.600000001490116,
+              4.300000000745058,
+              4.300000000745058,
+              3.800000000745058,
+              4.800000000745058,
+              4
+            ],
+            "min": 3.600000001490116,
+            "median": 4.250000001862645,
+            "max": 9.699999999254942
+          },
+          "orders": [
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original",
+            "original/bounded",
+            "bounded/original"
+          ],
+          "originalPath": "original-full-tree",
+          "boundedPath": "bounded-native",
+          "fullOriginal": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              -3.7975000000000003,
+              0.0414,
+              2.95
+            ],
+            "point": [
+              -3.7795000000000005,
+              0.0374,
+              2.962
+            ]
+          },
+          "fullBounded": {
+            "ok": true,
+            "block": null,
+            "hits": [],
+            "origin": [
+              -3.7975000000000003,
+              0.0414,
+              2.95
+            ],
+            "point": [
+              -3.7795000000000005,
+              0.0374,
+              2.962
+            ]
+          },
+          "all12Exact": true
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "contextOK": true,
+    "contextEpoch": 0,
+    "visibilityEpoch": 0,
+    "visible": true,
+    "bootReady": true,
+    "bootAt": 79924.39999999851,
+    "buffer": [
+      1363,
+      605
+    ],
+    "canvas": [
+      1363,
+      605
+    ],
+    "quality": "standard",
+    "pixelRatio": 1,
+    "renderCalls": 1,
+    "renderFrame": 38,
+    "storyT": -21,
+    "storyMode": true,
+    "storyPlaying": false,
+    "liveMode": false,
+    "clockOn": false,
+    "walking": false,
+    "preview": false,
+    "dirty": false,
+    "game": {
+      "phase": "idle",
+      "elapsed": 0,
+      "remaining": 1800,
+      "prepLeft": 10,
+      "gapLeft": 0,
+      "clock": "00:00",
+      "chips": [
+        false,
+        false,
+        false
+      ],
+      "chipsIn": 0,
+      "keyReady": false,
+      "keyTakenBy": null,
+      "keyInserted": false,
+      "keyInsertedBy": null,
+      "palms": {
+        "aye": null,
+        "zhou": null,
+        "cheng": null,
+        "ji": null,
+        "chen": null,
+        "lin": null
+      },
+      "palmCount": 0,
+      "out": {
+        "aye": false,
+        "zhou": false,
+        "cheng": false,
+        "ji": false,
+        "chen": false,
+        "lin": false
+      },
+      "outCount": 0,
+      "rescue": {
+        "holder": null,
+        "progress": 0,
+        "active": false,
+        "completed": 0,
+        "lastCompletedAt": null,
+        "required": 45
+      },
+      "successAt": null,
+      "failReason": null,
+      "limit": 1800,
+      "events": 1
+    },
+    "liveRule": {
+      "phase": "running",
+      "elapsed": 0,
+      "remaining": 1800,
+      "prepLeft": 0,
+      "gapLeft": 0,
+      "clock": "00:00",
+      "chips": [
+        false,
+        false,
+        false
+      ],
+      "chipsIn": 0,
+      "keyReady": false,
+      "keyTakenBy": null,
+      "keyInserted": false,
+      "keyInsertedBy": null,
+      "palms": {
+        "aye": null,
+        "zhou": null,
+        "cheng": null,
+        "ji": null,
+        "chen": null,
+        "lin": null
+      },
+      "palmCount": 0,
+      "out": {
+        "aye": false,
+        "zhou": false,
+        "cheng": false,
+        "ji": false,
+        "chen": false,
+        "lin": false
+      },
+      "outCount": 0,
+      "rescue": {
+        "holder": null,
+        "progress": 0,
+        "active": false,
+        "completed": 0,
+        "lastCompletedAt": null,
+        "required": 45
+      },
+      "successAt": null,
+      "failReason": null,
+      "limit": 1800,
+      "events": 3
+    },
+    "key": {
+      "uuid": "a15908a0-bd2b-40d9-a151-34e81e3b3c2e",
+      "visible": false,
+      "position": [
+        -3.72,
+        0.012060000000000001,
+        2.86
+      ],
+      "quaternion": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "directorT": -21,
+    "actors": [
+      {
+        "id": "aye",
+        "uuid": "724a9308-1cec-4099-9090-7058046314bf",
+        "position": [
+          -4.028,
+          0.012,
+          3.4410000000000003
+        ],
+        "quaternion": [
+          0,
+          0.9980844438231702,
+          0,
+          0.061866331701442914
+        ]
+      },
+      {
+        "id": "zhou",
+        "uuid": "cd7595d1-e2e6-4d77-9d32-26bff1fad557",
+        "position": [
+          -4.0889999999999995,
+          0.012,
+          3.46
+        ],
+        "quaternion": [
+          0,
+          0.9826352014203803,
+          0,
+          0.18554800168562474
+        ]
+      },
+      {
+        "id": "cheng",
+        "uuid": "8e2da6fe-2297-443e-bed0-f4f6647b7148",
+        "position": [
+          -3.928,
+          0.012,
+          3.466
+        ],
+        "quaternion": [
+          0,
+          -0.982105396544781,
+          0,
+          0.18833212704586125
+        ]
+      },
+      {
+        "id": "ji",
+        "uuid": "cc1bf2d8-4188-48e3-bec8-1ae1c23a021f",
+        "position": [
+          -4.066,
+          0.012,
+          3.431
+        ],
+        "quaternion": [
+          0,
+          0.9876243211947414,
+          0,
+          0.15683813370678165
+        ]
+      },
+      {
+        "id": "chen",
+        "uuid": "e360e064-08d7-4997-8340-17c0b828ed9c",
+        "position": [
+          -4.0009999999999994,
+          0.012,
+          3.456
+        ],
+        "quaternion": [
+          0,
+          -0.9995023798790797,
+          0,
+          0.03154350354757458
+        ]
+      },
+      {
+        "id": "lin",
+        "uuid": "7f3126bf-aa8c-4fe2-a628-41e3b7570a76",
+        "position": [
+          -3.969,
+          0.012,
+          3.434
+        ],
+        "quaternion": [
+          0,
+          -0.9919004849169402,
+          0,
+          0.12701743195931378
+        ]
+      }
+    ],
+    "camera": {
+      "position": [
+        -4.013999999999999,
+        0.09,
+        3.678
+      ],
+      "quaternion": [
+        0.16013402911186642,
+        -0.005840491059190624,
+        0.0009475054601594759,
+        0.9870775469120906
+      ],
+      "fov": 60,
+      "near": 0.0004,
+      "far": 300
+    },
+    "lastBlock": null
+  },
+  "final": {
+    "contextOK": true,
+    "contextEpoch": 0,
+    "visibilityEpoch": 0,
+    "visible": true,
+    "bootReady": true,
+    "bootAt": 79924.39999999851,
+    "buffer": [
+      1363,
+      605
+    ],
+    "canvas": [
+      1363,
+      605
+    ],
+    "quality": "standard",
+    "pixelRatio": 1,
+    "renderCalls": 1,
+    "renderFrame": 52,
+    "storyT": 1780,
+    "storyMode": true,
+    "storyPlaying": false,
+    "liveMode": false,
+    "clockOn": false,
+    "walking": false,
+    "preview": false,
+    "dirty": false,
+    "game": {
+      "phase": "idle",
+      "elapsed": 0,
+      "remaining": 1800,
+      "prepLeft": 10,
+      "gapLeft": 0,
+      "clock": "00:00",
+      "chips": [
+        false,
+        false,
+        false
+      ],
+      "chipsIn": 0,
+      "keyReady": false,
+      "keyTakenBy": null,
+      "keyInserted": false,
+      "keyInsertedBy": null,
+      "palms": {
+        "aye": null,
+        "zhou": null,
+        "cheng": null,
+        "ji": null,
+        "chen": null,
+        "lin": null
+      },
+      "palmCount": 0,
+      "out": {
+        "aye": false,
+        "zhou": false,
+        "cheng": false,
+        "ji": false,
+        "chen": false,
+        "lin": false
+      },
+      "outCount": 0,
+      "rescue": {
+        "holder": null,
+        "progress": 0,
+        "active": false,
+        "completed": 0,
+        "lastCompletedAt": null,
+        "required": 45
+      },
+      "successAt": null,
+      "failReason": null,
+      "limit": 1800,
+      "events": 1
+    },
+    "liveRule": {
+      "phase": "running",
+      "elapsed": 0,
+      "remaining": 1800,
+      "prepLeft": 0,
+      "gapLeft": 0,
+      "clock": "00:00",
+      "chips": [
+        false,
+        false,
+        false
+      ],
+      "chipsIn": 0,
+      "keyReady": false,
+      "keyTakenBy": null,
+      "keyInserted": false,
+      "keyInsertedBy": null,
+      "palms": {
+        "aye": null,
+        "zhou": null,
+        "cheng": null,
+        "ji": null,
+        "chen": null,
+        "lin": null
+      },
+      "palmCount": 0,
+      "out": {
+        "aye": false,
+        "zhou": false,
+        "cheng": false,
+        "ji": false,
+        "chen": false,
+        "lin": false
+      },
+      "outCount": 0,
+      "rescue": {
+        "holder": null,
+        "progress": 0,
+        "active": false,
+        "completed": 0,
+        "lastCompletedAt": null,
+        "required": 45
+      },
+      "successAt": null,
+      "failReason": null,
+      "limit": 1800,
+      "events": 3
+    },
+    "key": {
+      "uuid": "a15908a0-bd2b-40d9-a151-34e81e3b3c2e",
+      "visible": true,
+      "position": [
+        -3.721,
+        0.0245,
+        2.885
+      ],
+      "quaternion": [
+        0,
+        0,
+        -0.7071067811865475,
+        0.7071067811865476
+      ]
+    },
+    "directorT": 1780,
+    "actors": [
+      {
+        "id": "aye",
+        "uuid": "724a9308-1cec-4099-9090-7058046314bf",
+        "position": [
+          -3.6735,
+          0.0144,
+          2.95
+        ],
+        "quaternion": [
+          0,
+          1,
+          0,
+          6.123233995736766e-17
+        ]
+      },
+      {
+        "id": "zhou",
+        "uuid": "cd7595d1-e2e6-4d77-9d32-26bff1fad557",
+        "position": [
+          -3.7975000000000003,
+          0.0144,
+          2.95
+        ],
+        "quaternion": [
+          0,
+          1,
+          0,
+          6.123233995736766e-17
+        ]
+      },
+      {
+        "id": "cheng",
+        "uuid": "8e2da6fe-2297-443e-bed0-f4f6647b7148",
+        "position": [
+          -3.7355,
+          0.0144,
+          2.95
+        ],
+        "quaternion": [
+          0,
+          1,
+          0,
+          6.123233995736766e-17
+        ]
+      },
+      {
+        "id": "ji",
+        "uuid": "cc1bf2d8-4188-48e3-bec8-1ae1c23a021f",
+        "position": [
+          -3.7045000000000003,
+          0.0144,
+          2.95
+        ],
+        "quaternion": [
+          0,
+          1,
+          0,
+          6.123233995736766e-17
+        ]
+      },
+      {
+        "id": "chen",
+        "uuid": "e360e064-08d7-4997-8340-17c0b828ed9c",
+        "position": [
+          -3.6425,
+          0.012,
+          2.99
+        ],
+        "quaternion": [
+          0,
+          1,
+          0,
+          6.123233995736766e-17
+        ]
+      },
+      {
+        "id": "lin",
+        "uuid": "7f3126bf-aa8c-4fe2-a628-41e3b7570a76",
+        "position": [
+          -3.7665,
+          0.0144,
+          2.95
+        ],
+        "quaternion": [
+          0,
+          1,
+          0,
+          6.123233995736766e-17
+        ]
+      }
+    ],
+    "camera": {
+      "position": [
+        -4.013999999999999,
+        0.09,
+        3.678
+      ],
+      "quaternion": [
+        0.16013402911186642,
+        -0.005840491059190624,
+        0.0009475054601594759,
+        0.9870775469120906
+      ],
+      "fov": 60,
+      "near": 0.0004,
+      "far": 300
+    },
+    "lastBlock": null
+  },
+  "source": {
+    "url": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/src/main.js?v=ep01-r66-merged-review",
+    "sha256": "d2d8a67c96fc6fde5a8cbd3fec48ab9e766f55580ea91b957620cb39106df585",
+    "bytes": 136933,
+    "loadedScriptElement": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/src/main.js?v=ep01-r66-merged-review",
+    "resourceTiming": [
+      {
+        "name": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/src/main.js?v=ep01-r66-merged-review",
+        "initiatorType": "script",
+        "transferSize": 45146,
+        "decodedBodySize": 136933
+      }
+    ],
+    "scope": "Published source URL response digest, not a claim that browser exposes executed original bytes."
+  },
+  "summary": {
+    "rows": 19,
+    "actualBlocked": 3,
+    "actualClear": 13,
+    "specialOriginal": 3,
+    "actualAuthoredNoopCounts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "unknownCustomFallbackRows": 0,
+    "unknownCustomScope": "If no actual unknown custom exists, this fallback is not exercised in this actual browser; never add fabricated geometry.",
+    "all12Exact": true,
+    "gameRuleUnchanged": true,
+    "contextEpoch": 0,
+    "childVisibilityEpoch": 0,
+    "parentVisibilityEpoch": 0
+  }
+}

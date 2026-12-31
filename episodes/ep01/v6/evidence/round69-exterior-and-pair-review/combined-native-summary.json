@@ -1,0 +1,32 @@
+{
+  "scope": "Exact R68 combined isolated candidate. Actual native source controller and geometry with texture/DOM and unrelated cat stub; no GPU or browser proof.",
+  "base": "b81dad5229a527144c275b7b4bc053b084c87d91",
+  "patchSha": "68cefc962da9fcc3b0213700d06b1a4f939a542868a12c65549b8ee0d4c06f7e",
+  "legacySource": "534d4fd504fde872577efe46c1fe63d8bef801b56d27f1f02125dc9e546bd751",
+  "stampSource": "534d4fd504fde872577efe46c1fe63d8bef801b56d27f1f02125dc9e546bd751",
+  "sourceTicks": 18,
+  "frames": 61,
+  "sameProofAllFieldsExceptRunUUID": true,
+  "sameActualMeshPoseAndByteDigestsAll61": true,
+  "noSourceCollisionOrGroundPenetration": true,
+  "originalR67ProofAndMeshParity": true,
+  "unchangedHookChipsKey": true,
+  "negativeParity": {
+    "omittedRuntime": true,
+    "staleNativeFoot": true,
+    "interruption": true,
+    "reset": true
+  },
+  "ordinaryRepeatAndCrossRunExactExceptUUID": true,
+  "queries": [
+    "?qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed",
+    "?qa=1&physicalSnagDiagnostic=1&snagDiagnosticDraw=observed&snagPairBins=stamp&snagInsert=exterior"
+  ],
+  "originalStandaloneNativeComplete": true,
+  "evidenceSha": {
+    "legacy.json": "7c1ea021c05089c65818b273b7d7beaf098a138d5816d3d8a003b7171b094c4a",
+    "stamp.json": "0de60ed6275343356409d49a002058c561c4cd5da3734aef82f016be18523657",
+    "negative.json": "2c9a56a157aef3c5018a6e795d81bac9d6dc1c3012bd55c0dac5f5b7572244f6",
+    "native.json": "edd0fc60b4b4193fe836a7d30b533eb6e39ea4bf85da28e5ec547e108ad64e79"
+  }
+}

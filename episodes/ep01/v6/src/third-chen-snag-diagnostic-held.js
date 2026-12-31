@@ -461,11 +461,33 @@ const adapter=require('./third-chen-snag-kinematics-held.cjs');
 function create(T,D,cast,chen,link,root){
  const A=D.anchors,rig=cast.native(chen),ray=new T.Ray(),dv=new T.Vector3(),hit=new T.Vector3(),tr=new T.Triangle(),cell=.0006;
  let active=null,ropeMesh=null,serial=0,prepared=null;
+ // Explicit diagnostic candidate: per-query duplicate visitation only.
+ // No geometry/pose cache, no contact predicate or traversal reduction.
+ const pairBinValues=new URLSearchParams(globalThis.location?.search||'').getAll('snagPairBins');
+ const stampPairBins=pairBinValues.length===1&&pairBinValues[0]==='stamp';
 function tri(g,m=new T.Matrix4(),mesh=null){let p=g.attributes.position,I=g.index,v=[];for(let i=0;i<p.count;i++){let a=new T.Vector3();if(mesh?.getVertexPosition)mesh.getVertexPosition(i,a);else a.fromBufferAttribute(p,i);v.push(a.applyMatrix4(m));}let out=[];for(let i=0;i<(I?.count||p.count);i+=3){let ids=[0,1,2].map(j=>I?.getX(i+j)??i+j),q=ids.map(k=>v[k]);out.push({ids,q,box:new T.Box3().setFromPoints(q),i:i/3});}return{v,out,box:new T.Box3().setFromPoints(v)}}
 function cross(a,b){for(let i=0;i<3;i++){let x=a[i],z=a[(i+1)%3],l=dv.subVectors(z,x).length();if(l<1e-12)continue;ray.origin.copy(x);ray.direction.copy(dv).multiplyScalar(1/l);let p=ray.intersectTriangle(...b,false,hit);if(p&&p.distanceTo(x)>1e-8&&p.distanceTo(x)<l-1e-8)return true}return false}
 function keys(b){let k=[];for(let x=Math.floor(b.min.x/cell);x<=Math.floor(b.max.x/cell);x++)for(let y=Math.floor(b.min.y/cell);y<=Math.floor(b.max.y/cell);y++)for(let z=Math.floor(b.min.z/cell);z<=Math.floor(b.max.z/cell);z++)k.push(x+','+y+','+z);return k;}
 function bin(A){let bins=new Map();for(let a of A.out)for(let k of keys(a.box)){let z=bins.get(k);if(!z)bins.set(k,z=[]);z.push(a);}return{...A,bins}}
-function pairs(A,B,self=false){if(!A.box.intersectsBox(B.box))return 0;let n=0;for(let a of A.out){let list=new Set();for(let k of keys(a.box))for(let b of B.bins.get(k)||[])list.add(b);for(let b of list){if(self&&(a.i>=b.i||a.ids.some(k=>b.ids.includes(k))))continue;if(a.box.intersectsBox(b.box)&&(cross(a.q,b.q)||cross(b.q,a.q)))n++;}}return n;}
+function pairs(A,B,self=false){
+ if(!A.box.intersectsBox(B.box))return 0;let n=0;
+ // tri() produces one ordered record per triangle with contiguous i.
+ // A local stamp preserves the exact original Set insertion order:
+ // first appearance in the same XYZ bin traversal and B-bin order.
+ // Every first-seen pair still uses original exclusions/bounds/cross.
+ if(stampPairBins&&A.out.length<0xffffffff&&B.out.length<0xffffffff){
+  const seen=new Uint32Array(B.out.length);let epoch=0;
+  for(const a of A.out){epoch++;
+   for(const k of keys(a.box))for(const b of B.bins.get(k)||[]){
+    if(seen[b.i]===epoch)continue;seen[b.i]=epoch;
+    if(self&&(a.i>=b.i||a.ids.some(k=>b.ids.includes(k))))continue;
+    if(a.box.intersectsBox(b.box)&&(cross(a.q,b.q)||cross(b.q,a.q)))n++;
+   }
+  }
+  return n;
+ }
+ for(let a of A.out){let list=new Set();for(let k of keys(a.box))for(let b of B.bins.get(k)||[])list.add(b);for(let b of list){if(self&&(a.i>=b.i||a.ids.some(k=>b.ids.includes(k))))continue;if(a.box.intersectsBox(b.box)&&(cross(a.q,b.q)||cross(b.q,a.q)))n++;}}return n;
+}
 let fixtureCache=null;function inspect(m){let R=bin(tri(m.geometry,m.matrixWorld)),hits={},near=Infinity,section=0,contact=null;fixtureCache??=Object.values(link.objects).map(o=>({o,b:bin(tri(o.geometry,o.matrixWorld))}));for(let {o,b} of fixtureCache){let n=pairs(R,b);if(n)hits[o.name]=n;if(o.name==='bored source keeper'){let closeV=R.v.filter(p=>b.box.distanceToPoint(p)<.00015);for(let a of b.out){tr.set(...a.q);for(let p of closeV){if(a.box.distanceToPoint(p)>.00015)continue;let cp=tr.closestPointToPoint(p,new T.Vector3()),d=cp.distanceTo(p);if(d<near){near=d;let n=p.clone().sub(cp).normalize(),loc=link.rotating.worldToLocal(cp.clone()).sub(link.closedCenter.clone().sub(link.pivot)).applyAxisAngle(new T.Vector3(0,0,1),-link.baseAngle);contact={normal:n.toArray(),point:cp.toArray(),keeperLocal:loc.toArray()};}if(d<.000025)section++;}}}}
  let actor={};chen.traverse(o=>{if(!o.isMesh||!o.visible||!o.geometry?.attributes.position)return;let b=tri(o.geometry,o.matrixWorld,o),n=R.box.intersectsBox(b.box)?pairs(R,bin(b)):0;if(n)actor[o.name]=n;});return{fixture:hits,actor,keeperGapMm:near*1000,keeperNear:section,actualContact:contact,groundSupportVertexCount:R.v.filter(p=>p.y>=0&&p.y<=.000006).length,groundPenetrationVertexCount:R.v.filter(p=>p.y<0).length,self:pairs(R,R,true),minRopeY:Math.min(...R.v.map(p=>p.y))};
 }
