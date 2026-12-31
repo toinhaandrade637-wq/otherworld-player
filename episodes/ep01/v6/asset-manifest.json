@@ -741,8 +741,8 @@
   },
   {
     "path": "src/final-live.js",
-    "bytes": 22515,
-    "sha256": "4572bd4a0a87c0da8107822f2b2980b134e2943de07a8fb1381d6bbeae6f68d1"
+    "bytes": 25311,
+    "sha256": "f7a9f09f2f375bd9accbf9b2f0a743d6dad65cdae9e333da7f0f4540bfafae44"
   },
   {
     "path": "src/first-live.js",
@@ -776,8 +776,8 @@
   },
   {
     "path": "src/main.js",
-    "bytes": 93931,
-    "sha256": "d4e14991b10b04d7b3ed3e243c8ba6884cb0fc607c33a44189274e1fd98e8960"
+    "bytes": 96940,
+    "sha256": "8ca53cfc51ced6fbdbe25119e8ed32dac5f91f890d0152197c50eb3be8eed67a"
   },
   {
     "path": "src/mechanical-contact.js",
@@ -858,6 +858,11 @@
     "path": "src/qa-rule-demo.js",
     "bytes": 11545,
     "sha256": "4555324745a845483b7a284ccc2e8664c999e642de897077d3cfb1db7bcacd7f"
+  },
+  {
+    "path": "src/qa-terminal-key.js",
+    "bytes": 28040,
+    "sha256": "2835e87bc531d55f4f8e0f64d631f66e37bb3b08370b275b4db703fa21ab55b2"
   },
   {
     "path": "src/qa-terminal-palm.js",

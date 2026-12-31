@@ -377,6 +377,17 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
   let qaRuleDraw=false;
   try{qaRuleDraw=qaManual&&finishQuery.getAll('qa').length===1&&finishQuery.getAll('ruleDemoDraw').length===1&&finishQuery.get('ruleDemoDraw')==='observed'&&window.self!==window.top&&window.parent.location.pathname.endsWith('/qa-rule-demo.html');}catch(_){}
 
+  // A separate terminal-key QA may acknowledge exact rendered live frames.
+  // Exact same-origin sibling pathname and single query values are required
+  // in both documents. Ordinary QA and production keep their normal RAF.
+  let qaKeyDraw=false;
+  try{
+    const one=(params,name,value)=>{const v=params.getAll(name);return v.length===1&&v[0]===value;},parentURL=new URL(window.parent.location.href),expected=new URL('qa-terminal-key.html',location.href);
+    qaKeyDraw=qaManual&&window.self!==window.top&&parentURL.origin===location.origin&&parentURL.pathname===expected.pathname&&
+      one(finishQuery,'qa','1')&&one(finishQuery,'keyTerminalDraw','observed')&&one(finishQuery,'livePalmSurfaceFit','1')&&one(finishQuery,'keySupportRay','bounded')&&one(finishQuery,'keyMeetClear','1')&&
+      !finishQuery.has('stills')&&!finishQuery.has('ruleDemoDraw')&&one(parentURL.searchParams,'keySupportRay','bounded')&&one(parentURL.searchParams,'keyMeetClear','1');
+  }catch(_){}
+
   let liveMode=false,liveActor='aye',liveReceiver='zhou',liveEnabled=true;
   let storyMode=true,storyT=-11,storyEnd=1800,storyPlaying=false,storyActor="",coldOpen=false;
   function clearScout(){preview=null;if(scoutLine){scene.remove(scoutLine);scoutLine.geometry.dispose();scoutLine.material.dispose();scoutLine=null;}}
@@ -507,7 +518,9 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
   const livePalmSurfaceParams=new URLSearchParams(location.search).getAll('livePalmSurfaceFit');
   const livePalmSurfaceFit=livePalmSurfaceParams.length===1&&livePalmSurfaceParams[0]==='1';
   const palmSurfaceVerifier=livePalmSurfaceFit?window.EP01PalmSurfaceContact?.create(T,world,stageView,Story):null;
-  const finalLive=new window.EP01FinalLive.FinalStage(live,{palmBlocked:actualPalmBlock,keySeated:physicalKeySeated,keyPhysics,keyBodyClear:ids=>keyPhysics.bodyCrossings(stageView.actors,ids).count===0,...(livePalmSurfaceFit?{palmSurface:(id,target)=>palmSurfaceVerifier?.check(id,target)||{ok:false,reason:'actual-palm-verifier-missing'}}:{})});
+  const keyMeetValues=new URLSearchParams(location.search).getAll('keyMeetClear');
+  const keyMeetClear=keyMeetValues.length===1&&keyMeetValues[0]==='1';
+  const finalLive=new window.EP01FinalLive.FinalStage(live,{palmBlocked:actualPalmBlock,keySeated:physicalKeySeated,keyPhysics,keyBodyClear:ids=>keyPhysics.bodyCrossings(stageView.actors,ids).count===0,...(keyMeetClear?{keyMeetBounds:()=>{const hatch=stageView.keyPad.getObjectByName('keySlidingHatch');if(!hatch)return null;const b=new T.Box3().setFromObject(stageView.key,true),h=new T.Box3().setFromObject(hatch,true);return{min:b.min.toArray(),max:b.max.toArray(),hatch:{min:h.min.toArray(),max:h.max.toArray()}};}}:{}),...(livePalmSurfaceFit?{palmSurface:(id,target)=>palmSurfaceVerifier?.check(id,target)||{ok:false,reason:'actual-palm-verifier-missing'}}:{})});
   function liveSample(){return finalLive.decorate(live.sample())}
   function liveState(){return {...live.snapshot(),final:finalLive.snapshot()}}
   function liveStep(dt,observed=true){
@@ -958,7 +971,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     // exits without drawing or starting any game clock. Post-ready behavior
     // stays on the original continuous render/update route.
     if(window.EP01Boot?.firstDrawFailed&&!window.EP01Boot?.firstFrameRendered)return;
-    if(!qaRuleDraw)requestAnimationFrame(frame);
+    if(!qaRuleDraw&&!qaKeyDraw)requestAnimationFrame(frame);
     const rawDt=Math.max(0,(now-lastNow)/1000),dt=Math.min(.1,rawDt);lastNow=now;
     if(liveMode&&!qaManual&&!document.hidden)liveStep(rawDt);
     if(!liveMode&&storyMode&&storyPlaying){const speed=Number($('storySpeed').value)||1,next=Math.min(storyEnd,storyT+rawDt*speed),boundary=!$('storyPaths').checked && storyLens(stageView.last())!==storyLens(sampleStory(next));seekStory(next,!boundary);if(storyT>=storyEnd){storyPlaying=false;playWhole=false;$('storyPlay').textContent='▶ 播放场次';}}
@@ -992,6 +1005,22 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     if(gl.isContextLost())throw Error('isolated draw context lost');
     dirty=false;renderMs=performance.now()-started;graphicsQuality.recordFrame(renderMs);
     return {serial:++qaRuleFrameSerial,drawMs:renderMs,width:size.x,height:size.y,pixelRatio:renderer.getPixelRatio(),contextOK:true};
+  }
+
+  let qaKeyFrameSerial=0;
+  function drawObservedKeyFrame(){
+    const boot=window.EP01Boot,gl=renderer.getContext?.();
+    if(!qaKeyDraw||!boot?.firstFrameRendered||document.hidden||!liveMode||storyPlaying||clockOn||preview||walkView?.active||!gl||gl.isContextLost())throw Error('isolated terminal live draw unavailable');
+    const size=renderer.getDrawingBufferSize(new T.Vector2()),rect=renderer.domElement.getBoundingClientRect();
+    if(size.x<=0||size.y<=0||rect.width<=0||rect.height<=0)throw Error('isolated terminal draw has empty visible canvas');
+    const stamp=()=>({elapsed:live.game.elapsed,prepLeft:live.game.prepLeft,gapLeft:live.game.gapLeft,phase:live.game.phase,keyUUID:stageView.key.uuid});
+    const before=stamp(),started=performance.now();
+    try{renderTrace.begin?.(scene,camera,photo,renderDiagnostic.state().mode);updateNativeContact();photo.draw();gl.finish();renderTrace.finish?.();}
+    catch(err){renderTrace.finish?.(err);throw err;}
+    if(gl.isContextLost()||document.hidden)throw Error('isolated terminal draw lost context or visibility');
+    const after=stamp();if(Object.keys(before).some(k=>before[k]!==after[k]))throw Error('isolated terminal draw changed live clock or identity');
+    dirty=false;renderMs=performance.now()-started;graphicsQuality.recordFrame(renderMs);
+    return {serial:++qaKeyFrameSerial,drawMs:renderMs,width:size.x,height:size.y,pixelRatio:renderer.getPixelRatio(),contextOK:true,visibleCanvas:true,...after};
   }
 
   /* ---------- 对外 API（portal studio-bridge ep01 适配） ---------- */
@@ -1071,6 +1100,7 @@ const catGrade=(()=>{const meshes=[];hooks.catRig?.group?.traverse(o=>{if(!o.isM
     getState: () => liveMode?live.game.getState():storyMode?Story.ruleAt(Math.max(-11,storyT)):game.getState(),
     firstLive:{start:startLive,invoke:liveCommand,state:liveState,sample:liveSample,step:dt=>liveMode?liveStep(dt):false,controller:live,final:finalLive},
     ...(qaRuleDraw?{ruleDemoDraw:drawObservedRuleFrame}:{}),
+    ...(qaKeyDraw?{keyTerminalDraw:drawObservedKeyFrame}:{}),
     story: {seek:seekStory,select:selectBeat,sample:sampleStory,actors:stageView.actors,view:stageView,beats:Story.beats},
     walkView:{invoke:walkCommand,state:()=>walkView.state(),look:(yaw,pitch)=>walkView.look(yaw,pitch),step:(f,s,m)=>walkView.translate(f,s,m),canStand:p=>walkView.legal(p),actualOccupancy:()=>roomOccupancy.info(),catObserver:()=>observerCat?.info()??null,entryAllowed:p=>entrySurvey(p,walkView.radius)},
     entryDoor:{invoke:doorCommand,state:()=>entryDoorView.state()},

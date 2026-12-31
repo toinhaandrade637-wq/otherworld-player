@@ -51,6 +51,38 @@ class FinalStage{
    if(this.carry&&this.carry.elapsed<this.carry.duration-1e-6)return this.reject('持钥者先完成实际提钥动作',id,where);
    const pose=this.keyPose(),target=pose&&this.grip(pose,1-this.gripSide);if(!target)return this.reject('无实际备用金属环缘',id,where);
    const d=this.c.actors[donor].p,a=this.c.actors[to].p,ang=Math.atan2(target[2]-d[1],target[0]-d[0]),choices=[];
+   // Optional receiver routing around the current held key's actual mesh
+   // envelope and raised open hatch. Preserve the original person radius
+   // at the hatch; the key uses that radius plus the existing 2mm plan margin.
+   // Keep the donor still and retain every existing contact gate.
+   let keyRects=[];
+   if(this.probes.keyMeetBounds){
+    const b=this.probes.keyMeetBounds(),r=root.EP01Space?.personRadius;
+    if(!b?.min?.every(Number.isFinite)||!b?.max?.every(Number.isFinite)||!Number.isFinite(r))return this.reject('无实际钥匙包络，先停止交接走位',id,where);
+    const margin=r+.002;keyRects.push([b.min[0]-margin,b.min[2]-margin,b.max[0]+margin,b.max[2]+margin]);
+    const h=b.hatch;if(h?.min?.every(Number.isFinite)&&h?.max?.every(Number.isFinite)){const m=r;keyRects.push([h.min[0]-m,h.min[2]-m,h.max[0]+m,h.max[2]+m]);}else return this.reject('无真实开启舱盖包络',id,where);
+   }
+   const intersectsRect=(p,q,keyRect)=>{
+    let enter=0,exit=1;
+    for(let i=0;i<2;i++){const v=q[i]-p[i],lo=keyRect[i],hi=keyRect[i+2];
+     if(Math.abs(v)<1e-12){if(p[i]<lo||p[i]>hi)return false;}else{const s=(lo-p[i])/v,t=(hi-p[i])/v;enter=Math.max(enter,Math.min(s,t));exit=Math.min(exit,Math.max(s,t));if(exit<enter)return false;}
+    }return exit>=enter;
+   };
+   const intersectsKey=(p,q)=>keyRects.some(rect=>intersectsRect(p,q,rect));
+   const pathOutsideKey=(from,path)=>{let last=from;for(const p of path){if(intersectsKey(last,p))return false;last=p;}return true;};
+   const originalPath=p=>dist(a,p)>1.2?this.c.routePath(to,p):this.c.localPath(to,a,p);
+   const meetPath=p=>{
+    if(!keyRects.length)return originalPath(p);
+    if(intersectsKey(a,a)||intersectsKey(p,p))return null;
+    const direct=originalPath(p);if(direct?.length&&pathOutsideKey(a,direct))return direct;
+    const b=.003,corners=keyRects.flatMap(([x,z,X,Z])=>[[x-b,z-b],[X+b,z-b],[X+b,Z+b],[x-b,Z+b]]).filter(p=>!intersectsKey(p,p)),ways=[];
+    for(let i=0;i<corners.length;i++){ways.push([corners[i]]);for(let j=0;j<corners.length;j++)if(i!==j&&!intersectsKey(corners[i],corners[j])){ways.push([corners[i],corners[j]]);for(let k=0;k<corners.length;k++)if(k!==i&&k!==j&&!intersectsKey(corners[j],corners[k]))ways.push([corners[i],corners[j],corners[k]]);}}
+    const len=ws=>ws.reduce((n,w,i)=>n+dist(i?ws[i-1]:a,w),0)+dist(ws.at(-1),p);
+    ways.sort((x,y)=>len(x)-len(y));
+    for(const ws of ways){const targets=[...ws,p];if(intersectsKey(a,targets[0])||targets.some((q,i)=>i&&intersectsKey(targets[i-1],q)))continue;
+     let path=[],from=a,ok=true;for(let i=0;i<targets.length;i++){const q=targets[i],part=i===0&&dist(from,q)>1.2?this.c.routePath(to,q):this.c.localPath(to,from,q);if(!part?.length||!pathOutsideKey(from,part)){ok=false;break;}path.push(...part);from=q;}if(ok)return path;
+    }return null;
+   };
    const same=f=>f.donor===donor&&f.to===to&&f.uuid===pose.uuid&&dist(f.target,target)<.004;
    this.meetFailures=this.meetFailures.filter(same);
    // Receiver approaches the exposed metal rim, not a fixed 33mm circle
@@ -58,10 +90,10 @@ class FinalStage{
    // palm/mesh/visibility gates still determine acceptance after arrival.
    const offsets=[-Math.PI/24,0,Math.PI/24,-Math.PI/12,Math.PI/12,-Math.PI/6,Math.PI/6,-Math.PI/4,Math.PI/4,-Math.PI/3,Math.PI/3,-Math.PI/2,Math.PI/2];
    for(let r of [.010,.012,.014,.016,.018,.020,.022,.024])for(let j=0;j<offsets.length;j++){let ph=ang+offsets[j],p=[target[0]+r*Math.cos(ph),target[2]+r*Math.sin(ph)],sep=dist(p,d),reach=dist([p[0],D.floorHeight(p)+.012,p[1]],target);
-    if(sep<.0259||sep>.0439||reach>.034||!this.c.available(to,p)||this.meetFailures.some(f=>dist(f.goal,p)<.0015))continue;
+    if(sep<.0259||sep>.0439||reach>.034||intersectsKey(p,p)||!this.c.available(to,p)||this.meetFailures.some(f=>dist(f.goal,p)<.0015))continue;
     choices.push({p,score:r*1.6+j*.00035+dist(a,p)*.02});}
    choices.sort((x,y)=>x.score-y.score);
-   for(let {p:goal} of choices.slice(0,48)){let path=dist(a,goal)>1.2?this.c.routePath(to,goal):this.c.localPath(to,a,goal);if(path?.length){let r=this.c.walk(to,path);if(!r.ok)return r;this.meetPlan={donor,to,uuid:pose.uuid,target:target.slice(),goal:goal.slice()};this.c.message=D.names[to]+'走近'+D.names[donor]+'手上另一侧金属环缘；持钥者保持不动';this.c.log('final-meet-rim-route',{donor,to,target:target.slice(),goal:goal.slice()});return r;}}
+   for(let {p:goal} of choices.slice(0,48)){let path=meetPath(goal);if(path?.length){let r=this.c.walk(to,path);if(!r.ok)return r;this.meetPlan={donor,to,uuid:pose.uuid,target:target.slice(),goal:goal.slice()};this.c.message=D.names[to]+'走近'+D.names[donor]+'手上另一侧金属环缘；持钥者保持不动';this.c.log('final-meet-rim-route',{donor,to,target:target.slice(),goal:goal.slice()});return r;}}
    return this.reject('备用金属环缘附近没有可达真实站位；请先让开队友',id,where);
   }
   let point=where==='finalKey'?this.gripTarget():where==='finalLock'?this.lockTarget():where==='finalPalm'?palmTarget(id):null;if(!point)return this.reject('unknown-action',id,where);

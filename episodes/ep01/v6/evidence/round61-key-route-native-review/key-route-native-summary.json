@@ -1,0 +1,80 @@
+{
+  "scope": "Exact integrated R61 production geometry/controllers with optional key and hatch route and isolated terminal QA. Native geometry and actual key visibility/probes, only display and external cat fixture. Explicit three chip checkpoint only and no actor staging. Draw audit count=0, no GPU/ordinary full-game acceptance.",
+  "sourceHashes": {
+    "main.js": "8ca53cfc51ced6fbdbe25119e8ed32dac5f91f890d0152197c50eb3be8eed67a",
+    "stage-view.js": "c650ab97dccde119beca92b8ff608bba667703c364bcf86aa522300ce227cf6a",
+    "first-live.js": "8b41452121eee5fbb1fe7816adb366a63dae0ab699fefd67da3e6b7b714d2d77",
+    "final-live.js": "f7a9f09f2f375bd9accbf9b2f0a743d6dad65cdae9e333da7f0f4540bfafae44",
+    "palm-surface-contact.js": "129c97509632e61e8b805969bb3c92f1a46cdbcbfe0f2d791ee45696dd53ce83"
+  },
+  "checkpoint": {
+    "kind": "explicit-three-chips-only",
+    "actorPositionsInjected": [],
+    "score": {
+      "chips": 3,
+      "keyInserted": false,
+      "palms": 0
+    }
+  },
+  "routes": {
+    "count": 9,
+    "receiverDenseSamples": 70,
+    "sampleSeconds": 0.025,
+    "bodyCrossings": 0,
+    "keyCrossings": 0,
+    "allCenterClear": true,
+    "brownCrossingCount": 0,
+    "plantedSoleMinGap": 0.00010000003811648679,
+    "plantedSoleMaxGap": 0.00010000003811649373,
+    "anyFootPenetration": 0,
+    "maxActualLowBodyRadius": 0.007374258896747616
+  },
+  "pickupDuration": 0.28,
+  "firstRealDualRim": [
+    {
+      "id": "zhou",
+      "marker": 0.0009627586613976692,
+      "visible": true,
+      "solid": true,
+      "reason": null
+    },
+    {
+      "id": "lin",
+      "marker": 0.00035545764954769297,
+      "visible": true,
+      "solid": true,
+      "reason": null
+    }
+  ],
+  "receiverCancelPoseDelta": 0,
+  "handoffDuration": 0.35,
+  "insertionDuration": 0.4,
+  "sameActualKeyUUID": true,
+  "sixOwnPalmHoldSeconds": [
+    0.30000000000000426,
+    0.30000000000000426,
+    0.30000000000000426,
+    0.30000000000000426,
+    0.30000000000000426,
+    0.30000000000000426
+  ],
+  "wrongOwnersRejected": true,
+  "phase": "success",
+  "clockAudit": {
+    "manualSeconds": 28.1309999999998,
+    "actualGameSeconds": 18.08100000000003,
+    "manualGameSeconds": 18.08100000000003,
+    "maxError": 1.0685896612017132e-15
+  },
+  "drawAudit": {
+    "scope": "native controller/geometry only; no GPU draw claim",
+    "count": 0,
+    "wallMs": 21535.907213,
+    "frames": []
+  },
+  "sharedCharacterSource": {
+    "sha256": "470a3354e4151d35dac69cab0b8867bd2c7a268dcbd0af7db04f7283c9dc55dd",
+    "all70ActualReceiverSamplesEqualPreviousSource": true,
+    "sameClockAudit": true
+  }
+}

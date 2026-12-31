@@ -1,0 +1,78 @@
+{
+  "scope": "Actual R60 visible browser source-time review, not realtime, visual acceptance, ordinary full-game acceptance, or auditory cue proof. The tab was loaded before EP07 V51; exact shared actor bytes were not independently captured. Actual native audit later confirmed Lin lock plate foot penetration, still not corrected in R61 independent key route release.",
+  "release": {
+    "commit": "29e0870e9d396f506dd08b48b5dd4f4bed68efef",
+    "tree": "98df1dcc8f64b3746b167e74f2c35071ed074650",
+    "pages_workflow": 52951813895,
+    "status": "completed/success"
+  },
+  "httpSHA256EqualLocal": {
+    "index.html": "6737d8ee3d917b7000f2bdbf91b46a06965db21a880d909eef0d8db08538168d",
+    "scene-catalog.js": "ca2add908f7e343da97967c0d45d69df1c00095f092baab03afaed7037e92187",
+    "episodes/ep01/v6/index.html": "eaef207eca3cbc4953814dda2b50ddb5a4ebbef895c4881fbcc4cdec0364c902",
+    "episodes/ep01/v6/qa-rule-demo.html": "4698493215d3d2454497f07335c314e850b95ef7b1101db0f4ce3a749855b8d6",
+    "episodes/ep01/v6/src/main.js": "d4e14991b10b04d7b3ed3e243c8ba6884cb0fc607c33a44189274e1fd98e8960",
+    "episodes/ep01/v6/src/qa-rule-demo.js": "4555324745a845483b7a284ccc2e8664c999e642de897077d3cfb1db7bcacd7f",
+    "episodes/ep01/v6/src/rule-demo.js": "7b6ba57ad167df3f37b95ce8930923e9e71c00a57e3920e8514edcce0a9b8c51"
+  },
+  "fullActual": {
+    "isolatedSourceSeconds": 13,
+    "mainClock": "00:00",
+    "demoDuration": 3,
+    "preparationSeconds": 10,
+    "visualPalmProof": false,
+    "phase": "startCue",
+    "frames": 133,
+    "totalFrames": 133,
+    "quality": "low",
+    "draws": 143,
+    "greenFrames": 10,
+    "mode": "逐帧源时间审核；图形慢时源钟暂停",
+    "actualWallSeconds": 436.18,
+    "ordinaryStateUnchanged": true,
+    "phaseFrames": {
+      "chipDrop": 29,
+      "keyRelease": 21,
+      "keySeat": 11,
+      "invalidShoe": 14,
+      "ownPalm": 17,
+      "preparation": 40,
+      "startCue": 1
+    },
+    "status": "逐帧源时间审核完成；不是实时通关耗时，实际掌面绿灯通过",
+    "disabled": false,
+    "sound": false
+  },
+  "targetedActual": {
+    "isolatedSourceSeconds": 2.58,
+    "mainClock": "00:00",
+    "frames": 8,
+    "draws": 9,
+    "greenFrames": 1,
+    "ordinaryStateUnchanged": true,
+    "source_hold_seconds": 0.3,
+    "actualWallSeconds": 30.63,
+    "quality": "low"
+  },
+  "negativeDirect": {
+    "isolatedSourceSeconds": 2.58,
+    "visualPalmProof": false,
+    "frames": 1,
+    "draws": 1,
+    "greenFrames": 0
+  },
+  "negativeShoe": {
+    "isolatedSourceSeconds": 1.67,
+    "visualPalmProof": false,
+    "frames": 1,
+    "draws": 1,
+    "greenFrames": 0
+  },
+  "knownFootDefect": {
+    "denseSamples": 47,
+    "trianglePairs": 5292,
+    "maxLeftSolePenetrationMM": 1.1,
+    "maxRightSolePenetrationMM": 0.826,
+    "status": "actual native proof; correction held"
+  }
+}

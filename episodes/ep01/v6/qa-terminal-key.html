@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EP01 · 钥匙与本人掌印 · 独立终端 QA</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{height:100%;margin:0;background:#171d22;color:#eef2f6;font:14px system-ui,sans-serif}body{display:grid;grid-template-rows:auto 1fr auto}header,footer{padding:12px 16px;background:#232c34}h1{margin:0 0 5px;font-size:18px;color:#ffd69b}p{margin:4px 0;line-height:1.45;color:#ccd6df}button{margin:5px 4px 0 0;padding:8px 11px;background:#344757;color:#eef2f6;border:1px solid #587288;border-radius:6px;cursor:pointer}button:disabled{opacity:.45;cursor:default}iframe{border:0;width:100%;height:100%;min-height:0;pointer-events:none}footer{border-top:1px solid #394651}#status{font-weight:600}#details{margin:6px 0 0;max-height:160px;overflow:auto;white-space:pre-wrap;font-size:12px;color:#cbd3de}
+</style>
+<header>
+<h1>独立终端 QA · 实体钥匙与本人掌印（非正常游戏通关）</h1>
+<p>仅独立人工三芯检查点，六人全部保留原始起点。随后真实步行、取钥、交接、接收者取消重试、实体插锁、六人本人连续按掌。接收者走位每25ms做实际全身／真实鞋底检查，错误立即停止，不自动替代、不向正常页面授予分数。本页不是完整普通通关。</p>
+<p>独立候选需要地址明确包含 keySupportRay=bounded&amp;keyMeetClear=1；不自动改变原游戏默认设置。</p>
+<button data-run="key" disabled>三芯检查点 → 实体钥匙＋六掌</button>
+<button id="save" disabled>导出本次证据 JSON</button>
+</header>
+<iframe id="stage" title="当前 EP01 原三维入口 · 独立终端 QA"></iframe>
+<footer><div id="status" role="status" aria-live="polite">等待实际三维场景首帧…</div><pre id="details"></pre></footer>
+<script src="src/qa-terminal-key.js?v=ep01-r61-terminal-key-qa"></script>
+</html>

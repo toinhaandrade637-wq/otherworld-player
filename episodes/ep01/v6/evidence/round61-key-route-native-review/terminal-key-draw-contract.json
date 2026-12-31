@@ -1,0 +1,79 @@
+{
+  "scope": "Controlled source branch/ordering fixture only; no real WebGL/browser paint or performance claim.",
+  "gateRows": [
+    {
+      "id": "exact",
+      "expected": true
+    },
+    {
+      "id": "ordinary-entry",
+      "expected": false
+    },
+    {
+      "id": "ordinary-qa",
+      "expected": false
+    },
+    {
+      "id": "top-level",
+      "expected": false
+    },
+    {
+      "id": "wrong-parent-directory",
+      "expected": false
+    },
+    {
+      "id": "wrong-parent-page",
+      "expected": false
+    },
+    {
+      "id": "cross-origin",
+      "expected": false
+    },
+    {
+      "id": "parent-other-origin",
+      "expected": false
+    },
+    {
+      "id": "duplicate-child",
+      "expected": false
+    },
+    {
+      "id": "duplicate-qa",
+      "expected": false
+    },
+    {
+      "id": "duplicate-parent",
+      "expected": false
+    },
+    {
+      "id": "parent-unselected-option",
+      "expected": false
+    },
+    {
+      "id": "missing-child-contact",
+      "expected": false
+    },
+    {
+      "id": "manual-stills",
+      "expected": false
+    },
+    {
+      "id": "rule-demo-observed",
+      "expected": false
+    }
+  ],
+  "drawOrder": [
+    "trace-begin",
+    "native-contact",
+    "photo-draw",
+    "gl-finish",
+    "trace-finish",
+    "quality-record"
+  ],
+  "serials": [
+    1,
+    2
+  ],
+  "negativeDrawCases": 15,
+  "ordinaryRAFBranchRetained": true
+}
