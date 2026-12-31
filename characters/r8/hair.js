@@ -324,6 +324,9 @@ export function addHair(c,head,torso){
    // of this cast's locks so the scalp and the separated lengths remain
    // legible from profile.
    if(id===1){width*=.61;depth*=.70}
+   // Director Xu's profile was still reading as a few opaque plastic ribbons.
+   // Keep her groom flow while shrinking the broad lock cross-section and depth.
+   if(id===6){width*=.56;depth*=.62}
    // Xu's silver side plate still read as a few opaque plastic ribbons.
    // Keep the guide flow and root coverage, but split the visible locks into
    // finer layers so the scalp, flyaways and rear strands remain legible.
@@ -1112,7 +1115,7 @@ export function addHair(c,head,torso){
   name:'头皮发丝 · 根部曲线',color:hair,roughness:.82,metalness:0,
   clearcoat:.012,clearcoatRoughness:.55,specularIntensity:.10,side:T.FrontSide
  })
- const strandCount=studio?24:retro?18:12
+ const strandCount=studio?(id===6?48:24):retro?18:12
  for(let k=0;k<strandCount;k++){
   const a=(k/strandCount-.5)*TAU+R(-.035,.035)
   const drift=(id===1?.18:id===6?-.12:id===7?.14:.07)*sin(a)
@@ -1127,7 +1130,7 @@ export function addHair(c,head,torso){
   }
   const curve=new T.CatmullRomCurve3(points,false,'centripetal')
   curve.arcLengthDivisions=24
-  const geometry=new T.TubeGeometry(curve,18,.11+R(0,.045),5,false)
+  const geometry=new T.TubeGeometry(curve,18,.082+R(0,.028),5,false)
   // Hair guides are authored in millimetres, while the batch fibre layers
   // already emit metres. Keep the root-to-tip shafts in the same metric
   // space or they become 1000x too large and disappear from the scalp.
