@@ -68,6 +68,23 @@ function fibreMap(fringe=false){
  return tex
 }
 
+// A root layer needs a quiet, directional grain instead of a completely
+// uniform black cap. This is deliberately lower contrast than the strand
+// texture so the scalp never reads as a plastic helmet when a lock lifts.
+function rootMap(){
+ const w=256,h=128,rand=seed(73119),data=new Uint8ClampedArray(w*h*4)
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const u=x/w,v=y/h
+  const grain=.84+.095*sin(u*TAU*19.5+sin(v*TAU*2.7)*.8)+.035*sin(u*TAU*47+v*11.3)+.018*(rand()-.5)
+  const i=(y*w+x)*4,pig=Math.round(255*lim(grain))
+  data[i]=data[i+1]=data[i+2]=pig;data[i+3]=255
+ }
+ const tex=surface(data,w,h)
+ tex.wrapS=T.RepeatWrapping;tex.wrapT=T.ClampToEdgeWrapping;tex.anisotropy=4
+ tex.name='头皮根部 · 微细纤维纹理'
+ return tex
+}
+
 // Each UV cell contains a small family of differently bent fibres. Strands
 // sharing a guide neither terminate at one point nor have a hard outer edge.
 function silkMap(){
@@ -813,7 +830,9 @@ export function addHair(c,head,torso){
      [s*82,18+25*y,-21+42*z],
      [s*78,14-10*u,-51+5*z],[s*(60-9*u),-10+6*z,-82],
      [s*35,-42+7*z,-95],[s*13,-58,-107]]
-    lock(path,R(8.4,11.4),R(2.5,3.9),{tone:hair,n:25,fine:2,around:7,power:R(.84,1.3)})
+    // Keep the crown in real clumps rather than broad laminated ribbons.
+    // The fine bridge pass below fills the inter-lock gaps at the scalp.
+    lock(path,R(6.6,9.1),R(2.2,3.35),{tone:hair,n:25,fine:2,around:7,power:R(.84,1.3)})
     if([1,2,4,5,6,7,10,13].includes(j)&&(s>0||j===2||j===6||j===13)){
      for(let k=0;k<(s>0&&(j===5||j===6)?6:2);k++){
       const amount=R(4.6,7.1),tilt=R(-2.3,2.3)
@@ -859,6 +878,22 @@ export function addHair(c,head,torso){
    fan([[-4,85,64],[s*24,76,78],[s*48,55,76],[s*66,36,60],[s*75,22,43]],4.7,2.5,3)
    lock([[-5,83,67],[s*26,79,79],[s*52,66,77],[s*69,44,58],[s*78,28,40],[s*80,17,6]],1.1,.73,
     {tone:ash,n:22,around:5,fine:1,power:s>0?1:.6})
+  }
+  // A second, very fine pass bridges the gaps between the broad swept locks.
+  // These shafts stay close to the crown and carry little highlight, so the
+  // part reads as layered hair with visible roots instead of a bald cap or a
+  // row of glossy ribbons in three-quarter view.
+  for(const s of [-1,1]){
+   for(let j=0;j<10;j++){
+    const u=j/9,theta=mix(1.02,-.64,u),z=sin(theta),y=cos(theta)
+    const path=[[-5+s*R(-.7,.7),15+108*y,-9+92*z],
+     [s*(7+9*u)-5,20+113*y,-9+97*z],
+     [s*(21+21*u)-4,20+104*y,-9+91*z],
+     [s*(38+23*u)-2,17+84*y,-13+77*z],
+     [s*(55+18*u),14+53*y,-20+55*z],
+     [s*(68+9*u),8+21*y,-34+26*z]]
+    lock(path,R(.62,1.18),R(.42,.74),{tone:j%6===2?pewter:hair,n:20,around:4,fine:1,power:R(.44,.78)})
+   }
   }
   const bundle=tieAt(0,-57,-108)
   for(let j=0;j<26;j++){
@@ -1052,11 +1087,14 @@ export function addHair(c,head,torso){
   }
  }
  const tex=studio?silkMap():fibreMap()
- const shellInk=studio?new T.MeshPhysicalMaterial({vertexColors:true,roughness:.94,specularIntensity:.14}):null
+ const shellInk=studio?new T.MeshPhysicalMaterial({vertexColors:true,map:rootMap(),roughness:.95,specularIntensity:.1}):null
  const filament={vertexColors:true,map:tex,transparent:true,alphaTest:.42,alphaToCoverage:true,depthWrite:true,side:T.DoubleSide}
- const cuticle=studio?new T.MeshPhysicalMaterial({...filament,alphaTest:.12,roughness:.56,clearcoat:.08,clearcoatRoughness:.28,specularIntensity:.34}):new T.MeshStandardMaterial({vertexColors:true,roughness:.77,map:tex})
+ // The previous studio preset made every lock read like lacquered plastic.
+ // A rougher, lower-clearcoat cuticle keeps directional highlights while
+ // preserving the dry breakup of real hair under a soft key light.
+ const cuticle=studio?new T.MeshPhysicalMaterial({...filament,alphaTest:.12,roughness:.69,clearcoat:.025,clearcoatRoughness:.43,specularIntensity:.23}):new T.MeshStandardMaterial({vertexColors:true,roughness:.77,map:tex})
  const rootMat=shellInk||new T.MeshStandardMaterial({vertexColors:true,roughness:.8,map:tex})
- const strays=studio?new T.MeshPhysicalMaterial({...filament,roughness:.67,specularIntensity:.21}):new T.MeshStandardMaterial({vertexColors:true,roughness:.72,side:T.DoubleSide})
+ const strays=studio?new T.MeshPhysicalMaterial({...filament,roughness:.75,specularIntensity:.16}):new T.MeshStandardMaterial({vertexColors:true,roughness:.72,side:T.DoubleSide})
  strays.userData.filament=true
  // A groom needs a visible root-to-tip shaft layer in addition to the
  // coverage cards. These narrow tubes are rooted on the same scalp field as
@@ -1065,8 +1103,8 @@ export function addHair(c,head,torso){
  // lightweight. The wide cards below provide density while these curves
  // provide strand scale and a stable root.
  const strandMaterial=new T.MeshPhysicalMaterial({
-  name:'头皮发丝 · 根部曲线',color:hair,roughness:.72,metalness:0,
-  clearcoat:.045,clearcoatRoughness:.36,specularIntensity:.18,side:T.FrontSide
+  name:'头皮发丝 · 根部曲线',color:hair,roughness:.79,metalness:0,
+  clearcoat:.02,clearcoatRoughness:.45,specularIntensity:.14,side:T.FrontSide
  })
  const strandCount=studio?24:retro?18:12
  for(let k=0;k<strandCount;k++){
