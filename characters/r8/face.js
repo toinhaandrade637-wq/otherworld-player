@@ -310,7 +310,7 @@ export function addFace(c,head){
  // dark insert made the nostrils read as two painted bars in the frontal view,
  // so retain the geometric opening only on the casts that need the extra
  // depth cue.
- if(!f)for(const side of [-1,1])patch(h,'鼻孔 · '+(side<0?'右':'左'),nostril,12,4,(u,v)=>{
+ if(!f&&i!==5)for(const side of [-1,1])patch(h,'鼻孔 · '+(side<0?'右':'左'),nostril,12,4,(u,v)=>{
   const q=u*2-1,x=side*(9.5+q*3.15),y=ny-2.4+(v-.5)*2.45
   const z=surface(x,y)+.43+.18*sin(PI*v)*(1-q*q)
   const edge=.62+.38*(1-q*q)*sin(PI*v)
