@@ -4,7 +4,7 @@
 <style>body{background:#181715;color:#f6ebd7;max-width:940px;margin:auto;padding:24px;font:15px/1.7 sans-serif}a{color:#ecbd78}iframe{width:100%;aspect-ratio:2.15;border:none}pre{white-space:pre-wrap}h1{font:24px serif}</style>
 </head><body>
 <a href="../../index.html#ep00">返回制作台</a><h1>万界骰庭 · 路线复测</h1>
-<iframe title="勘景场景" id="frame" src="index.html?eco&amp;v=r9"></iframe>
+<iframe title="勘景场景" id="frame" src="index.html?eco&amp;v=r10"></iframe>
 <pre id="status">正在准备 WebGL 场景…</pre>
 <script type="module">
 import {layout,basinWakes} from './museum.js?v=r8';
@@ -49,7 +49,7 @@ try {
  const block=api.verifyBlocking();
  check(block.samples===8646&&block.spacing>=.64&&block.aspects===4,'六人走位间距不足');
  const {cameras,groups}=api.getStudioState();
- check(cameras.length===33&&new Set(cameras.map(s=>s.id)).size===33,'机位数或编号异常');
+ check(cameras.length===35&&new Set(cameras.map(s=>s.id)).size===35,'机位数或编号异常');
  const routes=groups.find(g=>g.id==='route').items,rows=api.verify();
  check(routes.length===7&&rows.length===42,'路线数或采样组数异常');
  for(const r of rows){
@@ -86,6 +86,35 @@ try {
  }
  check(api.inspect().feet[2]>3&&Object.values(api.inspect().doors).every(v=>v===0),'回庭终点或关门异常');
  api.setCamera('court');
+ check(cameras[1].id==='cAtlas'&&cameras[2].id==='cZenith','俯视机位未排在三门庭后');
+ const loading=api.setCamera('cAtlas');
+ api.setCamera('court');
+ check(await loading===false&&api.inspect().active==='court','被取消的俯视请求覆盖了新机位');
+ for(const id of ['cAtlas','cZenith']){
+  check(await api.setCamera(id),'无法切入 '+id);
+  api.capture();
+  const q=api.inspect();
+  check(q.looking[1]<-.9999&&q.built.length===3&&Object.values(q.doors).every(v=>v===0),'机位未垂直或门位异常');
+  api.invoke('light:.73');api.invoke('settings:fast');api.capture();
+  check(api.inspect().eye.every((v,i)=>Math.abs(q.eye[i]-v)<.001),'切换画质或光照时俯视机位漂移');
+  api.invoke('light:1');api.invoke('settings:fast');
+  api.invoke('space:walk');
+  const a=api.inspect();
+  check(a.mode==='walk'&&a.feet.join(',')==='0,0,5'&&Math.abs(a.eye[1]-1.63)<.01&&a.looking[2]<-.98,'俯视切步行没有回到桌前');
+  api.setCamera('court');
+ }
+ check(await api.invoke('space:crane'),'无法开始三域俯视长镜头');
+ for(const [n,x] of [[0,0],[324,-32],[647,28],[794,51],[1000,0]]){
+  seekBoth.value=n;seekBoth.dispatchEvent(new w.Event('input'));
+  const a=api.inspect();
+  check(a.mode==='crane'&&a.pause&&Math.abs(a.crane-.034*n)<.001&&Math.abs(a.eye[0]-x)<.06&&a.looking[1]<-.9999,'俯视长镜头定位错误 '+n);
+ }
+ w.document.getElementById('reverse').click();
+ check(api.inspect().dir===-1&&!api.inspect().pause,'无法倒放');
+ w.document.getElementById('end').click();
+ check(api.inspect().mode==='orbit'&&api.inspect().active==='cAtlas','退出长镜头未回全景');
+ api.setCamera('court');
+ check(JSON.stringify(api.verify())===JSON.stringify(rows),'俯视前后地面或碰撞发生变化');
  for(const [id,area,y] of [[1,'garden',.96],[2,'museum',-26.88]]){
   check(api.invoke('tour:'+id),'无法启动导览');
   const seek=w.document.getElementById('seek');
@@ -129,7 +158,7 @@ try {
  api.setCamera('court');
  check(!api.inspect().wading.live,'切机位后仍有脚印');
  check(api.capture().startsWith('data:image/png;base64,'),'无法截取 PNG');
- el.textContent=['通过 · 33 个机位编号、42 组地面采样、六人排演 '+block.samples+' 个脚点（四种画幅，吊索视线检查，最近中心距 '+block.spacing+' 米）、两门连走四次过门、启动分段计时、回望走廊前后碰撞一致、画质切换与门雕恢复、折返、接手、实际涉水、停步消散、跳转清除与 PNG 输出。','',
+ el.textContent=['通过 · 35 个机位编号、三域俯视与步行切换、34 秒长镜头定位及倒放、42 组地面采样、六人排演 '+block.samples+' 个脚点（四种画幅，吊索视线检查，最近中心距 '+block.spacing+' 米）、两门连走四次过门、启动分段计时、回望走廊前后碰撞一致、画质切换与门雕恢复、折返、接手、实际涉水、停步消散、跳转清除与 PNG 输出。','',
  '七条路线正反向每 4 厘米测一次，共 '+view.samples+' 段。最大视线变化 '+view.peak+'°，最大视高变化 '+(view.lift*100).toFixed(2)+' 厘米。模拟长帧快进，最大转角 '+view.maxFrame+'°。涉水低头、抬头均保持原脚点。','',
  ...rows.filter(r=>r.dir===1&&!r.pull).map(r=>routes[r.id].label+'   /   '+r.samples+' 点   /   最大台阶 '+r.maxStep+' 米')].join('\n');
  document.body.dataset.result='pass';

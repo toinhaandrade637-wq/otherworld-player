@@ -811,5 +811,5 @@ export function build(K) {
     {name:'长桌至博物馆右门',points:[anchor,[2.86,0,3.498],[4.453,0,0],[8,0,0],[11,0,0]]},
     {name:'骰台环行至留声机',points:[entrance,[0,0,29.988],[0,-.145,30.48],...Array.from({length:31},(_,i)=>[-4.52*sin(tau*i/40),-.29,36-4.52*cos(tau*i/40)]),[5.52,-.145,36],[5.99,0,36]]},
   ];
-  return {root,shots,paths,ground,zone,doors,seats,furnish};
+  return {root,shots,paths,ground,zone,doors,seats,furnish,outline:pts};
 }

@@ -78,6 +78,44 @@ function ensureRoom(id){
 let autoTier=!params.has('full')&&!params.has('fast');
 const building=performance.now();
 const hall=ensureRoom('court');
+// Survey views share the walkable geometry. No extra wing, target or
+// shader is allocated on the normal entry path.
+shots.splice(1,0,
+ {key:'cAtlas',label:'三域俯瞰',id:'court',pos:[0,156,10.5],look:[0,0,10.5],span:127,depth:81.5},
+ {key:'cZenith',label:'三门庭 · 垂直俯视',id:'court',pos:[0,62,-1],look:[0,0,-1],span:40,depth:45.5});
+let section,request=0;
+const overhead=()=>mode==='crane'||mode==='orbit'&&!!current()?.span;
+function lensLimits(top){
+ if(!top)section?.release();
+ controls.maxDistance=top?180:55;controls.minDistance=top?20:.19;
+ camera.near=top?2:.083;camera.far=top?260:204;
+ controls.maxPolarAngle=top?0:Math.PI;
+ controls.minAzimuthAngle=top?0:-Infinity;controls.maxAzimuthAngle=top?0:Infinity;
+ controls.mouseButtons.LEFT=top?T.MOUSE.PAN:T.MOUSE.ROTATE;
+ controls.touches.ONE=top?T.TOUCH.PAN:T.TOUCH.ROTATE;
+ controls.enableRotate=!top;
+}
+async function loadSurvey(id,seq){
+ const live=()=>seq===request&&!disposed;
+ notify('正在准备俯视机位…',15000);
+ try{
+  const lib=await import('./atlas.js?v=r10');
+  if(!live())return false;
+  section??=lib.createSection(K,renderer,scene,camera,batch,hall);
+  for(const wing of wings){
+   if(rooms[wing].root)continue;
+   await new Promise(r=>requestAnimationFrame(r));
+   if(!live())return false;
+   ensureRoom(wing);
+  }
+  if(!live())return false;
+  $('note').hidden=true;
+  return show(id)
+ }catch(e){
+  if(live()){console.error(e);notify('俯视载入失败，请重新选择机位。')}
+  return false
+ }
+}
 if(autoTier&&performance.now()-building>1100)K.fast=true;
 for(const [id,list] of Object.entries(cameraIndex))for(const [key,label] of list)shots.push({key,label,id});
 const reflection=polish(hall.root,K),landings=approaches(K,hall.root);
@@ -91,6 +129,19 @@ const smooth=x=>x*x*(3-2*x);
 let subject=0,chair=0,slots=0,grade=1,die=null,diePending=false,feet=[0,0,5],eye=1.63;
 let yaw=0,pitch=0,path=null,metres=0,dir=1,pace=1,pause=false,time=0,prev=0,lastDraw=-1,drag=null;
 const drawPlan=survey(rooms,$('plan'));
+// A camera above a void never supplies a walking position.
+let filmTime=0;
+function cranePose(){
+ $('where').textContent=section.frame(filmTime,current());
+ $('meter').textContent=filmTime.toFixed(1)+' / '+section.length+' s';
+ $('seek').value=Math.round(filmTime*1000/section.length);
+ dirty=true;
+}
+async function playCrane(){
+ if(!await show('cAtlas')||active!=='cAtlas'||!overhead()||disposed)return false;
+ mode='crane';keys.clear();drag=null;dir=1;pace=1;pause=false;filmTime=0;
+ prev=0;cranePose();sync();focus();return true;
+}
 let figures,playhead=0,restoreSeat=0,oldMarks=false;
 function endBlocking(){
  if(mode!=='blocking')return;
@@ -120,19 +171,25 @@ const stateZone=()=>{const [x,y,z]=local(area,feet);return rooms[area].zone(x,z,
 const current=()=>shots.find(s=>s.key===active);
 function focus(){window.focus();canvas.focus({preventScroll:true})}
 function sync(){
- const t=mode==='tour',w=mode==='walk',b=mode==='blocking';
+ const t=mode==='tour',w=mode==='walk',b=mode==='blocking'||mode==='crane';
  $('plan').hidden=b||mode==='orbit'||!planOpen;$('planToggle').hidden=b;$('planToggle').setAttribute('aria-pressed',String(planOpen));
  $('tray').hidden=mode==='orbit';$('pad').hidden=!w||!matchMedia('(pointer:coarse)').matches;
  for(const id of ['pause','seek','pace','reverse','meter'])$(id).hidden=!t&&!b;$('take').hidden=!t;
  gateButton();
  $('walk').textContent=w?'退出步行':'步行';$('help').hidden=t||b;
- $('route').value=t?String(path.id):'';$('shot').value=active;controls.enabled=mode==='orbit';
+ $('route').value=t?String(path.id):mode==='crane'?'crane':'';$('shot').value=active;controls.enabled=mode==='orbit';
+ $('reverse').textContent=mode==='crane'?(dir>0?'倒放':'正放'):'折返';
+ $('seek').setAttribute('aria-label',mode==='crane'?'俯视长镜头进度':'路线进度');
  $('pause').textContent=pause?'继续':'暂停';$('pace').textContent=pace+'×';
  if(t||w)$('where').textContent=stateZone();
  dirty=true;
 }
 function show(id,instant=true){
  const shot=shots.find(s=>s.key===id);if(!shot)return false;
+ request++;
+ if(shot.span&&(!section||wings.some(k=>!rooms[k].root)))return loadSurvey(id,request);
+ $('note').hidden=true;
+ lensLimits(!!shot.span);
  rooms.museum.wakes?.clear();
  endBlocking();ensureRoom(shot.id);active=id;area=shot.id;mode='orbit';keys.clear();drag=null;pause=false;path=null;
  for(const d of ['garden','museum','main']){
@@ -143,18 +200,19 @@ function show(id,instant=true){
  renderer.shadowMap.needsUpdate=true;sync();return true;
 }
 function shotFov(shot){
+ if(shot.span)return Math.atan(Math.max(shot.depth,shot.span/camera.aspect)/(2*shot.pos[1]))*360/Math.PI;
  if(shot.key==='court')return clamp(Math.atan(1.348/camera.aspect)*360/Math.PI,51,99);
  return camera.aspect<1.18?Math.min(98,shot.fov*1.29):shot.fov
 }
 function layout(){
- resize();camera.fov=mode==='orbit'?shotFov(current()):camera.aspect<1?82:66;
+ resize();if(mode==='crane')return cranePose();camera.fov=mode==='orbit'?shotFov(current()):camera.aspect<1?82:66;
  camera.updateProjectionMatrix();dirty=true;
 }
 function togglePortal(id){
  if(mode==='walk'&&gateAt(feet)===id)return requestDoor();
  if(mode!=='orbit')return false;
  const target=id==='garden'?'cGarden':id==='museum'?'cMuseum':'cMain';
- if(active!==target)show(target);
+ if(active!==target&&!overhead())show(target);
  want[id]=1-want[id];dirty=true;return true;
 }
 // Looking down in the flooded hall must not replace the arrival view.
@@ -214,16 +272,18 @@ function updateRig(dt){
  if(chair!==subject){chair+=clamp(subject-chair,-dt*1.6,dt*1.6);hall.seats(smooth(chair));dirty=true;if(subject===chair)renderer.shadowMap.needsUpdate=true}
 }
 function manual(reset=false){
+ if($('note').textContent.startsWith('正在准备俯视'))$('note').hidden=true;
+ request++;
  if(mode==='blocking')return false;
  if(mode==='walk')return show(active);
  if(chair!==subject){chair=subject;hall.seats(chair);renderer.shadowMap.needsUpdate=true}
- if(mode==='orbit'||reset){
+ if(mode==='orbit'||mode==='crane'||reset){
   // Some tripods sit on furniture, over water, or above the canopy.
   // Select a nearby standing mark on the same connected floor for hero views.
   // An orbit the operator moved by hand still uses the actual lens location.
   const marks={cSofa:[-9.18,1.63,36.07],cHorn:[3.62,1.34,36],cPaper:[1.71,1.63,2.65],
    gPlan:[-21.4,2.59,0],gOrb:[-24.64,2.59,-.87],mShaft:[45.914,1.63,0],mDial:[28.9,1.63,0]};
-  const mark=!modified&&marks[active];
+  const mark=overhead()?[0,1.63,5]:!modified&&marks[active];
   const [x,y,z]=mark||camera.position.toArray();
   let h=support(rooms,x,y-1.63,z);
   // A high/low tripod is not a floor. Project to the same deck before
@@ -246,8 +306,8 @@ function manual(reset=false){
    feet=found.slice();aim.copy(controls.target).sub(V(feet)).sub(new T.Vector3(0,1.63,0)).normalize();
    if(best>3)notify('已移到这个机位附近的可行走地面')
   }
-  if(!modified){
-   const target=active==='gPlan'?V([-32,5.7,0]):active==='mShaft'?V([47.39,.36,4.17]):controls.target;
+  if(!modified||overhead()){
+   const target=overhead()?V([0,1.35,-1]):active==='gPlan'?V([-32,5.7,0]):active==='mShaft'?V([47.39,.36,4.17]):controls.target;
    aim.copy(target).sub(V(feet)).sub(new T.Vector3(0,1.63,0)).normalize();
   }
   yaw=Math.atan2(-aim.x,-aim.z);pitch=clamp(Math.asin(aim.y),-1.12,1.12);
@@ -258,6 +318,7 @@ function manual(reset=false){
   const aim=camera.getWorldDirection(new T.Vector3());yaw=Math.atan2(-aim.x,-aim.z);pitch=Math.asin(aim.y);
  }
  const handoff=mode==='tour';
+ if(overhead()){lensLimits(false);want.garden=want.museum=0}
  mode='walk';pause=false;area=sector(feet[0]);ensureRoom(area);path=null;want.main=0;eye=handoff?camera.position.y:feet[1]+1.63;autoDoors(!handoff&&occupied(feet)&&Math.abs(feet[0])>10.35&&Math.abs(feet[0])<13.65);keys.clear();walk(0);layout();sync();focus();return true;
 }
 function disturb(from,to,dt){
@@ -288,7 +349,9 @@ function tourPose(snap=false,dt=0){
 }
 function start(id){
  if(!guides[id])return false;
- endBlocking();
+ request++;
+ $('note').hidden=true;
+ lensLimits(false);endBlocking();
 
  path=guides[id];metres=0;dir=1;pause=false;mode='tour';want.main=0;keys.clear();tourPose(true);layout();sync();focus();return true;
 }
@@ -297,7 +360,7 @@ function start(id){
 let adaptive=true,moving=false,budget=1,streak=0,quick=0,lastMotion=0,lastArea='',lastWhere='';
 function paceMotion(now){
  const elapsed=now-lastMotion;
- const active=((mode==='tour'||mode==='blocking')&&!pause)||(mode==='walk'&&(keys.size>0||drag!==null||dirty));
+ const active=((mode==='tour'||mode==='blocking'||mode==='crane')&&!pause)||(mode==='walk'&&(keys.size>0||drag!==null||dirty));
  if(active&&moving&&lastArea===area&&elapsed>0&&elapsed<2200){
   if(elapsed>48){streak++;quick=0}
   else if(elapsed<25){quick++;streak=0}
@@ -334,7 +397,7 @@ shutdown=()=>{
  isReady=false;stopFrames();keys.clear();clearTimeout(noteTime);
  if(pendingFrame)gl.deleteSync(pendingFrame);
  pendingFrame=null;
- controls.dispose();
+ section?.dispose();controls.dispose();
 };
 function tick(now){
  loopID=null;
@@ -346,9 +409,14 @@ function tick(now){
   gl.deleteSync(pendingFrame);pendingFrame=null;
  }
  const elapsed=Math.max(.001,(now-(prev||now-16))*.001);
- const limit=K.fast&&mode==='tour'?Math.min(.32,.66/pace):.1;
+ const limit=mode==='crane'?Math.min(.30,.4/pace):K.fast&&mode==='tour'?Math.min(.32,.66/pace):.1;
  const dt=Math.min(limit,elapsed);prev=now;time+=dt;
- if(mode==='blocking'){
+ if(mode==='crane'){
+  if(!pause){
+   filmTime=clamp(filmTime+dt*dir*pace,0,section.length);cranePose();
+   if(dir>0?filmTime===section.length:filmTime===0){pause=true;sync()}
+  }
+ }else if(mode==='blocking'){
   if(!pause){
    playhead=clamp(playhead+dt*dir*pace,0,duration);blockPose();
    if(dir>0?playhead===duration:playhead===0){pause=true;sync()}
@@ -365,13 +433,13 @@ function tick(now){
   if((dir>0&&metres===path.length)||(dir<0&&!metres)){pause=true;sync();notify('已抵达 · 可折返或接手步行')}
  }else if(mode==='walk')walk(dt);
  updateRig(K.fast?Math.min(.32,elapsed):dt);
- if(mode!=='orbit'&&mode!=='blocking'){
+ if(mode==='tour'||mode==='walk'){
   const id=gateAt(feet);
   const zone=mode==='tour'&&id&&want[id]&&open[id]<.997?caption(feet,open,want):stateZone();
   if(lastWhere!==zone||$('where').textContent!==zone){lastWhere=zone;$('where').textContent=zone}
  }
  paceMotion(now);
- const animate=!K.fast||(!pause&&mode!=='orbit');
+ const animate=!overhead()&&(!K.fast||(!pause&&mode!=='orbit'));
  if(dirty||(animate&&(area!=='court'||die?.visible)&&now-lastDraw>(K.fast?125:K.eco?65:35))){
   render();lastDraw=now;
   if(K.fast){pendingFrame=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush()}
@@ -388,9 +456,15 @@ const apertures=Object.fromEntries(['garden','museum'].map(id=>{
 // Test both the archway and its reflected opening before the first draw
 // that can see the lounge. The corridor and all walkable floors are live.
 const rearArch=new T.Box3(new T.Vector3(-2.56,-6.25,23.74),new T.Vector3(2.56,6.25,24.65));
+// Static world extents for culling wings only in a top-down view.
+const bounds={
+ court:new T.Box3(V([-13,-3,-21]),V([13,12,49])),
+ garden:new T.Box3(V([-60,-4,-28]),V([-11,14,28])),
+ museum:new T.Box3(V([11,-32,-12]),V([61,5,12]))};
 let furnished=false;
 function render(full=false){
- if(!K.fast)prepareRelief();
+ const survey=overhead();
+ if(!K.fast&&!survey)prepareRelief();
  const scale=K.motionScale; if(full)K.motionScale=1;
  const [x,y,z]=camera.position.toArray();
  camera.updateMatrixWorld();
@@ -398,8 +472,8 @@ function render(full=false){
  for(const [id,r] of Object.entries(rooms)){
   if(!r.root)continue;
   const portal=id==='court'?area:id;
-  r.root.visible=id===area||((id==='court'||area==='court')&&open[portal]>.001&&sight.intersectsBox(apertures[portal]));
-  if(r.root.visible)r.tick?.(time,.03,V(local(id,[x,y,z])));
+  r.root.visible=survey?sight.intersectsBox(bounds[id]):id===area||((id==='court'||area==='court')&&open[portal]>.001&&sight.intersectsBox(apertures[portal]));
+  if(r.root.visible)r.tick?.(time,.03,V(survey&&id==='museum'?[0,1.63,0]:local(id,[x,y,z])));
  }
  if(!furnished&&hall.root.visible&&(z>20||sight.intersectsBox(rearArch))){
   const room=hall.furnish();
@@ -408,8 +482,18 @@ function render(full=false){
   furnished=true;
  }
  // From inside either wing the far door still closes the sight line across the table.
- for(const {id,g} of portals)g.visible=hall.root.visible||id===area;
+ for(const {id,g} of portals)g.visible=survey||hall.root.visible||id===area;
  if(die?.visible)die.rotation.y=time*.35;
+ if(survey){
+  reflection.visible=false;
+  simplify(false);
+  // Limit the depth-resolve pass too on slower devices. Pause and
+  // capture always go back to the selected resolution.
+  const dpr=K.pixelRatio*(K.fast?K.motionScale:1);
+  if(renderer.getPixelRatio()!==dpr)renderer.setDrawingBufferSize(innerWidth,innerHeight,dpr);
+  section.draw(grade,smooth(chair));
+  K.motionScale=scale;dirty=false;return
+ }
  reflection.visible=!K.fast&&area==='court'&&K.motionScale!==.62&&!K.eco&&!scene.overrideMaterial&&z<24.1&&y>.03;
  if(!$('plan').hidden)drawPlan(feet,camera.getWorldDirection(new T.Vector3()),path,metres,chair,open);
  const key=x<0?'garden':'museum';
@@ -441,6 +525,7 @@ function invoke(id,value){
  if(type==='door')return togglePortal(name);
  if(type==='light'){grade=Number(name);exposure(grade);dirty=true;return true}
  switch(id){
+  case 'space:crane':return playCrane();
   case 'space:walk':return manual();
   case 'space:push':return requestDoor();
   case 'space:block':return blocking();
@@ -463,10 +548,11 @@ function snapshot(){
  const button=(id,label,active=false,disabled=false)=>({id,label,active,disabled,type:'button'});
  const cameras=shots.map(s=>({id:s.key,label:s.label,active:s.key===active,group:labels[s.id],thumb:'episodes/ep00/stills/'+s.key+'.webp?v=r2'}));
  return {cameras,activeCamera:active,cameraModified:modified,nativePanel:{available:false,open:false},
-  readout:{canFreeWalk:mode!=='blocking',walking:mode!=='orbit',freeWalking:mode==='walk',walkLocation:mode==='walk'?stateZone():'',touring:mode==='tour'},
+  readout:{canFreeWalk:mode!=='blocking'&&mode!=='crane',walking:mode!=='orbit',freeWalking:mode==='walk',walkLocation:mode==='walk'?stateZone():'',touring:mode==='tour'},
   groups:[
    {id:'route',label:'连续步行 · 可中途折返',items:guides.map(p=>button('tour:'+p.id,p.name+' · '+Math.round(p.length)+' m',p===path))},
    {id:'space',label:'三门庭 · 陈设与机构',items:[
+    button('space:crane','俯视长镜头 · 三域连拍',mode==='crane'),
     ...['garden','museum','main'].map((k,i)=>button('door:'+k,['左门 · 花园','右门 · 博物馆','正门 · 试开'][i],!!want[k],mode!=='orbit'&&!(mode==='walk'&&gateAt(feet)===k&&!want[k]))),
     button('space:block',mode==='blocking'?'结束六人排演':'六人走位 · 到桌与离场',mode==='blocking'),
     button('space:seats','六椅后拉 65 厘米',!!subject,mode!=='orbit'),
@@ -481,12 +567,20 @@ function snapshot(){
 }
 const capture=()=>{render(true);return canvas.toDataURL('image/png')};
 Object.assign(window,{EP00:{get ready(){return isReady},getStudioState:snapshot,setCamera:show,invoke,capture,
- inspect:()=>({active,area,mode,furnished,startup:{...startup},relief:reliefCount(),wading:rooms.museum.wakes?.report()??null,blocking:mode==='blocking'?{time:playhead,...phase(playhead)}:null,motionScale:K.motionScale??1,built:Object.keys(rooms).filter(k=>rooms[k].root),fast:K.fast,buffer:[canvas.width,canvas.height],feet:feet.slice(),doors:{...open},atDoor:mode==='walk'?gateAt(feet):null,chair,slots,die:!!die?.visible,zone:mode==='orbit'?current().label:stateZone(),metres,dir,pace,pause,eye:camera.position.toArray(),looking:camera.getWorldDirection(new T.Vector3()).toArray()}),
+ inspect:()=>({active,area,mode,furnished,startup:{...startup},relief:reliefCount(),wading:rooms.museum.wakes?.report()??null,blocking:mode==='blocking'?{time:playhead,...phase(playhead)}:null,motionScale:K.motionScale??1,built:Object.keys(rooms).filter(k=>rooms[k].root),fast:K.fast,buffer:[canvas.width,canvas.height],feet:feet.slice(),doors:{...open},atDoor:mode==='walk'?gateAt(feet):null,chair,slots,die:!!die?.visible,crane:mode==='crane'?filmTime:null,zone:mode==='crane'?$('where').textContent:mode==='orbit'?current().label:stateZone(),metres,dir,pace,pause,eye:camera.position.toArray(),looking:camera.getWorldDirection(new T.Vector3()).toArray()}),
  verifyView:()=>verifyView(guides),
  verifyBlocking:()=>{if(mode!=='orbit'||chair||subject)throw Error('请先复位桌椅');return checkBlocking(rooms)},
  verify:()=>{if(mode!=='orbit'||chair||subject)throw Error('请先复位桌椅');return audit(rooms,guides)}},
  __OWCapture:{kind:'ep00',ready:()=>isReady,capture}});
-controls.addEventListener('change',()=>{modified=true;dirty=true});
+controls.addEventListener('change',()=>{
+ if(mode==='orbit'&&overhead()){
+  const v=controls.target,boundX=51,boundZ=40;
+  const dx=clamp(v.x,-boundX,boundX)-v.x,dz=clamp(v.z,-19,boundZ)-v.z;
+  v.x+=dx;v.z+=dz;camera.position.x+=dx;camera.position.z+=dz;
+ }
+ modified=true;dirty=true
+});
+canvas.addEventListener('dblclick',()=>{if(mode==='orbit'&&overhead())show(active)});
 canvas.addEventListener('pointerdown',e=>{focus();if(mode==='walk'){drag=[e.clientX,e.clientY,e.pointerId];canvas.setPointerCapture(e.pointerId)}});
 canvas.addEventListener('pointermove',e=>{
  if(!drag||mode!=='walk'||e.pointerId!==drag[2])return;
@@ -507,7 +601,7 @@ window.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&mode!=='orbit')show(active);
  if(e.code==='KeyM'&&mode!=='orbit'&&!e.repeat)togglePlan();
  if(e.code==='KeyH'&&top===self)document.body.classList.toggle('clean');
- if(e.code==='Space'&&['tour','blocking'].includes(mode)){e.preventDefault();$('pause').click();return}
+ if(e.code==='Space'&&['tour','blocking','crane'].includes(mode)){e.preventDefault();$('pause').click();return}
  if(mode!=='blocking'&&['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft'].includes(e.code)){
   e.preventDefault();if(mode!=='walk'&&e.code!=='ShiftLeft')manual();keys.add(e.code)
  }
@@ -515,25 +609,29 @@ window.addEventListener('keydown',e=>{
 window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{keys.clear();drag=null});
 window.addEventListener('resize',()=>{layout();if(mode==='blocking')blockPose()});
 $('reverse').onclick=()=>{dir*=-1;pause=false;if(mode==='tour')tourPose();sync()};
-$('pause').onclick=()=>{const b=mode==='blocking',pos=b?playhead:metres,len=b?duration:path.length;if(pause&&(dir>0?pos>=len:pos<=0))dir*=-1;pause=!pause;sync()};
+$('pause').onclick=()=>{const b=mode==='blocking',film=mode==='crane',pos=film?filmTime:b?playhead:metres,len=film?section.length:b?duration:path.length;if(pause&&(dir>0?pos>=len:pos<=0))dir*=-1;pause=!pause;sync()};
 $('pace').onclick=()=>{pace=pace===1?2:pace===2?4:1;sync()};
-$('seek').oninput=()=>{pause=true;if(mode==='blocking'){playhead=duration*Number($('seek').value)/1000;blockPose();sync();return}metres=path.length*Number($('seek').value)/1000;tourPose(true);sync()};
+$('seek').oninput=()=>{pause=true;if(mode==='crane'){filmTime=section.length*Number($('seek').value)/1000;cranePose();sync();return}if(mode==='blocking'){playhead=duration*Number($('seek').value)/1000;blockPose();sync();return}metres=path.length*Number($('seek').value)/1000;tourPose(true);sync()};
 $('end').onclick=()=>show(active);$('take').onclick=$('walk').onclick=()=>manual();
 $('png').onclick=()=>{const a=document.createElement('a');a.href=capture();a.download='万界骰庭-'+current().label+'.png';a.click()};
 if(top===self){
  for(const [id,label] of Object.entries(labels)){const g=document.createElement('optgroup');g.label=label;shots.filter(s=>s.id===id).forEach(s=>g.append(new Option(s.label,s.key)));$('shot').append(g)}
+ $('route').add(new Option('俯视长镜头 · 34 秒','crane'));
  for(const p of guides)$('route').add(new Option(p.name,p.id));
  $('action').add(new Option('空间与设置',''));
- for(const group of snapshot().groups.slice(1))for(const a of group.items)if(a.type==='button')$('action').add(new Option(a.label,a.id));
+ for(const group of snapshot().groups.slice(1))for(const a of group.items)if(a.type==='button'&&a.id!=='space:crane')$('action').add(new Option(a.label,a.id));
  for(let n=0;n<=7;n++)$('action').add(new Option('试灯 · '+n+' / 7','slots'+n));
  $('action').onchange=e=>{const k=e.target.value;if(k.startsWith('slots'))invoke('space:slots',+k.at(-1));else if(k)invoke(k);e.target.value=''};
- $('shot').onchange=e=>show(e.target.value);$('route').onchange=e=>{if(e.target.value!=='')start(+e.target.value)};
+ $('shot').onchange=e=>show(e.target.value);$('route').onchange=e=>{if(e.target.value==='crane')playCrane();else if(e.target.value!=='')start(+e.target.value)};
 }
 await waitForArt;
 checkOpen();
 const firstDraw=performance.now();
 startup.images=Math.round(firstDraw)-startup.build-startup.device-startup.modules;
-layout();show(params.get('shot')||'court')||show('court');render();
+layout();
+const preview=params.get('shot')==='cAtlas'&&params.has('crane');
+(await (preview?playCrane():show(params.get('shot')||'court')))||show('court');
+checkOpen();render();
 await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
 checkOpen();
 startup.draw=Math.round(performance.now()-firstDraw);

@@ -2,7 +2,7 @@
   "episode": "EP00",
   "title": "万界骰庭",
   "status": "三域勘景 · 在制",
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "unit": "m",
   "up": "Y",
   "origin": "长桌中心地面",
@@ -36,6 +36,16 @@
       "id": "court",
       "label": "三门庭",
       "file": "stills/court.webp"
+    },
+    {
+      "id": "cAtlas",
+      "label": "三域俯瞰",
+      "file": "stills/cAtlas.webp"
+    },
+    {
+      "id": "cZenith",
+      "label": "三门庭 · 垂直俯视",
+      "file": "stills/cZenith.webp"
     },
     {
       "id": "cHigh",
@@ -209,8 +219,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 20909,
-      "sha256": "8b041f07687cfa32b09a42818e64ebc89d715fc0aa2161ed6ef4184cfa3533f6",
+      "bytes": 23445,
+      "sha256": "e5a1215cfdd2f2ea3bbf4a90d210a0cb77065e0526fa14205a4787a13da677bf",
       "kind": "使用与空间说明"
     },
     {
@@ -239,8 +249,8 @@
     },
     {
       "path": "audit.html",
-      "bytes": 8499,
-      "sha256": "8e43a9f0492abb9fe6eae9d3233b8101a102af37e576043ea3e53d66c0678253",
+      "bytes": 10318,
+      "sha256": "82ee1adb3d3f2358aaa8c33a68b84fd91ee7c846c4dfd08bb3454ef2b7cd65e7",
       "kind": "路线复测"
     },
     {
@@ -251,8 +261,8 @@
     },
     {
       "path": "court.js",
-      "bytes": 44555,
-      "sha256": "37b6f33083b068d21429e81d0bf557f67df163851d7a26bab4e229bd19b9288f",
+      "bytes": 44567,
+      "sha256": "26cfbfc3e0f2a5822fdb3602c05d69802c7abbf4898ae13b0f09bbb7d24568f5",
       "kind": "场景源码"
     },
     {
@@ -281,8 +291,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 7792,
-      "sha256": "23e37e861d528334172f0bd6ca209dd1a3d6227f3e84f444a950319810501d37",
+      "bytes": 7795,
+      "sha256": "6d1ac635ceaa7c6d482b1ce810814dae0d8c4d1c680c712d0702ca1b77dd64eb",
       "kind": "运行入口"
     },
     {
@@ -299,8 +309,8 @@
     },
     {
       "path": "main.js",
-      "bytes": 30413,
-      "sha256": "413b98f8aad0c9fb56bf73cfa95ddc7b02a8cf13a17f4b90474f8709faa71425",
+      "bytes": 35194,
+      "sha256": "3c7ebd8a894fdd3dbb8cdd54a7c891b2393568d699b1eaf4356597611ebb9f0a",
       "kind": "场景源码"
     },
     {
@@ -596,6 +606,30 @@
       "kind": "WebGL 勘景复核截帧，仅文档使用",
       "bytes": 73386,
       "sha256": "a9665ee74d7fa69593f10ec28b891c982a9fc810693af03b298f5a58bbb3979c"
+    },
+    {
+      "path": "atlas.js",
+      "bytes": 19351,
+      "sha256": "9f21c8694e2ecf5cee7d8daca941e74e96011b7808c829e2577db90ad59b0460",
+      "kind": "场景源码"
+    },
+    {
+      "path": "stills/cAtlas.webp",
+      "bytes": 21266,
+      "sha256": "09801fd2bc6c4574e35e00e21eab3c5e1ed033f8b99030fd2ffdaeeaedd34e71",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/cZenith.webp",
+      "bytes": 27230,
+      "sha256": "d47108527a64f352a57232f2b6c4f87023dc7cbf5fff3a76f1437e1371799336",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/atlas-r10.webp",
+      "bytes": 269328,
+      "sha256": "3b0d231c094dc28a5258a589f4620f438dba5982e9b75476574dc4ebb7f79758",
+      "kind": "WebGL 实景截帧"
     }
   ]
 }
