@@ -1,0 +1,747 @@
+{
+  "scope": "current R47 actual base world, separate physical sofa glass and Residence joinery using native rays; no live cat/actors, canvas placeholders, no GPU/input; Grade4 egg material has actual generated DataTexture bytes",
+  "worldSHA": "9f4367d000f289253a4d97366df815a88803027737220c76f6aa2384755f8636",
+  "roomGrid": [
+    {
+      "mode": "human",
+      "samples": 9975,
+      "legal": 6833,
+      "hash": "de8fb5ded79749b9c4bb6cdc005414529d03a88f1c299477013182ac6b4c1823"
+    },
+    {
+      "mode": "micro",
+      "samples": 9975,
+      "legal": 8673,
+      "hash": "c0a4aabfb6a0d0b83cf5b9d66a2e87f6b63f289ebc9c96eb1bfc43952de788a7"
+    }
+  ],
+  "routes": [
+    {
+      "key": "first",
+      "samples": 201,
+      "staticLegal": 201,
+      "staticHash": "e14e6efc585c2da5ff6283e333fe34edcf83bfbf102c027a5b0e7c552186e0cc",
+      "clothHash": "e14e6efc585c2da5ff6283e333fe34edcf83bfbf102c027a5b0e7c552186e0cc",
+      "staticCameraFrames": 41,
+      "staticCameraHash": "d6c3971ed1bfac81fb2a4e0fbf8f2e4f76dd8fe81bbc75464ca5203dd24c0c05"
+    },
+    {
+      "key": "second",
+      "samples": 201,
+      "staticLegal": 201,
+      "staticHash": "e14e6efc585c2da5ff6283e333fe34edcf83bfbf102c027a5b0e7c552186e0cc",
+      "clothHash": "e14e6efc585c2da5ff6283e333fe34edcf83bfbf102c027a5b0e7c552186e0cc",
+      "staticCameraFrames": 41,
+      "staticCameraHash": "14b6891a62beef45fd6e9c94a5fcbf7edc7c6ee55c447ac9a986e7d1b1085080"
+    },
+    {
+      "key": "third",
+      "samples": 201,
+      "staticLegal": 201,
+      "staticHash": "e14e6efc585c2da5ff6283e333fe34edcf83bfbf102c027a5b0e7c552186e0cc",
+      "clothHash": "e14e6efc585c2da5ff6283e333fe34edcf83bfbf102c027a5b0e7c552186e0cc",
+      "staticCameraFrames": 41,
+      "staticCameraHash": "199f8d264b69501b349afd4c2ad9805c8ac9545d44746f6dd2dfa862b3e1cd67"
+    },
+    {
+      "key": "rescue",
+      "samples": 201,
+      "staticLegal": 201,
+      "staticHash": "e14e6efc585c2da5ff6283e333fe34edcf83bfbf102c027a5b0e7c552186e0cc",
+      "clothHash": "e14e6efc585c2da5ff6283e333fe34edcf83bfbf102c027a5b0e7c552186e0cc",
+      "staticCameraFrames": 41,
+      "staticCameraHash": "87dbf84ee6e0e11c0f0192415a0f22263e9812162ce94be03bf18931b91e94ca"
+    }
+  ],
+  "closedEntry": {
+    "samples": 450,
+    "legal": 357,
+    "hash": "3373061e5bb263ebb51966eee2b6d8878727622ebba026c6f30ee8387be2d119"
+  },
+  "openEntry": {
+    "samples": 450,
+    "legal": 444,
+    "hash": "5ee926ea00d71c093e34be1cde73c8f4c40aadab3a6757fc3e8f5b91d9b0c62b"
+  },
+  "sources": {
+    "src/physical-space.js": "433e0f3d5418aecc7db5d5358398f9480296fe0dfc851db2125deff41c4ed71b",
+    "src/walkthrough.js": "8eff283e5ae16218cc6cc36a50ff719468cf934be638782ffe699c99fdffd69b",
+    "src/live-camera.js": "c73b8e36d8cee42a5c83e1d932b2d9f7e2ad496a572e55eb2136106f7b4aff11",
+    "src/entry-door.js": "010dceb93c58da06119c9ed549b2be6f880e1691bf3cadd1327dbb053a89dde4",
+    "src/layout.js": "68cb7bd6033e64ea2575eca728a4a247c0827bd557f62e99a13889fe4814549e",
+    "src/space.js": "1454c23e75707179149f2bd05270c2837f66f451ab98bcddce689303b09ad8a2",
+    "src/residence.js": "6afa4108026c10c854c04cec344c52f8fb72282e838c37306db7adc0e2e3a670",
+    "src/sofa-glass.js": "e33396ea926f44d3cc0edec690aa44f80b67d21cca8bb73f6a6b34318cfc9b49",
+    "src/main.js": "f44e551637d5af76675181f2960ca90f133f4e48989ce0911a7ac96cfd98647c",
+    "src/world.js": "9f4367d000f289253a4d97366df815a88803027737220c76f6aa2384755f8636"
+  },
+  "geometryHash": "19fa08654bb808e4773395bf8252c6973e76a26fe5a117a9b3f8426fce2a68c0",
+  "egg": {
+    "doorDistanceMm": 2707.9733100456897,
+    "centerSeatLocalY": 0.4555720250410652,
+    "hipSamples": 25,
+    "hipBlocked": [],
+    "footSamples": 40,
+    "footBlocked": [],
+    "doorPathSamples": 94,
+    "doorPathBlocked": [],
+    "seatVerticesOutsideInner": 0,
+    "seatVerticesOutsideOuter": 0,
+    "maxOutsideInnerMm": 0,
+    "maxOutsideOuterMm": 0
+  },
+  "eggFloor": {
+    "valid": 25,
+    "samples": 25,
+    "minGapMm": 0,
+    "maxGapMm": 0,
+    "positiveGapSamples": 0,
+    "overlapSamples": 0
+  },
+  "eggSeatPan": {
+    "valid": 167,
+    "samples": 169,
+    "minGapMm": -6.827377290790027,
+    "maxGapMm": 12.314801342463266,
+    "positiveGapSamples": 28,
+    "overlapSamples": 137
+  },
+  "tableLoad": {
+    "floor": {
+      "valid": 25,
+      "samples": 25,
+      "minGapMm": 1.937148115527254e-07,
+      "maxGapMm": 1.9371511599669544e-07,
+      "positiveGapSamples": 0,
+      "overlapSamples": 0
+    },
+    "felt": {
+      "valid": 25,
+      "samples": 25,
+      "minGapMm": -0.09999980628512713,
+      "maxGapMm": -0.09999980628468304,
+      "positiveGapSamples": 0,
+      "overlapSamples": 0
+    },
+    "plate": {
+      "valid": 25,
+      "samples": 25,
+      "minGapMm": -13.899990992248313,
+      "maxGapMm": -13.89999099224809,
+      "positiveGapSamples": 0,
+      "overlapSamples": 25
+    },
+    "topJoint": {
+      "valid": 25,
+      "samples": 25,
+      "minGapMm": -3.0000000521545056,
+      "maxGapMm": -3.0000000521540615,
+      "positiveGapSamples": 0,
+      "overlapSamples": 25
+    },
+    "coaster": {
+      "valid": 25,
+      "samples": 25,
+      "minGapMm": 1.2684613359681407e-06,
+      "maxGapMm": 1.2684613359681407e-06,
+      "positiveGapSamples": 0,
+      "overlapSamples": 0
+    },
+    "glass": {
+      "valid": 25,
+      "samples": 25,
+      "minGapMm": -1.3038736756953995e-08,
+      "maxGapMm": -1.303851471234907e-08,
+      "positiveGapSamples": 0,
+      "overlapSamples": 0
+    }
+  },
+  "deskLegs": [
+    {
+      "floor": {
+        "valid": 25,
+        "samples": 25,
+        "minGapMm": 0,
+        "maxGapMm": 0,
+        "positiveGapSamples": 0,
+        "overlapSamples": 0
+      },
+      "slab": {
+        "valid": 25,
+        "samples": 25,
+        "minGapMm": -6.999984547495841,
+        "maxGapMm": -6.999984547495841,
+        "positiveGapSamples": 0,
+        "overlapSamples": 25
+      }
+    },
+    {
+      "floor": {
+        "valid": 25,
+        "samples": 25,
+        "minGapMm": 0,
+        "maxGapMm": 0,
+        "positiveGapSamples": 0,
+        "overlapSamples": 0
+      },
+      "slab": {
+        "valid": 25,
+        "samples": 25,
+        "minGapMm": -6.999984547495841,
+        "maxGapMm": -6.999984547495841,
+        "positiveGapSamples": 0,
+        "overlapSamples": 25
+      }
+    }
+  ],
+  "sofaFeet": [
+    {
+      "floor": {
+        "valid": 25,
+        "samples": 25,
+        "minGapMm": -2.6076812584263642e-08,
+        "maxGapMm": -2.6076799573837572e-08,
+        "positiveGapSamples": 0,
+        "overlapSamples": 0
+      },
+      "pad": {
+        "valid": 25,
+        "samples": 25,
+        "minGapMm": -6.000000562519055,
+        "maxGapMm": -6.000000562518611,
+        "positiveGapSamples": 0,
+        "overlapSamples": 25
+      },
+      "foundation": {
+        "valid": 25,
+        "samples": 25,
+        "minGapMm": -1.5827405285453178,
+        "maxGapMm": -1.4999994322279775,
+        "positiveGapSamples": 0,
+        "overlapSamples": 25
+      }
+    },
+    {
+      "floor": {
+        "valid": 25,
+        "samples": 25,
+        "minGapMm": -2.60771838150875e-08,
+        "maxGapMm": -2.6076948760056506e-08,
+        "positiveGapSamples": 0,
+        "overlapSamples": 0
+      },
+      "pad": {
+        "valid": 25,
+        "samples": 25,
+        "minGapMm": -6.000000562519055,
+        "maxGapMm": -6.000000562518611,
+        "positiveGapSamples": 0,
+        "overlapSamples": 25
+      },
+      "foundation": {
+        "valid": 25,
+        "samples": 25,
+        "minGapMm": -1.7785079479219756,
+        "maxGapMm": -1.4179159050235757,
+        "positiveGapSamples": 0,
+        "overlapSamples": 25
+      }
+    },
+    {
+      "floor": {
+        "valid": 25,
+        "samples": 25,
+        "minGapMm": -2.607733473602991e-08,
+        "maxGapMm": -2.6077104885169344e-08,
+        "positiveGapSamples": 0,
+        "overlapSamples": 0
+      },
+      "pad": {
+        "valid": 25,
+        "samples": 25,
+        "minGapMm": -6.000000562519055,
+        "maxGapMm": -6.000000562518611,
+        "positiveGapSamples": 0,
+        "overlapSamples": 25
+      },
+      "foundation": {
+        "valid": 25,
+        "samples": 25,
+        "minGapMm": -1.5000007179666042,
+        "maxGapMm": -1.4999991779917898,
+        "positiveGapSamples": 0,
+        "overlapSamples": 25
+      }
+    },
+    {
+      "floor": {
+        "valid": 25,
+        "samples": 25,
+        "minGapMm": -2.6077484789610583e-08,
+        "maxGapMm": -2.607725320402654e-08,
+        "positiveGapSamples": 0,
+        "overlapSamples": 0
+      },
+      "pad": {
+        "valid": 25,
+        "samples": 25,
+        "minGapMm": -6.000000562519055,
+        "maxGapMm": -6.000000562518611,
+        "positiveGapSamples": 0,
+        "overlapSamples": 25
+      },
+      "foundation": {
+        "valid": 25,
+        "samples": 25,
+        "minGapMm": -1.5000007824232664,
+        "maxGapMm": -1.4999991619417397,
+        "positiveGapSamples": 0,
+        "overlapSamples": 25
+      }
+    },
+    {
+      "floor": {
+        "valid": 25,
+        "samples": 25,
+        "minGapMm": -2.6077398920798522e-08,
+        "maxGapMm": -2.6077385910372453e-08,
+        "positiveGapSamples": 0,
+        "overlapSamples": 0
+      },
+      "pad": {
+        "valid": 25,
+        "samples": 25,
+        "minGapMm": -6.000000562519055,
+        "maxGapMm": -6.000000562518611,
+        "positiveGapSamples": 0,
+        "overlapSamples": 25
+      },
+      "foundation": {
+        "valid": 25,
+        "samples": 25,
+        "minGapMm": -1.7383486269541837,
+        "maxGapMm": -1.1558454045678956,
+        "positiveGapSamples": 0,
+        "overlapSamples": 25
+      }
+    },
+    {
+      "floor": {
+        "valid": 25,
+        "samples": 25,
+        "minGapMm": -2.6077679078639893e-08,
+        "maxGapMm": -2.6077444023608898e-08,
+        "positiveGapSamples": 0,
+        "overlapSamples": 0
+      },
+      "pad": {
+        "valid": 25,
+        "samples": 25,
+        "minGapMm": -6.000000562519055,
+        "maxGapMm": -6.000000562518611,
+        "positiveGapSamples": 0,
+        "overlapSamples": 25
+      },
+      "foundation": {
+        "valid": 25,
+        "samples": 25,
+        "minGapMm": -1.5082532109657876,
+        "maxGapMm": -1.461386734616682,
+        "positiveGapSamples": 0,
+        "overlapSamples": 25
+      }
+    },
+    {
+      "floor": {
+        "valid": 25,
+        "samples": 25,
+        "minGapMm": -2.6077428411097614e-08,
+        "maxGapMm": -2.6077414533309806e-08,
+        "positiveGapSamples": 0,
+        "overlapSamples": 0
+      },
+      "pad": {
+        "valid": 25,
+        "samples": 25,
+        "minGapMm": -6.000000562519055,
+        "maxGapMm": -6.000000562518611,
+        "positiveGapSamples": 0,
+        "overlapSamples": 25
+      },
+      "foundation": {
+        "valid": 25,
+        "samples": 25,
+        "minGapMm": -1.5107083722986914,
+        "maxGapMm": -1.4881222903029012,
+        "positiveGapSamples": 0,
+        "overlapSamples": 25
+      }
+    }
+  ],
+  "glassProps": {
+    "vase": {
+      "valid": 25,
+      "samples": 25,
+      "minGapMm": -5.215405884939628e-08,
+      "maxGapMm": -5.215405884939628e-08,
+      "positiveGapSamples": 0,
+      "overlapSamples": 0
+    },
+    "bowl": {
+      "valid": 25,
+      "samples": 25,
+      "minGapMm": -5.215405884939628e-08,
+      "maxGapMm": -5.215405884939628e-08,
+      "positiveGapSamples": 0,
+      "overlapSamples": 0
+    },
+    "fruitPoles": [
+      {
+        "center": [
+          -1.6,
+          0.503,
+          0.915
+        ],
+        "bottom": 0.47300000067055226,
+        "innerFloor": 0.47300000021606686,
+        "gapMm": 4.544853937638038e-07
+      },
+      {
+        "center": [
+          -1.6303108891324554,
+          0.503,
+          0.8625
+        ],
+        "bottom": 0.47300000067055226,
+        "innerFloor": 0.47300000021606686,
+        "gapMm": 4.544853937638038e-07
+      },
+      {
+        "center": [
+          -1.5696891108675448,
+          0.503,
+          0.8625
+        ],
+        "bottom": 0.47300000067055226,
+        "innerFloor": 0.47300000021606686,
+        "gapMm": 4.544853937638038e-07
+      }
+    ],
+    "fruitPairs": [
+      0.6217782649106662,
+      0.6217782649106662,
+      0.6217782649105552
+    ],
+    "minVesselGapMm": 6.820909860087536
+  },
+  "eggMaterials": {
+    "gradeSHA": "cc75cd34e60b97488d8609e3ddb9df99c28507c5e5512deb4bb3d229d5509e2c",
+    "geometryHash": "e4bf4238d3a5efbc52ae837e3e0dce4f478fd2fc994283f4b4bc6cae9ef320b9",
+    "rows": [
+      {
+        "object": "eggChairOuterShell",
+        "material": "EP01_finish_gelcoat_eggChairOuterShell",
+        "type": "MeshPhysicalMaterial",
+        "roughness": 0.76,
+        "roughQ": [
+          0.5692549019607843,
+          0.5871372549019608,
+          0.6080000000000001,
+          0.6288627450980392,
+          0.6497254901960784
+        ],
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "ior": 1.5,
+        "specularIntensity": 0.83,
+        "clearcoat": 0.09,
+        "clearcoatRoughness": 0.58,
+        "envMapIntensity": 0.67,
+        "metalness": 0,
+        "normalScale": [
+          0.95,
+          0.95
+        ],
+        "map": {
+          "width": 512,
+          "height": 512,
+          "sha": "4e01ccd78f210ec8fcd02ae3d142b60c26d87b2730deaf4bda365a9cc176ab0b",
+          "colorSpace": "srgb",
+          "repeat": [
+            12.674188585689029,
+            4.143629810391037
+          ],
+          "offset": [
+            0.3751961606031275,
+            0.29056394549332654
+          ],
+          "wrapS": 1000,
+          "wrapT": 1000
+        },
+        "normal": {
+          "width": 512,
+          "height": 512,
+          "sha": "5c923826282b3d91b7b1083f40fd3d082771f59b215a1f7bcca47acceadb3f22",
+          "colorSpace": "",
+          "repeat": [
+            12.674188585689029,
+            4.143629810391037
+          ],
+          "offset": [
+            0.3751961606031275,
+            0.29056394549332654
+          ],
+          "wrapS": 1000,
+          "wrapT": 1000
+        },
+        "rough": {
+          "width": 512,
+          "height": 512,
+          "sha": "8c9a0fa6801050386f268fa6ed3a25e786e9be965613ad58fcc2471d47312383",
+          "colorSpace": "",
+          "repeat": [
+            12.674188585689029,
+            4.143629810391037
+          ],
+          "offset": [
+            0.3751961606031275,
+            0.29056394549332654
+          ],
+          "wrapS": 1000,
+          "wrapT": 1000
+        }
+      },
+      {
+        "object": "eggChairInnerShell",
+        "material": "EP01_finish_upholstery_eggChairInnerShell",
+        "type": "MeshPhysicalMaterial",
+        "roughness": 1,
+        "roughQ": [
+          0.8941176470588236,
+          0.9058823529411765,
+          0.9254901960784314,
+          0.9490196078431372,
+          0.9725490196078431
+        ],
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "ior": 1.46,
+        "specularIntensity": 0.22,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0,
+        "envMapIntensity": 0.29,
+        "metalness": 0,
+        "normalScale": [
+          0.76,
+          0.76
+        ],
+        "map": {
+          "width": 512,
+          "height": 512,
+          "sha": "4f5668be090de83bd773dafba45260428d199216a1d1fde6879f22034a138b20",
+          "colorSpace": "srgb",
+          "repeat": [
+            24.255325999716987,
+            7.929903456436235
+          ],
+          "offset": [
+            0.3751961606031275,
+            0.29056394549332654
+          ],
+          "wrapS": 1000,
+          "wrapT": 1000
+        },
+        "normal": {
+          "width": 512,
+          "height": 512,
+          "sha": "a6a3367f47f1aa7a4073999daaacfc5269a8855da1a3a64b8868e134095c96fe",
+          "colorSpace": "",
+          "repeat": [
+            24.255325999716987,
+            7.929903456436235
+          ],
+          "offset": [
+            0.3751961606031275,
+            0.29056394549332654
+          ],
+          "wrapS": 1000,
+          "wrapT": 1000
+        },
+        "rough": {
+          "width": 512,
+          "height": 512,
+          "sha": "fc0e90376695ebdf062603780bbd9f06f874cb2a58564e96f5b5ba9879315388",
+          "colorSpace": "",
+          "repeat": [
+            24.255325999716987,
+            7.929903456436235
+          ],
+          "offset": [
+            0.3751961606031275,
+            0.29056394549332654
+          ],
+          "wrapS": 1000,
+          "wrapT": 1000
+        }
+      },
+      {
+        "object": "eggChairSeatCushion",
+        "material": "EP01_finish_upholstery_eggChairSeatCushion",
+        "type": "MeshPhysicalMaterial",
+        "roughness": 1,
+        "roughQ": [
+          0.8941176470588236,
+          0.9058823529411765,
+          0.9254901960784314,
+          0.9490196078431372,
+          0.9725490196078431
+        ],
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "ior": 1.46,
+        "specularIntensity": 0.22,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0,
+        "envMapIntensity": 0.29,
+        "metalness": 0,
+        "normalScale": [
+          0.76,
+          0.76
+        ],
+        "map": {
+          "width": 512,
+          "height": 512,
+          "sha": "4f5668be090de83bd773dafba45260428d199216a1d1fde6879f22034a138b20",
+          "colorSpace": "srgb",
+          "repeat": [
+            2.9788889580589384,
+            1.707077307005723
+          ],
+          "offset": [
+            0.7549484341300439,
+            0.3932010089962746
+          ],
+          "wrapS": 1000,
+          "wrapT": 1000
+        },
+        "normal": {
+          "width": 512,
+          "height": 512,
+          "sha": "a6a3367f47f1aa7a4073999daaacfc5269a8855da1a3a64b8868e134095c96fe",
+          "colorSpace": "",
+          "repeat": [
+            2.9788889580589384,
+            1.707077307005723
+          ],
+          "offset": [
+            0.7549484341300439,
+            0.3932010089962746
+          ],
+          "wrapS": 1000,
+          "wrapT": 1000
+        },
+        "rough": {
+          "width": 512,
+          "height": 512,
+          "sha": "fc0e90376695ebdf062603780bbd9f06f874cb2a58564e96f5b5ba9879315388",
+          "colorSpace": "",
+          "repeat": [
+            2.9788889580589384,
+            1.707077307005723
+          ],
+          "offset": [
+            0.7549484341300439,
+            0.3932010089962746
+          ],
+          "wrapS": 1000,
+          "wrapT": 1000
+        }
+      },
+      {
+        "object": "eggChairBackCushion",
+        "material": "EP01_finish_upholstery_eggChairBackCushion",
+        "type": "MeshPhysicalMaterial",
+        "roughness": 1,
+        "roughQ": [
+          0.8941176470588236,
+          0.9058823529411765,
+          0.9254901960784314,
+          0.9490196078431372,
+          0.9725490196078431
+        ],
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "ior": 1.46,
+        "specularIntensity": 0.22,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0,
+        "envMapIntensity": 0.29,
+        "metalness": 0,
+        "normalScale": [
+          0.76,
+          0.76
+        ],
+        "map": {
+          "width": 512,
+          "height": 512,
+          "sha": "4f5668be090de83bd773dafba45260428d199216a1d1fde6879f22034a138b20",
+          "colorSpace": "srgb",
+          "repeat": [
+            0.9499999880790709,
+            0.9541667298142213
+          ],
+          "offset": [
+            0.37751547232678057,
+            0.2083154065088172
+          ],
+          "wrapS": 1000,
+          "wrapT": 1000
+        },
+        "normal": {
+          "width": 512,
+          "height": 512,
+          "sha": "a6a3367f47f1aa7a4073999daaacfc5269a8855da1a3a64b8868e134095c96fe",
+          "colorSpace": "",
+          "repeat": [
+            0.9499999880790709,
+            0.9541667298142213
+          ],
+          "offset": [
+            0.37751547232678057,
+            0.2083154065088172
+          ],
+          "wrapS": 1000,
+          "wrapT": 1000
+        },
+        "rough": {
+          "width": 512,
+          "height": 512,
+          "sha": "fc0e90376695ebdf062603780bbd9f06f874cb2a58564e96f5b5ba9879315388",
+          "colorSpace": "",
+          "repeat": [
+            0.9499999880790709,
+            0.9541667298142213
+          ],
+          "offset": [
+            0.37751547232678057,
+            0.2083154065088172
+          ],
+          "wrapS": 1000,
+          "wrapT": 1000
+        }
+      }
+    ]
+  }
+}

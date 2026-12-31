@@ -1,0 +1,59 @@
+{
+  "status": "PASS_PARTIAL_ACTUAL_R47_UI",
+  "scope": "Ordinary production portal, actual first 3D frame and accessible controls; HUD values are rounded to centimetres, not precise native pose data.",
+  "gitCommit": "e27b739cda480b81abae9964eb7f815735f01952",
+  "gitTree": "ffd5b21784fa6ba8bd4c07b8f456e2b465016aa0",
+  "portalUrl": "https://toinhaandrade637-wq.github.io/otherworld-player/index.html?v=ep01-r47-20261230#ep01",
+  "childUrl": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r47-20261231",
+  "observedLabel": "R47 · 人高与3cm探景入口复核",
+  "httpSha256": {
+    "index.html": "726518c07d3de8cc0f83bf0449df2f810ea5fe0d957fea1a23ffb7fc3cc9ca09",
+    "tools/test_ep01_walk_entry.html": "97089f69407ddeb9ebd7d54cf7fc886b5ffa658323d4b8f84235f3e6299da2c6",
+    "tools/test_ep01_quality_walk.mjs": "25427fc976a321af39803b72342a654740e049a1297577b78b62982ad45e6dad"
+  },
+  "observations": {
+    "initial": {"firstFrame": "live", "quality": "标准", "humanButton": "1.55m人高步行", "microButton": "3cm微观步行", "bothEnabled": true},
+    "directorHuman": {
+      "cameraLabel": "全屋 · 入口高机位",
+      "eyeHud": "1.55m",
+      "entryXZ": [0.25, 4.20],
+      "afterForwardXZ": [0.24, 4.06],
+      "qualityBefore": "标准",
+      "qualityAfter": "流畅",
+      "afterQualityXZ": [0.24, 4.06],
+      "selectedExit": "退出人高步行",
+      "bothEntriesRestoredOnExit": true
+    },
+    "directorMicro": {
+      "cameraLabel": "书桌 · 院落手稿与榫卯",
+      "eyeHud": "3cm",
+      "entryXZ": [4.03, 0.71],
+      "afterForwardXZ": [4.05, 0.71],
+      "qualityBefore": "流畅",
+      "qualityAfter": "标准",
+      "afterQualityXZ": [4.05, 0.71],
+      "afterSecondForwardXZ": [4.07, 0.70],
+      "selectedExit": "退出3cm步行",
+      "bothEntriesRestoredOnExit": true
+    },
+    "liveLocal": {
+      "entry": "沙发口试演（首芯未取得）",
+      "microTitleButtonDisabled": true,
+      "microNativeRouteButtonDisabled": true,
+      "reasonVisible": "当前仅开放人高步行；3cm步行请在导演预演中使用。",
+      "humanTitleButtonEnabled": true,
+      "humanNativeRouteButtonEnabled": true,
+      "humanEntryAttempt": "Input.dispatchMouseEvent timed out",
+      "afterTimeout": "Human walk not active; game remains in local trial; HUD chips 0/3.",
+      "humanActualWalk": "NOT_VERIFIED"
+    }
+  },
+  "notRun": [
+    "Actual test_ep01_walk_entry.html browser regression at 320/390/768 px",
+    "Actual test_studio_quality.html#ep01 precise quality regression",
+    "Exact native foot position, orientation, camera pose and drawing-buffer equality across quality transitions",
+    "Precise actual clock/RAF and unchanged game state through live quality switches",
+    "Whole-house dynamic cat collision, contact, materials, performance and gameplay/story acceptance"
+  ],
+  "cacheNote": "Earlier bare portal URL retained a pre-R47 browser-cached root. Exact HTTP hashes subsequently matched and the versioned entry loaded a child explicitly marked R47. No old-version UI was counted as R47 evidence."
+}

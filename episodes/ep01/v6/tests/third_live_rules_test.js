@@ -28,9 +28,25 @@ move('aye','thirdPullPoint',60);move('chen','thirdPullPoint',60);a('aye','shineS
 pawClear=false;t(.15);a('aye','thirdPull',false);pawClear=true;t(.15);a('aye','thirdPull');t(.35);a('chen','release');let pp=c.third.p.slice(),n=c.third.pulses;t(1);assert.deepEqual(c.third.p,pp);assert.equal(c.third.pulses,n);a('chen','thirdHold');a('aye','thirdPull');t(4);assert.equal(c.third.pulses,1);
 a('aye','thirdPull');t(4);assert.equal(c.third.pulses,2);a('aye','thirdPull');t(4);assert.equal(c.third.pulses,3);assert.equal(c.third.state,'onAxle');assert.equal(c.game.getState().chipsIn,0);
 a('chen','release');a('aye','gripAxle',false);
-move('cheng','thirdShoeMeet');a('aye','returnShoe');t(.6);assert.equal(c.third.shoe.holder,'cheng');a('cheng','wearShoe');assert(c.third.shoe.returned);move('ji','thirdPad');a('ji','returnPad');
+// Completed hauling is restoration-only; no more reaction cycles.
+const beforeFinish=JSON.stringify(c.third.shoe);
+a('aye','shineShoe',false);assert.equal(JSON.stringify(c.third.shoe),beforeFinish);
+move('cheng','thirdShoeMeet');a('aye','returnShoe');t(.6);assert.equal(c.third.shoe.holder,'cheng');
+// The two-party return has transferred the same shoe, but Cheng has not
+// yet put it on. Re-throwing at this point used to undo the restoration.
+const returned=JSON.stringify(c.third.shoe);
+a('cheng','tossShoe',false);assert.equal(JSON.stringify(c.third.shoe),returned);
+a('cheng','wearShoe');assert(c.third.shoe.returned);
+const worn=JSON.stringify(c.third.shoe);
+a('cheng','loanShoe',false);assert.equal(JSON.stringify(c.third.shoe),worn);
+move('ji','thirdPad');a('ji','returnPad');
 move('aye','axle');a('aye','gripAxle');t(2);a('aye','green');t(140);assert(d(c.spool.p,D.anchors.green)<.22,'real transport did not return');
 a('aye','release');move('aye','thirdChip');a('aye','takeThird');assert.equal(c.third.owner,'aye');move('aye','thirdSlot');a('aye','depositThird');assert.equal(c.game.getState().chipsIn,0);t(.6);assert.deepEqual(c.game.getState().chips,[false,false,true]);
 a('aye','depositThird',false);
+// No prop lifecycle can reopen after the recorded third-slot completion.
+const settled=JSON.stringify(c.third.shoe);
+a('cheng','loanShoe',false);assert.equal(JSON.stringify(c.third.shoe),settled);
+assert(!c.third.shoe.detached&&!c.third.shoe.jiPad&&c.third.shoe.returned);
+assert.deepEqual(c.game.getState().chips,[false,false,true]);
 console.log('PASS',log.length,'third controller actions: optical/range/skills, fall/seat, shoe, snag, release, interrupted pulses, transport, real slot. Injected probes only; browser geometry separate.');
 function d(a,b){return Math.hypot(...a.map((v,i)=>v-b[i]))}

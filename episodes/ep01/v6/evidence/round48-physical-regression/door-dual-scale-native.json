@@ -1,0 +1,139 @@
+{
+  "scope": "isolated exact authored world double-leaf source + V4 emblem/recessed pull modules, actual native SceneOccupancy and guard; no WebGL appearance or user-input acceptance",
+  "worldSHA": "9f4367d000f289253a4d97366df815a88803027737220c76f6aa2384755f8636",
+  "controllerSHA": "010dceb93c58da06119c9ed549b2be6f880e1691bf3cadd1327dbb053a89dde4",
+  "closedDefault": 0,
+  "doorMetrics": {
+    "center": [
+      7.932,
+      3.6
+    ],
+    "clearWidth": 1.5,
+    "clearHeight": 2.26,
+    "leafWidth": 0.721,
+    "leafThickness": 0.047,
+    "hingeX": 7.932,
+    "nominalMaxSwingRadius": 0.726350466372811,
+    "defaultDegrees": 0,
+    "maxDegrees": 92,
+    "clearSill": 0.009,
+    "motifCenter": [
+      3.6,
+      1.05
+    ],
+    "motifSize": [
+      0.65,
+      2.232
+    ]
+  },
+  "profile": "original-door-continuous-profile-v4-flush-satin-candidate",
+  "pulls": "recessed-room-finger-pull-v1-candidate",
+  "tests": [
+    {
+      "mode": "human",
+      "leaf": 0,
+      "p": [
+        7.67708800538225,
+        3.1319119946177505
+      ],
+      "actualMidBlocked": true,
+      "endpointsClear": true,
+      "openRejected": {
+        "ok": false,
+        "reason": "请退出门扇开启范围",
+        "angle": 6,
+        "mode": "human"
+      },
+      "closeRejected": {
+        "ok": false,
+        "reason": "请退出门扇开启范围",
+        "angle": 82,
+        "mode": "human"
+      }
+    },
+    {
+      "mode": "human",
+      "leaf": 1,
+      "p": [
+        7.67708800538225,
+        4.06808800538225
+      ],
+      "actualMidBlocked": true,
+      "endpointsClear": true,
+      "openRejected": {
+        "ok": false,
+        "reason": "请退出门扇开启范围",
+        "angle": 6,
+        "mode": "human"
+      },
+      "closeRejected": {
+        "ok": false,
+        "reason": "请退出门扇开启范围",
+        "angle": 82,
+        "mode": "human"
+      }
+    },
+    {
+      "mode": "human",
+      "p": [
+        6.55,
+        3.6
+      ],
+      "safeOpenClose": true
+    },
+    {
+      "mode": "micro",
+      "leaf": 0,
+      "p": [
+        7.67708800538225,
+        3.1319119946177505
+      ],
+      "actualMidBlocked": true,
+      "endpointsClear": true,
+      "openRejected": {
+        "ok": false,
+        "reason": "请退出门扇开启范围",
+        "angle": 38,
+        "mode": "micro"
+      },
+      "closeRejected": {
+        "ok": false,
+        "reason": "请退出门扇开启范围",
+        "angle": 52,
+        "mode": "micro"
+      }
+    },
+    {
+      "mode": "micro",
+      "leaf": 1,
+      "p": [
+        7.67708800538225,
+        4.06808800538225
+      ],
+      "actualMidBlocked": true,
+      "endpointsClear": true,
+      "openRejected": {
+        "ok": false,
+        "reason": "请退出门扇开启范围",
+        "angle": 38,
+        "mode": "micro"
+      },
+      "closeRejected": {
+        "ok": false,
+        "reason": "请退出门扇开启范围",
+        "angle": 52,
+        "mode": "micro"
+      }
+    },
+    {
+      "mode": "micro",
+      "p": [
+        6.55,
+        3.6
+      ],
+      "safeOpenClose": true
+    }
+  ],
+  "invalidObserversRejected": 4,
+  "rescans": 12
+}

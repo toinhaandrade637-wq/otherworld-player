@@ -75,4 +75,14 @@ check('third pull must finish exactly three independent contact pulses',()=>{
  const x=[];for(let i=0;i<3;i++){let r=act(c,'aye','thirdPull');for(let j=0;j<150&&s.drive;j++){c.tick(.075);c.afterRender()}x.push({r,pulse:s.pulses,state:s.state,score:c.game.chips[2]})}let repeat=act(c,'aye','thirdPull');
  return{pulses:x,repeat,bug:x.some((z,i)=>!z.r.ok||z.pulse!==i+1||z.score||z.state!==(i===2?'onAxle':'hauling'))||repeat.ok}
 });
+// Check the restoration-only guard does not prevent recovery of an
+// outstanding shoe lost after the chip has been loaded.
+check('loaded third permits recovery of detached shoe but not renewed lending',()=>{
+ let c=fresh(),s=c.third;
+ s.state='onAxle';s.loop.seated=true;s.shoe.detached=true;s.shoe.jiPad=true;
+ s.shoe.holder=null;s.shoe.world=[c.actors.aye.p[0],.008,c.actors.aye.p[1]];
+ c.spool.cargo=3;
+ const catchShoe=act(c,'aye','catchShoe'),loan=act(c,'cheng','loanShoe');
+ return{catchShoe,loan,holder:s.shoe.holder,bug:!catchShoe.ok||loan.ok||s.shoe.holder!=='aye'};
+});
 console.log(JSON.stringify(report,null,2));if(report.some(r=>r.bug||r.error))process.exitCode=1;

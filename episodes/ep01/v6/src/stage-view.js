@@ -620,6 +620,12 @@ function create(T,L,D,world,TX){
  let last=null;
  function render(q){
   last=q;renderClock(q);updateCupOptics();
+  // Contact fitting must sample the current rendered sole, never the shoe
+  // visibility left over from the previously scrubbed director time.
+  // The director timeline and q.shoe use the same detach/rejoin bounds.
+  if(!q.live)for(const [tag,s] of Object.entries(shoes)){
+   const detached=q.shoe[tag]==='loan';s.original.visible=!detached;s.bare.visible=detached;
+  }
   const sharedTow=!q.live&&q.t>=1608&&q.t<1631;
   for(let id of D.ids){const a=actors[id],p=q.players[id],target=p.target?V(...p.target):null;
    let yaw=p.yaw;if(target&&!p.faceLocked){let d=target.clone().sub(V(p.p[0],p.y,p.p[1]));yaw=Math.atan2(d.x,d.z);}

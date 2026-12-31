@@ -736,8 +736,8 @@
   },
   {
     "path": "src/entry-door.js",
-    "bytes": 1982,
-    "sha256": "72dbf073a5b6631d69cb42af7637a543037368af671b869edef0a8865a9fd01b"
+    "bytes": 3728,
+    "sha256": "010dceb93c58da06119c9ed549b2be6f880e1691bf3cadd1327dbb053a89dde4"
   },
   {
     "path": "src/final-live.js",
@@ -911,8 +911,8 @@
   },
   {
     "path": "src/stage-view.js",
-    "bytes": 72410,
-    "sha256": "e4e4bc820fca015fb2fa72cb9f47bf31483e8bba46214614af79b1258b28b171"
+    "bytes": 72783,
+    "sha256": "140945df750b2b520c892ed38c7a621d8102ad187ae6f7866a241efbc1a7dad6"
   },
   {
     "path": "src/state.js",
@@ -951,8 +951,8 @@
   },
   {
     "path": "src/third-mechanism.js",
-    "bytes": 45528,
-    "sha256": "85292039b6c58415e7a84dfb41bd3e20a6400491cb4b02ced9e9b728d3f453e0"
+    "bytes": 46311,
+    "sha256": "e3665d6dfc28a44561ccfe1f36aa8d14ddc8fa72755c93b4f297bdc7750d4dbf"
   },
   {
     "path": "src/third-view.js",

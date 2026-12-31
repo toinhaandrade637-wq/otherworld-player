@@ -138,6 +138,14 @@
    if(roles[action]&&roles[action]!==id)return c.reject('wrong-role',id,action);
    if(c.actors[id].path.length||c.actors[id].moving)return c.reject('moving',id,action);
    if(c.pending||c.transfer||c.depositing||c.spool.holder===id)return c.reject('busy',id,action);
+   // Once the third chip is loaded, the shoe sequence is restoration-only.
+   // Keep actual dropped-shoe recovery available, but never reopen a finished
+   // loan, toss or reflection cycle or let a carried chip block shoe recovery.
+   if(s.state==='slotted')return c.reject('第三芯已归槽，实体机关及借用道具流程已完成',id,action);
+   const haulingFinished=['onAxle','held','dropped'].includes(s.state);
+   if(haulingFinished&&['loanShoe','loanPad','tossShoe','shineShoe'].includes(action))return c.reject('第三芯已装轴，只能归还或拾回借用鞋，不可重新借鞋、抛鞋或照光',id,action);
+   if(action==='takeThird'&&(s.shoe.detached||s.shoe.jiPad))return c.reject('先恢复程希右鞋与纪衡左鞋，再领取第三芯',id,action);
+
    if(action==='cupSight'){
     if(s.state!=='hidden'||s.seen)return c.reject('第三芯观察已完成',id,action);if(c.skill)return c.reject('ability-busy',id,action);
     if(d(c.actors[id].p,A.cups)>.18)return c.reject('程希要先沿杯壁走到实际可见观察位',id,action);

@@ -1,0 +1,84 @@
+{
+  "scope": "Actual native current cast and director stage render; authored base world, sofa glass and residence fitout, canvas/texture and cat stub. No WebGL, complete story acceptance, physical room triangle support or live mode claim. Native shoe/ankle deterministic scrub test compares actual visible shoe mesh vertex sole minima after prior times -10 and 1335. Support gaps in A/B are Story.actorHeight analytic at actual visible vertices, not actual ramp geometry proof.",
+  "baselineSourceHashes": {
+    "src/stage-view.js": "e4e4bc820fca015fb2fa72cb9f47bf31483e8bba46214614af79b1258b28b171",
+    "src/actor-realism.js": "752da52d4c57adffba194284e43554c10fab267ce6d9e17d2442694952fd9877",
+    "src/story.js": "ce0ad116aeb3ce2b9d048d7bcb9eefa458fbd585413b9d737430c6a961298129",
+    "../../ep07/v38/src/characters.js": "523039726e7db1e4a31d83401c35490873d9605c75a6d90619b6c0492f10454d"
+  },
+  "candidateSourceHashes": {
+    "src/stage-view.js": "140945df750b2b520c892ed38c7a621d8102ad187ae6f7866a241efbc1a7dad6",
+    "src/actor-realism.js": "752da52d4c57adffba194284e43554c10fab267ce6d9e17d2442694952fd9877",
+    "src/story.js": "ce0ad116aeb3ce2b9d048d7bcb9eefa458fbd585413b9d737430c6a961298129",
+    "../../ep07/v38/src/characters.js": "523039726e7db1e4a31d83401c35490873d9605c75a6d90619b6c0492f10454d"
+  },
+  "sameTimeSeek": {
+    "sampleTimes": [
+      1288,
+      1289,
+      1290,
+      1305,
+      1310,
+      1311,
+      1315,
+      1368,
+      1370,
+      1372,
+      1409,
+      1410,
+      1532,
+      1630,
+      1755
+    ],
+    "beforeDifferingTimes": 15,
+    "beforeMaxSoleDifferenceM": 0.0004261363290927649,
+    "beforeMaxAnkleDifferenceM": 0.0004261363290927649,
+    "afterDifferingTimesOver1Micron": 0
+  },
+  "ab": {
+    "directorTimes": 95,
+    "visibleFootSamplesEach": 1140,
+    "handTargetSamplesEach": 109,
+    "maxHandErrorDifferenceM": 0.0,
+    "newAnalyticFloorPenetrationsGreaterThanHalfMillimeter": 0,
+    "changedFeet": [
+      {
+        "t": 1288,
+        "actor": "cheng",
+        "side": "R",
+        "soleBeforeM": 0.006426136329092763,
+        "soleAfterM": 0.005999999999999999,
+        "supportGapBeforeM": 0.00042613632909276316,
+        "supportGapAfterM": -8.673617379884035e-19
+      },
+      {
+        "t": 1305,
+        "actor": "ji",
+        "side": "L",
+        "soleBeforeM": 0.006426136329092763,
+        "soleAfterM": 0.006000000000000001,
+        "supportGapBeforeM": 0.00042613632909276316,
+        "supportGapAfterM": 8.673617379884035e-19
+      },
+      {
+        "t": 1767,
+        "actor": "cheng",
+        "side": "R",
+        "soleBeforeM": 0.014381163290921017,
+        "soleAfterM": 0.014400000041655517,
+        "supportGapBeforeM": -1.8836709078982536e-05,
+        "supportGapAfterM": 4.165551757695507e-11
+      },
+      {
+        "t": 1800,
+        "actor": "ji",
+        "side": "L",
+        "soleBeforeM": 0.014376788727560602,
+        "soleAfterM": 0.014400000041655517,
+        "supportGapBeforeM": -2.3211272439397843e-05,
+        "supportGapAfterM": 4.165551757695507e-11
+      }
+    ]
+  },
+  "remaining": "Existing broader cloth/furniture and nearest-prop collision issues not addressed by this patch."
+}

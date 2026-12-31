@@ -1,0 +1,86 @@
+{
+  "scope": "native actual cast and actual stage, canvas pixels and cat host stub; same-time director shoe visibility/ankle and visible sole determinism; no GPU or complete story acceptance",
+  "sourceHashes": {
+    "src/stage-view.js": "140945df750b2b520c892ed38c7a621d8102ad187ae6f7866a241efbc1a7dad6",
+    "src/actor-realism.js": "752da52d4c57adffba194284e43554c10fab267ce6d9e17d2442694952fd9877",
+    "src/story.js": "ce0ad116aeb3ce2b9d048d7bcb9eefa458fbd585413b9d737430c6a961298129",
+    "../../ep07/v38/src/characters.js": "523039726e7db1e4a31d83401c35490873d9605c75a6d90619b6c0492f10454d"
+  },
+  "samples": [
+    {
+      "t": 1288,
+      "maxSoleGap": 0,
+      "maxAnkleGap": 0
+    },
+    {
+      "t": 1289,
+      "maxSoleGap": 0,
+      "maxAnkleGap": 0
+    },
+    {
+      "t": 1290,
+      "maxSoleGap": 0,
+      "maxAnkleGap": 0
+    },
+    {
+      "t": 1305,
+      "maxSoleGap": 0,
+      "maxAnkleGap": 0
+    },
+    {
+      "t": 1310,
+      "maxSoleGap": 0,
+      "maxAnkleGap": 0
+    },
+    {
+      "t": 1311,
+      "maxSoleGap": 0,
+      "maxAnkleGap": 0
+    },
+    {
+      "t": 1315,
+      "maxSoleGap": 0,
+      "maxAnkleGap": 0
+    },
+    {
+      "t": 1368,
+      "maxSoleGap": 0,
+      "maxAnkleGap": 0
+    },
+    {
+      "t": 1370,
+      "maxSoleGap": 0,
+      "maxAnkleGap": 0
+    },
+    {
+      "t": 1372,
+      "maxSoleGap": 0,
+      "maxAnkleGap": 0
+    },
+    {
+      "t": 1409,
+      "maxSoleGap": 0,
+      "maxAnkleGap": 0
+    },
+    {
+      "t": 1410,
+      "maxSoleGap": 0,
+      "maxAnkleGap": 0
+    },
+    {
+      "t": 1532,
+      "maxSoleGap": 0,
+      "maxAnkleGap": 0
+    },
+    {
+      "t": 1630,
+      "maxSoleGap": 0,
+      "maxAnkleGap": 0
+    },
+    {
+      "t": 1755,
+      "maxSoleGap": 0,
+      "maxAnkleGap": 0
+    }
+  ]
+}
