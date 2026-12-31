@@ -1,0 +1,36 @@
+{
+  "status":"PASS_CLEAN_UNTRACED_LOCAL_TEXTURE_VISUAL_CANDIDATE",
+  "gitCommit":"06efe53ddfd19f8ee71241c6a9e2afb260372e36",
+  "gitTree":"ec780c23b2da779369816705c494fcd27d225453",
+  "pagesWorkflow":{"id":52933592439,"status":"completed","conclusion":"success"},
+  "httpVerification":"Same R51 version, previously verified seven exact HTTP SHA256 values recorded in r51-console-render-probe-browser-ab.json.",
+  "order":["A on already healthy default page from prior full cabinet run","B single subsequent load of the same page plus tableNoise parameter"],
+  "urls":{
+    "A":"https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r51-20261231",
+    "B":"https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r51-20261231&tableNoise=decorrelated"
+  },
+  "controlled":{
+    "bothActualFirstFrame":true,
+    "sameCanvasCSSPixels":[1363,936],
+    "sameQuality":"standard",
+    "sameStoryTime":-21,
+    "sameClock":"未计时",
+    "probeOffBoth":true,
+    "consolePropsOffBoth":true,
+    "tableUV":"same R51 default metric chart, no legacy query in either",
+    "fixedCameraSelected":"table",
+    "cameraSourcePosition":[-1.45,0.72,1.05],
+    "cameraSourceTarget":[-0.44,0.42,0.29],
+    "cameraSourceFov":42,
+    "cameraSourceNear":0.045,
+    "protocol":"Same existing fixed camera selected using visible native controls; panel collapsed for screenshots. No game, lighting or orbit adjustments."
+  },
+  "visual":{
+    "A":"Orange table front bevel is continuous from the already adopted metric chart. Pedestal still shows numerous repeated broad horizontal lacquer stripes. Black side table partially visible on left with subtle horizontal banding. Orange tabletop fairly uniform with directional cast shadow.",
+    "B":"Near-horizontal repeated pedestal bands substantially reduced, replaced by irregular soft cloud-like lacquer variations; black side wall at left loses much repetitive banding. Rounded orange rim retains smooth thin curved highlight and no new breaks. Top develops slightly more irregular mottling; main color, shape, furniture and glass/coaster positions remain unchanged to eye.",
+    "assessment":"Local surface repetition is less obviously artificial; broader mottled cloud pattern still visible, paint finish still somewhat smooth/synthetic, and careful final physical photoreal enamel/paint work remains. No obvious new visual regression under this one fixed view/light. Black drum is cropped, not independent whole black table proof."
+  },
+  "recommendation":"If independent native texture periodicity/seam/geometry controls passed, accept only as small de-periodization correction, not photoreal material final or performance improvement. Keep reference/material refinement going.",
+  "notMeasured":["Pixel differences and quantitative roughness or color response","GPU FPS/frame time or memory","Other lighting, angles, black table whole top, rim/side microscopic texture detail","Material contact, full-game or whole-room acceptance"],
+  "delivery":"Temporary QA tab closed; no public preview."
+}

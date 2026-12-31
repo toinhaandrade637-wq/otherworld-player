@@ -1,0 +1,788 @@
+{
+  "status": "PASS_CLEAN_REVERSE_ORDER_PARTIAL_VISUAL_AND_RENDER_PROBE",
+  "gitCommit": "06efe53ddfd19f8ee71241c6a9e2afb260372e36",
+  "gitTree": "ec780c23b2da779369816705c494fcd27d225453",
+  "pagesWorkflow": {
+    "id": 52933592439,
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "httpSha256": {
+    "index.html": "cfed8d1f27a341bbe1450d54a9a6474ce22b43a81628df535e49ada14cd6706e",
+    "scene-catalog.js": "ae9b8ec96af649c3ceb07d95f7ee9455680cbc3683b5d040de7372dcaae8c1c4",
+    "episodes/ep01/v6/index.html": "2ed3f808e7d7ab490bd2d2c1283845c9a9cd27f996ad54847ef0308f5dfeb12f",
+    "episodes/ep01/v6/src/world.js": "145c97c8bdcfc80bc633e1acc27fb5e112817f7fb19cadc6754140aafd8f9be0",
+    "episodes/ep01/v6/src/main.js": "9b8137382fc45c41f6a26d37d2d4bc0b8f01a75665da93687bc6843ef38b2f4f",
+    "episodes/ep01/v6/src/photography.js": "b7cf55df7b30051f333db4cbb40ea10594b427752b2a59f66471b3b1c0dd45c3",
+    "episodes/ep01/v6/src/render-diagnostic.js": "499f22de11a60f48a18d4fcd15b8f568a95d413b262c0c080977abe1bb9ba3e3"
+  },
+  "order": [
+    "B fresh QA tab",
+    "A second in same QA tab"
+  ],
+  "urls": {
+    "B": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r51-20261231&renderProbe=1&consoleProps=physical",
+    "A": "https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r51-20261231&renderProbe=1"
+  },
+  "controlled": {
+    "sameCanvasPixels": [
+      1363,
+      936
+    ],
+    "sameQuality": "standard",
+    "sameStoryTime": -21,
+    "clock": "未计时",
+    "sameMode": "baseline",
+    "sampleReason": "requested",
+    "camera": {
+      "position": [
+        0.3,
+        1.45,
+        0.4
+      ],
+      "fov": 50,
+      "near": 0.045,
+      "far": 300,
+      "aspect": 1.4561965811965811,
+      "cutaway": false
+    },
+    "sameExposure": 0.96,
+    "genuineSamples": "clicked read actual current camera statistics; rendered frame id 2 for both. Panel collapsed after requested stats to inspect actual image. No time, lighting, or other changes."
+  },
+  "pmremBoth": {
+    "FBO": 36053,
+    "readback": "ok",
+    "kind": "float16",
+    "width": 768,
+    "height": 1024,
+    "finitePixels": 6,
+    "lost": false,
+    "errors": [],
+    "afterErrors": [],
+    "badPrograms": [],
+    "luminance": {
+      "min": 0.12504420166015626,
+      "median": 0.27248505859375,
+      "max": 1.1760632812499998
+    },
+    "samplesXYRGB": [
+      [
+        128,
+        128,
+        0.1441650390625,
+        0.12213134765625,
+        0.09759521484375
+      ],
+      [
+        384,
+        128,
+        1.2998046875,
+        1.1650390625,
+        0.9208984375
+      ],
+      [
+        640,
+        128,
+        0.1441650390625,
+        0.12213134765625,
+        0.09759521484375
+      ],
+      [
+        128,
+        384,
+        0.609375,
+        0.66015625,
+        0.6904296875
+      ],
+      [
+        384,
+        384,
+        0.1441650390625,
+        0.12213134765625,
+        0.09759521484375
+      ],
+      [
+        640,
+        384,
+        0.3095703125,
+        0.267822265625,
+        0.20947265625
+      ]
+    ],
+    "caveat": "sampled initial PMREM target only (LOD0); not all mips or all pixel contents"
+  },
+  "passesBoth": {
+    "framebufferStatus": 36053,
+    "readback": "ok",
+    "finitePixelsEach": 25,
+    "errors": [],
+    "afterErrors": [],
+    "lost": false,
+    "badPrograms": [],
+    "contextEvents": [],
+    "sceneError": null,
+    "HDRLuminance": {
+      "min": 0.028896365356445314,
+      "median": 0.20585389404296875,
+      "max": 1.2100562499999998
+    },
+    "displayLuminance": {
+      "min": 0.05398039215686274,
+      "median": 0.47664235294117646,
+      "max": 0.919550588235294
+    },
+    "materialMasks": {
+      "withMask": 114,
+      "missingAttribute": 0,
+      "wrongCount": 0
+    },
+    "geometryCount": 2274,
+    "textureCount": 133,
+    "programCount": 52
+  },
+  "grid": {
+    "coordinatesXY": [
+      [
+        136,
+        93
+      ],
+      [
+        408,
+        93
+      ],
+      [
+        681,
+        93
+      ],
+      [
+        954,
+        93
+      ],
+      [
+        1226,
+        93
+      ],
+      [
+        136,
+        280
+      ],
+      [
+        408,
+        280
+      ],
+      [
+        681,
+        280
+      ],
+      [
+        954,
+        280
+      ],
+      [
+        1226,
+        280
+      ],
+      [
+        136,
+        468
+      ],
+      [
+        408,
+        468
+      ],
+      [
+        681,
+        468
+      ],
+      [
+        954,
+        468
+      ],
+      [
+        1226,
+        468
+      ],
+      [
+        136,
+        655
+      ],
+      [
+        408,
+        655
+      ],
+      [
+        681,
+        655
+      ],
+      [
+        954,
+        655
+      ],
+      [
+        1226,
+        655
+      ],
+      [
+        136,
+        842
+      ],
+      [
+        408,
+        842
+      ],
+      [
+        681,
+        842
+      ],
+      [
+        954,
+        842
+      ],
+      [
+        1226,
+        842
+      ]
+    ],
+    "B_linearHDR_float16_RGB": [
+      [
+        0.312255859375,
+        0.1854248046875,
+        0.09490966796875
+      ],
+      [
+        0.29638671875,
+        0.17529296875,
+        0.08856201171875
+      ],
+      [
+        0.286376953125,
+        0.1756591796875,
+        0.08966064453125
+      ],
+      [
+        0.038787841796875,
+        0.0267181396484375,
+        0.0213470458984375
+      ],
+      [
+        0.052978515625,
+        0.039581298828125,
+        0.035247802734375
+      ],
+      [
+        0.12322998046875,
+        0.06829833984375,
+        0.040679931640625
+      ],
+      [
+        0.2088623046875,
+        0.10498046875,
+        0.05322265625
+      ],
+      [
+        0.2176513671875,
+        0.10015869140625,
+        0.045196533203125
+      ],
+      [
+        0.07586669921875,
+        0.03924560546875,
+        0.0198211669921875
+      ],
+      [
+        0.151611328125,
+        0.09814453125,
+        0.058258056640625
+      ],
+      [
+        0.9521484375,
+        0.73583984375,
+        0.46142578125
+      ],
+      [
+        0.284912109375,
+        0.2379150390625,
+        0.1827392578125
+      ],
+      [
+        0.162353515625,
+        0.135009765625,
+        0.10009765625
+      ],
+      [
+        0.35009765625,
+        0.24365234375,
+        0.12408447265625
+      ],
+      [
+        0.1785888671875,
+        0.1209716796875,
+        0.077880859375
+      ],
+      [
+        1.080078125,
+        0.90185546875,
+        0.6328125
+      ],
+      [
+        0.246337890625,
+        0.202392578125,
+        0.1490478515625
+      ],
+      [
+        1.0205078125,
+        0.84716796875,
+        0.5986328125
+      ],
+      [
+        0.23583984375,
+        0.19091796875,
+        0.137451171875
+      ],
+      [
+        0.86669921875,
+        0.66552734375,
+        0.407470703125
+      ],
+      [
+        1.3603515625,
+        1.1904296875,
+        0.9619140625
+      ],
+      [
+        1.26171875,
+        1.1083984375,
+        0.89404296875
+      ],
+      [
+        1.2490234375,
+        1.0888671875,
+        0.8828125
+      ],
+      [
+        1.353515625,
+        1.1904296875,
+        0.9599609375
+      ],
+      [
+        1.3193359375,
+        1.1591796875,
+        0.93603515625
+      ]
+    ],
+    "A_linearHDR_float16_RGB": [
+      [
+        0.312255859375,
+        0.1854248046875,
+        0.09490966796875
+      ],
+      [
+        0.29638671875,
+        0.17529296875,
+        0.08856201171875
+      ],
+      [
+        0.286376953125,
+        0.1756591796875,
+        0.08966064453125
+      ],
+      [
+        0.038787841796875,
+        0.0267181396484375,
+        0.0213470458984375
+      ],
+      [
+        0.052978515625,
+        0.039581298828125,
+        0.035247802734375
+      ],
+      [
+        0.12322998046875,
+        0.06829833984375,
+        0.040679931640625
+      ],
+      [
+        0.2088623046875,
+        0.10498046875,
+        0.05322265625
+      ],
+      [
+        0.2176513671875,
+        0.10015869140625,
+        0.045196533203125
+      ],
+      [
+        0.07586669921875,
+        0.03924560546875,
+        0.0198211669921875
+      ],
+      [
+        0.1517333984375,
+        0.09820556640625,
+        0.05828857421875
+      ],
+      [
+        0.9521484375,
+        0.73583984375,
+        0.46142578125
+      ],
+      [
+        0.284912109375,
+        0.2379150390625,
+        0.1827392578125
+      ],
+      [
+        0.162353515625,
+        0.135009765625,
+        0.10009765625
+      ],
+      [
+        0.35009765625,
+        0.24365234375,
+        0.12408447265625
+      ],
+      [
+        0.1785888671875,
+        0.1209716796875,
+        0.077880859375
+      ],
+      [
+        1.080078125,
+        0.90185546875,
+        0.6328125
+      ],
+      [
+        0.246337890625,
+        0.202392578125,
+        0.1490478515625
+      ],
+      [
+        1.0205078125,
+        0.84716796875,
+        0.5986328125
+      ],
+      [
+        0.23583984375,
+        0.19091796875,
+        0.137451171875
+      ],
+      [
+        0.86669921875,
+        0.66552734375,
+        0.407470703125
+      ],
+      [
+        1.3603515625,
+        1.1904296875,
+        0.9619140625
+      ],
+      [
+        1.26171875,
+        1.1083984375,
+        0.89404296875
+      ],
+      [
+        1.2490234375,
+        1.0888671875,
+        0.8828125
+      ],
+      [
+        1.353515625,
+        1.1904296875,
+        0.9599609375
+      ],
+      [
+        1.3193359375,
+        1.1591796875,
+        0.93603515625
+      ]
+    ],
+    "B_lensDisplay_RGB_U8": [
+      [
+        156,
+        116,
+        75
+      ],
+      [
+        151,
+        109,
+        69
+      ],
+      [
+        146,
+        107,
+        66
+      ],
+      [
+        22,
+        12,
+        7
+      ],
+      [
+        35,
+        24,
+        20
+      ],
+      [
+        90,
+        57,
+        37
+      ],
+      [
+        126,
+        79,
+        47
+      ],
+      [
+        125,
+        72,
+        38
+      ],
+      [
+        53,
+        28,
+        12
+      ],
+      [
+        73,
+        50,
+        30
+      ],
+      [
+        230,
+        218,
+        197
+      ],
+      [
+        142,
+        126,
+        107
+      ],
+      [
+        134,
+        115,
+        93
+      ],
+      [
+        158,
+        127,
+        83
+      ],
+      [
+        129,
+        97,
+        68
+      ],
+      [
+        232,
+        224,
+        209
+      ],
+      [
+        143,
+        125,
+        104
+      ],
+      [
+        229,
+        218,
+        201
+      ],
+      [
+        132,
+        112,
+        89
+      ],
+      [
+        219,
+        202,
+        171
+      ],
+      [
+        239,
+        234,
+        226
+      ],
+      [
+        237,
+        230,
+        221
+      ],
+      [
+        235,
+        228,
+        218
+      ],
+      [
+        237,
+        230,
+        220
+      ],
+      [
+        235,
+        228,
+        217
+      ]
+    ],
+    "A_lensDisplay_RGB_U8": [
+      [
+        156,
+        116,
+        75
+      ],
+      [
+        151,
+        109,
+        69
+      ],
+      [
+        146,
+        107,
+        66
+      ],
+      [
+        22,
+        12,
+        7
+      ],
+      [
+        35,
+        24,
+        20
+      ],
+      [
+        90,
+        57,
+        37
+      ],
+      [
+        126,
+        79,
+        47
+      ],
+      [
+        125,
+        72,
+        38
+      ],
+      [
+        53,
+        28,
+        12
+      ],
+      [
+        68,
+        46,
+        27
+      ],
+      [
+        230,
+        218,
+        197
+      ],
+      [
+        142,
+        126,
+        107
+      ],
+      [
+        134,
+        115,
+        93
+      ],
+      [
+        158,
+        127,
+        83
+      ],
+      [
+        129,
+        97,
+        68
+      ],
+      [
+        232,
+        224,
+        209
+      ],
+      [
+        143,
+        125,
+        104
+      ],
+      [
+        229,
+        218,
+        201
+      ],
+      [
+        132,
+        112,
+        89
+      ],
+      [
+        219,
+        202,
+        171
+      ],
+      [
+        239,
+        234,
+        226
+      ],
+      [
+        237,
+        230,
+        221
+      ],
+      [
+        235,
+        228,
+        218
+      ],
+      [
+        237,
+        230,
+        220
+      ],
+      [
+        235,
+        228,
+        217
+      ]
+    ],
+    "displayValues": "8-bit integer channel values reconstructed exactly from diagnostically exposed normalized values; y coordinate GL origin lower-left",
+    "sameRGBSamples": {
+      "HDR": 24,
+      "display": 24
+    },
+    "onlyDifferentXY": [
+      1226,
+      280
+    ]
+  },
+  "actualHDRStats": {
+    "A": {
+      "calls": 211,
+      "triangles": 456675
+    },
+    "B": {
+      "calls": 211,
+      "triangles": 461435
+    },
+    "differenceTriangles": 4760,
+    "notPerformance": "Traced fixed-view render draw census, not timing, FPS, memory usage, or all-scene triangle change."
+  },
+  "visual": {
+    "A": "Normally lit wall/floor/wood cabinet and original coarse vessels.",
+    "B": "Normally lit wall/floor/wood cabinet unchanged; clearer open pottery mouths and smoother edge silhouette; book arrangement and wall pictures unchanged. Most right-end speaker and moved vases outside fixed cabinet crop. No global dark anomaly observed."
+  },
+  "conclusion": "Candidate B not inherently black in this instrumented session; reverse order B then A both normal. R50 earlier global black anomaly remains unexplained, not shown reproducible here. Do not infer direct cause or promote entire material quality. Clean cabinet local A/B supports visible vessel refinement, but right end complete healthy same-R51 B/A view not collected. Keep console candidate opt-in pending that and separate relevant geometry acceptance if required.",
+  "notRun": [
+    "No dark reproduction, so no HDR-off/env-off/area-off intervention requested or needed",
+    "No clean same-R51 hero pair showing final end vases and speaker",
+    "No probe-off control, measured GPU FPS, memory or complete light/texture diagnostics",
+    "No complete whole scene/game/material verification"
+  ],
+  "delivery": "Temporary QA tab closed, no public preview. Sanitized numerical evidence manually transcribed from visible diagnostic JSON."
+}

@@ -1,0 +1,35 @@
+{
+  "status":"PASS_CLEAN_UNTRACED_FULL_COMPOSITION_PARTIAL",
+  "gitCommit":"06efe53ddfd19f8ee71241c6a9e2afb260372e36",
+  "gitTree":"ec780c23b2da779369816705c494fcd27d225453",
+  "pagesWorkflow":{"id":52933592439,"status":"completed","conclusion":"success"},
+  "httpVerification":"The current same-version exact seven HTTP SHA256 values were verified for the prior R51 probe run and recorded in r51-console-render-probe-browser-ab.json.",
+  "order":["B fresh QA tab","A second same tab"],
+  "urls":{
+    "A":"https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r51-20261231",
+    "B":"https://toinhaandrade637-wq.github.io/otherworld-player/episodes/ep01/v6/index.html?v=ep01-r51-20261231&consoleProps=physical"
+  },
+  "controlled":{
+    "bothActualFirstFrame":true,
+    "sameCanvasCSSPixels":[1363,936],
+    "sameQuality":"standard",
+    "sameStoryTime":-21,
+    "sameClock":"未计时",
+    "probeOffBoth":true,
+    "fixedCameraSelected":"hero",
+    "cameraSourcePosition":[-0.48,1.33,3.86],
+    "cameraSourceTarget":[-0.39,0.66,-0.85],
+    "cameraSourceFov":60,
+    "cameraSourceNear":0.045,
+    "protocol":"Same existing fixed camera selected using visible native controls and panel collapsed for screenshots. No game, lighting or orbit changes; identical surrounding framing and light visually. Source lens values were not separately read back in this probe-off run."
+  },
+  "observations":{
+    "A":"Normal light and material. Entire cabinet visible. Rightmost broad brown vessel projected across the lower front of right loudspeaker, hiding part of speaker face. Adjacent small cream vessel to its left. Original composition also shows left speaker, paintings, books and furniture.",
+    "B":"Normal light and material. Broad brown vessel shifted visibly left, exposing right speaker's front face. Small cream vessel moves slightly left, still distinct from its adjacent containers. Vessel silhouette/opening refined, all original overall ordering, scale, paintings, left speaker and book arrangements retained. No apparent new global rendering issue, major visual overlap or floating piece at this distance.",
+    "nativeGeometry":"The known native candidate shifts x 3.60→3.33 and previous x 3.05→3.02; this actual visual confirms corresponding displacement, not the exact source metres or 10mm physical clearance. A right-speaker occlusion can visually be seen removed, but contact clearance, rim thickness and book/speaker support depend on native geometry tests.",
+    "priorCleanClose":"Separate same-version R51 instrumented console camera A/B both normally rendered, more distinct open pottery mouths, 24/25 exact RGB per HDR and display grid, no global anomaly."
+  },
+  "recommendation":"With prior native geometry/contact/clearance checks passed, adopt only as local cabinet composition/geometry correction. Do not represent as whole-world, final material or black-screen lifecycle fix. R50 failure remains unexplained even though this probe-off fresh reverse order and prior probe-on pair are healthy.",
+  "notMeasured":["Exact position/contact clearance from actual browser","Fine material pores, every shelf or underside contact at this view","GPU FPS/frame timing or memory","Full reference fidelity/gameplay/story/route acceptance"],
+  "delivery":"Temporary QA tab closed; no public preview."
+}

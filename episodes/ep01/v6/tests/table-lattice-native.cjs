@@ -53,9 +53,10 @@ function run(query){
  }
  const other=crypto.createHash('sha256'),seenOther=new Set();
  root.traverse(o=>{if(!o.isMesh||names.includes(o.name))return;const m=o.material;for(const k of ['map','normalMap','roughnessMap','bumpMap','aoMap','emissiveMap']){const t=m[k];if(!t||sourceMaps.has(t)||seenOther.has(t))continue;seenOther.add(t);const im=t.image;let bytes;if(ArrayBuffer.isView(im.data))bytes=im.data;else{const c=C.createCanvas(im.width,im.height),g=c.getContext('2d');g.drawImage(im,0,0);bytes=g.getImageData(0,0,c.width,c.height).data;}other.update(k);other.update(bytes);}});
- return {meshes,geometryAndMaterialValueSHA:all.digest('hex'),uniqueTargetTextures:sourceMaps.size,unaffectedTextureCount:seenOther.size,unaffectedTextureSHA:other.digest('hex'),lattice:lattice(query.includes('decorrelated')),rows};
+ return {meshes,geometryAndMaterialValueSHA:all.digest('hex'),uniqueTargetTextures:sourceMaps.size,unaffectedTextureCount:seenOther.size,unaffectedTextureSHA:other.digest('hex'),lattice:lattice(new URLSearchParams(query).get('tableNoise')!=='legacy'),rows};
 }
-const baseline=run('');if(process.env.BASELINE_ONLY==='1'){console.log(JSON.stringify({baseline}));process.exit(0);}const candidate=run('?tableNoise=decorrelated');
+const baseline=run('?tableNoise=legacy');if(process.env.BASELINE_ONLY==='1'){console.log(JSON.stringify({baseline}));process.exit(0);}const candidate=run(''),explicit=run('?tableNoise=decorrelated');
+assert.deepEqual(candidate,explicit,'default is the exact verified decorrelated texture candidate');
 assert.equal(baseline.meshes,candidate.meshes);assert.equal(baseline.uniqueTargetTextures,candidate.uniqueTargetTextures);assert.equal(baseline.geometryAndMaterialValueSHA,candidate.geometryAndMaterialValueSHA);assert.equal(baseline.unaffectedTextureCount,candidate.unaffectedTextureCount);assert.equal(baseline.unaffectedTextureSHA,candidate.unaffectedTextureSHA);assert(baseline.lattice.every(r=>r.nearestX>.88));assert(candidate.lattice.every(r=>Math.abs(r.nearestX)<.20&&Math.abs(r.nearestY)<.30));
 for(let i=0;i<baseline.rows.length;i++){
  const a=baseline.rows[i],b=candidate.rows[i];assert.equal(a.geomSHA,b.geomSHA);assert.deepEqual(a.matrix,b.matrix);assert.deepEqual(a.scalars,b.scalars);

@@ -920,7 +920,7 @@
       const tablesCandidate=new URLSearchParams(globalThis.location?.search||'').get('tables')!=='0';
       function tableFinishMaps(kind){
         const N=384,field=new Float32Array(N*N),color=new Float32Array(N*N),rough=new Float32Array(N*N),red=kind==='red',metal=kind==='rim';
-        const decorrelated=new URLSearchParams(globalThis.location?.search||'').get('tableNoise')==='decorrelated';
+        const decorrelated=new URLSearchParams(globalThis.location?.search||'').get('tableNoise')!=='legacy';
         const hash=(x,y,s)=>{let h=Math.imul(x|0,0x45d9f3b)^Math.imul(y|0,0x27d4eb2d)^Math.imul(s|0,0x165667b1);
           if(decorrelated){h=Math.imul(h^(h>>>16),0x7feb352d);h=Math.imul(h^(h>>>15),0x846ca68b);}
           return((h^(h>>>16))>>>0)/4294967295;};
@@ -1740,7 +1740,7 @@
     {
       const con = ob('console');
       const ccx = (con.x0 + con.x1) / 2, cw = con.x1 - con.x0;
-      const physicalConsole=new URLSearchParams(globalThis.location?.search||'').get('consoleProps')==='physical';
+      const physicalConsole=new URLSearchParams(globalThis.location?.search||'').get('consoleProps')!=='legacy';
       const cabinetry=archWood.clone();cabinetry.color.setHex(0xa27b59);
       const darkWood=M(0x3a281c,.83);
       // Open shelves at sides, centre flush sliding doors, continuous framed top.

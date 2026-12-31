@@ -1,0 +1,27 @@
+{
+  "scope": "R52 integrated source native defaults vs legacy and explicit verified options: physical contact assertions and calibrated texture spectrum, not GPU or complete game",
+  "sourceSHA": "b80f8e99e9c34a42a6da678d80b7c439add1195b8d648dd5394ebf8d53a4c63b",
+  "tests": [
+    {
+      "test": "consoleProps",
+      "sourceSHA": "b80f8e99e9c34a42a6da678d80b7c439add1195b8d648dd5394ebf8d53a4c63b",
+      "scope": "actual production cabinet-wall section, true source helpers, actual ray hits and triangle-vs-speaker collision, native only; no WebGL",
+      "nativeAssertionsPassed": true,
+      "explicitVerifiedOptionEqualsDefault": true
+    },
+    {
+      "test": "tableNoise",
+      "sourceSHA": "b80f8e99e9c34a42a6da678d80b7c439add1195b8d648dd5394ebf8d53a4c63b",
+      "scope": "exact production table section/helpers and actual Grade2 material pass, true Canvas texture pixel histograms, exact mixed-radix periodic FFT with Parseval check; no rendered WebGL/performance claim",
+      "nativeAssertionsPassed": true,
+      "explicitVerifiedOptionEqualsDefault": true
+    },
+    {
+      "test": "tableUV",
+      "sourceSHA": "b80f8e99e9c34a42a6da678d80b7c439add1195b8d648dd5394ebf8d53a4c63b",
+      "scope": "exact current production table section and source helpers; original generated Canvas texture bytes, actual triangles/normal float arrays and native UV-area Jacobian; no GPU image/perf claim",
+      "nativeAssertionsPassed": true,
+      "explicitVerifiedOptionEqualsDefault": true
+    }
+  ]
+}

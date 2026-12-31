@@ -81,8 +81,9 @@ function run(query){
  for(const o of all.filter(o=>!skip.has(o))){dig.update(JSON.stringify([o.name,o.geometry.type,o.matrixWorld.elements,o.material.name,o.material.color?.toArray(),o.material.roughness,o.material.metalness]));for(const[k,a] of Object.entries(o.geometry.attributes)){dig.update(k);dig.update(Buffer.from(a.array.buffer,a.array.byteOffset,a.array.byteLength));}if(o.geometry.index)dig.update(Buffer.from(o.geometry.index.array.buffer));}
  return {query,unaffectedHash:dig.digest('hex'),unaffectedCount:all.filter(o=>!skip.has(o)).length,top:B(top),vessels:vesselReport,speakers:speakersReport,knobs,books:bookReport,uprightContacts,lowerContacts,neighbors,outside};
 }
-const baseline=run('');if(process.env.BASELINE_ONLY==='1'){console.log(JSON.stringify({baseline}));process.exit(0);}
-const candidate=run('?consoleProps=physical');
+const baseline=run('?consoleProps=legacy');if(process.env.BASELINE_ONLY==='1'){console.log(JSON.stringify({baseline}));process.exit(0);}
+const candidate=run(''),explicit=run('?consoleProps=physical');
+assert.deepEqual({...candidate,query:explicit.query},explicit,'default exactly equals verified physical console');
 assert.equal(baseline.unaffectedHash,candidate.unaffectedHash);assert.equal(baseline.unaffectedCount,candidate.unaffectedCount);
 assert.equal(baseline.vessels[11].collisions[1],74);
 for(const [i,b] of baseline.vessels.entries()){
