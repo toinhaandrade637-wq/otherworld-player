@@ -144,19 +144,29 @@ export function addFace(c,head){
   specularIntensity:.12,sheen:.028,sheenRoughness:.72
  })
  // The hero atlas is intentionally disabled to remove its broad UV cheek blocks.
- // Keep the measured cast complexion as the physical base beneath the vertex tint.
- skinMat.color.copy(skin)
+ // warm vertex pigment carries the measured cast tone once. Keep material
+ // color white so Three.js does not multiply the complexion twice.
+ skinMat.color.set(0xffffff)
  skinMat.sheenColor?.setRGB(.40,.11,.08)
  tissue.map=detailSample(1)
  // Atlas color charts are disabled for the hero skin. Their baked cheek blocks
  // become a visible planar patch at yaw 90. Vertex pigment plus physical
  // roughness/bump maps gives every cast a continuous complexion.
  skinMat.map=null
- const size=192,finish=new Uint8Array(size*size*4),pores=new Uint8Array(size*size)
+ const size=192,finish=new Uint8Array(size*size*4),pores=new Uint8Array(size*size),albedo=new Uint8Array(size*size*4)
  let state=98731+i
+ const byte=v=>Math.max(0,Math.min(255,Math.round(v)))
  for(let k=0;k<size*size;k++){
   state=(Math.imul(state,1664525)+1013904223)>>>0
   const x=(k%size+.5)/size*160-80,y=(Math.floor(k/size)+.5)*190/size-120
+  const noise=((state>>>24)&255)-127
+  // Neutral low-frequency albedo keeps the c.skin vertex pigment intact and
+  // breaks the plastic sheen without reintroducing atlas cheek blocks.
+  const drift=noise*.020+2.4*ga(x/23)*ga((y+34)/28)-1.1*ga((abs(x)-44)/19)*ga((y+20)/20)
+  albedo[k*4]=byte(255+drift)
+  albedo[k*4+1]=byte(255+drift*.8)
+  albedo[k*4+2]=byte(255+drift*.6)
+  albedo[k*4+3]=255
   pores[k]=116+(state>>>27)-((state&127)<8?44:0)
   const roughness=229-31*ga(x/16)*ga((y-ny)/23)-53*ga(x/20)*ga((y-ny+33)/8)-17*ga(x/28)*ga((y-12)/27)-11*ga((abs(x)-41)/21)*ga((y+22)/17)+(state>>>28)
   // MeshStandard/Physical roughness maps read the red channel. The old
@@ -164,12 +174,15 @@ export function addFace(c,head){
   // roughness plastic highlight at close range.
   finish[k*4]=finish[k*4+1]=finish[k*4+2]=roughness
  }
+ const complexionMap=new T.DataTexture(albedo,size,size,T.RGBAFormat)
+ complexionMap.colorSpace=T.SRGBColorSpace
  const reliefMap=new T.DataTexture(pores,size,size,T.RedFormat)
  reliefMap.wrapS=reliefMap.wrapT=T.RepeatWrapping;reliefMap.repeat.set(3.1,3.4)
  const variation=new T.DataTexture(finish,size,size,T.RGBAFormat)
- for(const m of [variation,reliefMap]){m.magFilter=T.LinearFilter;m.minFilter=T.LinearMipmapLinearFilter;m.generateMipmaps=true;m.needsUpdate=true}
- // Pores should break the highlight at portrait distance without turning
- // the face into a noisy procedural mask.
+ for(const m of [complexionMap,variation,reliefMap]){m.magFilter=T.LinearFilter;m.minFilter=T.LinearMipmapLinearFilter;m.generateMipmaps=true;m.needsUpdate=true}
+ // Pores and neutral albedo variation preserve skin grain without a planar
+ // cheek color boundary.
+ skinMat.map=complexionMap
  skinMat.bumpMap=reliefMap;skinMat.bumpScale=.00013;skinMat.roughnessMap=variation
 
  const table=[[-115,.4,58.3,58.1],[-113,11.5+jaw*.12,65,40],[-109,20+jaw*.18,70,16],[-101,31.5+jaw*.43,74,-13],[-88,44.6+jaw*.54,76,-39],[-71,55+jaw*.45,79,-68],[-51,63+jaw*.26,82,-86],[-32,68+ch,85,-98],[-14,72+ch,85,-104],[0,76,84,-105],[23,77,88,-103],[53,75,81,-94],[79,69,67,-82],[105,54,50,-67],[121,34,26,-46],[132,1,-7,-9]]
@@ -187,13 +200,12 @@ export function addFace(c,head){
   const socket=-(f?4.32:4.87)*ga(b/20)*ga((y-2)/12)
   const cheek=(2.78+ch*.38+(i===1?.65:0))*ga((b-8)/23)*ga((y+(i===1?19:22))/18)-(f?.42:.81)*ga((b-14)/16)*ga((y+51)/20)
   const brow=(i===7?4.8:f?2.1:3.84)*ga(b/24)*ga((y-15)/8.1)
-  const nasalScale=i===6?.68:1
-  const bridge=nasalScale*(10*ga((y+13)/26)+4.5*ga((y+26)/18))*ga(x/12.3)
+  const bridge=(10*ga((y+13)/26)+4.5*ga((y+26)/18))*ga(x/12.3)
   // Xu's reference has a short, rounded nasal tip. The generic relief was
   // projecting a sharp triangular wedge in profile, so keep the bridge while
   // lowering only the tip and alar lobe for this cast.
-  const tip=(i===6?4.2:i===1?7.6:11.2)*ga(x/10.7)*ga(ay/9)+(i===6?1.9:3.1)*ga(x/4.4)*ga((ay+7)/5.1)
-  const wing=(i===6?3.8:6.86)*ga((a-11.84)/5.6)*ga((ay+3)/6)-1.44*ga((a-17+ay*.17)/2.23)*ga((ay+3)/5.45)-1.06*ga((a-11)/5.1)*ga((ay+8)/2.65)
+  const tip=(i===6?6.6:i===1?7.6:11.2)*ga(x/10.7)*ga(ay/9)+3.1*ga(x/4.4)*ga((ay+7)/5.1)
+  const wing=(i===6?5.2:6.86)*ga((a-11.84)/5.6)*ga((ay+3)/6)-1.44*ga((a-17+ay*.17)/2.23)*ga((ay+3)/5.45)-1.06*ga((a-11)/5.1)*ga((ay+8)/2.65)
   const chin=(i===7?4.7:i===1?2.15:3.2)*ga(x/23)*ga((y+95)/12)-1.26*ga(x/17)*ga((y-my+13)/4)
   const muzzle=(i===1?3.85:5.1)*ga(x/26)*ga((y-my)/15)-1.18*ga((a-mw)/6)*ga((y-my-sm)/6)
   const t=x/mw,py=my+sm*t*t+.62*ga((abs(t)-.24)/.18)-.19*ga(t/.23)+t*.3
