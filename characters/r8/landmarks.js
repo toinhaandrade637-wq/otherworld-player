@@ -20,7 +20,7 @@ const sideRows = [
   // Xu's supplied side plate is a narrow adult oval. Reduce the shared
   // muzzle and mental pad here so the profile does not widen into a square
   // lower face before it meets the neck.
-  {radix:[89.7,35],pronasale:[101.0,38],subnasale:[94.3,31.4],upperLip:[93.4,28.1],lowerLip:[92.0,25.1],labiomental:[83.5,20],pogonion:[85.2,17.9]},
+  {radix:[89.7,35],pronasale:[98.6,37.2],subnasale:[93.0,31.0],upperLip:[92.8,27.9],lowerLip:[91.8,25.0],labiomental:[83.5,20],pogonion:[85.2,17.9]},
   {radix:[90.8,38.7],pronasale:[108.6,41.3],subnasale:[96,33.6],upperLip:[95.2,30.6],lowerLip:[93,27],labiomental:[84.6,21.3],pogonion:[86.2,19]}
 ]
 const frontRows = [
