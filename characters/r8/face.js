@@ -44,14 +44,6 @@ function tintMap(id){
   data[k+1]=Math.round(data[k+1]*atlasMix+base[1]*(1-atlasMix))
   data[k+2]=Math.round(data[k+2]*atlasMix+base[2]*(1-atlasMix))
  }
- // warm=skin is the single complexion base. Normalize Xu's low-mix atlas
- // around white so its pores/features add detail instead of darkening skin a
- // second time through MeshPhysicalMaterial's map multiplication.
- if(id===6)for(let k=0;k<data.length;k+=4){
-  data[k]=Math.max(0,Math.min(255,Math.round(255+(data[k]-base[0])*1.45)))
-  data[k+1]=Math.max(0,Math.min(255,Math.round(255+(data[k+1]-base[1])*1.45)))
-  data[k+2]=Math.max(0,Math.min(255,Math.round(255+(data[k+2]-base[2])*1.45)))
- }
  const a=new T.DataTexture(data,W,H,T.RGBAFormat)
  a.magFilter=T.LinearFilter;a.minFilter=T.LinearMipmapLinearFilter
  a.generateMipmaps=true;a.anisotropy=4;a.colorSpace=T.SRGBColorSpace;a.needsUpdate=true
@@ -76,7 +68,9 @@ const prop=[
  [-3,-1,30.6,-.2,8.05,1.05,-34,21.5,-1.2,.3,16],
  [ 3, 1,31.5,1.5,8.83,1.00,-34,23.5,.7,3,15],
  [ 3,-1,31.5,1.9,7.88,1.08,-36,22.5,.2,1.6,16],
- [-6, 0,30.6,.65,10.9,.90,-34,21.0,.05,1.25,19],
+ // Xu's front plate has a composed, slightly hooded eye opening. Keep the
+ // upper lid from reading oversized while preserving her narrow spacing.
+ [-6, 0,30.6,.65,9.25,.90,-34,21.0,.05,1.25,19],
  [ 3,-1,30.95,.72,8.65,1.12,-37,22.5,.15,.94,16]]
 // Physical pores and pigment variation are generated in head coordinates.
 function patch(parent,name,mat,n,m,fn,flip=false){
@@ -136,7 +130,9 @@ export function addFace(c,head){
  mw*=fit.lipWidth
  ns*=fit.noseWing
  jaw+=(fit.mandible-1)*5.2
- h.userData.chin=[.936,.913,.898,.914,.95,.951,.971,.994][i]
+ // Shorten Xu's lower third to the supplied adult oval and keep the neck
+ // attachment registered after the jaw taper.
+ h.userData.chin=[.936,.913,.898,.914,.95,.951,.936,.994][i]
  const identityAt=(x,y)=>{
   const q=identityDeformation?.(i,Number.isFinite(x)?x:0,Number.isFinite(y)?y:0)
   return q&&Number.isFinite(q.x)&&Number.isFinite(q.z)?q:{x:0,z:0}
@@ -160,7 +156,7 @@ export function addFace(c,head){
  // Atlas color charts are disabled for the hero skin. Their baked cheek blocks
  // become a visible planar patch at yaw 90. Vertex pigment plus physical
  // roughness/bump maps gives every cast a continuous complexion.
- skinMat.map=i===5?tintMap(i):null
+ skinMat.map=null
  const size=192,finish=new Uint8Array(size*size*4),pores=new Uint8Array(size*size),albedo=new Uint8Array(size*size*4)
  let state=98731+i
  const byte=v=>Math.max(0,Math.min(255,Math.round(v)))
@@ -192,7 +188,7 @@ export function addFace(c,head){
  // cheek color boundary.
  // Reintroduce only Xu's softened atlas at low mix for a reversible detail
  // experiment. Every other cast stays on procedural neutral albedo.
- // Keep the atlas-free runtime path. The baked chart adds a second heavy face texture and destabilizes WebGL at portrait scale.\n skinMat.map=complexionMap
+ skinMat.map=i===6?tintMap(i):complexionMap
  skinMat.bumpMap=reliefMap;skinMat.bumpScale=.00013;skinMat.roughnessMap=variation
 
  const table=[[-115,.4,58.3,58.1],[-113,11.5+jaw*.12,65,40],[-109,20+jaw*.18,70,16],[-101,31.5+jaw*.43,74,-13],[-88,44.6+jaw*.54,76,-39],[-71,55+jaw*.45,79,-68],[-51,63+jaw*.26,82,-86],[-32,68+ch,85,-98],[-14,72+ch,85,-104],[0,76,84,-105],[23,77,88,-103],[53,75,81,-94],[79,69,67,-82],[105,54,50,-67],[121,34,26,-46],[132,1,-7,-9]]
@@ -202,7 +198,11 @@ export function addFace(c,head){
   const a=table[max(0,j-2)],b=table[j-1],d=table[j],e=table[min(j+1,table.length-1)]
   const len=d[0]-b[0],t=sat((y-b[0])/len)
   function herm(k){return lerp(b[k],d[k],t*t*(3-2*t))+len*t*(1-t)*((1-t)*(d[k]-a[k])/(d[0]-a[0])-t*(e[k]-b[k])/(e[0]-b[0]))}
-  return [cheekRadius(i,y,herm(1)+jawWidth(i,y)),herm(2),herm(3)]
+  const cheek=cheekRadius(i,y,herm(1)+jawWidth(i,y))
+  // Xu's zygoma was the widest part of the generic envelope. Narrow it
+  // progressively through the lower cheek while retaining the chin return.
+  const narrow=i===6?.94+.025*sat((-y-8)/82):1
+  return [cheek*narrow,herm(2),herm(3)]
  }
  const my=ny-33-(i===3?2:0)
  function relief(x,y){
@@ -212,12 +212,12 @@ export function addFace(c,head){
   const brow=(i===7?4.8:f?2.1:3.84)*ga(b/24)*ga((y-15)/8.1)
   // Xu's supplied profile has a compact bridge and a soft, rounded tip.
   // Reduce the generic anterior wedge only for this cast.
-  const bridge=((i===6?7.2:10)*ga((y+13)/26)+(i===6?3.1:4.5)*ga((y+26)/18))*ga(x/12.3)
+  const bridge=((i===6?8.4:10)*ga((y+13)/26)+(i===6?3.8:4.5)*ga((y+26)/18))*ga(x/12.3)
   // Xu's reference has a short, rounded nasal tip. The generic relief was
   // projecting a sharp triangular wedge in profile, so keep the bridge while
   // lowering only the tip and alar lobe for this cast.
-  const tip=(i===6?3.9:i===1?7.6:11.2)*ga(x/10.7)*ga(ay/9)+(i===6?2.0:3.1)*ga(x/4.4)*ga((ay+7)/5.1)
-  const wing=(i===6?3.6:6.86)*ga((a-11.84)/5.6)*ga((ay+3)/6)-1.44*ga((a-17+ay*.17)/2.23)*ga((ay+3)/5.45)-1.06*ga((a-11)/5.1)*ga((ay+8)/2.65)
+  const tip=(i===6?4.8:i===1?7.6:11.2)*ga(x/10.7)*ga(ay/9)+(i===6?2.4:3.1)*ga(x/4.4)*ga((ay+7)/5.1)
+  const wing=(i===6?4.3:6.86)*ga((a-11.84)/5.6)*ga((ay+3)/6)-1.44*ga((a-17+ay*.17)/2.23)*ga((ay+3)/5.45)-1.06*ga((a-11)/5.1)*ga((ay+8)/2.65)
   const chin=(i===7?4.7:i===1?2.15:3.2)*ga(x/23)*ga((y+95)/12)-1.26*ga(x/17)*ga((y-my+13)/4)
   const muzzle=(i===1?3.85:5.1)*ga(x/26)*ga((y-my)/15)-1.18*ga((a-mw)/6)*ga((y-my-sm)/6)
   const t=x/mw,py=my+sm*t*t+.62*ga((abs(t)-.24)/.18)-.19*ga(t/.23)+t*.3
@@ -286,10 +286,10 @@ export function addFace(c,head){
  const mouthHalf=mw*.98
  const lipShell=(name,upper)=>patch(h,name,lipMat,48,7,(u,v)=>{
   const t=u*2-1,edge=Math.sqrt(max(0,1-t*t)),x0=t*mouthHalf
-  const centre=lipCentre(t),thickness=i===6?(upper?2.8:3.15):(upper?2.25:2.65)
+  const centre=lipCentre(t),thickness=upper?2.75:3.15
   const y=centre+(upper?(v-.58)*thickness:(v-.46)*thickness)
   const x=x0+identityAt(x0,y).x
-  const z=surface(x,y)+(i===6?.52:.20)+.24*sin(PI*v)*edge
+  const z=surface(x,y)+.34+.34*sin(PI*v)*edge
   const fullness=(upper?.78:1.0)*edge*(.72+.28*sin(PI*v))
   const c=lipTone.clone().lerp(lipShadow,upper?.22:.36+.12*v).multiplyScalar(.86+.15*fullness)
   c.r*=1+.08*ga(t/.56);c.b*=1-.06*ga(t/.56)
@@ -300,7 +300,7 @@ export function addFace(c,head){
  const mouthLine=mat('口裂 · 湿润阴影',.37)
  curve(h,'口裂 · 湿润阴影',mouthLine,Array.from({length:25},(_,k)=>{
   const t=k/24*2-1,x0=t*mouthHalf*.92,y=lipCentre(t)+.11,x=x0+identityAt(x0,y).x
-  return [x,y,surface(x,y)+(i===6?.72:.45)]
+  return [x,y,surface(x,y)+.45]
  }),.34,C(0x4b252b))
  // Two shallow nostril openings break the unbroken nose highlight and keep
  // the alar wings legible under a soft key light.
@@ -310,7 +310,7 @@ export function addFace(c,head){
  // dark insert made the nostrils read as two painted bars in the frontal view,
  // so retain the geometric opening only on the casts that need the extra
  // depth cue.
- if(!f&&i!==5)for(const side of [-1,1])patch(h,'鼻孔 · '+(side<0?'右':'左'),nostril,12,4,(u,v)=>{
+ if(!f)for(const side of [-1,1])patch(h,'鼻孔 · '+(side<0?'右':'左'),nostril,12,4,(u,v)=>{
   const q=u*2-1,x=side*(9.5+q*3.15),y=ny-2.4+(v-.5)*2.45
   const z=surface(x,y)+.43+.18*sin(PI*v)*(1-q*q)
   const edge=.62+.38*(1-q*q)*sin(PI*v)
