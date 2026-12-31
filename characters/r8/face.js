@@ -228,7 +228,7 @@ export function addFace(c,head){
   // Blend out towards the ipsilateral edge. Interpolating across the atlas
   // here would pull the eyes and mouth over the back of the jaw.
   const mapX=templeUV(a,r[0],i)*(1-.049*ga((y-my)/10)*ga((abs(x)-mw)/10)*sat((z-42)/21))
-  const warm=chalk.clone().multiplyScalar(ambient*(1-.15*ga((z-11)/32)*ga((y+80)/22)))
+  const warm=skin.clone().multiplyScalar(ambient*(1-.15*ga((z-11)/32)*ga((y+80)/22)))
   warm.g*=1-.042*ga((y+30)/21)*ga((abs(x)-47)/21)
   warm.b*=1-.027*ga((y+30)/21)*ga((abs(x)-47)/21)
   // The source chart for Cheng contains the lower lip twice at the
