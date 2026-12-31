@@ -229,14 +229,14 @@ function throat(mesh,c,lin,torso){
    }
   }
   if(idx<0)continue
-  const toward=fade(.0001,0,d2)*fade(.646,.622,y)
+  // Fade the face-to-throat normal/pigment transfer in over the jaw tail.\n  // Lin's side plate exposed the old hard y=.556 start as a triangular wedge.\n  const joinFade=fade(.548,.580,y)*fade(.646,.610,y)\n  const toward=fade(.0001,0,d2)*joinFade
   q.fromBufferAttribute(na,idx).applyMatrix3(normalMatrix).normalize()
   v.fromBufferAttribute(n,j)
   // The downward-facing submental patch can be almost orthogonal
   // to the upright throat. Flipping that normal creates a bright wedge.
   const alignment=v.dot(q)
   const contact=fade(.054,.024,z)
-  v.lerp(q,(lin?.86:.67)*toward*fade(.02,.56,alignment)*(.19+.81*contact)).normalize()
+  v.lerp(q,(lin?.68:.67)*toward*fade(.02,.56,alignment)*(.19+.81*contact)).normalize()
   // Match the neighbouring local pigment in linear space. Use the fitted
   // performer's existing diffuse texture only; no external samples.
   if(texture?.data&&uv&&faceTint){
@@ -245,7 +245,7 @@ function throat(mesh,c,lin,torso){
    const oy=min(h-1,max(0,Math.floor(uv.getY(idx)*h)))
    const pixel=4*(ox+w*oy)
    paint.setRGB(data[pixel]/255,data[pixel+1]/255,data[pixel+2]/255,T.SRGBColorSpace)
-   const alpha=toward*(lin?.865:.573)*contact
+   const alpha=toward*(lin?.68:.573)*contact
    const gain=lin?1.066:1.095
    b.setXYZ(j,b.getX(j)*(1-alpha)+alpha*paint.r/max(.002,mesh.material.color.r)*faceTint.getX(idx)*gain,
     b.getY(j)*(1-alpha)+alpha*paint.g/max(.002,mesh.material.color.g)*faceTint.getY(idx)*gain,
