@@ -64,7 +64,7 @@ const prop=[
  // bridge and eye line intact while returning the vermilion to a quieter,
  // adult proportion.
  [-1, 1.2,30.2,.35,10.1,1.02,-34.0,21.2,.45,.9,18.5],
- [-5, 1,31.3,1.25,10.9,.97,-31,21.2,1.5,1.6,18],
+ [-5, 1,31.3,1.25,9.8,.97,-31,21.2,1.5,1.6,18],
  [-3,-1,30.6,-.2,8.05,1.05,-34,21.5,-1.2,.3,16],
  [ 3, 1,31.5,1.5,8.83,1.00,-34,23.5,.7,3,15],
  // Ji Heng has a tighter lower face and a clear brow line in his identity
@@ -311,14 +311,14 @@ export function addFace(c,head){
   const a=u*2-1,b=v*2-1
   const x=a*(3.05+.78*(1-b*b)),y=ny-18.5+b*24.5
   const dome=Math.sqrt(max(0,1-a*a))*Math.sin(PI*v)
-  const z=surface(x,y)+.92*dome*dome
+  const z=surface(x,y)+.58*dome*dome
   return [x,y,z,noseTint.clone().multiplyScalar(.96+.08*dome)]
  })
  patch(h,'鼻尖 · 鼻翼体积',noseMat,28,16,(u,v)=>{
   const a=u*2-1,b=v*2-1
   const x=a*8.8,y=ny-1.6+b*5.2
   const dome=Math.sqrt(max(0,1-a*a))*Math.sqrt(max(0,1-b*b))
-  const z=surface(x,y)+1.72*dome
+  const z=surface(x,y)+1.18*dome
   const c=noseTint.clone().multiplyScalar(.93+.12*dome)
   c.r*=1+.06*(1-b);c.b*=1-.05*(1-b)
   return [x,y,z,c]
