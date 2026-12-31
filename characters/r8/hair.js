@@ -330,7 +330,7 @@ export function addHair(c,head,torso){
    // Xu's silver side plate still read as a few opaque plastic ribbons.
    // Keep the guide flow and root coverage, but split the visible locks into
    // finer layers so the scalp, flyaways and rear strands remain legible.
-   if(id===6){width*=.55;depth*=.63}
+   if(id===6){width*=.38;depth*=.46}
    const spline=new T.CatmullRomCurve3(guide,false,'centripetal')
    spline.arcLengthDivisions=66
    silkGuide(spline,opt.bundle||fixed,n,width,depth,tone,power,fineSeed)
