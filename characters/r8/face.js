@@ -37,8 +37,8 @@ function tintMap(id){
  // The source atlas carries broad cheek blocks that become visible as a
  // triangular UV patch in profile. Keep its fine complexion variation while
  // bringing the low-frequency albedo back toward the cast's measured tone.
- const base=[[222,176,148],[238,188,163],[237,185,164],[219,169,141],[193,142,110],[225,169,130],[224,175,156],[199,148,125]][id]||[224,175,156]
- const atlasMix=id===6?.10:id===0?.30:.16
+ const base=[[224,204,194],[238,214,207],[237,214,207],[219,199,189],[193,173,158],[225,203,190],[224,207,199],[199,180,166]][id]||[224,204,194]
+ const atlasMix=id===6?.10:id===0?.24:.08
  for(let k=0;k<data.length;k+=4){
   data[k]=Math.round(data[k]*atlasMix+base[0]*(1-atlasMix))
   data[k+1]=Math.round(data[k+1]*atlasMix+base[1]*(1-atlasMix))
