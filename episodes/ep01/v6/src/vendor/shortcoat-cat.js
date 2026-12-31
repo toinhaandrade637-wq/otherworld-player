@@ -37,7 +37,8 @@ async function fetchAuthoredCat(){
 
 export async function loadCat(){
   const authored=await fetchAuthoredCat();
-  const glbBuffer=authored.bytes.buffer.slice(authored.bytes.byteOffset,authored.bytes.byteOffset+authored.bytes.byteLength);\n  const gltf=await new GLTFLoader().parseAsync(glbBuffer,'assets/models/');
+  const glbBuffer=authored.bytes.buffer.slice(authored.bytes.byteOffset,authored.bytes.byteOffset+authored.bytes.byteLength);
+  const gltf=await new GLTFLoader().parseAsync(glbBuffer,'assets/models/');
   return {build(Three){
     const group=new Three.Group();
     group.name='fixed_authored_grab3d_shortcoat_tabby_cat';
