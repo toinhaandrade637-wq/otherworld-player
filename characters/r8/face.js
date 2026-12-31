@@ -44,6 +44,14 @@ function tintMap(id){
   data[k+1]=Math.round(data[k+1]*atlasMix+base[1]*(1-atlasMix))
   data[k+2]=Math.round(data[k+2]*atlasMix+base[2]*(1-atlasMix))
  }
+ // warm=skin is the single complexion base. Normalize Xu's low-mix atlas
+ // around white so its pores/features add detail instead of darkening skin a
+ // second time through MeshPhysicalMaterial's map multiplication.
+ if(id===6)for(let k=0;k<data.length;k+=4){
+  data[k]=Math.max(0,Math.min(255,Math.round(255+(data[k]-base[0])*1.45)))
+  data[k+1]=Math.max(0,Math.min(255,Math.round(255+(data[k+1]-base[1])*1.45)))
+  data[k+2]=Math.max(0,Math.min(255,Math.round(255+(data[k+2]-base[2])*1.45)))
+ }
  const a=new T.DataTexture(data,W,H,T.RGBAFormat)
  a.magFilter=T.LinearFilter;a.minFilter=T.LinearMipmapLinearFilter
  a.generateMipmaps=true;a.anisotropy=4;a.colorSpace=T.SRGBColorSpace;a.needsUpdate=true
