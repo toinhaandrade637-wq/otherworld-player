@@ -94,7 +94,7 @@ export function sculptProfile(id,scale,my,sm,ex,mw,relief){
   const q=min(1,a/mw),k=q*q
   const arc=t+sm*k+.52*bell((q-.25)/.16)
   const lipPatch=threshold*(1-k)**2
-  const labial=lipPatch*(.63*bell((arc+3.82)/2.68)+1.08*bell((arc-6.96)/3.91)-seam*.83*bell((arc-.15)/1.12))
+  const labial=lipPatch*(.63*bell((arc+3.82)/2.68)+1.08*bell((arc-6.96)/3.91)-seam*.83*bell((arc-.15)/1.12))*(id===2?.56:1)
   const alae=1.13*alar*bell((a-12.8)/4.1)-.72*bell((a-17.3)/2.45)*bell((d-h-3.3)/5.8)
   const rim=bell((d-h-6.35-.12*(a-10))/1.64)
   const naris=-1.73*rim*bell((a-9.42)/3.21)+.96*point*bell((a-6.2)/4.75)
