@@ -101,8 +101,8 @@
       "sha256": "749dfb2af8f769198ebdbf86452f775d6410d949df8e0216ba8e945e3b831b9f"
     },
     "r8/face.js": {
-      "bytes": 23754,
-      "sha256": "a5dd54e535eeabc55346953994cc78b67a53f8a8a8ec4fe78248e29995fbddf3"
+      "bytes": 23846,
+      "sha256": "49cb3ebc62811d6555092aed91eed332f6bf52c297e1db87629e01ce1e5ef10b"
     },
     "r8/faceSamples.js": {
       "bytes": 5118,
@@ -333,8 +333,8 @@
       "sha256": "d9d350afb80c6edd24e248049dd1d48b0d1c73c7d2377b9729fec7caf909b059"
     },
     "r8/profile.js": {
-      "bytes": 8435,
-      "sha256": "cf7118b70a4108ad64d1a8530a5167b7eceeb9a3163b4c5344ee7e026c9949a0"
+      "bytes": 8453,
+      "sha256": "3b763d94e51219dd8021356078f5b26c18a2c745f15d45b314fc9ecf18464a5f"
     },
     "r8/realism.js": {
       "bytes": 8141,
