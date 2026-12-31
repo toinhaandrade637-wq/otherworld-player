@@ -294,10 +294,10 @@ export function addFace(c,head){
  const mouthHalf=mw*.98
  const lipShell=(name,upper)=>patch(h,name,lipMat,48,7,(u,v)=>{
   const t=u*2-1,edge=Math.sqrt(max(0,1-t*t)),x0=t*mouthHalf
-  const centre=lipCentre(t),thickness=upper?3.0:3.45
+  const centre=lipCentre(t),thickness=upper?(i===2?2.65:3.0):(i===2?2.95:3.45)
   const y=centre+(upper?(v-.58)*thickness:(v-.46)*thickness)
   const x=x0+identityAt(x0,y).x
-  const z=surface(x,y)+(i===1||i===2||i===6?2.05:.92)+.52*sin(PI*v)*edge
+  const z=surface(x,y)+(i===2?.95:i===1||i===6?1.35:.92)+.52*sin(PI*v)*edge
   const fullness=(upper?.78:1.0)*edge*(.72+.28*sin(PI*v))
   const c=lipTone.clone().lerp(lipShadow,upper?.22:.36+.12*v).multiplyScalar(.86+.15*fullness)
   c.r*=1+.08*ga(t/.56);c.b*=1-.06*ga(t/.56)
@@ -311,14 +311,14 @@ export function addFace(c,head){
  const noseTint=skin.clone().lerp(C(f?0xd9938c:0xb56d67),.18)
  patch(h,'鼻梁 · 连续体积',noseMat,22,34,(u,v)=>{
   const a=u*2-1,b=v*2-1
-  const x=a*(5.4+1.18*(1-b*b)),y=ny-18.5+b*24.5
+  const x=a*(i===2?3.8:5.4+(1.18*(1-b*b))),y=ny-18.5+b*24.5
   const dome=Math.sqrt(max(0,1-a*a))*Math.sin(PI*v)
   const z=surface(x,y)+.42*dome*dome
   return [x,y,z,noseTint.clone().multiplyScalar(.96+.08*dome)]
  })
  patch(h,'鼻尖 · 鼻翼体积',noseMat,28,16,(u,v)=>{
   const a=u*2-1,b=v*2-1
-  const x=a*9.2,y=ny-1.6+b*5.4
+  const x=a*(i===2?7.8:9.2),y=ny-1.6+b*5.4
   const dome=Math.sqrt(max(0,1-a*a))*Math.sqrt(max(0,1-b*b))
   const z=surface(x,y)+1.02*dome
   const c=noseTint.clone().multiplyScalar(.93+.12*dome)
@@ -328,7 +328,7 @@ export function addFace(c,head){
  const mouthLine=mat('口裂 · 湿润阴影',.37)
  curve(h,'口裂 · 湿润阴影',mouthLine,Array.from({length:25},(_,k)=>{
   const t=k/24*2-1,x0=t*mouthHalf*.92,y=lipCentre(t)+.11,x=x0+identityAt(x0,y).x
-  return [x,y,surface(x,y)+((i===1||i===2||i===6)?1.45:.88)]
+  return [x,y,surface(x,y)+(i===2?1.0:(i===1||i===6)?1.45:.88)]
  }),.34,C(0x4b252b))
  // Two shallow nostril openings break the unbroken nose highlight and keep
  // the alar wings legible under a soft key light.
