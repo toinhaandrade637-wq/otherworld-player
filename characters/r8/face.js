@@ -286,10 +286,10 @@ export function addFace(c,head){
  const mouthHalf=mw*.98
  const lipShell=(name,upper)=>patch(h,name,lipMat,48,7,(u,v)=>{
   const t=u*2-1,edge=Math.sqrt(max(0,1-t*t)),x0=t*mouthHalf
-  const centre=lipCentre(t),thickness=upper?2.25:2.65
+  const centre=lipCentre(t),thickness=i===6?(upper?2.8:3.15):(upper?2.25:2.65)
   const y=centre+(upper?(v-.58)*thickness:(v-.46)*thickness)
   const x=x0+identityAt(x0,y).x
-  const z=surface(x,y)+.20+.24*sin(PI*v)*edge
+  const z=surface(x,y)+(i===6?.52:.20)+.24*sin(PI*v)*edge
   const fullness=(upper?.78:1.0)*edge*(.72+.28*sin(PI*v))
   const c=lipTone.clone().lerp(lipShadow,upper?.22:.36+.12*v).multiplyScalar(.86+.15*fullness)
   c.r*=1+.08*ga(t/.56);c.b*=1-.06*ga(t/.56)
@@ -300,7 +300,7 @@ export function addFace(c,head){
  const mouthLine=mat('口裂 · 湿润阴影',.37)
  curve(h,'口裂 · 湿润阴影',mouthLine,Array.from({length:25},(_,k)=>{
   const t=k/24*2-1,x0=t*mouthHalf*.92,y=lipCentre(t)+.11,x=x0+identityAt(x0,y).x
-  return [x,y,surface(x,y)+.45]
+  return [x,y,surface(x,y)+(i===6?.72:.45)]
  }),.34,C(0x4b252b))
  // Two shallow nostril openings break the unbroken nose highlight and keep
  // the alar wings legible under a soft key light.
