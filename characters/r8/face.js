@@ -136,7 +136,7 @@ export function addFace(c,head){
   const q=identityDeformation?.(i,Number.isFinite(x)?x:0,Number.isFinite(y)?y:0)
   return q&&Number.isFinite(q.x)&&Number.isFinite(q.z)?q:{x:0,z:0}
  }
- const skin=C(c.skin).lerp(C(f?0xf2cec4:0xf0c3b7),f?.36:0),flush=C(0xb4584d)
+ const skin=C(c.skin).lerp(C(f?0xf2cec4:0xf0c3b7),f?.18:0),flush=C(0xb4584d)
  const tissue=mat('肤色 • 耳廓',.60)
  // The face is the hero surface. Keep a physical clearcoat and a restrained
  // red sheen on the epidermis so a broad key produces a soft, moist rolloff
@@ -187,8 +187,8 @@ export function addFace(c,head){
  // cheek color boundary.
  // Reintroduce only Xu's softened atlas at low mix for a reversible detail
  // experiment. Every other cast stays on procedural neutral albedo.
- // Use the measured procedural albedo on every cast. Baked atlas charts
- // carry broad eye/cheek blocks that read as painted planes in profile.
+ // Keep every cast on the procedural albedo. The atlas charts carry baked
+ // eye/cheek blocks that become planar seams in profile.
  skinMat.map=complexionMap
  skinMat.bumpMap=reliefMap;skinMat.bumpScale=.00028;skinMat.roughnessMap=variation
 
