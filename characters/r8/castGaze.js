@@ -27,7 +27,7 @@ export function eyesForCast(h,skull,skinMat,surface,patch,mat,curve,who,ex,tilt,
  const axis=h.userData.chin
  function yEye(q,d){
   const w=max(0,1-q*q),k=q*(tilt+identity.eyeTilt-[0,.32,.72,.28,.74,.8,.37,.44][who])+.1*d-.03
-  const open=ap*1.16*identity.eyeOpen*[1,.93,1.03,1.04,.99,1.01,1,1.03][who]
+  const open=ap*.98*identity.eyeOpen*[1,.93,1.03,1.04,.99,1.01,1,1.03][who]
   return [k-open*.455*pow(w,.78)-.21,k+open*.494*pow(w,.77)+.29-.42*q*w]
  }
  function chart(x,y){
