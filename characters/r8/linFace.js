@@ -101,9 +101,9 @@ export function addFace(c,head){
  const skin=C(c.skin),flush=C(0xb4584d)
  const tissue=mat('肤色 • 耳廓',.56)
  const skinMat=new T.MeshPhysicalMaterial({
-  name:'肤色 • '+c.name,vertexColors:true,roughness:.68,metalness:0,
-  side:T.DoubleSide,clearcoat:.028,clearcoatRoughness:.34,ior:1.39,
-  specularIntensity:.23,sheen:.035,sheenRoughness:.62
+  name:'肤色 • '+c.name,vertexColors:true,roughness:.72,metalness:0,
+  side:T.DoubleSide,clearcoat:.008,clearcoatRoughness:.52,ior:1.39,
+  specularIntensity:.12,sheen:.028,sheenRoughness:.72
  })
  skinMat.sheenColor?.setRGB(.40,.11,.08)
  tissue.map=tintMap(1)
@@ -119,7 +119,7 @@ export function addFace(c,head){
  const pores=new T.DataTexture(noise,dim,dim,T.RedFormat)
  pores.wrapS=pores.wrapT=T.RepeatWrapping;pores.repeat.set(3.7,3.6)
  pores.magFilter=T.LinearFilter;pores.minFilter=T.LinearMipMapLinearFilter;pores.generateMipmaps=true
- pores.needsUpdate=true;skinMat.bumpMap=pores;skinMat.bumpScale=.000058
+ pores.needsUpdate=true;skinMat.bumpMap=pores;skinMat.bumpScale=.00012
  const rough=new Uint8Array(dim*dim*4)
  for(let i=0;i<dim*dim;i++){
    const x=(i%dim+.5)*224/dim-112, y=(Math.floor(i/dim)+.5)*218/dim-122
