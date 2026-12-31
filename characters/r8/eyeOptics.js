@@ -8,7 +8,14 @@ import * as T from './three.js'
 const {abs,min,max,exp,cos,sin,hypot,atan2,PI}=Math
 function smooth(t){t=max(0,min(1,t));return t*t*(3-2*t)}
 export function irisTex(id,skin,ex){
- const {data,width,height}=skin.image
+ // Hero skin can intentionally omit the painted atlas to avoid a profile UV block.
+ // Keep the iris generator deterministic with a neutral fallback complexion.
+ const image=skin?.image||(()=>{
+  const width=160,height=190,data=new Uint8Array(width*height*4)
+  for(let i=0;i<data.length;i+=4){data[i]=224;data[i+1]=178;data[i+2]=156;data[i+3]=255}
+  return {data,width,height}
+ })()
+ const {data,width,height}=image
  const w=768,h=192,a=new Uint8Array(w*h*4)
  const R=[5.85,5.72,6.05,5.83,5.93,5.7,5.84,5.76][id]
  const pupil=[2.62,2.38,2.74,2.58,2.46,2.37,2.52,2.34][id]
