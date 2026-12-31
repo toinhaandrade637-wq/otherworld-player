@@ -285,6 +285,7 @@ export function addFace(c,head){
   roughness:.43,metalness:0,clearcoat:.10,clearcoatRoughness:.22,
   ior:1.42,specularIntensity:.30,sheen:.08,sheenRoughness:.48
  })
+ lipMat.color.set(f?0xb46b73:0x955257)
  lipMat.sheenColor?.setRGB(.56,.12,.13)
  const lipTone=C(f?0xa15f67:0x9f595f),lipShadow=C(f?0x743d45:0x6d353d)
  const lipCentre=t=>my+sm*t*t+.62*ga((abs(t)-.24)/.18)-.19*ga(t/.23)+t*.3
@@ -329,7 +330,7 @@ export function addFace(c,head){
  }),.34,C(0x4b252b))
  // Two shallow nostril openings break the unbroken nose highlight and keep
  // the alar wings legible under a soft key light.
- const nostril=mat('鼻孔 · 湿润阴影',.40);nostril.transparent=true;nostril.opacity=f?.42:.82;nostril.depthWrite=false;nostril.forceSinglePass=true
+ const nostril=mat('鼻孔 · 湿润阴影',.40);nostril.transparent=true;nostril.opacity=f?.58:.82;nostril.depthWrite=false;nostril.forceSinglePass=true
  const nostrilTone=C(f?0x86565c:0x43272a)
  // The fitted female albedo already carries a soft alar occlusion. A second
  // dark insert made the nostrils read as two painted bars in the frontal view,
@@ -339,7 +340,7 @@ export function addFace(c,head){
   const q=u*2-1,nx=f?8.9:9.5,nw=f?1.85:3.15,x=side*(nx+q*nw),y=ny-2.4+(v-.5)*(f?1.75:2.45)
   const z=surface(x,y)+(f?1.12:.43)+.24*sin(PI*v)*(1-q*q)
   const edge=.62+.38*(1-q*q)*sin(PI*v)
-  return [x,y,z,nostrilTone.clone().multiplyScalar((f?.24+.12*v:.56+.22*v)*edge)]
+  return [x,y,z,nostrilTone.clone().multiplyScalar((f?.38+.16*v:.56+.22*v)*edge)]
  },side<0)
 
  for(const sign of [-1,1]){
