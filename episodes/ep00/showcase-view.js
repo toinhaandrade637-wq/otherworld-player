@@ -9,6 +9,105 @@ const $=id=>document.getElementById(id),canvas=$('view'),T=K.T;
 const {sin,cos,PI,hypot,min,max,abs,sign}=Math,clamp=T.MathUtils.clamp;
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(30,1,.12,650);
 const renderer=new T.WebGLRenderer({canvas,powerPreference:'high-performance',preserveDrawingBuffer:true});
+
+// A single light pass for software rasterizers and small screens. Use the same
+// meshes, UVs, hinge transforms and walks as the HDR pass.
+const gl=renderer.getContext(),debug=gl.getExtension('WEBGL_debug_renderer_info');
+const limited=!debug||/swiftshader|llvmpipe|software|lavapipe|softpipe/i.test(debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):'')||
+ (navigator.hardwareConcurrency||8)<=4||matchMedia('(pointer:coarse)').matches;
+let lite=limited,waiting=null,drawScale=1;
+const exposure={value:1};
+const vertex=`
+varying vec2 st;
+varying vec3 n,p,tint;
+uniform mat3 uvMat;
+void main(){
+ vec4 v=vec4(position,1.);
+ vec3 norm=normal;
+ tint=vec3(1.);
+ #ifdef USE_INSTANCING
+  v=instanceMatrix*v;
+  mat3 r=mat3(instanceMatrix);
+  norm=r*(norm/max(vec3(.000000001),vec3(dot(r[0],r[0]),dot(r[1],r[1]),dot(r[2],r[2]))));
+ #endif
+ #ifdef USE_INSTANCING_COLOR
+  tint*=instanceColor;
+ #endif
+ #ifdef USE_COLOR
+  tint*=color;
+ #endif
+ n=normalize(normalMatrix*norm)*mat3(viewMatrix);
+ p=(modelMatrix*v).xyz;
+ st=(uvMat*vec3(uv,1.)).xy;
+ gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+}`;
+const fragment=`
+varying vec2 st;
+varying vec3 p,n,tint;
+uniform float sheen,amount,ev;
+uniform vec3 ink,emission;
+uniform sampler2D pigment;
+void main(){
+ vec3 N=normalize(n)*(gl_FrontFacing?1.:-1.);
+ vec3 v=normalize(cameraPosition-p);
+ vec3 k=normalize(vec3(-.45,.86,-.28));
+ vec3 texel=texture2D(pigment,st).rgb;
+ vec3 c=tint*texel*ink;
+ float d=max(0.,dot(N,k));
+ float l=max(0.,dot(N,normalize(v+k)));
+ float spec=l*l;spec*=spec;spec*=spec;spec*=spec;
+ vec3 key=vec3(.98,.87,.72);
+ if(p.x<-11.){
+  vec2 q=p.xz+vec2(24.5,0.);
+  float shadow=mix(.49,1.,smoothstep(1.2,4.6,length(q-vec2(1.8,.9))));
+  shadow=mix(shadow,1.,smoothstep(.5,3.,p.y));
+  c=c*(vec3(.32,.39,.39)+key*(1.14*d+.12))*shadow;
+ }else if(p.x>11.){
+  float f=clamp(1.+p.y*.055,.17,1.);
+  vec2 q=p.xz-vec2(24.5,0.);
+  float s=clamp(1.2-dot(q,q)*.006,.25,1.);
+  c*=vec3(.61,.81,.93)*f*(.26+d*.74)*s;
+  c+=vec3(.004,.006,.008)*f+vec3(.022,.009,.003)*smoothstep(9.,11.,length(q));
+ }else{
+  float lantern=1./(1.+.038*dot(p.xz,p.xz));
+  c*=vec3(.94,.67,.52)*(.46+1.35*lantern)*(.65+.52*d);
+  c+=vec3(.005,.001,.00045);
+ }
+ c+=texel*emission+key*spec*(.005+.13*sheen)*clamp(.98+.066*p.y,.04,1.);
+ if(p.y<-.7&&p.x<11.)c*=.36;
+ c*=ev;
+ c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);
+ gl_FragColor=vec4(sqrt(clamp(c,0.,1.)),amount);
+}`;
+const white=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);
+white.needsUpdate=true;
+const simple=new Map(),pairs=[];
+function simplify(m){
+ if(simple.has(m))return simple.get(m);
+ if(m.map)m.map.updateMatrix();
+ const fast=new T.ShaderMaterial({vertexShader:vertex,fragmentShader:fragment,
+  vertexColors:m.vertexColors,side:m.side,transparent:m.transparent,depthWrite:m.depthWrite,
+  polygonOffset:m.polygonOffset,polygonOffsetFactor:m.polygonOffsetFactor,polygonOffsetUnits:m.polygonOffsetUnits,
+  uniforms:{pigment:{value:m.map||white},uvMat:{value:m.map?.matrix||new T.Matrix3()},
+   ink:{value:m.color},emission:{value:m.emissive.clone().multiplyScalar(m.emissiveIntensity)},
+   amount:{value:m.opacity},sheen:{value:m.metalness},ev:exposure}
+ });
+ simple.set(m,fast);return fast;
+}
+function configureLighting(){
+ lite=$('quality').value==='low'||limited&&$('quality').value!=='high';
+ if(!lite&&!scene.environment){
+  const env=new RoomEnvironment(),pm=new T.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(env,.034).texture;scene.environmentIntensity=.205;
+  env.dispose();pm.dispose();
+ }
+ if(!pairs.length)scene.traverse(o=>{
+  if(o.isMesh&&o.material?.isMeshStandardMaterial)pairs.push([o,o.material]);
+ });
+ for(const [o,m] of pairs)o.material=lite?simplify(m):m;
+ shadow.enabled=!lite;shadow.needsUpdate=!lite;
+}
+
 const shadow=renderer.shadowMap;
 shadow.enabled=true;shadow.type=T.PCFSoftShadowMap;shadow.autoUpdate=false;shadow.needsUpdate=true;
 renderer.toneMapping=T.ACESFilmicToneMapping;
@@ -22,9 +121,6 @@ Object.assign(sun.shadow.camera,{left:-42,right:42,top:33,bottom:-33,near:.5,far
 sun.shadow.camera.updateProjectionMatrix();
 sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.00014;sun.shadow.normalBias=.035;
 scene.add(hemi,sun);
-const env=new RoomEnvironment(),pm=new T.PMREMGenerator(renderer);
-scene.environment=pm.fromScene(env,.034).texture;scene.environmentIntensity=.205;
-env.dispose();pm.dispose();
 function bulb(x,y,z,c,i,r){
  const l=new T.PointLight(c,i,r);l.position.set(x,y,z);scene.add(l);return l;
 }
@@ -54,6 +150,7 @@ await progress('正在连接花园和石桥…');
 const west=build(garden,-D),east=build(vault,D);
 await progress('正在准备光照…');
 build(surround,0);
+configureLighting();
 const doors=[1,1];
 function door(side,value){
  doors[side>0?1:0]=value;foyer.setDoor(side,value);
@@ -63,12 +160,13 @@ door(-1,1);door(1,1);
 let focus='overview',foot=null,route=null,dirty=true,slow=0,aspect,opening=0;
 const keys=new Set(),stick={x:0,z:0},pointers=new Map();
 const view={x:0,z:0,az:0,tilt:.24,zoom:1},goal={...view};
-function resize(){
+function resize(scale=1){
+ drawScale=scale;
  const w=innerWidth,h=innerHeight,q=$('quality').value;
  aspect=camera.aspect=w/h;
- const budget=q==='high'?3950000:q==='low'?550000:1770000;
+ const budget=q==='high'?3950000:q==='low'?360000:lite?760000:1770000;
  const ratio=min(q==='high'?max(1.35,devicePixelRatio):devicePixelRatio,Math.sqrt(budget/w/h));
- renderer.setDrawingBufferSize(w,h,ratio);dirty=true;
+ renderer.setDrawingBufferSize(w,h,ratio*scale);dirty=true;
 }
 function framing(){return max(31,63.6/aspect)}
 function pose(){
@@ -87,12 +185,13 @@ function pose(){
 function draw(t=0){
  // Avoid drawing the outer masonry through the three rooms during a walk.
  areas[3].root.visible=!foot;
- areas[1].root.visible=!foot||foot.x<8;
- areas[2].root.visible=!foot||foot.x>-8;
+ areas[1].root.visible=!foot||foot.x< -4||doors[0]>0;
+ areas[2].root.visible=!foot||foot.x>4||doors[1]>0;
  areas[0].root.visible=!foot||foot.h> -2;
  pose();scene.background=foot&&foot.x< -7?sky:exterior;
  for(const a of areas)a.update?.(t);
- paint(foot?.x>gate?'museum':foot?.x< -gate?'garden':'court',false,foot&&abs(foot.x)>gate?1:0);
+ if(lite){exposure.value=renderer.toneMappingExposure;renderer.render(scene,camera)}
+ else paint(foot?.x>gate?'museum':foot?.x< -gate?'garden':'court',false,foot&&abs(foot.x)>gate?1:0);
  dirty=false;
 }
 resize();
@@ -235,7 +334,7 @@ $('light').onchange=()=>{
  renderer.toneMappingExposure={neutral:1.12,dim:.69,bright:1.74}[mode];
  hemi.intensity={neutral:.92,dim:.66,bright:1.91}[mode];dirty=true;
 };
-$('quality').onchange=()=>{resize()};
+$('quality').onchange=()=>{configureLighting();resize()};
 $('clean').onclick=()=>{$('interface').hidden=!$('interface').hidden};
 $('full').hidden=!document.fullscreenEnabled;
 $('full').onclick=async()=>{
@@ -326,6 +425,11 @@ let previous=0,lastPaint=0,movingUntil=0,average=.017;
 function frame(ms){
  requestAnimationFrame(frame);
  if(document.hidden){previous=0;return}
+ // Keep at most one graphics submission outstanding. Inputs still run between frames.
+ if(waiting){
+  if(gl.clientWaitSync(waiting,0,0)===gl.TIMEOUT_EXPIRED)return;
+  gl.deleteSync(waiting);waiting=null;
+ }
  const dt=previous?min(route&&!route.paused ? .36 : .16,(ms-previous)/1000):.016;
  previous=ms;
  updateFeet(dt);
@@ -346,12 +450,15 @@ function frame(ms){
  if(dirty)movingUntil=ms+260;
  const motion=ms<movingUntil,activeWater=!foot||foot.x< -5;
  if(motion&&lastPaint)average+=.2*(dt-average);
- const scale=$('quality').value==='auto'&&motion?(average>.055 ? .56 : average>.029 ? .76 : 1):1;
- if(!dirty&&K.motionScale===scale&&(!activeWater||ms-lastPaint<($('quality').value==='low'?240:slow>1?650:84)))return;
+ const scale=!lite&&$('quality').value==='auto'&&motion?(average>.055 ? .56 : average>.029 ? .76 : 1):1;
+ const density=lite&&motion&&average>.046?(limited ? .58 : .78):1;
+ if(!dirty&&K.motionScale===scale&&drawScale===density&&(!activeWater||ms-lastPaint<(lite?640:slow>1?650:84)))return;
+ if(drawScale!==density)resize(density);
  if(ms-lastPaint<12&&!dirty)return;
  K.motionScale=scale;
  const before=performance.now();
  draw(ms/1000);lastPaint=ms;
+ waiting=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();
  slow=performance.now()-before>32?min(3,slow+1):max(0,slow-1);
 }
 canvas.addEventListener('webglcontextlost',event=>{
@@ -364,13 +471,14 @@ const arrival=new URLSearchParams(location.search).get('walk');
 if(arrival==='right'||arrival==='left'){
  focus=arrival==='right'?'museum':'garden';enter(true);
 }else{
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ if(!limited&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   Object.assign(view,{tilt:.57,zoom:1.12,az:-.075});
   door(1,0);door(-1,0);opening=1.6;
  }
  controls();
 }
 draw();
+waiting=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();
 $('feedback').hidden=true;
 requestAnimationFrame(frame);
 

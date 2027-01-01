@@ -9,7 +9,7 @@
 <script type="importmap">{"imports":{"three":"../../assets/props/vendor/three-r170/three.module.min.js","./kit.js":"./kit.js?v=r4","./doors.js":"./doors.js?v=r7"}}</script>
 <link rel="modulepreload" href="../../assets/props/vendor/three-r170/three.module.min.js">
 <link rel="modulepreload" href="./kit.js?v=r4">
-<link rel="modulepreload" href="./showcase-view.js?v=r13">
+<link rel="modulepreload" href="./showcase-view.js?v=r13.1">
 <link rel="modulepreload" href="./showcase-court.js?v=r13">
 <link rel="modulepreload" href="./showcase-garden.js?v=r13">
 <link rel="modulepreload" href="./showcase-vault.js?v=r13">
@@ -244,13 +244,13 @@ body.foot #caption{color:#fff3dd}
     <details id="cameras">
      <summary>原比例<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 10 4-4 4 4"/></svg></summary>
      <nav aria-label="进入三维实景">
-      <a href="index.html?v=20270101-r13&amp;shot=cAtlas">原比例俯瞰</a>
-      <a href="index.html?v=20270101-r13&amp;shot=gTree">蟠桃仙树</a>
-      <a href="index.html?v=20270101-r13&amp;shot=court">三门庭</a>
-      <a href="index.html?v=20270101-r13&amp;shot=mClock">钟表大厅</a>
-      <a href="index.html?v=20270101-r13&amp;shot=mShaft">螺旋石阶</a>
-      <a href="index.html?v=20270101-r13&amp;tour=6">原线 · 两门连走</a>
-      <a href="index.html?v=20270101-r13&amp;shot=court&amp;walk=1">原线 · 自由步行</a>
+      <a href="index.html?v=20270101-r13.1&amp;shot=cAtlas">原比例俯瞰</a>
+      <a href="index.html?v=20270101-r13.1&amp;shot=gTree">蟠桃仙树</a>
+      <a href="index.html?v=20270101-r13.1&amp;shot=court">三门庭</a>
+      <a href="index.html?v=20270101-r13.1&amp;shot=mClock">钟表大厅</a>
+      <a href="index.html?v=20270101-r13.1&amp;shot=mShaft">螺旋石阶</a>
+      <a href="index.html?v=20270101-r13.1&amp;tour=6">原线 · 两门连走</a>
+      <a href="index.html?v=20270101-r13.1&amp;shot=court&amp;walk=1">原线 · 自由步行</a>
      </nav>
     </details>
     <button id="guide" title="从三门庭穿门过桥至旋梯">走右桥</button>
@@ -263,7 +263,7 @@ body.foot #caption{color:#fff3dd}
 const statusText=document.getElementById('message');
 const retry=document.getElementById('retry');
 retry.onclick=()=>location.reload();
-import('./showcase-view.js?v=r13').catch(err=>{
+import('./showcase-view.js?v=r13.1').catch(err=>{
  document.getElementById('feedback').hidden=false;
  statusText.textContent='三维场景未能载入，请检查网络和 WebGL 2 支持。';
  retry.hidden=false;console.error(err)

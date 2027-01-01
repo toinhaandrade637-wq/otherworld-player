@@ -116,7 +116,7 @@ function connectShowcase(){
  const api=window.EP00;
  const key='space:showcase',title='三域同框 · 实时三维';
  const open=()=>{
-  const dest=new URL('./showcase.html?v=20270101-r13',location.href);
+  const dest=new URL('./showcase.html?v=20270101-r13.1',location.href);
   const host=window.frameElement?.hasAttribute('data-portal-frame')?parent:window;
   host.location.assign(dest.href);
   return true
