@@ -150,7 +150,12 @@ function progress48(text){
 async function stage48(text){progress48(text);await yield48()}
 async function ship48(ctx){
  const it=window.EP07ShipSteps48(ctx);
- for(;;){const step=it.next();if(step.done)return step.value;await stage48(step.value)}
+ let begin=performance.now();
+ for(;;){
+  const step=it.next();if(step.done)return step.value;
+  if(step.value)progress48(step.value);
+  if(step.value||performance.now()-begin>=12){await yield48();begin=performance.now();}
+ }
 }
 
 let renderer;

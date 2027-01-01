@@ -175,10 +175,20 @@ window.EP07ShipSteps48=function*(ctx){
   // Generate physical UVs before static batching. The dimensions belong to the actual geometry.
   let uv=g.attributes.uv,n=g.attributes.normal;for(let i=0;i<uv.count;i++){let xx=Math.abs(n.getX(i)),yy=Math.abs(n.getY(i)),zz=Math.abs(n.getZ(i)),a=w,b=h;if(xx>yy&&xx>zz){a=d;b=h;}else if(yy>zz)b=d;let u=uv.getX(i)*a,v=uv.getY(i)*b;if(m.userData?.ep07CabinSurface==='wall'||m.userData?.ep07CabinSurface==='deck'){const p=g.attributes.position;if(xx>yy&&xx>zz){u=p.getZ(i)+z;v=p.getY(i)+y;}else if(yy>zz){u=p.getX(i)+x;v=p.getZ(i)+z;}else{u=p.getX(i)+x;v=p.getY(i)+y;}}else if(m===M.frame||m===M.wood||m===M.hardwood){if(a>b)[u,v]=[v,u];}uv.setXY(i,u,v);}g.type='EP07MetricBox';
   return mesh(g,m,[x,y,z],par,name);}
- function cyl(r,h,x,y,z,m,par,r2=r,s=12){return mesh(new T.CylinderGeometry(r2,r,h,s),m,[x,y,z],par);}
+ // Within one hull the turned fittings have repeated metric profiles.
+ // Reuse only the immutable source vertices. Every mesh, material binding,
+ // anchor, UV-mapped plate and actuator retains its own transform.
+ const roundProfiles=new Map();
+ function turned(r2,r,h,s){
+  const key=r2+'|'+r+'|'+h+'|'+s;
+  let g=roundProfiles.get(key);
+  if(!g){g=new T.CylinderGeometry(r2,r,h,s);roundProfiles.set(key,g);}
+  return g;
+ }
+ function cyl(r,h,x,y,z,m,par,r2=r,s=12){return mesh(turned(r2,r,h,s),m,[x,y,z],par);}
  function namedCyl(r,h,x,y,z,m,par,name,r2=r,s=12){const q=cyl(r,h,x,y,z,m,par,r2,s);q.name=name;return q;}
  function sphere(r,x,y,z,m,par,scale=[1,1,1]){let q=mesh(new T.SphereGeometry(r,14,10),m,[x,y,z],par);q.scale.set(...scale);return q;}
- function rod(a,b,r,m,par,r2=r,s=9){let va=new T.Vector3(...a),vb=new T.Vector3(...b),q=mesh(new T.CylinderGeometry(r2,r,va.distanceTo(vb),s),m,null,par);q.position.copy(va.clone().add(vb).multiplyScalar(.5));q.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),vb.clone().sub(va).normalize());return q;}
+ function rod(a,b,r,m,par,r2=r,s=9){let va=new T.Vector3(...a),vb=new T.Vector3(...b),q=mesh(turned(r2,r,va.distanceTo(vb),s),m,null,par);q.position.copy(va.clone().add(vb).multiplyScalar(.5));q.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),vb.clone().sub(va).normalize());return q;}
  function ring(rad,tub,x,y,z,m,par,axis="z"){let q=mesh(new T.TorusGeometry(rad,tub,8,24),m,[x,y,z],par);if(axis==="y")q.rotation.x=Math.PI/2;else if(axis==="x")q.rotation.y=Math.PI/2;return q;}
  function tube(pts,r,m,par,closed=false,segments=64){let c=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p)),closed);return mesh(new T.TubeGeometry(c,segments,r,6,closed),m,null,par);}
  function named(s,par=root){const g=new T.Group();g.name=s;par.add(g);return g;}
@@ -317,9 +327,10 @@ window.EP07ShipSteps48=function*(ctx){
  }
 
 
+ yield;
  for(let side of [-1,1]){stripe(.96,.105,side,rub);stripe(-2.30,.07,side,rub);stripe(.22,.09,side,M.under);
   let v=[],uv=[],idx=[];for(let j=0;j<=120;j++){let t=j/120*2*Math.PI,x=3.22*Math.sin(t)-.8,y=.38+.48*Math.sin(2*t),dx=3.22*Math.cos(t),dy=.96*Math.cos(2*t),l=Math.hypot(dx,dy);for(let e of [-1,1]){let d=.073*e,p=skin(x-dy/l*d,y+dx/l*d,side,.016);v.push(...p.toArray());uv.push(j/120,(e+1)/2)}}for(let j=0;j<120;j++){let i=j*2;idx.push(i,i+2,i+1,i+1,i+2,i+3)}mesh(geo(v,uv,idx),mark,null,shell);
-  for(let x of [-15.4,-10.4,5.7,12.4,16.5]){let p=skin(x,.70,side,.095),sl=(halfW(x+.04)-halfW(x-.04))/.08,f=named('hull.actual_tire_fender',shell);f.position.copy(p);f.rotation.y=-side*Math.atan(sl);
+  for(let x of [-15.4,-10.4,5.7,12.4,16.5]){yield;let p=skin(x,.70,side,.095),sl=(halfW(x+.04)-halfW(x-.04))/.08,f=named('hull.actual_tire_fender',shell);f.position.copy(p);f.rotation.y=-side*Math.atan(sl);
    // V16 worn real used tyre, not a black uniform donut. The existing
    // 0.88m physical envelope and suspension centre are unchanged.
    const pp=[[.240,-.065],[.259,-.086],[.283,-.093],[.323,-.089],[.361,-.082],[.401,-.067],[.424,-.045],[.438,-.026],[.438,0],[.438,.026],[.424,.045],[.401,.067],[.361,.082],[.323,.089],[.283,.093],[.259,.086],[.240,.065],[.240,0],[.240,-.065]].map(v=>new T.Vector2(...v));
@@ -358,8 +369,10 @@ window.EP07ShipSteps48=function*(ctx){
 
   }
  }
+ yield;
  // Welded steel plate butt lines, subtle discoloration only where plates meet; not decorative ribs.
  const weldYs=Array.from({length:13},(_,j)=>L+(U-L)*j/12).concat(sections.map(s=>s[0]).filter(y=>y>-1.50&&y<.26)).sort((a,b)=>a-b);const weldMat=mat(0x516166,.86,.12);weldMat.side=T.DoubleSide;for(let side of [-1,1])for(let x of [-15.8,-12.9,-9.7,-6.5,-3.3,0,3.2,6.4,9.6,12.8,15.2]){let v=[],uv=[],ii=[];for(let j=0;j<weldYs.length;j++){let yy=weldYs[j];for(let k of [-1,1]){let p=skin(x+k*.006,yy,side,.004);v.push(...p.toArray());uv.push((k+1)/2,(yy-L)/(U-L));}}for(let j=0;j<weldYs.length-1;j++){let i=j*2;ii.push(i,i+1,i+2,i+1,i+3,i+2);}mesh(geo(v,uv,ii),weldMat,null,shell);}
+ yield;
  // Physical fore and stern hardware used for mooring and crew. No fictitious display items.
  const sternGear=named('ship.stern_gear',shell);rod([-17.7,-1.30,0],[-18.98,-1.30,0],.11,M.steel,sternGear);let prop=cyl(.16,.35,-19.02,-1.30,0,M.brass,sternGear);prop.rotation.z=Math.PI/2;for(let i=0;i<3;i++){let b=named('propeller.blade',sternGear);b.position.set(-19.12,-1.30,0);b.rotation.x=i*2*Math.PI/3;let q=box(.095,.64,.18,0,.34,0,M.brass,b);q.rotation.y=.37;}
  const gateCabin=[],gateRail=[],passengerGates=[],passengerPlates=[],layers=[],lightDoors=[],candidatePhones={A:[],B:[]};
@@ -496,7 +509,7 @@ window.EP07ShipSteps48=function*(ctx){
   }
  }
  function roofCamber(par){let v=[],uv=[],ix0=[],ix1=[],nx=40,nz=12,hw=Z+.15;for(let k=0;k<2;k++)for(let i=0;i<=nx;i++)for(let j=0;j<=nz;j++){let x=x0-.12+(pilot0-x0+.24)*i/nx,z=(j/nz*2-1)*hw,y=H+.02+(k?.12+.13*(1-(z/hw)**2):0);v.push(x,y,z);uv.push(x,z);}let N=(nx+1)*(nz+1),t=(i,j)=>i*(nz+1)+j;for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){let a=t(i,j),b=t(i+1,j),c=t(i+1,j+1),d=t(i,j+1);ix0.push(a,b,d,b,c,d);ix1.push(a+N,d+N,b+N,b+N,d+N,c+N);}function rim(a,b){ix1.push(a,a+N,b,b,a+N,b+N)}for(let i=0;i<nx;i++){rim(t(i,0),t(i+1,0));rim(t(i+1,nz),t(i,nz));}for(let j=0;j<nz;j++){rim(t(0,j+1),t(0,j));rim(t(nx,j),t(nx,j+1));}let g=geo(v,uv,ix0.concat(ix1));g.addGroup(0,ix0.length,0);g.addGroup(ix0.length,ix1.length,1);mesh(g,[M.cabinCeiling,M.paint],null,par,'passenger.roof');}
- function layer(id,face,base,sign){const l=named('ship.'+id,hull);l.position.y=base;l.scale.y=sign;const walls=named(id+'.walls',l),rooms=named(id+'.rooms',l),roof=named(id+'.roof',l),details=named(id+'.fittings',l),visualFittings=named(id+'.quality_fittings',l),candidate=[],roomDoors=[],path=[],walkGroups=[];
+ function* layer(id,face,base,sign){const l=named('ship.'+id,hull);l.position.y=base;l.scale.y=sign;const walls=named(id+'.walls',l),rooms=named(id+'.rooms',l),roof=named(id+'.roof',l),details=named(id+'.fittings',l),visualFittings=named(id+'.quality_fittings',l),candidate=[],roomDoors=[],path=[],walkGroups=[];
   for(let side of [-1,1])for(let i=0;i<3;i++){const x=roomX[i],a=x-rh,b=x+rh,z=side*C,oz=side*Z,g=named(id+'_candidate_'+(candidate.length+1),rooms),dc=x+.74,dw=.96,da=dc-dw/2,db=dc+dw/2,spawn=[x+.50,base,side*1.40+OFFSET];
    candidate.push(spawn);roomDoors.push([dc,base,z+OFFSET]);path.push([spawn,[dc,base,side*1.36+OFFSET],[dc,base,z+OFFSET],[dc,base,OFFSET],[0,base,OFFSET]]);
    for(let xx of [a,b])transverse(xx,Math.min(z,oz),Math.max(z,oz),g);
@@ -504,10 +517,12 @@ window.EP07ShipSteps48=function*(ctx){
    let leaf=doorFrame(dc,z,.91,1.98,0,g,id+'.candidate_door_'+candidate.length),hinge=leaf.parent;hinge.position.x=dc+.455;hinge.scale.x=-1;leaf.rotation.y=(side>0?-1:1)*Math.PI*.49;
    const ow=[[a+.19,x-.08,1.01,1.95,false,M.steel],[x+.08,b-.13,1.01,1.95,false,M.steel]];wallX(a,b,oz,g,ow,false);openWallX(a,b,0,H,oz-side*.072,.018,ow,g,true,true);
    desk(x-.33,side*2.825,g);bench(x-.33,side*2.075,-side,g);storage(a+.24,side*1.43,side,g,face,candidate.length-1);candidatePhones[face].push(phone(b-.074,side*2.42,-1,g));lamp(x,side*2.06,g);
+   yield;
    // No public candidate door labels: room indices remain internal only.
   }
   for(let side of [-1,1]){wallX(x0,roomX[0]-rh,side*Z,walls,[],false);for(let j=0;j<2;j++)wallX(roomX[j]+rh,roomX[j+1]-rh,side*Z,walls,[],false);wallX(roomX[2]+rh,ex0,side*Z,walls,[],false);}
   // Actual handoff room stays on existing script X coordinates. Its external z=4.50 + datum offset=6.75.
+ yield;
   const exchange=named(id+'.handoff_room',l),HZ=4.50;transverse(ex0,C,HZ,exchange);transverse(ex1,C,HZ,exchange);
   wallX(ex0,ex1,C,exchange,[[-3.79,-2.39,.02,2.21,true,M.steel]],true);
   // Two physical opaque blackout sliding leaves in a short staggered entry vestibule.
@@ -545,6 +560,7 @@ window.EP07ShipSteps48=function*(ctx){
   if(face==='A'){for(let side of [-1,1]){let d=named('return.cabin_gate.leaf_'+side,l);d.position.set(side*.66,0,-Z);box(1.34,1.10,.085,0,.58,0,M.inner,d);box(1.34,.21,.085,0,2.12,0,M.inner,d);for(let x of [-.61,.61])box(.12,.90,.085,x,1.59,0,M.inner,d);windowX(0,1.59,.012,1.08,.83,d,M.steel);gateCabin.push({s:side,g:d});}box(5.38,.07,.12,0,2.26,-Z,M.dark,l);}
   for(let side of [-1,1])wallX(ex1,pilot0,side*Z,walls,[[3.20,4.35,.02,2.10,true,M.steel],[4.65,6.48,1.02,2.08,false,M.steel]],false);
   transverse(ex1,-C,C,walls,[-.79,.79,2.14]);transverse(pilot0,-Z,Z,walls,[-.74,.74,2.14]);
+ yield;
   const pil=named(id+'.wheelhouse',l),PZ=2.62,PH=H+.56;for(let side of [-1,1])openWallX(pilot0,10.62,0,PH,side*PZ,.12,[[7.03,8.15,1.03,2.47,false,M.steel],[8.32,9.36,1.03,2.47,false,M.steel],[9.51,10.43,1.03,2.47,false,M.steel]],pil);
   if(cabinFittings){cabinFittings.instrumentCluster(pil,9.92,1.18,0,'wheelhouse.actual_instrument_cluster');}
   const contour=[[-PZ,10.62],[-2.10,10.95],[-1.38,11.32],[0,pilot1],[1.38,11.32],[2.10,10.95],[PZ,10.62]];
@@ -622,11 +638,12 @@ window.EP07ShipSteps48=function*(ctx){
   walkGroups.push(walls,rooms,exchange,pil,rails,details,access);let o={layer:l,walls,roof,rooms,detail:details,walkY:base,candidate,roomDoors,path,exchange,walkGroups};layers.push(o);return o;
  }
  yield '制作上层甲板';
- const upper=layer('upper','A',U,1);
+ const upper=yield* layer('upper','A',U,1);
  yield '制作下层甲板';
- const lower=layer('lower','B',L,-1);
+ const lower=yield* layer('lower','B',L,-1);
  // Compact upper aft open working space and foredeck. Only operational fixtures, structural supports.
  function bollard(x,z,par){let y=deckHeightAt(x,'A')-U;cyl(.16,.07,x,y+.035,z,M.dark,par);cyl(.105,.30,x,y+.185,z,M.steel,par);cyl(.17,.055,x,y+.35,z,M.dark,par);}
+ yield;
  const aft=named('ship.upper.aft',upper.layer),canopy=named('ship.upper.aft_canopy',upper.roof);
  // Reference aft working canopy: thin welded steel framework with a small sheet
  // weather shelter, not a full dark rectangular roof. All uprights retain former feet.
@@ -662,11 +679,13 @@ window.EP07ShipSteps48=function*(ctx){
  let sternOpen=false;const apron=named('stern.actual_apron',aft);apron.position.set(-18.31,deckHeightAt(-18.31,'A')-U,0);box(.12,.66,2.36,0,.33,0,M.paint,apron);apron.rotation.z=0;
  const sternLeaves=[];for(let side of [-1,1]){let p=named('stern.access_leaf_'+side,aft);p.position.set(-18.15,deckHeightAt(-18.15,'A')-U,side*1.26);box(.075,1.10,1.18,0,.56,-side*.59,M.paint,p);p.rotation.y=0;sternLeaves.push({s:side,g:p});}
  for(let side of [-1,1]){let x=-18.16,y=deckHeightAt(x,'A')-U,z=side*(deckWidthAt(x,'A')-.12);for(let yy of [.50,.99])rod([x,y+yy,side*1.26],[x,y+yy,z],.029,M.steel,aft);rod([x,y,z],[x,y+1.03,z],.035,M.dark,aft);rod([x,y,side*1.26],[x,y+1.035,side*1.26],.047,M.dark,aft);box(.24,.035,.24,x,y+1.047,side*1.26,M.steel,aft);let b=named('ship.gate_bird_'+side,aft);b.position.set(x,y+1.065,side*1.26);}
+ yield;
  const fore=named('ship.upper.foredeck',upper.layer);
  // Winch remains operational but is moved forward of the complete 6-lane platform.
  for(let side of [-1,1])bollard(16.3,side*(deckWidthAt(16.3,'A')-.55),fore);
  const wx=16.05,wy=deckHeightAt(wx,'A')-U;box(1.20,.12,.95,wx,wy+.08,0,M.dark,fore);let winch=cyl(.26,.94,wx,wy+.34,0,M.steel,fore);winch.rotation.x=Math.PI/2;for(let z of [-.51,.51]){let q=cyl(.34,.055,wx,wy+.34,z,M.dark,fore);q.rotation.x=Math.PI/2;}for(let i=0;i<9;i++)ring(.273,.022,wx,wy+.34,-.39+i*.097,M.rope,fore,'z');
  // A22.09 public six-slot bank and actual longitudinal fore gate. No private answer displayed.
+ yield;
  const gateX=11.42,lineX=gateX+3,gateY=deckHeightAt(gateX,'A')-U,terminal=named('terminal.actual_assembly',upper.layer),gateFixed=named('terminal.fixed_structure',terminal),gateLeaves=[];
  for(let side of [-1,1]){
    const hingeZ=side*2.775;
@@ -746,6 +765,7 @@ window.EP07ShipSteps48=function*(ctx){
    const top=[q[1][0],q[1][1],(q[1][2]+q[3][2])*.5],top1=[r[1][0],r[1][1],(r[1][2]+r[3][2])*.5];rod(top,top1,.032,M.dark,parent);
   }
  }
+ yield;
  bulwark(10.52,18.71,x=>.37+.74*Math.pow(T.MathUtils.clamp((x-10.52)/(18.71-10.52),0,1),.72),fore,'bow');
  const aftBulwark=named('ship.upper.stern_steel_bulwark',aft);bulwark(-18.30,-13.03,x=>.56-.14*((x+18.30)/5.27),aftBulwark,'stern');
  const mast=named('ship.upper.roofgear',upper.roof);rod([8.3,H+.75,0],[7.8,H+2.05,0],.04,M.steel,mast);rod([8.0,H+1.55,-.65],[8.0,H+1.55,.65],.026,M.steel,mast);sphere(.073,7.8,H+2.11,0,M.lamp,mast);
@@ -781,7 +801,25 @@ window.EP07ShipSteps48=function*(ctx){
  function phoneBounds(o,face,out){let m=new T.Matrix4().multiplyMatrices(root.matrixWorld.clone().invert(),o.matrixWorld),base=face==='A'?U:L,sign=face==='A'?1:-1;
  for(let i=0;i<o.userData.telephoneCollision.length;i++){let p=o.userData.telephoneCollision[i],b=new T.Box3(new T.Vector3(...p.min),new T.Vector3(...p.max)).applyMatrix4(m),lo=Math.min(sign*(b.min.y-base),sign*(b.max.y-base)),hi=Math.max(sign*(b.min.y-base),sign*(b.max.y-base));if(hi<.11||lo>2.35||b.max.x-b.min.x<.018||b.max.z-b.min.z<.018)continue;out.push({face,id:'phone:'+o.id+':'+i,dynamic:false,active:true,xMin:b.min.x,xMax:b.max.x,yMin:b.min.y,yMax:b.max.y,zMin:b.min.z,zMax:b.max.z});}
  }
- root.updateMatrixWorld(true);const stat=[];for(let lay of layers){let face=lay===upper?'A':'B';for(let g of lay.walkGroups)g.traverse(o=>{if(o.userData.telephoneCollision){phoneBounds(o,face,stat);return;}if(!o.isMesh||o.userData?.navExclude||o.material===M.lamp||o.material===M.paper||o.material===M.brass)return;for(let p=o.parent;p;p=p.parent)if(p===apron||sternLeaves.some(q=>q.g===p)||p.userData.telephoneCollision||storageDoors.some(q=>q.leaf===p)||lightDoors.some(q=>q.leaf===p)||splitSlides.some(q=>q.slide===p)||p===splitPanel)return;boundsFor(o,face,stat);});}
+ yield;
+ root.updateMatrixWorld(true);const stat=[];
+ // Preserve obstacle order. Moving leaves are measured separately at
+ // their live pose; pre-index the exact same exclusions for static bounds.
+ const movingParts=new Set([apron,splitPanel,...sternLeaves.map(q=>q.g),
+  ...storageDoors.map(q=>q.leaf),...lightDoors.map(q=>q.leaf),...splitSlides.map(q=>q.slide)]);
+ for(const lay of layers){
+  const face=lay===upper?'A':'B';
+  for(const g of lay.walkGroups){
+   yield;
+   g.traverse(o=>{
+    if(o.userData.telephoneCollision){phoneBounds(o,face,stat);return;}
+    if(!o.isMesh||o.userData?.navExclude||o.material===M.lamp||o.material===M.paper||o.material===M.brass)return;
+    for(let p=o.parent;p;p=p.parent)if(movingParts.has(p)||p.userData.telephoneCollision)return;
+    boundsFor(o,face,stat);
+   });
+  }
+ }
+ movingParts.clear();
  function getWalkObstacles(){root.updateMatrixWorld(true);const a=stat.slice();for(let {g} of gateCabin.concat(gateRail).concat(sternLeaves))boundsFor(g,'A',a,true,true);boundsFor(apron,'A',a,true,true);a[a.length-1].active=!sternOpen;for(let {g,face} of passengerGates)boundsFor(g,face,a,true,true);for(let {leaf} of gateLeaves.concat(departLeaves))boundsFor(leaf,'A',a,true,true);if(terminalIsText)boundsFor(bank,'A',a,true,true);for(let d of lightDoors)boundsFor(d.leaf,d.face,a,true,true);for(let d of storageDoors)boundsFor(d.leaf,d.face,a,true,true);for(let d of splitSlides)boundsFor(d.slide,'A',a,true,true);if(separationProgress>.42)boundsFor(splitPanel,'A',a,true,true);return a;}
  function getWalkSurfaces(){let out=[];for(let face of ['A','B']){const b=face==='A'?U:L;
   function strip(a,c){let mid=(a+c)*.5,ww=Math.min(deckWidthAt(a,face),deckWidthAt(c,face),deckWidthAt(mid,face))-.09,yy=deckHeightAt(mid,face),y0=deckHeightAt(a,face),y1=deckHeightAt(c,face);if(ww<.16)return;out.push({face,id:'deck_strip',xMin:a,xMax:c,zMin:RZ(-ww),zMax:RZ(ww),y:yy,yMin:Math.min(y0,y1)-.01,yMax:Math.max(y0,y1)+.01});}
@@ -789,7 +827,10 @@ window.EP07ShipSteps48=function*(ctx){
   for(let [xMin,xMax,zMin,zMax] of [[ex0,ex1,4.20,4.60],[-1.43,1.43,4.28,4.76]])out.push({face,id:'quay_platform',xMin,xMax,zMin:RZ(zMin),zMax:RZ(zMax),y:b,yMin:b-.03,yMax:b+.03});out.push({face,id:'actual_passenger_inboard_deck',active:true,xMin:2.95,xMax:4.75,zMin:5.80,zMax:6.53,y:b,yMin:b-.015,yMax:b+.015});out.push({face,id:'actual_passenger_landing',active:anchor.passengerGateOpen,xMin:2.95,xMax:4.75,zMin:6.18,zMax:6.91,y:b,yMin:b-.015,yMax:b+.015});if(face==='A')out.push({face,id:'return_extension',xMin:-1.39,xMax:1.39,zMin:RZ(-4.64),zMax:RZ(-4.28),y:b,yMin:b-.03,yMax:b+.03});
  }{const y=deckHeightAt(-18.31,'A')+.06;out.push({face:'A',id:'actual_stern_boarding_apron',active:sternOpen,xMin:-18.97,xMax:-18.29,zMin:RZ(-1.17),zMax:RZ(1.17),y,yMin:y-.015,yMax:y+.015});}return out;}
  // Static batching is local to actual functional groups; doors/gate/interaction identities remain independent.
- function batch(g){for(let ch of g.children.slice())if(ch.isGroup)batch(ch);let groups=new Map();for(let ch of g.children.slice()){if(!ch.isMesh||ch.name||ch.isInstancedMesh||Array.isArray(ch.material)||!ch.geometry?.attributes?.normal)continue;let k=ch.material.uuid+'|'+ch.castShadow+'|'+ch.receiveShadow;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(ch);}
+ // Keep static merges interruptible even when the material spans many
+ // cabins. Synchronous loaders simply drain this same iterator.
+ let pendingVertices=0;
+ function* batch(g){for(let ch of g.children.slice())if(ch.isGroup)yield* batch(ch);let groups=new Map();for(let ch of g.children.slice()){if(!ch.isMesh||ch.name||ch.isInstancedMesh||Array.isArray(ch.material)||!ch.geometry?.attributes?.normal)continue;let k=ch.material.uuid+'|'+ch.castShadow+'|'+ch.receiveShadow;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(ch);}
   for(let a of groups.values()){if(a.length<3)continue;const count=a.reduce((sum,o)=>sum+o.geometry.attributes.position.count,0);
    const v=new Float32Array(count*3),n=new Float32Array(count*3),uv=new Float32Array(count*2),idx=[],vec=new T.Vector3();
    let off=0;
@@ -803,10 +844,12 @@ window.EP07ShipSteps48=function*(ctx){
     const I=o.geometry.index;
     for(let j=0;j<(I?I.count:at.position.count);j++)idx.push(off+(I?I.getX(j):j));
     off+=at.position.count;
+    pendingVertices+=at.position.count;
+    if(pendingVertices>=8192){pendingVertices=0;yield;}
    }
    const ge=new T.BufferGeometry();
    ge.setAttribute('position',new T.BufferAttribute(v,3));ge.setAttribute('normal',new T.BufferAttribute(n,3));
    ge.setAttribute('uv',new T.BufferAttribute(uv,2));ge.setIndex(idx);ge.computeBoundingSphere();let q=new T.Mesh(ge,a[0].material);q.castShadow=a[0].castShadow;q.receiveShadow=a[0].receiveShadow;q.name='static_batch';for(let o of a){g.remove(o);o.geometry.dispose();}g.add(q);
   }
- }yield '整理船体构件';batch(root);const cabinReady=Promise.all(cabinPending).then(a=>({ok:cabinAssetsFailed===0,materials:a.filter(Boolean).length,textures:cabinTexCache.size,failed:cabinAssetsFailed,source:cabinMeta}));return {group:root,anchors:anchor,animation,upper,lower,getWalkSurfaces,getWalkObstacles,deckHeightAt,cabinReady,cabinMeta,passengerPlates,passengerGates};
+ }yield '整理船体构件';yield* batch(root);roundProfiles.clear();const cabinReady=Promise.all(cabinPending).then(a=>({ok:cabinAssetsFailed===0,materials:a.filter(Boolean).length,textures:cabinTexCache.size,failed:cabinAssetsFailed,source:cabinMeta}));return {group:root,anchors:anchor,animation,upper,lower,getWalkSurfaces,getWalkObstacles,deckHeightAt,cabinReady,cabinMeta,passengerPlates,passengerGates};
 };})();

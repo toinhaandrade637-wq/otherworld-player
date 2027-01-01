@@ -11,12 +11,22 @@ global.requestAnimationFrame=(fn)=>fn.name==='frame'?1:setTimeout(()=>fn(perform
 global.requestIdleCallback=()=>0;
 let ticks=0,maxgap=0,prev=performance.now();setInterval(()=>{const now=performance.now();maxgap=Math.max(maxgap,now-prev);prev=now;ticks++},16);
 global.fail=(msg)=>{console.error(msg);process.exit(1)};
-let probeCount=0;
+let probeCount=0,shipSlices=0,maxShipSlice=0;
 let html=fs.readFileSync('index.html','utf8');for(let [,name] of html.matchAll(/<script src="src\/(.*?)">/g)){
 name=name.split('?')[0];let code=fs.readFileSync('src/'+name,'utf8');
 
 vm.runInThisContext(code,{filename:name})
 if(name==='ship.js'){
+ const build=EP07ShipSteps48;
+ global.EP07ShipSteps48=function*(ctx){
+  const it=build(ctx);
+  for(;;){
+   const t=performance.now(),part=it.next();
+   ++shipSlices;maxShipSlice=Math.max(maxShipSlice,performance.now()-t);
+   if(part.done)return part.value;
+   yield part.value;
+  }
+ };
  const make=EP07HullProbe48;
  global.EP07HullProbe48=(T,root,recursive)=>{
   const fast=make(T,root,recursive);
@@ -44,6 +54,8 @@ let poll=setInterval(async()=>{
  assert.deepEqual(A.stats().loaded,[1]);assert.equal(A.stats().failed,0);
  assert.equal(A.sleep(),true);assert.equal(A.wake(),true);console.log('wake',A.stats());
  assert.ok(P.list().length>=95);
+ assert.ok(shipSlices>12,'ship construction must yield between rooms and batches');
+ console.log('SHIP slices',shipSlices,'longest (ms)',Math.round(maxShipSlice));
  assert.doesNotMatch(html,/src\/mooring\.js/);
  assert.equal(probeCount,4*19*5);
  // Keep the older forward/aft hull coverage in QA only. A scene startup

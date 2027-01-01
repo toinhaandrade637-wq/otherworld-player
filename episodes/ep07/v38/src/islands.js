@@ -6245,6 +6245,7 @@ if(s===1&&window.EP07V41CoastalMaterial){
   const apron=2.3*peak(x,z,B?2:-6,96,43,29);
   return Math.max(0,apron+H*rel);
  }
+ function slopeMask(x,y,z){return smooth(81,91,z)*smooth(4,12,y)*(1-smooth(40,49,Math.abs(x)))*(1-smooth(123,133,z));}
  function structural(x,y,z,full=false){
   if(!full&&(z<=81||z>=133||y<=4||Math.abs(x)>=49))return {mask:0};
   // Unequal tilted beds share a single strike; faults offset local bedding,
@@ -6255,7 +6256,7 @@ if(s===1&&window.EP07V41CoastalMaterial){
   const fracture=x-(B?9:-16)-.28*(z-100)-1.4*Math.sin(z*.083);
   const offset=1.7*smooth(-2.1,1.1,fracture)-1.15*smooth(-1.0,1.6,x-(B?-24:23)+.17*(z-100));
   const q=geologicalHeight+dip*x+.115*(z-100)+offset+1.05*(noise2(u*.065+51,v*.048+13)-.5)+.40*Math.sin(u*.11);
-  const mask=smooth(81,91,z)*smooth(4,12,y)*(1-smooth(40,49,Math.abs(x)))*(1-smooth(123,133,z));
+  const mask=slopeMask(x,y,z);
   const domain=.38+.62*noise2(u*.047+28,v*.056+41);
   let ledge=0,seam=0,band=0,near=Infinity;
   for(let i=0;i<beds.length;i++){
@@ -6317,16 +6318,38 @@ if(s===1&&window.EP07V41CoastalMaterial){
  // actual macro shoulders. Work on the indexed native topology, not image blur.
  // Shared refined vertices have unique XZ on the high slope except seam pairs
  // at the polar boundary (which this highland mask never reaches).
- const edgeAdj=new Array(a.count);for(let i=0;i<a.count;i++)edgeAdj[i]=[];
- const ind=terrain.geometry.index.array,seenEdges=new Set();
- for(let i=0;i<ind.length;i+=3)for(let j=0;j<3;j++){let x=ind[i+j],y=ind[i+(j+1)%3],key=Math.min(x,y)*a.count+Math.max(x,y);if(!seenEdges.has(key)){seenEdges.add(key);edgeAdj[x].push(y);edgeAdj[y].push(x);}}
+ // Only highland vertices participate. Preserve all their neighbours,
+ // including low support vertices, and keep the exact first-edge order.
+ // A zero weight cannot change a vertex in either smoothing pass.
+ const edgeAdj=new Array(a.count),activeSlope=[];
+ for(let i=0;i<a.count;i++){
+  const x=a.getX(i),y=a.getY(i),z=a.getZ(i);
+  if(z>81&&z<133&&y>4&&Math.abs(x)<49&&slopeMask(x,y,z)>=1e-8){
+   edgeAdj[i]=[];activeSlope.push(i);
+  }
+ }
+ const ind=terrain.geometry.index.array;
+ for(let i=0;i<ind.length;i+=3){
+  if((i&8191)===0)yield;
+  if(!edgeAdj[ind[i]]&&!edgeAdj[ind[i+1]]&&!edgeAdj[ind[i+2]])continue;
+  for(let j=0;j<3;j++){
+   const x=ind[i+j],y=ind[i+(j+1)%3],xa=edgeAdj[x],ya=edgeAdj[y];
+   if(xa&&!xa.includes(y))xa.push(y);
+   if(ya&&!ya.includes(x))ya.push(x);
+  }
+ }
+ const ny=new Float32Array(a.count);
  for(let pass=0;pass<2;pass++){
-  const ny=new Float32Array(a.count);for(let i=0;i<a.count;i++){if((i&2047)===0)yield;const x=a.getX(i),y=a.getY(i),z=a.getZ(i),q=structural(x,y,z),near=edgeAdj[i];if(q.mask<1e-8||near.length<3){ny[i]=y;continue;}
+  let cursor=0;
+  for(const i of activeSlope){
+   if((cursor++&1023)===0)yield;
+   const x=a.getX(i),y=a.getY(i),z=a.getZ(i),mask=slopeMask(x,y,z),near=edgeAdj[i];
+   if(mask<1e-8||near.length<3){ny[i]=y;continue;}
    let num=0,den=0;for(const j of near){const L=Math.hypot(a.getX(j)-x,a.getZ(j)-z);if(L<1e-5)continue;const w=1/Math.max(.08,L);num+=a.getY(j)*w;den+=w;}
    // Broad deform instead of knife-cut ledges. Actual high vertices remain
    // distinct; low path and entire shoreline remain bit-exact.
-   ny[i]=den?mix(y,num/den,Math.min(.31,q.mask*.34)):y;
-  }for(let i=0;i<a.count;i++)a.setY(i,ny[i]);
+   ny[i]=den?mix(y,num/den,Math.min(.31,mask*.34)):y;
+  }for(const i of activeSlope)a.setY(i,ny[i]);
  }
  // Reconcile exact high mesh and original in-memory support query vertices.
  // No unobserved interpolator; these are the actual clipped mesh heights.

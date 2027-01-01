@@ -1,0 +1,41 @@
+{
+  "version": "52.1",
+  "scope": "Changed EP07 files from V52, relative to this folder. Excludes this manifest and shared entry points.",
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 30665,
+      "sha256": "56393e004ff8dc80d9b5a3e49028d66e36ba0ccb35fc82cbd590711a17703e08"
+    },
+    {
+      "path": "README.md",
+      "bytes": 17616,
+      "sha256": "2ded4ae0eef3693fdabac3f644088643aad40d1892c63d3fd875febbacd92cd0"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 5400,
+      "sha256": "8f6f39feb3370276bce63e62fb8cf1b0c955e2bef4c7fdcb4f95905b75adbe9e"
+    },
+    {
+      "path": "src/main.js",
+      "bytes": 325516,
+      "sha256": "2360f98fd75c987c136c82c1ad10b9bef4402a8db0492d04b7f1a07bd1372f0a"
+    },
+    {
+      "path": "src/ship.js",
+      "bytes": 99618,
+      "sha256": "99e1a81ccd6143573dad9f74fe39911cb9705226e9838f03ce6c008722873616"
+    },
+    {
+      "path": "src/islands.js",
+      "bytes": 523879,
+      "sha256": "79f3733a2ce4df5573f7822cdb8c3a8045e410a4ae8cec76da0059135f94775b"
+    },
+    {
+      "path": "src/qa/progressive48.cjs",
+      "bytes": 12455,
+      "sha256": "a37bfe944a783800b99a20670ff67656746f285e322f47a8172dd09fbe89f268"
+    }
+  ]
+}
