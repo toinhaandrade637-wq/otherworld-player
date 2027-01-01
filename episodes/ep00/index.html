@@ -2,9 +2,9 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#16110f"><title>万界骰庭 · 人间乐园</title><link rel="icon" href="data:,">
-<script type="importmap">{"imports":{"./props.js":"./props.js?v=r11","./draft.js":"./draft.js?v=r8","three":"../../assets/props/vendor/three-r170/three.module.min.js","./blocking.js":"./blocking.js?v=r11","./court.js":"./court.js?v=r11","./finish.js":"./finish.js?v=r11","./garden.js":"./garden.js?v=r8","./kit.js":"./kit.js?v=r4","./light.js":"./light.js?v=r8","./museum.js":"./museum.js?v=r8","./main.js":"./main.js?v=r11.1","./walk.js":"./walk.js?v=r8","./doors.js":"./doors.js?v=r7","./passage.js":"./passage.js?v=r8","./plan.js":"./plan.js?v=r8"}}</script>
+<script type="importmap">{"imports":{"./props.js":"./props.js?v=r11","./draft.js":"./draft.js?v=r8","three":"../../assets/props/vendor/three-r170/three.module.min.js","./blocking.js":"./blocking.js?v=r11","./court.js":"./court.js?v=r11","./finish.js":"./finish.js?v=r11","./garden.js":"./garden.js?v=r8","./kit.js":"./kit.js?v=r4","./light.js":"./light.js?v=r8","./museum.js":"./museum.js?v=r8","./main.js":"./main.js?v=r18","./walk.js":"./walk.js?v=r8","./doors.js":"./doors.js?v=r7","./passage.js":"./passage.js?v=r8","./plan.js":"./plan.js?v=r8"}}</script>
 <link rel="modulepreload" href="../../assets/props/vendor/three-r170/three.module.min.js">
-<link rel="modulepreload" href="./main.js?v=r11.1">
+<link rel="modulepreload" href="./main.js?v=r18">
 <link rel="preload" as="image" href="./art/garden.webp" crossorigin>
 <link rel="preload" as="image" href="./art/museum.webp" crossorigin>
 <link rel="preload" as="image" href="./art/seal.webp" crossorigin>
@@ -24,7 +24,7 @@
  const lib=new URL('.',new URL(imports.three,document.baseURI));
  const extra=['controls/OrbitControls.js','utils/BufferGeometryUtils.js','environments/RoomEnvironment.js'];
  const urls=Object.keys(imports).filter(k=>k!=='three'&&k!=='./main.js').map(k=>imports[k]);
- if(overhead)urls.unshift('./atlas.js?v=r11');
+ if(overhead)urls.unshift('./atlas.js?v=r18');
  for(const href of [...extra.map(k=>new URL(k,lib)),...urls]){
   const link=document.createElement('link');link.rel='modulepreload';link.href=href;document.head.append(link)
  }
@@ -63,14 +63,15 @@ header #shot{width:clamp(135px,14vw,220px)}
 header #route{width:clamp(104px,11vw,186px)}
 #lighting,#quality{width:115px}
 header button{white-space:nowrap}
-@media(max-width:1150px){header b{display:none}.game-mark{margin-right:auto;max-width:100%}}
-@media(max-width:960px){
- header{display:grid;grid-template-columns:100px minmax(115px,1fr) 116px 116px 86px;gap:5px}
+@media(min-width:1101px){#action{width:clamp(140px,14vw,220px)}}
+@media(max-width:1310px){header b{display:none}.game-mark{margin-right:auto;max-width:100%}}
+@media(max-width:1100px){
+ header{display:grid;grid-template-columns:88px minmax(110px,1fr) 112px 112px 62px 60px;gap:5px}
  header select,header #shot,header #route,#lighting,#quality{width:100%;max-width:none}
  #lighting,#quality{grid-row:1}
  #lighting{grid-column:3}#quality{grid-column:4}
- #walk{grid-area:1/5}#png{grid-area:2/5}
- #route{grid-area:2/2}#action{grid-area:2/3/3/5}
+ .game-mark{width:88px}#white{grid-area:1/5}#walk{grid-area:1/6}#png{grid-area:2/6}
+ #route{grid-area:2/2}#action{grid-area:2/3/3/6}
 }
 @media(max-width:630px){
  header{grid-template-columns:1fr 1fr minmax(61px,auto);font-size:12px}
@@ -78,7 +79,7 @@ header button{white-space:nowrap}
  header select{min-height:33px;padding-left:6px!important;padding-right:19px!important;background-position:right 10px center,right 5px center}
  #shot{grid-area:1/2}#walk{grid-area:1/3}
  #route{grid-area:2/1}#action{grid-area:2/2}#png{grid-area:2/3}
- #lighting{grid-area:3/1}#quality{grid-area:3/2}
+ #lighting{grid-area:3/1}#quality{grid-area:3/2}#white{grid-area:3/3}
 }
 @media(max-width:760px){header{top:7px;left:7px;right:7px;gap:4px}header b{display:none}button,select{padding:6px 9px}#tray{font-size:12px;bottom:9px;max-width:94vw;padding:7px}#help{display:none}#seek{width:39vw}}
 #pushDoor{background:#f0d29d;color:#321e13;border:0;font-weight:bold;padding-inline:16px}
@@ -88,7 +89,7 @@ header button{white-space:nowrap}
 <canvas id="view" tabindex="0" aria-label="万界三维场景，拖动环视，滚轮缩放，WASD 步行"></canvas>
 <header hidden id="menu"><b>万界骰庭</b><select id="shot" aria-label="机位"></select><select id="route" aria-label="路线"><option value="">选择路线</option></select><button id="walk">步行</button><select id="action" aria-label="空间操作"></select><select id="lighting" aria-label="光照"></select><select id="quality" aria-label="画质">
 <option value="auto">画质 · 自动</option><option value="high">画质 · 精细</option><option value="eco">画质 · 兼容</option><option value="fast">画质 · 流畅</option>
-</select><button id="png">截帧</button></header>
+</select><button id="white" aria-pressed="false" aria-keyshortcuts="B" title="切换全场白模与原材质（B）">白模</button><button id="png">截帧</button></header>
 <div id="pad" hidden><button data-k="KeyW">↑</button><button data-k="KeyA">←</button><button data-k="KeyS">↓</button><button data-k="KeyD">→</button></div>
 <div class="panel" id="tray" hidden>
 <span id="where"></span><span id="help">WASD 移动 · 拖动转向 · 靠近侧门按 E</span><button id="pushDoor" hidden></button><button id="waterView" hidden>看脚下</button>
@@ -114,9 +115,13 @@ const fail=message=>{let n=document.getElementById('load');n.hidden=false;if(top
 // Presentation controls use only the published scene's public toolbar interface.
 function connectShowcase(){
  const api=window.EP00;
- const key='space:showcase',title='三域同框 · 实时三维';
- const open=()=>{
-  const dest=new URL('./showcase.html?v=20270101-r13.1',location.href);
+ const choices=[
+  ['lens','桌面取景 · 机位与焦段'],
+  ['showcase','三域同框 · 实时三维']
+ ];
+ const open=name=>{
+  const dest=new URL('./'+name+'.html?v=20270101-r18',location.href);
+  if(api.inspect().white)dest.searchParams.set('white','1');
   const host=window.frameElement?.hasAttribute('data-portal-frame')?parent:window;
   host.location.assign(dest.href);
   return true
@@ -124,20 +129,26 @@ function connectShowcase(){
  const state=api.getStudioState.bind(api),invoke=api.invoke.bind(api);
  api.getStudioState=()=>{
   const view=state(),space=view.groups.find(g=>g.id==='space');
-  if(space&&!space.items.some(b=>b.id===key))space.items.unshift({id:key,type:'button',label:title});
+  if(space)for(const [name,label] of [...choices].reverse()){
+   const id='space:'+name;
+   if(!space.items.some(b=>b.id===id))space.items.unshift({id,type:'button',label});
+  }
   return view
  };
- api.invoke=(id,value)=>id===key?open():invoke(id,value);
+ api.invoke=(id,value)=>{
+   const sel=choices.find(([k])=>id==='space:'+k);
+   return sel?open(sel[0]):invoke(id,value);
+ };
  if(self===top){
   for(const id of ['shot','action']){
    const menu=document.getElementById(id);
-   const item=new Option(title,'showcase');
-   const first=menu.options[0]; first.after(item);
+   menu.options[0].after(...choices.map(([v,label])=>new Option(label,v)));
    menu.addEventListener('change',event=>{
-    if(menu.value!=='showcase')return;
+    const name=menu.value;
+    if(!choices.some(([k])=>k===name))return;
     event.stopImmediatePropagation();
     menu.value=id==='shot'?state().activeCamera:'';
-    open()
+    open(name)
    },true);
   }
  }
@@ -147,5 +158,5 @@ function connectShowcase(){
  if(tour&&state().groups.some(g=>g.id==='route'&&g.items.some(o=>o.id==='tour:'+tour)))invoke('tour:'+tour);
  else if(query.get('walk')==='1')invoke('space:walk')
 }
-import('./main.js?v=r11.1').then(connectShowcase).catch(e=>{if(e.name==='AbortError'&&e.message==='场景已经关闭')return;fail(e.message+'。请使用支持 WebGL 2 的浏览器通过 HTTP 打开。');console.error(e)});
+import('./main.js?v=r18').then(connectShowcase).catch(e=>{if(e.name==='AbortError'&&e.message==='场景已经关闭')return;fail(e.message+'。请使用支持 WebGL 2 的浏览器通过 HTTP 打开。');console.error(e)});
 </script></body></html>

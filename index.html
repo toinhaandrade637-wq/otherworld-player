@@ -9,6 +9,11 @@ if(!location.hash||/^#(ep00|overview|home)$/i.test(location.hash)){
 @media(min-width:981px){.studio-header:has(#quality-control:not([hidden])) .scene-switch{position:static;transform:none;min-width:0;flex:0 1 auto}}
 @media(max-width:440px){#quality-control .quality{padding:0 7px;gap:3px;min-height:44px;font-size:12px}#quality-control .quality svg,#quality-control .quality-current,#quality-control .quality i{display:none}}
 @media(max-width:360px){#quality-control .quality{padding:0 5px}}
+html:not([data-portal-scene="ep00"]) #ep00-white,body.court-stills #ep00-white{display:none!important}
+#ep00-white{white-space:nowrap}
+#ep00-white[aria-pressed="true"]{color:#14262e;background:#f6f3e9;border-color:#fff}
+@media(max-width:440px){#ep00-white{font-size:12px;padding:0 7px}.studio-header:has(#ep00-white:not([hidden])) #light-menu{left:0;right:auto}.studio-header:has(#ep00-white:not([hidden])) #quality-menu{right:-48px}}
+@media(max-width:370px){.studio-header:has(#ep00-white:not([hidden])) .brand .game-mark{width:clamp(44px,calc(100vw - 271px),85px)}}
 html[data-portal-scene="ep03"] #quality-control{display:none!important}
 /* EP01 only: enter either actual survey scale from the shot, without
    adding choices to other scenes or hiding the route tools. */
@@ -90,7 +95,7 @@ body.ep08-stage .studio-shade{background:linear-gradient(#08172366,transparent 1
  <header class="studio-header studio-ui">
   <a class="brand" href="#overview" aria-label="人间乐园 · 制作总览" title="返回制作总览"><img class="game-mark" src="assets/brand/the-human-game.svg" width="136" height="61" alt="人间乐园 · THE HUMAN GAME"></a>
   <div class="scene-switch"><nav id="world-tabs" aria-label="场景、人物与道具"></nav><button class="icon-button more" id="nav-toggle" aria-label="所有场景" aria-expanded="false" aria-controls="sidebar" title="所有场景"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
-  <div class="top-actions"><div id="light-control" class="light-control"><button class="pill light" id="studio-light" title="光照" aria-label="光照" aria-haspopup="menu" aria-expanded="false" aria-controls="light-menu" disabled><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2.2 2.2m9.6 9.6L19 19M19 5l-2.2 2.2m-9.6 9.6L5 19"/></svg><span id="light-text">光照</span><i>⌄</i></button><div id="light-menu" class="light-menu" role="menu" aria-label="光照模式" hidden></div></div><div id="quality-control" class="light-control" hidden><button class="pill quality" id="studio-quality" type="button" title="画质" aria-label="画质" aria-haspopup="menu" aria-expanded="false" aria-controls="quality-menu" disabled><svg viewBox="0 0 24 24"><path d="M4 19V12m5 7V8m5 11V5m5 14V2"/></svg><span>画质</span><span id="quality-current" class="quality-current"></span><i>⌄</i></button><div id="quality-menu" class="light-menu" role="menu" aria-label="画质模式" hidden></div></div><button class="icon-button" data-portal-action="capture" aria-label="导出当前三维画面 PNG" title="导出当前三维画面 PNG" disabled><svg viewBox="0 0 24 24"><path d="M4 7h4l1.6-2h4.8L16 7h4a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 7Z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button><button class="icon-button" data-portal-action="fullscreen" aria-label="全屏查看" title="全屏查看" disabled><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button></div>
+  <div class="top-actions"><div id="light-control" class="light-control"><button class="pill light" id="studio-light" title="光照" aria-label="光照" aria-haspopup="menu" aria-expanded="false" aria-controls="light-menu" disabled><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2.2 2.2m9.6 9.6L19 19M19 5l-2.2 2.2m-9.6 9.6L5 19"/></svg><span id="light-text">光照</span><i>⌄</i></button><div id="light-menu" class="light-menu" role="menu" aria-label="光照模式" hidden></div></div><div id="quality-control" class="light-control" hidden><button class="pill quality" id="studio-quality" type="button" title="画质" aria-label="画质" aria-haspopup="menu" aria-expanded="false" aria-controls="quality-menu" disabled><svg viewBox="0 0 24 24"><path d="M4 19V12m5 7V8m5 11V5m5 14V2"/></svg><span>画质</span><span id="quality-current" class="quality-current"></span><i>⌄</i></button><div id="quality-menu" class="light-menu" role="menu" aria-label="画质模式" hidden></div></div><button class="pill" id="ep00-white" type="button" aria-pressed="false" hidden disabled>白模</button><button class="icon-button" data-portal-action="capture" aria-label="导出当前三维画面 PNG" title="导出当前三维画面 PNG" disabled><svg viewBox="0 0 24 24"><path d="M4 7h4l1.6-2h4.8L16 7h4a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 7Z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button><button class="icon-button" data-portal-action="fullscreen" aria-label="全屏查看" title="全屏查看" disabled><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button></div>
  </header>
  <div id="portal-status" role="status" aria-live="polite"></div><div id="stream-state" class="stream-state" role="status" aria-live="polite" hidden></div>
  <aside id="sidebar" class="scene-menu studio-ui" aria-label="场景、人物与道具" hidden><div class="panel-heading"><b>场景、人物与道具</b><button class="icon-button sm" id="drawer-close" aria-label="收起目录">×</button></div><nav id="catalog"></nav><div class="side-note"><a href="docs/production-standard.md">制作标准 ↗</a><a href="docs/asset-manifest.json">资产台账 ↗</a></div></aside>
@@ -119,7 +124,7 @@ body.ep08-stage .studio-shade{background:linear-gradient(#08172366,transparent 1
  <button id="native-close" class="pill native-close studio-ui" hidden>返回统一界面</button><button id="studio-restore" class="pill restore" hidden>恢复界面 <small>H</small></button>
 </main>
 <noscript><p>请启用 JavaScript。</p></noscript>
-<script src="scene-catalog.js?v=ep07-v49.3-helm-eye-ep00-r11.1-ep05-r50-ep03-r30-ep08r7-ep06-r11-ep01r69-ep02v18-restore"></script><template id="shot-index"><script src="tools/studio-shots.js?v=ep07-v47-wip-20261229-ep02v18-restore"></script><script src="tools/ep01-visual-review.js?v=ep01-r22"></script></template><script src="portal.js?v=ep07-v483-hg1-ep05-r1-ep06-r1-ep01r34-look"></script>
+<script src="scene-catalog.js?v=ep07-v49.3-helm-eye-ep00-r18-ep05-r50-ep03-r30-ep08r7-ep06-r11-ep01r69-ep02v18-restore"></script><template id="shot-index"><script src="tools/studio-shots.js?v=ep07-v47-wip-20261229-ep02v18-restore"></script><script src="tools/ep01-visual-review.js?v=ep01-r22"></script></template><script src="portal.js?v=ep07-v483-hg1-ep05-r1-ep06-r1-ep01r34-look"></script>
 <script>
 (()=>{
  const $=id=>document.getElementById(id),cat=window.SCENE_CATALOG||[],toolNames={cameras:'机位',route:'路线',space:'空间',settings:'设置',light:'光照'},thumbs=()=>window.OW_THUMBNAILS||{};
@@ -219,7 +224,24 @@ body.ep08-stage .studio-shade{background:linear-gradient(#08172366,transparent 1
   return rows;
  }
  function closeQuality(){ $('quality-menu').hidden=true;$('studio-quality').setAttribute('aria-expanded','false'); }
+ function courtWhiteItem(next){
+  return next?.scene==='ep00'&&next.ready?next.groups?.find(g=>g.id==='settings')?.items?.find(i=>i.id==='settings:white'):null;
+ }
+ function renderCourtWhite(next){
+  const button=$('ep00-white'),item=courtWhiteItem(next);
+  button.hidden=!item;button.disabled=!item||!!item.disabled;
+  button.setAttribute('aria-pressed',String(!!item?.active));button.title=item?.active?'恢复实景材质':'切换全场白模';
+ }
+ $('ep00-white').onclick=async()=>{
+  const bridge=api(),item=courtWhiteItem(bridge?.getState?.()),epoch=qualitySceneEpoch;
+  if(row?.id!=='ep00'||!item||item.disabled||$('ep00-white').disabled)return;
+  closeLight();closeQuality();showPanel(null);toggleNav(false);$('ep00-white').disabled=true;
+  try{if(await bridge.invoke('settings:white',!item.active)===false&&epoch===qualitySceneEpoch)toast('白模切换失败，请重试。')}
+  catch{if(epoch===qualitySceneEpoch)toast('白模切换失败，请重试。')}
+  finally{if(epoch===qualitySceneEpoch&&row?.id==='ep00'){renderCourtWhite(bridge.getState());if(studio.readout?.walking)epFrame()?.contentWindow?.focus()}}
+ };
  function renderQuality(next){
+  renderCourtWhite(next);
   const valid=next.ready?qualityChoices(next):[],control=$('quality-control'),button=$('studio-quality'),menu=$('quality-menu'),active=valid.find(i=>i.active);
   control.hidden=!valid.length||next.scene==='ep03';button.disabled=control.hidden||!valid.some(i=>!i.disabled);$('quality-current').textContent=active?'· '+active.label:'';button.setAttribute('aria-label',active?'画质：'+active.label:'画质');button.title=button.getAttribute('aria-label');
   if(control.hidden||button.disabled)closeQuality();

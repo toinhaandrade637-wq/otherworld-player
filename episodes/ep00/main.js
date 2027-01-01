@@ -46,6 +46,43 @@ const rooms={court:null,garden:gardenLayout(),museum:museumLayout()},labels={cou
 let active='court',area='court',mode='orbit',modified=false,dirty=true,isReady=false;
 const V=p=>new T.Vector3(...p),clamp=(v,a,b)=>Math.min(Math.max(v,a),b);
 const gray=new T.MeshStandardMaterial({color:0xaaa49b,roughness:.79,side:T.DoubleSide});
+// The override also covers late-loaded rooms, moving figures and the public die.
+// Ignore per-instance pigment, which Three would otherwise multiply into white.
+const white=new T.MeshStandardMaterial({color:0xe6e6e6,roughness:.87,side:T.DoubleSide});
+white.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','')};
+const whiteBackdrop=new T.Color(0x424242),whiteFog=new T.FogExp2(0xa9a9a9);
+const whiteLight=new T.Color(0xffffff),whiteBounce=new T.Color(0xaaaaaa);
+function setSurface(material){
+ scene.overrideMaterial=material;
+ $('white').setAttribute('aria-pressed',String(material===white));
+ renderer.shadowMap.needsUpdate=true;
+}
+// Keep the source rig and all material references intact between frames.
+function drawSurface(draw){
+ if(!scene.overrideMaterial)return draw();
+ const hidden=helpers.filter(o=>o.visible);
+ for(const o of hidden)o.visible=false;
+ try{
+  if(scene.overrideMaterial===white)drawWhite(draw);else draw();
+ }finally{for(const o of hidden)o.visible=true}
+}
+function drawWhite(draw){
+ const {background,environment,fog}=scene,restore=[];
+ scene.background=whiteBackdrop;scene.environment=null;
+ whiteFog.density=fog?.density||0;scene.fog=whiteFog;
+ for(const o of scene.children)if(o.isLight){
+  restore.push([o,o.color,o.groundColor,o.intensity]);
+  o.color=whiteLight;
+  if(o.isHemisphereLight){o.groundColor=whiteBounce;o.intensity+=.43}
+ }
+ try{draw()}finally{
+  Object.assign(scene,{background,environment,fog});
+  for(const [o,color,ground,intensity] of restore){
+   o.color=color;o.intensity=intensity;
+   if(o.isHemisphereLight)o.groundColor=ground;
+  }
+ }
+}
 let noteTime;
 function notify(message,ms=3200){
  clearTimeout(noteTime);$('note').textContent=message;$('note').hidden=false;
@@ -57,7 +94,7 @@ const cameraIndex={"garden": [["gGate", "入园 · 一树三桥"], ["gTree", "�
 function collectHelpers(root){
  root.traverse(o=>{
   if(o.visible&&(o.isSprite||o.isPoints||o.material?.transparent&&!o.material?.depthWrite)){
-   helpers.push(o);if(scene.overrideMaterial)o.visible=false;
+   helpers.push(o);
   }
  });
 }
@@ -100,7 +137,7 @@ async function loadSurvey(id,seq){
  const intro=!isReady&&$('introStatus');
  if(!intro)notify('正在准备俯视机位…',15000);
  try{
-  const lib=await import('./atlas.js?v=r11');
+  const lib=await import('./atlas.js?v=r18');
   if(!live())return false;
   section??=lib.createSection(K,renderer,scene,camera,batch,hall);
   for(const wing of wings){
@@ -497,7 +534,7 @@ function render(full=false){
   // capture always go back to the selected resolution.
   const dpr=K.pixelRatio*(K.fast?K.motionScale:1);
   if(renderer.getPixelRatio()!==dpr)renderer.setDrawingBufferSize(innerWidth,innerHeight,dpr);
-  section.draw(grade,smooth(chair));
+  section.draw(grade,smooth(chair),scene.overrideMaterial===white);
   K.motionScale=scale;dirty=false;return
  }
  reflection.visible=!K.fast&&area==='court'&&K.motionScale!==.62&&!K.eco&&!scene.overrideMaterial&&z<24.1&&y>.03;
@@ -507,13 +544,15 @@ function render(full=false){
  const weight=smooth(clamp((Math.abs(x)-6.5)/9.5,0,1));
  const blend=(area==='court'?0:1)*(1-open[key])+weight*open[key];
  light(rooms[area],area,false,blend,key,rooms,open[key]);
- simplify(K.fast);
- if(K.fast){
-  const dpr=K.pixelRatio*K.motionScale;
-  if(renderer.getPixelRatio()!==dpr)renderer.setDrawingBufferSize(innerWidth,innerHeight,dpr);
-  if(K.motionScale<1)submit(scene,camera,sight,()=>renderer.render(scene,camera));
-  else renderer.render(scene,camera)
- }else paint(key,mode==='orbit'&&active==='court'&&camera.aspect>1.26,blend);
+ simplify(K.fast&&scene.overrideMaterial!==white);
+ drawSurface(()=>{
+  if(K.fast){
+   const dpr=K.pixelRatio*K.motionScale;
+   if(renderer.getPixelRatio()!==dpr)renderer.setDrawingBufferSize(innerWidth,innerHeight,dpr);
+   if(K.motionScale<1)submit(scene,camera,sight,()=>renderer.render(scene,camera));
+   else renderer.render(scene,camera)
+  }else paint(key,mode==='orbit'&&active==='court'&&camera.aspect>1.26,blend);
+ });
  K.motionScale=scale;dirty=false
 }
 async function toggleDie(){
@@ -539,7 +578,8 @@ function invoke(id,value){
   case 'space:land':if(area!=='court'||mode!=='orbit')show('cHigh');landings.visible=!landings.visible;break;
   case 'space:seats':if(mode!=='orbit')return false;if(area!=='court')show('cHigh');subject=1-subject;break;
   case 'space:slots':slots=clamp(Math.round(Number(value)||0),0,7);if(active!=='cMain'||mode!=='orbit')show('cMain');hall.doors.slots(slots);break;
-  case 'settings:gray':scene.overrideMaterial=scene.overrideMaterial?null:gray;for(const o of helpers)o.visible=!scene.overrideMaterial;renderer.shadowMap.needsUpdate=true;break;
+  case 'settings:gray':setSurface(scene.overrideMaterial===gray?null:gray);break;
+  case 'settings:white':setSurface((typeof value==='boolean'?value:scene.overrideMaterial!==white)?white:null);break;
   case 'settings:adaptive':adaptive=!adaptive;break;
   case 'settings:fast':
    autoTier=false;K.fast=!K.fast;layout();notify(K.fast?'流畅走位 · 简化细节和反射':'实景光照 · 首次切换可能稍慢');break;
@@ -598,13 +638,13 @@ function snapshot(){
     {id:'space:slots',type:'range',min:0,max:7,step:1,value:slots,label:'门楣试灯 · '+slots+' / 7'},
     {type:'info',label:'开门与试灯供勘景。七槽初始全暗，试灯不改变比赛进度。'}]},
    {id:'light',label:'光照',items:[[1,'实景'],[.73,'低照'],[1.43,'提亮']].map(([n,s])=>button('light:'+n,s,n===grade))},
-   {id:'settings',label:'构图与材质',items:[button('settings:reset','复位当前机位'),button('settings:entry','回三门庭'),button('settings:gray','灰模对照',!!scene.overrideMaterial),button('settings:fast','流畅走位',K.fast),button('settings:adaptive','移动时自动调节画质',adaptive,K.eco&&!K.fast),button('settings:eco','兼容画质',K.eco,K.fast),
+   {id:'settings',label:'构图与材质',items:[button('settings:reset','复位当前机位'),button('settings:entry','回三门庭'),button('settings:white','白模',scene.overrideMaterial===white),button('settings:gray','灰模对照',scene.overrideMaterial===gray),button('settings:fast','流畅走位',K.fast),button('settings:adaptive','移动时自动调节画质',adaptive,K.eco&&!K.fast),button('settings:eco','兼容画质',K.eco,K.fast),
     {type:'info',label:K.fast?'流畅走位已开 · 共用同一套模型与碰撞，简化曲面、光照和反射。再点一次恢复实景光照。':'移动时若卡顿，可开启流畅走位。'}]}
   ]};
 }
 const capture=()=>{render(true);return canvas.toDataURL('image/png')};
 Object.assign(window,{EP00:{get ready(){return isReady},getStudioState:snapshot,setCamera:show,invoke,capture,
- inspect:()=>({active,area,mode,furnished,startup:{...startup},relief:reliefCount(),wading:rooms.museum.wakes?.report()??null,blocking:mode==='blocking'?{time:playhead,...phase(playhead)}:null,motionScale:K.motionScale??1,built:Object.keys(rooms).filter(k=>rooms[k].root),fast:K.fast,buffer:[canvas.width,canvas.height],feet:feet.slice(),doors:{...open},atDoor:mode==='walk'?gateAt(feet):null,chair,slots,die:!!die?.visible,crane:mode==='crane'?filmTime:null,zone:mode==='crane'?$('where').textContent:mode==='orbit'?current().label:stateZone(),metres,dir,pace,pause,eye:camera.position.toArray(),looking:camera.getWorldDirection(new T.Vector3()).toArray()}),
+ inspect:()=>({active,area,mode,white:scene.overrideMaterial===white,furnished,startup:{...startup},relief:reliefCount(),wading:rooms.museum.wakes?.report()??null,blocking:mode==='blocking'?{time:playhead,...phase(playhead)}:null,motionScale:K.motionScale??1,built:Object.keys(rooms).filter(k=>rooms[k].root),fast:K.fast,buffer:[canvas.width,canvas.height],feet:feet.slice(),doors:{...open},atDoor:mode==='walk'?gateAt(feet):null,chair,slots,die:!!die?.visible,crane:mode==='crane'?filmTime:null,zone:mode==='crane'?$('where').textContent:mode==='orbit'?current().label:stateZone(),metres,dir,pace,pause,eye:camera.position.toArray(),looking:camera.getWorldDirection(new T.Vector3()).toArray()}),
  verifyCircle,verifyView:()=>verifyView(guides),
  verifyBlocking:()=>{if(mode!=='orbit'||chair||subject)throw Error('请先复位桌椅');return checkBlocking(rooms)},
  verify:()=>{if(mode!=='orbit'||chair||subject)throw Error('请先复位桌椅');return audit(rooms,guides)}},
@@ -633,7 +673,9 @@ for(const b of $('pad').children){
  b.onlostpointercapture=b.onpointerup=b.onpointercancel=()=>keys.delete(b.dataset.k)
 }
 window.addEventListener('keydown',e=>{
- if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|SELECT/.test(e.target.tagName))return;
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.code==='KeyB'&&!e.repeat){e.preventDefault();invoke('settings:white');return}
+ if(/INPUT|SELECT/.test(e.target.tagName))return;
  if(e.code==='KeyE'&&mode==='walk'&&!e.repeat){requestDoor();return}
  if(e.key==='Escape'&&mode!=='orbit')show(active);
  if(e.code==='KeyM'&&mode!=='orbit'&&!e.repeat)togglePlan();
@@ -651,6 +693,8 @@ $('pace').onclick=()=>{pace=pace===1?2:pace===2?4:1;sync()};
 $('seek').oninput=()=>{pause=true;if(mode==='crane'){filmTime=section.length*Number($('seek').value)/1000;cranePose();sync();return}if(mode==='blocking'){playhead=duration*Number($('seek').value)/1000;blockPose();sync();return}metres=path.length*Number($('seek').value)/1000;tourPose(true);sync()};
 $('end').onclick=()=>show(active);$('take').onclick=$('walk').onclick=()=>manual();
 $('png').onclick=()=>{const a=document.createElement('a');a.href=capture();a.download='万界骰庭-'+current().label+'.png';a.click()};
+if(params.get('white')==='1')setSurface(white);
+$('white').onclick=()=>{invoke('settings:white');focus()};
 if(top===self){
  for(const [id,label] of Object.entries(labels)){const g=document.createElement('optgroup');g.label=label;shots.filter(s=>s.id===id).forEach(s=>g.append(new Option(s.label,s.key)));$('shot').append(g)}
  $('route').add(new Option('俯视长镜头 · 34 秒','crane'));
@@ -671,7 +715,7 @@ if(top===self){
  for(const group of snapshot().groups.slice(1))for(const a of group.items){
   if(a.type!=='button')continue;
   if(group.id==='light')lighting.add(new Option('光照 · '+a.label,a.id,false,a.active));
-  else if(!['space:crane','settings:fast','settings:adaptive','settings:eco'].includes(a.id))$('action').add(new Option(a.label,a.id));
+  else if(!['space:crane','settings:white','settings:fast','settings:adaptive','settings:eco'].includes(a.id))$('action').add(new Option(a.label,a.id));
  }
  lighting.onchange=()=>{invoke(lighting.value);focus()};
  for(let n=0;n<=7;n++)$('action').add(new Option('试灯 · '+n+' / 7','slots'+n));

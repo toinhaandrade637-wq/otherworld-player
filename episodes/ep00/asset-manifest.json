@@ -1,8 +1,8 @@
 {
   "episode": "EP00",
   "title": "万界骰庭",
-  "status": "三域勘景 · 在制",
-  "date": "2026-12-31",
+  "status": "R18 · 七人多角度取景与肩臂修正 · 在制",
+  "date": "2027-01-01",
   "unit": "m",
   "up": "Y",
   "origin": "长桌中心地面",
@@ -13,13 +13,18 @@
       "name": "Three.js r170"
     },
     {
-      "name": "公共道具 Bagua_Red.glb（点选时加载）",
+      "name": "公共道具 A24 Bagua_Red.glb（桌面与三域自动加载，原比例按需加载）",
       "sha256": "638318a17e89fc4508650bc0ce579d848cf9812b651a6c8aa8065c05363b7f2c"
     },
     {
       "name": "人间乐园 · THE HUMAN GAME，项目方提供的展示标志",
       "bytes": 44091,
       "sha256": "af6078fc7162620b59517a8002735474ab06422c7bab9692b1f519503bac9ab3"
+    },
+    {
+      "name": "MakeHuman hm08 · 位姿白模几何",
+      "license": "CC0-1.0",
+      "credit": "Data Collection AB, Joel Palmius & Jonas Hauquier, 2020"
     }
   ],
   "stills": [
@@ -210,8 +215,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 25149,
-      "sha256": "6c7d3870b3171e13ef066b2935f3350a24b3f2cc8ebef971dc9d2e03f59bb744",
+      "bytes": 30745,
+      "sha256": "ac9fab17c91b221e14a6f7f909de0effbf149e4db5ac4f9714f651993bd7912d",
       "kind": "使用与空间说明"
     },
     {
@@ -282,8 +287,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 10169,
-      "sha256": "5756676f07856ea23db57e1a9390698106411d94d10cf16e9b1aabb0f32b0143",
+      "bytes": 12181,
+      "sha256": "f8c7ea8a518b67151357c5c5d4eec46821bb8674882ba96045d1e2ddebcedc3f",
       "kind": "运行入口"
     },
     {
@@ -300,8 +305,8 @@
     },
     {
       "path": "main.js",
-      "bytes": 37689,
-      "sha256": "3795af329a710c3f6c59405c8b96173dc870e0d0d7506fc5d7d1467fa0a07f1e",
+      "bytes": 39738,
+      "sha256": "3863543c2f1aba9b311089c1ab65b52ea637f41bf32c7bcf5985880448c90493",
       "kind": "场景源码"
     },
     {
@@ -600,8 +605,8 @@
     },
     {
       "path": "atlas.js",
-      "bytes": 20899,
-      "sha256": "216f7dec69f65b384179122672c1cb98486c85b9ed03c8a695378b878274f218",
+      "bytes": 21192,
+      "sha256": "4788ca36164f37683a5723fbebdf385c91e41c597be383abf4875a13b9dace25",
       "kind": "场景源码"
     },
     {
@@ -639,6 +644,152 @@
       "bytes": 275330,
       "sha256": "f141c3633fde312b63c9428326b69ece401a909455bcf0fae7ddf944978eb615",
       "kind": "WebGL 圆庭实景截帧，仅文档使用"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "kind": "版本记录",
+      "bytes": 4916,
+      "sha256": "1e85d4c4121e225f663e79f160ba274adf9e9684d58fcd7bee76b85493da2df1"
+    },
+    {
+      "path": "lens/cast.js",
+      "kind": "场景源码",
+      "bytes": 4466205,
+      "sha256": "9044343c06ce3d35f5a515e3f0b0d8c7d641bf7e4cc448cc6e040ceb17f2af36"
+    },
+    {
+      "path": "lens/chairs.js",
+      "kind": "场景源码",
+      "bytes": 8666,
+      "sha256": "5840f5098cef226ea5f59931364a0aa2bfb96d867cd5f29b0b556a6db6e0f50c"
+    },
+    {
+      "path": "lens/check-cast.mjs",
+      "kind": "场景源码",
+      "bytes": 4344,
+      "sha256": "1cc8097c420a1d9e0fa139a80cca1ef8ec26c283c7a93a4aaecab5be2cdfdad5"
+    },
+    {
+      "path": "lens/die.js",
+      "kind": "场景源码",
+      "bytes": 2746,
+      "sha256": "5e26c8a78c52b6ed9d57f8e192920898526c802fb7c7f3f44fd9c822c434dfe7"
+    },
+    {
+      "path": "lens/film.js",
+      "kind": "场景源码",
+      "bytes": 3963,
+      "sha256": "6eddbaa13dcf5dfb98ce7f12e86c12fd30368d7ada99d5fe2a9e681258a7617d"
+    },
+    {
+      "path": "lens/ledger.js",
+      "kind": "场景源码",
+      "bytes": 10294,
+      "sha256": "98000b7eda56cc8ffa8ed33b079d10b70d631a71bf887dc88df9bef9d81bd1ff"
+    },
+    {
+      "path": "lens/roles.js",
+      "kind": "场景源码",
+      "bytes": 1232,
+      "sha256": "4ab42eea9d419a581a2f1dce5a00b65a4660588694ca3426c045efd917bc40b0"
+    },
+    {
+      "path": "lens/smoke.py",
+      "kind": "浏览器复测",
+      "bytes": 10378,
+      "sha256": "485d32a38b2bd92b9c7c33a3f53495cf59a227e06bd2b47b7b0db1f8db58d28c"
+    },
+    {
+      "path": "lens/stage.js",
+      "kind": "场景源码",
+      "bytes": 9631,
+      "sha256": "5b5478f2ac8547183f915ccbee747081fd0da50c28209f2a3c9786bcca6b5972"
+    },
+    {
+      "path": "lens/view.js",
+      "kind": "场景源码",
+      "bytes": 17408,
+      "sha256": "a2efc250cc1f58cf68e1afd3f345e602256c051620ae76d6c42b19c5cc46e591"
+    },
+    {
+      "path": "lens.html",
+      "kind": "运行入口",
+      "bytes": 14366,
+      "sha256": "aefb223b1b65e195f58393a7a3b8d721a2ac7dad792e45abce640edddc2174df"
+    },
+    {
+      "path": "showcase-court.js",
+      "kind": "场景源码",
+      "bytes": 24060,
+      "sha256": "1f9213ddb8ac0e352ee3fe70eb3bb309ec5d7270ddc5a291582eac33f4352fca"
+    },
+    {
+      "path": "showcase-garden.js",
+      "kind": "场景源码",
+      "bytes": 17116,
+      "sha256": "dc5141d6954614375e3bfd20cfa0c43025f0220b470f9dca0e2adb9c61ece068"
+    },
+    {
+      "path": "showcase-vault.js",
+      "kind": "场景源码",
+      "bytes": 16250,
+      "sha256": "e54757cd7ce5c3a9535905f24bb5b1097c515c7a5f5ee6ba2695aa5b322f6dde"
+    },
+    {
+      "path": "showcase-view.js",
+      "kind": "场景源码",
+      "bytes": 37859,
+      "sha256": "465e61e7d78022ad44bfe3125e498763b51aff03bfe1d96eae4d7edb896fa24b"
+    },
+    {
+      "path": "showcase.html",
+      "kind": "运行入口",
+      "bytes": 23014,
+      "sha256": "3eefbffb5e4522b58b6fc049f8ef0fc71af7aa0e08fe90b9b9138169c4c72906"
+    },
+    {
+      "path": "stills/showcase-hd-r12.webp",
+      "kind": "场景源码",
+      "bytes": 694902,
+      "sha256": "fa5b9a0c55ee1f0a608fb41cffa3ad2ea2f041be58237873f40c4818c8001576"
+    },
+    {
+      "path": "stills/showcase-r12.webp",
+      "kind": "场景源码",
+      "bytes": 406776,
+      "sha256": "93d9569262af9e992537f2a0d8a70927f0e180ed45a44d08e416b570cdcd375d"
     }
-  ]
+  ],
+  "tabletop": {
+    "units": "m",
+    "width": 1.484,
+    "length": 5.383,
+    "height": 0.765,
+    "origin": "桌面取景局部坐标，桌中线地面，主位端边界 Z = -1.217 m",
+    "A24": {
+      "meshes": 173,
+      "materials": 8,
+      "diameter": 0.176
+    },
+    "focalRangeMm": [
+      12,
+      135
+    ],
+    "staged": true,
+    "portraitLensesMm": [
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85
+    ],
+    "actorBodyVertices": 53514,
+    "shots": 19,
+    "roleAdapter": "lens/roles.js",
+    "seatHeight": 0.45,
+    "standingRole": "xu",
+    "courtSource": "showcase-court.js"
+  }
 }

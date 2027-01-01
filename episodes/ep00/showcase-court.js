@@ -1,5 +1,6 @@
+import {makeSeated,seatDepths} from './lens/roles.js?v=r18';
 // A single open-topped rotunda for the three-room overview. All dimensions are metres.
-export function court(K,root){
+export function court(K,root,{setTable=true}={}){
  const {T,group,mesh,box,cyl,ball,rod,tube,mat,tex,shade,glow,light}=K;
  const {PI,sin,cos,abs,hypot,asin,sqrt}=Math, tau=PI*2, sides=[-1,1], doors=new Map();
  const finish=(name,...p)=>mat('showcase court / '+name,...p);
@@ -171,9 +172,12 @@ export function court(K,root){
   }
  }
  // Each jamb is a rigid hinge. Both leaves swing towards the court, clear of the bridge rails.
- const load=new T.TextureLoader();
+ const load=new T.TextureLoader(),reliefs=[];
  function relief(name){
-  const map=load.load(new URL('./art/'+name+'.webp',import.meta.url).href);
+  const url=new URL('./art/'+name+'.webp',import.meta.url).href;
+  let map;
+  if(setTable)map=load.load(url);
+  else reliefs.push(new Promise((resolve,reject)=>{map=load.load(url,resolve,undefined,reject)}));
   map.colorSpace=T.SRGBColorSpace;map.anisotropy=K.compact?1:4;
   return new T.MeshStandardMaterial({map,emissiveMap:map,emissive:0xffdcb5,emissiveIntensity:.24,
    color:new T.Color(1.42,1.25,1.19),roughness:.41,metalness:.31,side:T.DoubleSide,bumpMap:map,bumpScale:.021});
@@ -309,92 +313,164 @@ export function court(K,root){
  box(roof,vault,0,6.12,-14.73,5.09,.09,7.63);
  roof.traverse(o=>{o.castShadow=false});
  // The long table and its six places stay fixed when the occupants are hidden.
+ const dieContact=group(root);
+ if(setTable){
  const table=group(root);
+ const minSeatClearance=x=>Math.min(abs(x+1.72),abs(x),abs(x-1.72));
  shade(table,0,.008,0,5.5,8.27,.84);
- box(table,wood,0,.752,0,2.27,.12,5.86);
+ box(table,wood,0,.6895,0,2.27,.12,5.86);
  for(const x of sides)for(const z of sides){
-  turned(table,wood,x*.94,z*2.69,[[0,.107],[.09,.11],[.14,.075],[.47,.059],[.62,.12],[.7,.1]],10);
+  turned(table,wood,x*.94,z*2.69,[[0,.107],[.09,.11],[.14,.075],[.47,.059],[.57,.12],[.63,.1]],10);
  }
  for(const s of sides){
   for(const end of [true,false]){
    const g=group(table,end?0:s*1.13,0,end?s*2.92:0,end?(s===1?0:PI):s*PI/2),d=end?2.27:5.83;
-   grid(g,cloth,end?40:90,4,(u,v)=>[(u-.5)*d,.8-.72*v,.007+v*(.048+.032*cos(tau*u*(end?9:23)))]);
-   box(g,brass,0,.798,.013,d,.028,.017);
+   grid(g,cloth,end?40:180,6,(u,v)=>{
+    const local=(u-.5)*d;
+    const recess=minSeatClearance(local);
+    const f=end?1:T.MathUtils.smoothstep(recess,.43,.78);
+    return [local,.738-v*(.065+.615*f),.007+v*(.048+.032*cos(tau*u*(end?9:23)))];
+   });
+   box(g,brass,0,.7355,.013,d,.028,.017);
   }
  }
- box(table,cloth,0,.815,0,2.29,.025,5.87);
- for(const s of sides){
-  const book=group(table,0,.829,s*2.03,s<0?PI:0);
-  box(book,dark,0,.021,0,1.03,.04,.729);
-  for(const i of sides){
-   const page=group(book,i*.244,.072,0);page.rotation.z=i*.092;
-   box(page,paper,0,0,0,.476,.089,.686);
-   for(let j=0;j<11;j++)box(page,wood,0,.046,-.239+j*.047,.322*([1,.77,.91,.75][j%4]),.002,.007);
+ box(table,cloth,0,.7525,0,2.29,.025,5.87);
+ // The dice prop is loaded separately. Its contact patches only appear
+ // once the actual project model is present on this .765 m tabletop.
+ table.add(dieContact);
+ dieContact.visible=false;dieContact.userData.live=true;
+ shade(dieContact,0,.7654,0,.35,.28,.52);
+ shade(dieContact,0,.7657,0,.141,.091,.74);
+ const vermilion=finish('lacquer pen',0xb21816,.31,.035,'wood');
+ const damp=finish('page undercut',0x8a653e,.82,.04,'paper');
+ const ochre=finish('leaf edge',0xd4b582,.82,.01,'paper');
+ const cane=finish('bamboo slips',0xb48a55,.63,.01,'wood');
+ const book=group(table,0,.765,2.10,-.037);
+ const register=group(table,0,.765,-2.14,PI+.06);
+ // The open binding has a fixed spine. Flexible pages curve into the gutter.
+ box(book,wood,0,.008,0,.719,.016,.506);
+ box(book,vermilion,0,.017,0,.70,.0035,.491);
+ for(const i of sides){
+  const sheet=group(book,i*.169,.019,0);
+  box(sheet,ochre,0,.015,0,.333,.03,.468);
+  for(let j=0;j<6;j++){
+   box(sheet,damp,0,.003+j*.0049,0,.334+j*.0001,.00047,.4688+j*.00012);
   }
-  box(book,copper,0,.104,.079,.021,.008,.781);
-  rod(book,brass,[.22,.145,.2],[.478,.15,-.223],.012,.019,6);
+  const print=finish('register leaf '+i,0xe2d2b0,.86,0,'paper');
+  print.map=tex(512,704,c=>{
+   c.fillStyle='#fff7e5';c.fillRect(0,0,512,704);
+   c.strokeStyle='#ae7d4f';c.lineWidth=2;c.strokeRect(39,45,434,615);
+   c.strokeRect(46,52,420,601);
+   c.strokeStyle='#ac885fa1';c.lineWidth=1.6;
+   for(let k=1;k<12;k++)c.strokeRect(46+k*35,52,.1,601);
+   c.fillStyle='#352821';c.font='500 24px serif';c.textAlign='center';
+   for(const [k,ch] of Array.from(i===1?'万界骰庭':'人间乐园').entries())c.fillText(ch,448,100+k*33);
+   c.strokeStyle='#a02123';c.lineWidth=4;c.strokeRect(69,572,53,54);
+   c.fillStyle='#a02123';c.font='34px serif';c.fillText('庭',96,610);
+  });
+  const leaf=grid(sheet,print,24,4,(u,v)=>{
+   const q=i<0?1-u:u;
+   return [(u-.5)*.337,.0306+.009*sin(q*PI)+.0016*q+.0011*cos(v*PI),.472*(v-.5)];
+  });
+  leaf.material.side=T.DoubleSide;
  }
- const skin=finish('skin',0xd59472,.68,0),hair=finish('hair',0x190f17,.62,0),boots=finish('shoe',0x2a2023,.39,.11);
- const coats=[0x53706a,0xfcb324,0xd9c6a3,0x2d3549,0x3268ae,0xb35c67].map((color,i)=>finish('coat '+i,color,.72,0,'velvet'));
- function seated(g,i){
-  const jacket=coats[i];
-  // Bent knees below the table; an open space between the forearms leaves the hands visible.
-  ball(g,jacket,0,.598,-.01,.206,.118,.17,10);
-  for(const s of sides){
-   rod(g,boots,[s*.112,.55,.04],[s*.134,.51,.431],.102,.083,8);
-   rod(g,boots,[s*.134,.51,.431],[s*.124,.11,.46],.077,.057,8);
-   ball(g,boots,s*.124,.072,.521,.084,.067,.153,9);
-  }
-  const trunk=group(g,0,.551,.006);trunk.rotation.x=.125;
-  turned(trunk,jacket,0,0,[[.02,.176],[.2,.157],[.39,.202],[.49,.219],[.55,.176],[.579,.094]],12).scale.z=.69;
-  cyl(trunk,skin,0,.609,0,.07,.071,.14,10);
-  cyl(trunk,paper,0,.579,0,.094,.098,.043,10);
-  for(const s of sides){
-   const shoulder=[s*.192,1.059,.057],elbow=[s*.264,.863,.275],wrist=[s*.204,.88,.536];
-   ball(g,jacket,...shoulder,.086,.097,.085,9);
-   rod(g,jacket,shoulder,elbow,.082,.069,9);
-   ball(g,jacket,...elbow,.068,.069,.069,8);
-   rod(g,jacket,elbow,wrist,.068,.051,9);
-   cyl(g,brass,s*.205,.878,.529,.052,.056,.043,9).rotation.x=1.55;
-   ball(g,skin,s*.19,.868,.603,.05,.035,.083,9);
-   ball(g,skin,s*.147,.864,.603,.027,.023,.042,7);
-  }
-  const head=group(g,0,1.289,.097,(i%3-1)*.28);head.rotation.x=.15;
-  ball(head,skin,0,.002,0,.102,.138,.112,12);
-  ball(head,hair,0,.055,-.024,.115,.13,.125,12);
-  if(i%2)ball(head,hair,0,.117,-.101,.075,.079,.079,10);
-  else ball(head,hair,-.047,.1,.04,.078,.057,.081,10);
-  ball(head,skin,0,-.014,.1,.018,.031,.027,8);
-  for(const s of sides){
-   ball(head,skin,.098*s,-.017,0,.022,.037,.023,7);
-   ball(head,hair,.041*s,.008,.102,.014,.006,.006,7);
-  }
-  box(head,wood,0,-.062,.097,.041,.006,.006);
-  for(let k=0;k<3;k++)ball(g,brass,0,.84+.069*k,.187,.011,.012,.011,6);
+ box(book,vermilion,0,.050,.029,.011,.002,.533);
+ for(const s of sides)for(const t of sides){
+  box(book,brass,.341*s,.018,.245*t,.034,.003,.006);
+  box(book,brass,.355*s,.018,.228*t,.006,.003,.04);
  }
+ for(let i=0;i<18;i++){
+  const x=(i-8.5)*.029;
+  box(register,i%4===0?ochre:cane,x,.007,0,.028,.014,.331);
+  box(register,dark,x,.0144,-.055,.003,.0009,.072+(i*7%6)*.012);
+ }
+ for(const z of [-.113,.111])rod(register,vermilion,[-.262,.015,z],[.262,.015,z],.003,.003,8);
+ // A brush lies flat on the velvet. Brass bands and the taper have their own profiles.
+ const pen=group(table,.415,.765,2.105,-.19);
+ rod(pen,vermilion,[0,.009,-.14],[0,.009,.092],.009,.009,12);
+ for(const z of [-.132,-.121,.073,.085])rod(pen,brass,[0,.009,z],[0,.009,z+.004],.0094,.0094,10);
+ rod(pen,ebony,[0,.009,.092],[0,.009,.101],.009,.008,10);
+ rod(pen,pin,[0,.009,.101],[0,.002,.139],.008,.0009,12);
+ shade(pen,.002,-.004,0,.045,.391,.64);
+ // The seat, the open space under the table and arm positions use the
+ // same dimensions as the tabletop lens study. Leave people in their own
+ // live group so hiding them also excludes their meshes from shadow passes.
+ const seatX=2.29/2+.26;
+ const finialGeometry=new T.LatheGeometry([
+  [0,.031],[.024,.042],[.031,.042],[.036,.035],[.051,.028],[.071,.043],[.081,.034],
+  [.091,.018],[.108,.017],[.113,.03],[.12,.03],[.127,.02],[.141,.018],[.152,.001]
+ ].map(([y,r])=>new T.Vector2(r,y)),18);
  let index=0;
- for(const s of sides)for(const z of [-1.72,0,1.72]){
-  const g=group(root,s*1.59,0,z,-s*PI/2);
+ const castOrder=[1,0,2,5,4,3];
+ for(const s of sides)for(const z of [1.72,0,-1.72]){
+  const sx=seatX+seatDepths[castOrder[index]]-.26;
+  const g=group(root,s*sx,0,z,-s*PI/2);
   shade(g,0,.008,0,1.39,1.47,.84);
-  box(g,wood,0,.416,0,.75,.084,.68);
-  box(g,wine,0,.473,0,.692,.077,.64);
-  box(g,wood,0,.995,-.32,.737,1.109,.084);
-  box(g,wine,0,1,-.272,.639,1.016,.064);
-  box(g,brass,0,1.552,-.316,.737,.042,.082);
+  box(g,wood,0,.36,-.035,.75,.08,.52);
+  box(g,wine,0,.425,-.035,.692,.05,.51);
+  box(g,wood,0,.952,-.32,.737,1.196,.084);
+  box(g,wine,0,.967,-.272,.639,1.082,.064);
+  box(g,brass,0,1.552,-.316,.737,.019,.082);
+  const cornice=Array.from({length:21},(_,q)=>[q*.032-.32,1.535+.052*cos((q-10)*.157),-.268]);
+  tube(g,wood,cornice,.026,48,8);
+  tube(g,brass,cornice.map(([x,y,z])=>[x,y-.016,z+.021]),.006,44,6);
+  for(const s of sides){
+   box(g,brass,s*.302,.981,-.236,.006,1.046,.009);
+   box(g,wood,s*.327,.981,-.243,.044,1.132,.04);
+  }
+  for(let row=0;row<4;row++)for(let col=0;col<4;col++){
+   const x=(col-1.5)*.137+(row%2?.026:-.026),y=.83+row*.174;
+   ball(g,dark,x,y,-.239,.013,.013,.005,12);
+  }
   for(const a of sides){
-   box(g,wood,a*.358,.661,.019,.058,.061,.664);
+   box(g,wood,a*.358,.59,-.06,.058,.05,.535);
    for(const b of sides){
-    const h=b>0?.68:1.635;
-    cyl(g,wood,.339*a,h*.5,.294*b,.041,.032,h,8);
-    cyl(g,brass,.339*a,.042,.294*b,.048,.045,.079,8);
-    ball(g,brass,.339*a,h,.294*b,.049,.076,.049,8);
+    const h=b>0?.58:1.573,legZ=b>0?.184:-.294;
+    cyl(g,wood,.339*a,h*.5,legZ,.041,.032,h,8);
+    cyl(g,brass,.339*a,.042,legZ,.048,.045,.079,8);
+    if(b<0)mesh(g,finialGeometry,brass,.339*a,h,legZ);
+    else cyl(g,brass,.339*a,h+.026,legZ,.033,.036,.016,12);
    }
    for(const y of [.92,1.14,1.36])ball(g,brass,.241*a,y,-.366,.026,.026,.017,7);
   }
-  seated(group(people,s*1.59,0,z,-s*PI/2),index++);
+  const seat=group(people,s*sx,0,z,-s*PI/2);
+  const body=makeSeated(T,castOrder[index++]);
+  seat.add(body);
+  // Contact patches live under the actor, not the table. Sample the actual
+  // white mesh within 24 mm of the tabletop, so only resting limbs occlude it.
+  const low=new Map(),v=new T.Vector3();
+  body.updateMatrixWorld(true);
+  body.traverse(o=>{
+   if(!o.isMesh)return;
+   const pos=o.geometry.attributes.position;
+   for(let k=0;k<pos.count;k++){
+    v.fromBufferAttribute(pos,k).applyMatrix4(o.matrixWorld);
+    if(v.z<.26||v.y<.761||v.y>.789)continue;
+    const cell=Math.round(v.x/.067)+'/'+Math.round(v.z/.067);
+    if(!low.has(cell)||low.get(cell).y>v.y)low.set(cell,v.clone());
+   }
+  });
+  for(const v of low.values())shade(seat,v.x,.7655,v.z,.142,.158,.42);
+ }
+ // Keep the clay studies neutral in the copper-lit hall. Vertex occlusion
+ // and light intensity survive the desaturation, including the facial detail.
+ people.traverse(o=>{
+  if(!o.isMesh||o.userData.contact)return;
+  let parent=o.parent;
+  while(parent&&parent!==people&&!parent.userData.placeholder)parent=parent.parent;
+  if(!parent?.userData.placeholder)return;
+  const m=o.material;m.userData.clay=true;
+  m.color.setHex(0xd8d8d8);
+  m.onBeforeCompile=shader=>{
+   shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',
+    'outgoingLight=vec3(dot(outgoingLight,vec3(.2126,.7152,.0722)));\n#include <opaque_fragment>');
+  };
+ });
  }
  // A continuous three-dimensional figure eight. The crossing strands sit at different heights.
  const pendant=group(root,0,3.13,0);
+ // Keep the suspension and both loops together for overhead table cutaways.
+ if(setTable)pendant.userData.live=true;
  function strand(t){return [1.06*sin(t),.112*cos(t),.43*sin(2*t)]}
  function strandAnchor(s,b){return strand((s>0?1:-1)*(b>0?PI/3:PI*2/3))}
  const path=Array.from({length:84},(_,i)=>strand(i*tau/84));
@@ -409,7 +485,7 @@ export function court(K,root){
   rod(pendant,dark,[x,y,z],[x*1.11,3,z*1.3],.012,.012,6);
   ball(pendant,brass,x,y+.082,z,.043,.042,.043,7);
  }
- return {people,roof,
+ return {people,roof,pendant,dieContact,reliefs,
   setDoor(side,t){
    const pair=doors.get(side);
    if(pair)for(const [hinge,s] of pair)hinge.rotation.y=s*Math.min(1,Math.max(0,t))*PI*.495;

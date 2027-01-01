@@ -59,6 +59,11 @@ const fragmentShader=`
   vec3 N=normalize(n)*(gl_FrontFacing?1.:-1.);
   vec3 view=normalize(cameraPosition-p);
   vec3 L=normalize(vec3(-.48,.78,-.46));
+  // Keep the section cuts and alpha silhouettes, replacing pigment and specular response.
+  if(grey>1.5){
+   gl_FragColor=vec4(vec3(.165+.51*max(0.,dot(L,N))+.08*max(0.,N.y)),1.);
+   return;
+  }
   vec3 R=reflect(-view,N);
   float spec=max(dot(R,L),0.),gloss=surface.x;
   vec3 c;
@@ -302,6 +307,7 @@ function company(K,batch){
 const resolve=`
  varying vec2 uv0;
  uniform sampler2D frame,depth;
+ uniform float grey;
  uniform vec2 px;
  uniform mat4 inv;uniform vec3 eye;
  ${noise}
@@ -345,7 +351,7 @@ const resolve=`
   vec2 u=uv0;
   vec3 p=at(u),c=texture2D(frame,u).rgb;
   vec2 q=eye.xz+vec2(p.x,-p.y)*eye.y/max(-p.z,.01);
-  if(texture2D(depth,u).r>.99999)c=backing(q);
+  if(texture2D(depth,u).r>.99999)c=grey>1.5?vec3(.029):backing(q);
   float grain=hash(gl_FragCoord.xy);
   vec2 d=vec2(cos(grain*6.283),sin(grain*6.283));
   float scale=max(.0001,-2.*p.z*inv[1][1]*px.y);
@@ -361,7 +367,7 @@ const resolve=`
    occ+=smoothstep(.025,.64,diff.z/(length(diff)+.001))*max(0.,1.-length(diff)*.22);
   }
   c*=exp(-.172*occ)*(1.-shadow*(q.x< -11.?.56:.47));
-  if(q.x>11.&&p.z> -190.)c+=vec3(.003,.005,.006);
+  if(grey<1.5&&q.x>11.&&p.z> -190.)c+=vec3(.003,.005,.006);
   if(q.x< -18.&&p.z> -190.){
    vec2 g=q+vec2(32,0);
    float r=length(g);
@@ -370,7 +376,7 @@ const resolve=`
    float rail=abs(fract((r-20.1)*1.15)-.5)*.8695;
    float dome=smoothstep(20.3,20.6,r)*(1.-smoothstep(26.8,27.2,r))*(1.-smoothstep(-20.,-18.,q.x));
    float glint=(stroke(rib,.061,scale)+stroke(rail,.042,scale));
-   c+=vec3(.21,.27,.265)*(.15+glint)*dome*(.74+.36*sin(3.*a));
+   c+=(grey>1.5?vec3(.25):vec3(.21,.27,.265))*(.15+glint)*dome*(.74+.36*sin(3.*a));
   }
   if(abs(q.x)<11.1&&abs(q.y)<16.&&p.z> -190.)c*=.77;
   vec3 low=textureLod(frame,u,3.3).rgb;
@@ -401,10 +407,10 @@ export function createSection(K,renderer,scene,camera,batch,hall){
   depthTexture:new T.DepthTexture(32,32),generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
  const output=new T.Scene(),ortho=new T.OrthographicCamera(-1,1,1,-1,0,1),pixel=new T.Vector2();
  const post=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{
-  eye:{value:camera.position},frame:{value:rt.texture},depth:{value:rt.depthTexture},inv:{value:camera.projectionMatrixInverse},px:{value:pixel}},
+  grey,eye:{value:camera.position},frame:{value:rt.texture},depth:{value:rt.depthTexture},inv:{value:camera.projectionMatrixInverse},px:{value:pixel}},
   vertexShader:'varying vec2 uv0;void main(){uv0=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:resolve});
  const quad=new T.PlaneGeometry(2,2);output.add(new T.Mesh(quad,post));
- function draw(grade,chair){
+ function draw(grade,chair,white=false){
   scene.add(shell,...actors);
   actors.forEach((o,i)=>{o.position.x=(2*i-1)*(1.2+.65*chair)});
 
@@ -412,7 +418,7 @@ export function createSection(K,renderer,scene,camera,batch,hall){
   const exposure=renderer.toneMappingExposure,shadows=renderer.shadowMap.enabled;
   const changed=[],hidden=[];
   try{
-   grey.value=overrideMaterial?1:0;
+   grey.value=white?2:overrideMaterial?1:0;
    scene.overrideMaterial=null;scene.background=new T.Color(0x0c0e12);
    renderer.shadowMap.enabled=false;renderer.toneMappingExposure=grade*1.11;
    scene.traverseVisible(o=>{
