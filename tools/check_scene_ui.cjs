@@ -13,6 +13,18 @@ for(const p of ['index.html','AGENTS.md','README.md','docs/scene-display.md']){
 }
 assert.match(studio,/id="light-control".*?id="quality-control".*?data-portal-action="capture"/s);
 assert.equal(studio.split('id="studio-quality"').length,2,'画质入口重复');
+for(const id of ['ep00-white','review-bar','review-toggle','review-reset']){
+ assert.equal(studio.split('id="'+id+'"').length,2,id+' 入口缺失或重复');
+}
+assert.match(studio,/id="studio-quality".*?id="ep00-white".*?data-portal-action="capture"/s);
+assert(studio.indexOf("addTool('tools/studio-review.js")>=0&&studio.indexOf("addTool('tools/studio-review.js")<studio.indexOf("addTool('tools/studio-bridge.js"),'检查工具须先于桥接器加载');
+assert(read('tools/studio-bridge.js').includes('reviewAction')&&read('tools/studio-review.js').includes('window.studioInspection'),'缺少白模与暂停接口');
+assert(read('tools/test_studio_review.html').includes('review().viewDraws'),'缺少检查镜头绘制复测');
+for(const id of ['ep03','ep04','ep08'])assert(fs.existsSync(path.join(root,'assets/studio',id+'.jpg')),'缺少对应机位缩略图 '+id);
+const styles=read('portal.css')+'\n'+studio;
+assert.doesNotMatch(styles,/(?:data-portal-scene=["']?ep0[348]|body\.ep08-stage)[^{}]*(?:studio-header|studio-footer|studio-tools|quality-control|light-control|tool-rail)[^{}]*\{[^{}]*display:\s*none/,'章节专用样式遮蔽了公共界面');
+assert(read('tools/test_studio_quality.html').includes("$('#studio-quality')"),'请复测公共画质入口');
+assert(studio.includes('id="film-strip"'),'缺少公共机位栏');
 for(const id of expected){
  const r=rows.find(s=>s.id===id);
  assert(r&&['ready','preview'].includes(r.status)&&r.src,id+' 已有入口丢失，请与最新主线比对');
@@ -22,7 +34,8 @@ for(const id of expected){
  assert(page.includes('人间乐园')&&!page.includes('异界'+'玩家'),file+' 品牌不符');
  assert.equal((studio.match(/<img[^>]*the-human-game\.svg/g)||[]).length,1,'制作台品牌图缺失或重复');
  assert((page.match(/the-human-game\.svg/g)||[]).length<=1,file+' 品牌图重复');
- if(id!=='ep04')assert.match(page,/<title>[^<]*人间乐园[^<]*<\/title>/,file);
+ if(id==='ep04')assert.match(read('tools/studio-bridge.js'),/d\.title='人间乐园 · 归铃校园/);
+ else assert.match(page,/<title>[^<]*人间乐园[^<]*<\/title>/,file);
  if(id==='ep02'){
   assert.match(studio,/studio-legacy\.js/,'缺少城市适配器');
   assert.match(read('tools/studio-legacy.js'),/settings\.quality/,'缺少城市画质选择');
@@ -37,4 +50,4 @@ for(const id of expected){
  }
  console.log('OK',id,r.previewOnly?'preview':r.status,file);
 }
-console.log('入口清单通过。另运行 tools/test_studio_quality.html#场景编号 进行浏览器测试。');
+console.log('入口清单通过。另运行 tools/test_studio_review.html#ep00 进行浏览器测试。');

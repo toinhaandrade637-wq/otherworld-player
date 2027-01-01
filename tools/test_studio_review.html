@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人间乐园 · 白模与排演镜头复测</title>
+<style>body{margin:0;background:#16272b;color:#fff;font:14px/1.55 system-ui}iframe{display:block;border:none;max-width:100%}pre{white-space:pre-wrap;margin:12px}</style>
+<pre role="status">加载制作台…</pre><iframe title="制作台" width="768" height="540"></iframe>
+<script type="module">
+const frame=document.querySelector('iframe'),log=document.querySelector('pre');
+const ids=(location.hash.slice(1)||'ep00').split(',');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function check(b,message){if(!b)throw Error(message)}
+async function until(fn,message){
+ const end=performance.now()+100000;
+ while(!fn()){check(performance.now()<end,message);await sleep(105)}
+}
+function reachable(button){
+ if(!button||button.disabled||!button.getClientRects().length)return false;
+ const r=button.getBoundingClientRect();
+ return button.contains(button.ownerDocument.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+}
+async function run(id){
+ check(/^(ep0[0-8]|props)$/.test(id),'未知场景');
+ log.textContent+='\n'+id+' ';
+ await new Promise(resolve=>{frame.onload=resolve;frame.src='../index.html?review='+id+'#'+id});
+ const a=frame.contentWindow,q=s=>a.document.querySelector(s),state=()=>a.OWStudio?.getState(),review=()=>state()?.review;
+ const white=()=>q('#ep00-white');
+ await until(()=>state()?.scene===id&&state()?.ready&&review()?.canWhite&&reachable(white()),'白模不可用，请确认已进入实时三维');
+ const sub=q('[data-portal-frame]'),w=sub.contentWindow,d=w.document,api=w[id.toUpperCase()];
+ const camera=state().activeCamera;
+ check(!review().white,'初始材质异常');
+ white().click();
+ await until(()=>review().white&&white().getAttribute('aria-pressed')==='true','白模未生效');
+ if(!['ep00','ep03','ep06','ep08'].includes(id))await until(()=>review().whiteDraws,'未绘制白模');
+ white().click();
+ await until(()=>!review().white&&white().getAttribute('aria-pressed')==='false','恢复材质失败');
+ check(camera===state().activeCamera&&sub===q('[data-portal-frame]'),'白模操作换了机位或重载');
+ log.textContent+='白模往返通过';
+ // Cameras with an ordinary route or rehearsal, never a live challenge.
+ if(!['ep00','ep03','ep05','ep06','ep08'].includes(id))return;
+ function route(name){
+  q('[data-tool=route]').click();
+  const item=[...a.document.querySelectorAll('#panel-body button')].find(b=>b.textContent.includes(name));
+  check(item,'缺少排演入口');item.click()
+ }
+ if(id==='ep00')api.invoke('space:block');
+ if(id==='ep03'){route('剧情排演');d.getElementById('play').click()}
+ if(id==='ep05')d.getElementById('watch').click();
+ if(id==='ep06')api.invoke('tour:0');
+ if(id==='ep08')route('车厢出发');
+ const meter=()=>id==='ep00'?api.inspect().blocking.time:id==='ep03'?api.diagnostics().time:
+   id==='ep06'?api.inspect().remaining:id==='ep05'?api.inspect().progress:api.inspect().state.paused;
+ await until(()=>review().playing==='playing'&&reachable(q('#review-toggle')),'未进入可暂停的排演');
+ await sleep(350);
+ const canvas=[...d.querySelectorAll('canvas')].filter(c=>c.getClientRects().length)
+   .sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];
+ const ev=(name,x)=>canvas.dispatchEvent(new w.PointerEvent(name,{bubbles:true,cancelable:true,pointerId:1,clientX:x,clientY:163,buttons:1}));
+ ev('pointerdown',212);
+ const hold=meter();
+ check(review().playing==='paused','按下画面未停住');
+ ev('pointermove',320);ev('pointerup',320);
+ canvas.dispatchEvent(new w.WheelEvent('wheel',{bubbles:true,cancelable:true,deltaY:-120}));
+ await until(()=>review().viewDraws&&reachable(q('#review-reset')),'检查镜头未绘制，或复位入口被遮挡');
+ await sleep(330);
+ check(hold===meter()&&review().modified,'转动镜头改变了排演进度');
+ q('#review-reset').click();
+ check(!review().modified&&review().playing==='paused'&&meter()===hold,'复位改变进度');
+ q('#review-toggle').click();
+ await until(()=>review().playing==='playing'&&meter()!==hold,'继续后没有进展');
+ check(sub===q('[data-portal-frame]'),'操作重载了场景');
+ log.textContent+=' · 暂停、转动、缩放、复位与继续通过'
+}
+try{
+ for(const id of ids)await run(id);
+ document.body.dataset.result='pass'
+}catch(e){document.body.dataset.result='fail';log.textContent+=' · 失败 '+e.message;console.error(e)}
+</script></html>
