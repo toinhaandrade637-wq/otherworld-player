@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>人间乐园 · THE HUMAN GAME | 林序 · R19</title>
 <link rel="icon" href="data:,">
-<link rel="modulepreload" href="./avatar.js">
+<link rel="modulepreload" href="./avatar.js?v=19.2">
 <link rel="modulepreload" href="./compile.js">
 <style>
 html, body, #stage, canvas { width: 100%; height: 100%; margin: 0; overflow: hidden; background: transparent }
@@ -49,7 +49,7 @@ window.stageHidden = false;
 // Starting after load lets an embedding page attach its lin-ready and
 // lin-error listeners without waiting for the GPU or the model download.
 window.addEventListener('load', () => {
-  import('./avatar.js').catch(error => {
+  import('./avatar.js?v=19.2').catch(error => {
     const notice = document.querySelector('[role="alert"]');
     notice.textContent = '林序的三维模块未能加载，请刷新页面重试。';
     notice.hidden = false;

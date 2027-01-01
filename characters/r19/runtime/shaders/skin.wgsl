@@ -104,6 +104,19 @@ fn smileLines(uv: vec2f, side: u32) -> vec3f {
   let earRoot = 1.-smoothstep(.13,1.,length((vec3f(abs(in.pos.x),in.pos.yz)-vec3f(57.,-47.,-72.))/vec3f(13.,24.,29.)));
   albedo = mix(albedo,baseNeck*vec3f(1.04,.981,.981),.52*earRoot);
   detail = mix(detail,vec4f(128./255.,128./255.,.56,.98),.47*earRoot);
+  // Retain low-frequency blood colour across the upper cheek and nose.
+  // Keep the independent roughness, ridge and slope maps at full detail.
+  let baseLayer = textureSampleBias(skin_albedo,samp,uv,1.16).rgb;
+  let blendLayer = face*(1.-orbit)*(1.-smoothstep(.473,.509,region.y))*(1.-earRoot);
+  albedo=mix(albedo,baseLayer,.44*blendLayer);
+  // Remove part of the baked side light on the nose. Only compare
+  // low-frequency luminance. Pigment and pore slopes stay in their own UVs.
+  let nasalBand = (1.-smoothstep(.014,.044,centre))*smoothstep(.335,.367,region.y)
+                 *(1.-smoothstep(.442,.464,region.y))*(1.-orbit);
+  let luma = vec3f(.2126,.7152,.0722);
+  let here = dot(luma, textureSampleLevel(skin_albedo,samp,uv,4.0).rgb);
+  let acrossNose = dot(luma, textureSampleLevel(skin_albedo,samp,vec2f(1.-uv.x,uv.y),4.0).rgb);
+  albedo *= 1.+nasalBand*clamp(.32*(acrossNose-here)/max(.065,here),-.16,.16);
   let centreLip = centre/.052;
   let p2 = centreLip*centreLip;
   let peak = exp(-pow(abs(centre-.0108)/.0063,2.));
@@ -124,7 +137,7 @@ fn smileLines(uv: vec2f, side: u32) -> vec3f {
   albedo *= 1. + vec3f(.018,-.009,-.014)*cheek + vec3f(.02,-.025,-.027)*nose
             - vec3f(.058,.084,.089)*orbit
             - vec3f(.045,.064,.069)*bottom + vec3f(.115,.11,.084)*unfolded
-            - .094*underJaw + vec3f(-.007,-.033,-.037)*lip;
+            - .124*underJaw + vec3f(-.007,-.033,-.037)*lip;
   // The actual UV boundaries lie in the folded-in faces of the lip.
   // Tint the two exposed edges separately, including a muted commissure.
   let arcX = centre/.049;
@@ -142,29 +155,28 @@ fn smileLines(uv: vec2f, side: u32) -> vec3f {
   let blush = shape*exp(-pow(abs(lidRoll+.0045)/.0077,2.));
   albedo *= 1.-vec3f(.042,.052,.050)*trough+vec3f(.036,.028,.028)*shelf
           -vec3f(.059,.084,.077)*lidFold + vec3f(.012,-.014,-.013)*blush;
-  // R19 in millimetres. The supratarsal fold runs from the inner
-  // canthus into the upper lid, then turns over the outside of the globe.
-  // Use the derivative of a recessed groove between two convex rolls.
+  // The physical rolls are in portrait_fit.upper_lid. Only restore
+  // relief below the vertex spacing here, using the same path in mm.
   let eyeX = in.pos.x-.18;
   let localX = abs(eyeX);
   let q = (localX-32.)/12.;
-  let foldArc = 5.19 + q*(1.31 - q*(4.92-.23*q)) - 2.5*blink;
+  let foldArc = 5.42 + q*(.82 - q*(4.68-.12*q)) - 2.5*blink;
   let crease = in.pos.y-foldArc;
-  let cover = face*smoothstep(20.25,25.8,localX)*(1.-smoothstep(38.8,45.9,localX))
+  let cover = face*smoothstep(21.5,27.4,localX)*(1.-smoothstep(39.1,44.8,localX))
             * smoothstep(-18.,-7.,in.pos.z)*(1.-blink)*(1.-.56*blink);
-  let width2 = .235 + .14*min(16.,pow(fwidth(crease),2.));
+  let width2 = .183 + .14*min(16.,pow(fwidth(crease),2.));
   let trench = cover*exp(-crease*crease/width2);
   let lidPad = cover*exp(-pow(abs(crease+1.53)/1.05,2.));
   let hood = cover*exp(-pow(abs(crease-1.32)/1.41,2.));
-  let slopeY = .54*crease*trench/width2 - .36*(crease+1.53)*lidPad/1.1025
-                - .38*(crease-1.32)*hood/1.9881;
-  let foldAxis = vec3f(sign(eyeX)*(q*(9.84-.69*q)-1.31)/12.,1.,0.);
+  let slopeY = .243*crease*trench/width2 - .125*(crease+1.53)*lidPad/1.1025
+                - .12*(crease-1.32)*hood/1.9881;
+  let foldAxis = vec3f(sign(eyeX)*(q*(9.36-.36*q)-.82)/12.,1.,0.);
   // The old atlas already has some shadow baked into the tarsal plate.
   // Recover a fraction of the dark bias from the neighbouring skin.
   let neighbour = textureSampleBias(skin_albedo,samp,uv-vec2f(0.,.006),-.38).rgb;
   albedo *= 1.+.34*lidPad*clamp(neighbour.g/max(.06,albedo.g)-1.,0.,.32);
   let underBrow = exp(-pow(abs(crease-1.42)/3.72,2.))*orbit*cover;
-  albedo *= 1.-vec3f(.27,.36,.33)*trench-vec3f(.14,.19,.21)*underBrow;
+  albedo *= 1.-vec3f(.20,.27,.25)*trench-vec3f(.12,.17,.18)*underBrow;
 
   // Lash root shadow lies on the lash-bearing rim, below the fold.
   let rimDelta = in.pos.y - (3.07 - q*(.45+q*(6.57+.2*q)));
@@ -187,12 +199,16 @@ fn smileLines(uv: vec2f, side: u32) -> vec3f {
   let lipSlope=1.62*lip*(lips.xy-128./255.);
   let slope=skinSlope+lipSlope+(tile.xy-128./255.)*(.57*weight)+.066*lines.xy+
       vec2f(.015*u,-.039)*lidFold*clamp(lidRoll/.0015,-1.,1.);
-  let roughness=detail.z-.023*lip+.022*border+.05*pore-.031*ridge+.082*groove+.084*lines.z+.047*trench-.029*bottom+.066*orbit;
+  // Projected texel coverage controls attenuation on small faces.
+  // Preserve tactile detail near the camera, average unresolved sparkle at distance.
+  let smallFace = 1. - smoothstep(.58,2.10,frame.params.y);
+  let bridgePlane = exp(-pow(centre/.021,2.)-pow(abs(region.y-.388)/.053,2.));
+  let roughness=detail.z+.057*bridgePlane+.038*smallFace*face-.023*lip+.022*border+.05*pore-.031*ridge+.082*groove+.084*lines.z+.047*trench-.029*bottom+.066*orbit;
   detail=vec4f(slope+128./255.,clamp(roughness,.304,.79),detail.w*(1.-.108*lines.z));
   let cavity=clamp(max(pore,0.)+(1.75+1.87*nose)*hollow+.6*groove,0.,1.);
-  albedo*=1.-((.48+.98*nose)*hollow+.058*max(0.,pore))*vec3f(.41,.86,.96);
+  albedo*=1.-((.274+.66*nose)*hollow+.058*max(0.,pore))*vec3f(.41,.86,.96);
   albedo*=1.+lip*(lips.z-.5)*vec3f(.49,.73,.65)-groove*vec3f(.13,.22,.20);
-  var relief=clamp(1.-.07*pore+.29*(detail.w-.978)-.173*groove-.23*lines.z,.63,1.11);
+  var relief=clamp(1.-.059*pore+.24*(detail.w-.978)-.173*groove-.23*lines.z,.63,1.11);
   let ng = normalize(in.normal);
   let v = normalize(frame.camera.xyz - in.pos);
   let chartNormal = bump(in.pos, ng, in.uv, detail.xy * 2.0 - 256.0 / 255.0);
@@ -232,7 +248,7 @@ fn smileLines(uv: vec2f, side: u32) -> vec3f {
   let nv = saturate(dot(n, v));
   // Preserve the directional normal response after skin diffusion.
   let litGrain=dot(n-ng,l)*smoothstep(-.28,.46,dot(ng,l));
-  relief*=clamp(1.+(.58-.139*cheek)*(1.-.51*lip)*litGrain,.77,1.21);
+  relief*=clamp(1.+(.306-.098*cheek)*(1.-.38*smallFace)*(1.-.51*lip)*litGrain,.77,1.21);
 
   // Normals that vary inside one pixel widen the highlight instead of flickering (Tokuyoshi and Kaplanyan).
   let a = detail.z * detail.z;
@@ -252,7 +268,7 @@ fn smileLines(uv: vec2f, side: u32) -> vec3f {
   if (facing > 0.0) {
     // Where the sun skims the skin, every ridge shades the slope behind it.
     let ridge = smoothstep(0.0, 1.4, nl / (max(level, 0.0) + 0.08));
-    shadow = diffuse_shadow(in.pos, ng, 1.65+4.65*smoothstep(79.,138.,-in.pos.y));
+    shadow = diffuse_shadow(in.pos, ng, 2.82+.89*nose+4.25*smoothstep(79.,138.,-in.pos.y));
     skim = frame.sun_color.rgb * (key.gain * facing * shadow * ridge);
     lit = skim * saturate(nl + 2.0 * open * open - 1.0);
   }
@@ -305,17 +321,18 @@ fn smileLines(uv: vec2f, side: u32) -> vec3f {
     }
     // Thin oil layer on top of a broad epidermal lobe. The sheen tracks
     // the pore normals under the moving key rather than the diffuse atlas.
-    let filmWeight = saturate(.308+.077*nose+.057*lip+.036*forehead+.04*cheek-.136*ear-.192*neck);
-    let tight = ggx(n,v,compactDir,max(.27,rough * .85),F0);
+    let filmWeight = saturate(.205+.112*nose+.089*lip+.036*forehead-.026*cheek-.097*ear-.124*neck);
+    let tight = ggx(n,v,compactDir,max(.31,rough * .88),F0);
     let wide = ggx(dermis,v,l,min(.91,rough*1.15),F0);
-    shine = compact*(filmWeight*tight*relief) + lit*((1.73-.54*filmWeight)*wide)
-          + ambient_specular(reflect(-v,n),rough)*mirror*(.87-.18*neck);
+    shine = compact*(filmWeight*tight*relief*(1.-.54*bridgePlane)) + lit*((1.45-.44*filmWeight)*wide)
+          + ambient_specular(reflect(-v,n),rough)*mirror*(.76-.23*neck);
     shine*=(1.-.62*cavity)*(1.-.34*groove);
     let edge = 1. - smoothstep(.27, .96, slant);
     // Attenuation under the short sides and the central sweep. The
     // moving groom supplies the directional component of the shadow.
     let hairShade = frame.sh[8].w*max(.29*temple,.26*ear)*smoothstep(.155,.23,atlas.y)*(1.-.49*shadow);
-    let fill = -.015 + .016*clamp(ng.x,-.6,.6) + .047*ng.y;
+    let browShade = face * exp(-pow(abs(centre-.062)/.057,2.)-pow(abs(region.y-.346)/.038,2.));
+    let fill = -.015 - .093*browShade - .010*clamp(ng.x,-.6,.6) + .047*ng.y;
     diffuse *= 1. + face*(fill-edge*vec3f(.112,.137,.158)-hairShade);
     shine *= (1.-face*hairShade)*(1.-.43*unfolded)*(1.-.6*pillar*(1.-lip));
     // Compression follows each side of the face without sliding in world space.
@@ -334,15 +351,15 @@ fn smileLines(uv: vec2f, side: u32) -> vec3f {
       diffuse *= .957+room-.048*face+.016*lip;
       // Low frontal return on the shadow cheek. Keep occlusion under
       // the brow, nose and mouth. The fill follows the surface normal.
-      let sky = max(.0,dot(dermis,normalize(vec3f(.36,.08,1.))));
-      diffuse += vec3f(.058,.049,.042)*sky*open*face*(1.-.85*lip);
+      let sky = max(.0,dot(dermis,normalize(vec3f(.59,.02,1.))));
+      diffuse += vec3f(.069,.058,.054)*sky*open*face*(1.-.85*lip);
       // The sebum film spreads the light on the malar plane, with
       // a drier tip and lower lip. Keep small-scale colour after SSS.
       shine *= mix(.73,1.06-.064*cheek-.21*lip-.165*nose-.27*ear,face);
       // Scatter part of the key near its terminator, with a longer red
       // path. This follows both the incident light and the occluder.
       let wrap = saturate((level+.26)/1.26)-saturate(level);
-      diffuse += frame.sun_color.rgb*key.gain*vec3f(.27,.126,.079)*wrap*open*shadow*facing;
+      diffuse += frame.sun_color.rgb*key.gain*vec3f(.39,.251,.155)*wrap*open*shadow*facing;
       let philtrum = 1.-smoothstep(.003,.019,length(vec2f(centre,region.y-.501)));
       diffuse *= 1.-.097*philtrum;
       shine *= 1.-.39*philtrum;
@@ -359,7 +376,7 @@ fn smileLines(uv: vec2f, side: u32) -> vec3f {
   // oily return on the T-zone and lower lip instead of a metallic bridge.
   let noseWing = 1.-smoothstep(.46,1.,length((vec3f(abs(in.pos.x),in.pos.yz)-vec3f(9.,-42.4,19.))/vec3f(5.8,3.6,9.)));
   let below = 1.-smoothstep(.0,.043,abs(region.y-.565));
-  diffuse *= 1.-neck*vec3f(.106,.127,.138)-.036*below-.022*noseWing;
+  diffuse *= 1.-neck*vec3f(.134,.155,.165)-.036*below-.022*noseWing;
   // Rest-space transition along the sternomastoid toward the clavicle.
   // The notch is bounded by both muscle insertions and fades behind the jaw.
   let down = -in.pos.y;
@@ -393,19 +410,19 @@ fn smileLines(uv: vec2f, side: u32) -> vec3f {
   let duct=max(chamber,max(vestibule,exp(-.78*dot(sill,sill))*(1.-smoothstep(.49,.77,open))));
   let bridge=exp(-dot((vec2f(centre,region.y)-vec2f(.025,.457))/vec2f(.018,.021),
                       (vec2f(centre,region.y)-vec2f(.025,.457))/vec2f(.018,.021)));
-  diffuse+=(1.-duct)*(.086*bridge+.040*noseWing)*vec3f(1.,.83,.66)*open;
+  diffuse+=(1.-duct)*(.113*bridge+.046*noseWing)*vec3f(1.,.83,.66)*open;
   diffuse*=1.-vec3f(.79,.86,.90)*duct;
   shine*=1.-.99*duct;
   let wingFill=smoothstep(.36,.95,dot(v,l))*(1.-.47*ear);
   diffuse+=profile*(.052+.085*wingFill)*open*face*(cheek+.37*orbit+.27*nose);
   diffuse+=profile*vec3f(.026,.032,.043)*open*(1.-lip)*face;
   let alaFrame=vec2f(centre*2048.-68.,region.y*2048.-957.);
-  let outerAla=exp(-pow(abs(alaFrame.x-.35*alaFrame.y)/12.,2.)-pow(abs(alaFrame.y)/21.,2.));
-  diffuse += vec3f(.067,.042,.032)*outerAla*(1.-duct);
+  let outerAla=exp(-pow(abs(alaFrame.x-.35*alaFrame.y)/17.,2.)-pow(abs(alaFrame.y)/23.,2.));
+  diffuse += vec3f(.091,.066,.052)*outerAla*(1.-duct);
   let innerWall = smoothstep(.31,.80,open)*vestibule;
   albedo += innerWall*vec3f(.089,.020,.010);
   albedo*=1.-.23*duct;
-  shine *= 1.-.085*cheek-.18*nose-.1*forehead;
+  shine *= 1.-.055*cheek-.19*nose-.15*forehead;
   // Malar highlight falls off before it reaches the tear trough.
   let malarUV = (vec2f(centre,region.y)-vec2f(.078,.418))/vec2f(.05,.033);
   let malar=exp(-dot(malarUV,malarUV));
@@ -417,11 +434,13 @@ fn smileLines(uv: vec2f, side: u32) -> vec3f {
   // Preserve the lip edge while scattering more over lobes and the neck.
   let roll = smoothstep(-.013,-.006,dv)*(1.-smoothstep(-.006,.001,dv));
   let meet = (1.-smoothstep(.0025,.0067,abs(dv)))*(1.-smoothstep(.035,.05,centre));
+  // The narrow bony bridge gets a broader return than the nasal tip.
+  shine *= 1.-.49*bridgePlane;
   let philtrumBed = exp(-pow(centre/.017,2.)-pow(abs(region.y-.498)/.017,2.));
   let chinPlane = (1.-smoothstep(.03,.068,centre))*(1.-smoothstep(.02,.052,abs(region.y-.583)));
   shine *= (1.-.91*philtrumBed)*(1.-.19*cheek-.36*chinPlane-.25*nose);
   albedo *= 1.+border*vec3f(.063,.059,.044)-lip*vec3f(.019,.052,.058)-vec3f(.045,.079,.058)*roll*lip;
-  shine *= 1.-.77*trench-.85*rootShadow-.10*underBrow;
+  shine *= 1.-.77*trench-.85*rootShadow-.14*underBrow;
   relief *= 1.-.21*meet-.034*roll*lip-.21*trench-.39*rootShadow-.067*underBrow;
   diffuse *= 1.-.055*philtrumBed;
   // Keep a trace of blood at thin ear edges and the alar lobule.
@@ -435,7 +454,19 @@ fn smileLines(uv: vec2f, side: u32) -> vec3f {
   diffuse += vec3f(.095,.066,.046)*padShadow*open*(1.-duct);
   diffuse *= 1.-.13*softPad*(1.-padShadow);
   diffuse += (.053*cheek+.035*orbit)*vec3f(1.,.93,.84)*open*(1.-smoothstep(.27,1.01,diffuse.g));
-  let sharpFraction = .32+.27*lip+.081*orbit-.084*ear-.056*neck;
+  // Soft tissue around the socket and the planes of the philtrum
+  // receive bounced light from the cheeks. Avoid an isolated waxy streak.
+  let returnPad = face * exp(-pow(centre/.042,2.) - pow(abs(region.y-.498)/.023,2.));
+  diffuse += returnPad*open*max(vec3f(0.), vec3f(.88,.85,.83)-diffuse)*.56;
+  diffuse *= 1.-.094*returnPad*smoothstep(.68,1.05,diffuse.g);
+  albedo *= 1.-orbit*vec3f(.081,.113,.091)*(1.-unfolded);
+  shine *= 1.-.48*returnPad-.14*smallFace;
+  let sharpFraction = .30+.27*lip+.081*orbit-.084*ear-.056*neck;
+  // Fade the grazing flare from the hairline to the nape. The
+  // front of the jaw stays illuminated at the same exposure.
+  let nape = smoothstep(56.,98.,-in.pos.y)*(1.-smoothstep(-69.,-16.,in.pos.z));
+  shine *= 1.-.53*nape;
+  let rearRim=1.-.76*nape;
   let crisp = pow(dot(albedo, vec3f(0.2126, 0.7152, 0.0722)) * 4.0 + .01,sharpFraction);
-  return SceneOut(vec4f(min(shine * clear, vec3f(6.0)), crisp * relief * smoothstep(0.1, 0.8, detail.w)), vec4f((diffuse * albedo + 0.5 * rim) / crisp, 1.0 / in.clip.w));
+  return SceneOut(vec4f(min(shine * clear, vec3f(6.0)), crisp * relief * smoothstep(0.1, 0.8, detail.w)), vec4f((diffuse * albedo + 0.5 * rearRim * rim) / crisp, 1.0 / in.clip.w));
 }

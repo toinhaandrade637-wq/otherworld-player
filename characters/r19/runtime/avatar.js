@@ -21,7 +21,7 @@ const SHADERS = ['shadow', ...LIT, 'sss', 'post'];
 const withGroom = document.documentElement.hasAttribute('data-groom');
 if (withGroom) SHADERS.push('fibres','groom_light','groom','groom_depth','velocity','shutter','lens');
 let blur = true;
-export const lensSettings = { mode:'poisson', aperture:8.0 };
+export const lensSettings = { mode:'poisson', aperture:11.0 };
 export function motionBlur(enabled) { blur = enabled; }
 const studio = document.documentElement.dataset.portrait === 'linxu';
 // The live studio opens once. Wait for the first frame to finish so
@@ -110,7 +110,7 @@ async function load(name) {
     downloaded(bytes.length)
     return new Blob([bytes],{type:name.endsWith('.avif')?'image/avif':'application/octet-stream'})
   }
-  const response = await fetch(name);
+  const response = await fetch(name + '?v=19.2');
   if (!response.ok) throw Error(`${name}: HTTP ${response.status}`);
   if (loading && bytes < total && response.body && typeof TransformStream !== 'undefined') {
     const progress = new TransformStream({
@@ -505,6 +505,21 @@ async function createRenderer(device, readback) {
 // triggers the lower pixel budget for the replacement GPU context.
 const STEP = 0.85;
 const adaptive = !studio;
+// The parent selects the lens, then composes the shot across the whole window.
+// Offset in clip space so shadows, pupils and perspective stay in model space.
+// Reapply after the WASM projection is rebuilt, never to the preceding crop.
+const viewportCrop = { scale: 1, x: 0, y: 0 }
+function cropProjection() {
+  const {scale,x,y} = viewportCrop
+  if (scale===1 && x===0 && y===0) return
+  const m = new Float32Array(core.memory.buffer,core.avatar_buffer(FRAME),102)
+  for (let i=0; i<16; i+=4) {
+    m[i] = m[i]*scale + 2*x*m[i+3]
+    m[i+1] = m[i+1]*scale - 2*y*m[i+3]
+  }
+  m[101] *= scale
+}
+
 let recovering = false;
 let pace = 1000 / 60, interval = pace, scale = 1, gpuTime = Infinity, samples = 0, submitted = 0, measuring = false, frames = 0;
 function measured() {
@@ -524,7 +539,14 @@ function measured() {
 const FOLLOW = 20, GLIDE = 5, RETURN = 0.7; // per second
 const pointers = new Map(); // that hold the head
 const clampPitch = pitch => Math.min(0.6, Math.max(-0.6, pitch));
-export const view = { yaw: 0, pitch: -.11, zoom: 1.04, panY: 0 };
+// Render the requested camera before revealing the canvas.
+const requested = new URLSearchParams(location.search);
+function preset(name,lo,hi,fallback){
+  const x = parseFloat(requested.get(name))
+  return x>=lo && x<=hi ? x : fallback
+}
+export const view = { yaw: preset('yaw',-3.15,3.15,0), pitch: preset('pitch',-.55,.55,-.11),
+  zoom: preset('zoom',.17,4,1.152), panY: 0 };
 const goal = { ...view };
 const speed = { yaw: 0, pitch: 0 }; // radians per second
 let released = 0; // when the viewer let go. Infinity: he stays as he is
@@ -586,7 +608,7 @@ export function frame(now) {
   steer(now, elapsed / 1000);
   const ratio = recovering && mobile
     ? Math.min(devicePixelRatio, Math.sqrt(1000000 / Math.max(1,canvas.clientWidth*canvas.clientHeight)))
-    : Math.min(devicePixelRatio * scale,Math.sqrt(limitPixels / Math.max(1,canvas.clientWidth*canvas.clientHeight)));
+    : Math.min(Math.max(1.35,devicePixelRatio) * scale,Math.sqrt(limitPixels / Math.max(1,canvas.clientWidth*canvas.clientHeight)));
   input[0] = Math.max(1, Math.round(canvas.clientWidth * ratio));
   input[1] = Math.max(1, Math.round(canvas.clientHeight * ratio));
   input[2] = view.yaw;
@@ -612,6 +634,7 @@ export function frame(now) {
     core.avatar_update(dt);
     movement.sample = false;
   }
+  cropProjection();
   const start = performance.now();
   draw(null,now,hold);
   window.dispatchEvent(new Event("lin-frame"))
@@ -755,7 +778,7 @@ async function start() {
     const appGpu = adapter.info || {}
     if (mobile) limitPixels=1080000
     const software = appGpu.isFallbackAdapter || /swiftshader|llvmpipe/i.test([appGpu.architecture,appGpu.description].join(' '));
-    if (software) limitPixels=260000;
+    if (software) limitPixels=window.manualReview ? 2200000 : 1050000;
     device = await adapter.requestDevice();
     device.lost.then(info => { loss = info; });
     device.addEventListener('uncapturederror',e=>console.error(e.error.message))
@@ -792,19 +815,22 @@ const animate=now=>{
  dirty=false;lastPose=now
  present(now).catch(stopped)
 }
-let presenting=null
+let presenting=null, presetId=0
 async function present(now=performance.now()){
  if(!draw)return
  if(presenting)await presenting
+ const detail={presetId,...viewportCrop}
  frame(now)
  presenting=draw.done()
  await presenting
  presenting=null
+ window.dispatchEvent(new CustomEvent('lin-painted',{detail}))
 }
 const select=(yaw,pitch=0,zoom=1)=>{
  turnTo(yaw,pitch,zoom)
  goal.panY=0
  wake()
+ return ++presetId
 }
 async function shot(yaw,pitch,zoom){
  select(yaw,pitch,zoom)
@@ -819,6 +845,11 @@ if(draw){
  motionBlur(false)
  pause()
  window.lin={shot,select,view,goal,input,guide,movement,present,wake,
+   crop(scale,x,y) {
+     if (![scale,x,y].every(Number.isFinite)) return
+     Object.assign(viewportCrop,{scale,x,y})
+     wake()
+   },
    play(active){
      running=active;movement.paused=!active;input[9]=active?0:1
      movement.sample=true

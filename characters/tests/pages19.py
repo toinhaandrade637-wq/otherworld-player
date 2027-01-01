@@ -25,7 +25,7 @@ def check(browser, url, width, height):
     def request(req):
         parts = urlsplit(req.url)
         path = unquote(parts.path)
-        if OLD.search(path) or OTHER.search(path) or re.search(r"(?:^|&)(?:actor|person)=[1-7](?:&|$)", parts.query):
+        if "/r19/hands/" in path or OLD.search(path) or OTHER.search(path) or re.search(r"(?:^|&)(?:actor|person)=[1-7](?:&|$)", parts.query):
             errors.append(f"Unexpected request {path}")
 
     context.on("request", request)
@@ -54,7 +54,7 @@ def check(browser, url, width, height):
     try:
         page.goto(url, wait_until="domcontentloaded", timeout=45000)
         assert page.evaluate("navigator.gpu === undefined")
-        plate("r19/renders/front.png")
+        plate("r19/renders/half.png")
         cast = page.locator("#cast button")
         expect(cast).to_have_count(8)
         expect(cast.first).to_be_enabled()
@@ -68,7 +68,7 @@ def check(browser, url, width, height):
             expect(slot).to_have_text("")
         cast.first.click()
         pick("mode", "photo")
-        plate("p00face.webp")
+        plate("p00half.webp")
         pick("mode", "model")
         pick("view", "face")
         pick("angle", "front")
@@ -80,6 +80,8 @@ def check(browser, url, width, height):
         for view in ("full", "half", "eyes"):
             pick("view", view)
             plate("frontal_eyes.png" if view == "eyes" else f"{view}.png")
+        pick("angle", "oblique")
+        plate("r19/renders/eye.png")
         pick("view", "three")
         triple = page.locator("#triptych")
         expect(triple).to_be_visible()
@@ -90,6 +92,15 @@ def check(browser, url, width, height):
                 && new Set(images.map(i=>new URL(i.currentSrc).pathname)).size===3
         }""")
         layout()
+        for image_button in triple.locator("button").all():
+            bounds = image_button.bounding_box()
+            assert bounds["x"] >= -1 and bounds["x"]+bounds["width"] <= width+1, "triptych clipped"
+        triple.locator("button").last.click()
+        plate("r19/renders/full_back.png")
+        for a in ("front", "oblique", "side", "reverse"):
+            pick("angle", a)
+            plate("full" + ("" if a == "front" else "_" + a) + ".png")
+        page.locator("#reset").click()
         pick("view", "face")
         expect(triple).to_be_hidden()
         plate("r19/renders/front.png")
@@ -100,12 +111,57 @@ def check(browser, url, width, height):
         page.locator("#restore").click()
         expect(page.locator("#pure")).to_be_visible()
         expect(page.locator("#restore")).to_be_hidden()
-        pick("mode", "hands")
-        plate("curl_left.png")
-        pick("angle", "right")
-        plate("curl_right.png")
-        pick("mode", "model")
-        plate("r19/renders/front.png")
+        assert not page.locator('[data-mode=hands], [data-tool=hands]').count()
+        frame = page.locator("#frame")
+        assert abs(frame.bounding_box()["width"] - width) < 1.1, "narrow stage"
+        page.locator("#larger").click()
+        expect(page.locator("#scale")).to_have_text("125%")
+        assert page.locator("#plate").bounding_box()["width"] > width
+        page.locator("#move").click()
+        box = frame.bounding_box()
+        start_y = box["y"] + box["height"]*.47
+        left = page.locator("#plate").bounding_box()["x"]
+        page.mouse.move(width/2, start_y)
+        page.mouse.down()
+        page.mouse.move(width/2+54, start_y+15, steps=5)
+        page.mouse.up()
+        assert page.locator("#plate").bounding_box()["x"] > left+40
+        page.locator("#scale").click()
+        expect(page.locator("#scale")).to_have_text("100%")
+        page.locator("#compare").focus()
+        page.keyboard.down("Space")
+        expect(page.locator("#reference")).to_be_visible()
+        page.keyboard.up("Space")
+        expect(page.locator("#reference")).to_be_hidden()
+        pick("view", "half")
+        plate("r19/renders/half.png")
+        # At the normal half-length lens the fingertips reach the lower
+        # edge, including the centre in profile. Keep tools out of that area.
+        stage = frame.bounding_box()
+        tools = page.locator("#angles").bounding_box()
+        assert (tools["y"] >= stage["y"] + stage["height"] - 1
+                or tools["x"] > stage["width"]/2 + .25*stage["height"]), "hands obscured"
+        page.locator("#larger").click()
+        page.locator("#compare").focus()
+        page.keyboard.down("Space")
+        ref = page.locator("#reference")
+        expect(ref).to_be_visible()
+        assert ref.get_attribute("src").endswith("p00full.webp")
+        assert abs(ref.bounding_box()["height"]/stage["height"] - 1.708*1.25) < .002
+        page.keyboard.up("Space")
+        page.locator("#scale").click()
+        for a in ("oblique", "side", "reverse", "back"):
+            pick("angle",a)
+            plate("half_"+a+".png")
+        page.locator("#reset").click()
+        plate("r19/renders/half.png")
+        page.goto(urlsplit(url)._replace(query="mode=hands&cast=0&v=19.2").geturl(),wait_until="domcontentloaded")
+        plate("r19/renders/half.png")
+        assert "mode=3d" in page.url
+        page.goto(urlsplit(url)._replace(query="cast=6&v=19.2").geturl(),wait_until="domcontentloaded")
+        expect(page.locator("#empty")).to_be_visible()
+        page.locator("#returnLin").click()
+        plate("r19/renders/half.png")
         print(f"{width}x{height} R19 static entry passed", flush=True)
     finally:
         context.close()

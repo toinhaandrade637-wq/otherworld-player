@@ -66,14 +66,34 @@ fn hand_fold(d:f32,width:f32,pixel:f32) -> vec2f {
 
 // The limbs are part of the lower costume packet but carry their own
 // dermal diffuse output. Specular and fine surface relief bypass SSS.
-fn forearm(in:Cloth,v:vec3f,ng:vec3f,px:f32,py:f32) -> SceneOut {
-  let left=in.pos.x>0.;
+fn forearm(sceneIn:Cloth,v:vec3f,sceneNormal:vec3f,px:f32,py:f32) -> SceneOut {
+  // Inverse of the resting wrist and forearm rotations, in model mm.
+  // Creases, nail beds and tendons use their original material chart.
+  // Only the final lighting normal returns to the new standing pose.
+  let left=sceneIn.pos.x>0.;
   let s=select(-1.,1.,left);
-  let h=vec3f(s*167.15,select(-698.66,-696.96,left),-27.42);
+  let h=select(vec3f(-167.149758454,-698.660542940,-27.420289855), vec3f(167.149758454,-696.962645466,-27.420289855),left);
   let axis=normalize(select(vec3f(-.1919,.8777,-.4391),vec3f(.2065,.8733,-.4412),left));
   let forward=normalize(cross(vec3f(s,0.,0.),axis))*s;
   let outward=normalize(cross(axis,forward))*s;
+  let newWrist=select(vec3f(-222.504468394,-723.346767166,-86.790621135), vec3f(226.858844959,-721.429372535,-81.427798544),left);
+  let foreUndo=mat3x3f(select(vec3f(0.687476990,0.471407209,0.552404409),vec3f(0.700441651,-0.481071829,-0.527210953),left),
+    select(vec3f(-0.347509994,0.881475765,-0.319745648),vec3f(0.376473010,0.876606375,-0.299715425),left),
+    select(vec3f(-0.637661503,0.027851723,0.769813022),vec3f(0.606341130,0.011452472,0.795122176),left));
+  let palmUndo=mat3x3f(select(vec3f(0.753560404,0.309380893,0.580026017),vec3f(0.771515997,-0.320454393,-0.549610816),left),
+    select(vec3f(-0.387893986,0.921621108,0.012360803),vec3f(0.413675688,0.909011997,0.050691367),left),
+    select(vec3f(-0.530740024,-0.234303215,0.814504162),vec3f(0.483358554,-0.266469833,0.833881488),left));
+  let offset=sceneIn.pos-newWrist;
+  let carpusDepth=-dot(foreUndo*offset,axis);
+  let initial=smoothstep(-8.,45.,carpusDepth);
+  let jointDepth=mix(carpusDepth,-dot(palmUndo*offset,axis),initial);
+  let flex=smoothstep(-8.,45.,jointDepth);
+  let undo=foreUndo*(1.-flex)+palmUndo*flex;
+  var in=sceneIn;
+  in.pos=h+undo*offset;
+  let ng=normalize(undo*sceneNormal);
   let p=in.pos-h;
+
   let u=dot(p,forward);
   let t=dot(p,axis);
   let w=dot(p,outward);
@@ -96,7 +116,10 @@ fn forearm(in:Cloth,v:vec3f,ng:vec3f,px:f32,py:f32) -> SceneOut {
   let scale=1.-smoothstep(.36,1.24,pixel);
   let pore=scale*(follicle.z-.17);
   let fleck=scale*(follicle.w-.14);
-  let tan=smoothstep(-.26,.85,dot(ng,outward)+.43*dot(ng,forward));
+  // Pigmentation tracks the exposed back of the forearm. Blending
+  // through the wrist avoids a bright band when a finger turns away.
+  let tan=saturate(.58*smoothstep(-.44,.95,dot(ng,outward)+.28*dot(ng,forward))
+                     +.42*smoothstep(-18.,18.,w));
   let knuckle=sqbell((t+35.)/24.);
   let side=smoothstep(.0,14.,w);
   let path=.056*t+3.4*sin(t*.036+1.4*s)+.046*u*sin(t*.072);
@@ -125,13 +148,13 @@ fn forearm(in:Cloth,v:vec3f,ng:vec3f,px:f32,py:f32) -> SceneOut {
   let creaseElbow=t-191.-.5*w+2.2*s+1.73*deep;
   let crook=sqbell((w+10.)/19.)*smoothstep(9.,23.,u)*
             (sqbell(creaseElbow/1.57)+.48*sqbell((creaseElbow+6.2)/1.08));
-  let warmth=.77*elbow+.29*wrist+.59*knuckle+.29*flush+.26*deep
+  let warmth=.89*elbow+.31*wrist+.40*knuckle+.36*flush+.28*deep
             +.62*eminence+.48*ulna+.21*sqbell((t-143.-.32*u)/51.);
-  var base=mix(vec3f(.405,.224,.167),vec3f(.366,.178,.127),.83*tan+.11*deep);
+  var base=mix(vec3f(.441,.252,.191),vec3f(.393,.212,.160),.83*tan+.11*deep);
   base*=1.+vec3f(.092,-.038,-.071)*warmth+vec3f(.059,.058,.039)*deep
          +vec3f(.039,.060,.066)*flush+.034*fine*scale;
-  base*=1.-vec3f(.159,.001,-.036)*vein-.132*crease-.106*crook;
-  base*=1.+vec3f(.095,.036,.019)*mottling+vec3f(.061,-.027,-.049)*deep;
+  base*=1.-vec3f(.174,.016,-.024)*vein-.132*crease-.124*crook;
+  base*=1.+vec3f(.106,.045,.027)*mottling+vec3f(.073,-.034,-.054)*deep;
   base*=1.+vec3f(.015,.064,.066)*cord-vec3f(.016,.041,.051)*warmth;
   // Hand detail is attached to the original arm UVs. Longitudinal
   // coordinates measured on the two hands agree even though the right
@@ -208,10 +231,12 @@ fn forearm(in:Cloth,v:vec3f,ng:vec3f,px:f32,py:f32) -> SceneOut {
     let bands=hand_fold(d,.39,pixel)
           +(.13+.56*twig)*hand_fold(d-split,.29,pixel)
           +(.46-.36*twig)*hand_fold(d+2.17-.74*across,.31,pixel);
-    let jointGate=pad*broadGate*scale*(.89+.23*flush+.16*deep)
+    // hand_fold already filters the furrow. Keep the integrated
+    // shadow while its specular slope disappears at portrait distance.
+    let jointGate=pad*broadGate*(.36+.64*scale)*(.89+.23*flush+.16*deep)
                   *select(.76,1.,useBase)*select(1.,.73,thumb);
     let fingerLine=bands.x*jointGate;
-    let jointHeat=pad*(.40+.60*broadGate)*(sqbell(proximal/6.4)+.70*sqbell(terminal/4.7));
+    let jointHeat=(.36+.64*pad)*(.68+.32*broadGate)*(sqbell(proximal/7.7)+.76*sqbell(terminal/5.4));
     let tipHeat=sqbell((distal-row.w+6.)/8.7)*(.45+.55*palmar);
     // These creases cross the palm at different angles. Fade the
     // short branches before the thumb web and the interdigital folds.
@@ -238,10 +263,10 @@ fn forearm(in:Cloth,v:vec3f,ng:vec3f,px:f32,py:f32) -> SceneOut {
     let mcp=(sqbell((fan-6.)/7.)+.96*sqbell((fan+13.)/7.)+
              .81*sqbell((fan+30.)/6.)+.62*sqbell((fan+48.)/5.4))
              *sqbell((depth-776.+.18*fan)/9.)*dorsal;
-    let blood=(jointHeat+.78*tipHeat)*max(thumbWeight,smoothstep(788.,805.,depth))+.62*mound+.53*mcp+.34*web;
+    let blood=(jointHeat+.82*tipHeat)*max(thumbWeight,smoothstep(788.,805.,depth))+.62*mound+.89*mcp+.34*web;
     let cloud=dye_field(vec2f(z-.18*x,depth+.29*x)*.088+vec2f(s*33.,11.));
-    base*=1.+handFade*(vec3f(.104,-.034,-.048)*blood
-           +vec3f(.061,.108,.091)*palmar+vec3f(.008,.039,.052)*hollow
+    base*=1.+handFade*(vec3f(.092,-.060,-.062)*blood
+           +vec3f(.043,.069,.053)*palmar+vec3f(.008,.039,.052)*hollow
            +vec3f(.046,-.020,-.027)*cloud+vec3f(.031,.013,.009)*deep
            -vec3f(.075,.104,.114)*web-vec3f(.132,.201,.211)*valley);
     // Preserve submillimetre contact above the dermal blur. A few
@@ -255,15 +280,15 @@ fn forearm(in:Cloth,v:vec3f,ng:vec3f,px:f32,py:f32) -> SceneOut {
     let channel=between*sqbell((depth-772.)/16.)*dorsal;
     base*=1.+handFade*(vec3f(.052,-.063,-.067)*blood+vec3f(.019,.044,.034)*palmar
           -vec3f(.161,.056,.023)*vesselD-vec3f(.139,.207,.233)*valley-.102*channel);
-    returnLight=vec3f(.185,.142,.121)*handFade*(.38+.62*palmar)*(.71+.29*dot(ng,normalize(vec3f(-.72*s,.09,-.42))));
-    handContrast=handFade*(.042*palmMask+.079*mcp-.071*channel-.166*valley
+    returnLight=vec3f(.040,.033,.030)*handFade*(.38+.62*palmar)*(.71+.29*dot(ng,normalize(vec3f(-.72*s,.09,-.42))));
+    handContrast=handFade*(.023*palmMask+.047*mcp-.079*channel-.166*valley
                   -.083*sideFold-.118*palmCross-.04*vesselD-.106*web);
     let down=vec3f(0.,-1.,0.);
     let palmSlope=(firstFold.y*(down+.26*transverse)+.87*middleFold.y*(down-.35*transverse)
                   +.71*thenarFold.y*(transverse-.024*(depth-738.)*down))*palmGate;
     handSlope=handFade*(.238*down*jointGate*bands.y+.211*palmSlope);
     handDetail=1.-.30*handFade*palmar;
-    roughShift=handFade*(.035*jointHeat-.038*tipHeat+.034*cloud+.04*palmar);
+    roughShift=handFade*(.035*jointHeat-.012*tipHeat+.034*cloud+.04*palmar);
     // Keep the original nail island. Its U coordinate is a coverage
     // mask, not a physical distance. V follows the plate through flexion.
     if(nail){
@@ -276,14 +301,13 @@ fn forearm(in:Cloth,v:vec3f,ng:vec3f,px:f32,py:f32) -> SceneOut {
       let root=sqbell((along-.035-.17*arch)/.058);
       let stria=dye_field(vec2f(2.38*lateral+.22*deep,.093*distal))*scale;
       let rose=sqbell((along-.53)/.34);
-      let bed=vec3f(.462,.239,.189)+vec3f(.037,-.007,-.011)*rose
+      let bed=vec3f(.422,.213,.171)+vec3f(.037,-.007,-.011)*rose
           +vec3f(.041,.069,.072)*moon+vec3f(.032,.024,.018)*deep+.013*stria;
-      let plateTint=mix(bed,vec3f(.574,.403,.330)+.016*cloud,margin);
+      let plateTint=mix(bed,vec3f(.505,.349,.288)+.016*cloud,margin);
       base=mix(base,plateTint,.91*plate)*(1.-.069*edgeBand-.088*root*plate);
-      handContrast=mix(handContrast,.052*rose-.166*root+.17*margin+.062*moon+.018*stria,plate)-.093*edgeBand;
-      returnLight+=vec3f(.048,.039,.034)*plate;
+      handContrast=mix(handContrast,.037*rose-.16*root+.079*margin+.047*moon+.018*stria,plate)-.093*edgeBand;
       keratin=plate;
-      nailRough=.321+.042*margin+.034*stria+.025*deep;
+      nailRough=.418+.042*margin+.034*stria+.025*deep;
       handSlope+=transverse*plate*(.032*across+.017*stria)
           +.057*down*root*plate*clamp(20.*(along-.035-.17*arch),-1.,1.);
     }
@@ -294,39 +318,46 @@ fn forearm(in:Cloth,v:vec3f,ng:vec3f,px:f32,py:f32) -> SceneOut {
   let bitangent=cross(tangent,ng);
   let relief=back*cephalic*vessel*.041-.058*crease*clamp(joint-2.,-1.,1.)
              +.051*cord*clamp(tendon*.44,-1.,1.);
-  let n=normalize(ng+tangent*(grit.x+.036*fine*skinWeight+relief)
+  let localN=normalize(ng+tangent*(grit.x+.036*fine*skinWeight+relief)
                   +bitangent*(grit.y+.031*flush*skinWeight)+handSlope-ng*dot(ng,handSlope));
-  let skinRough=clamp(.615+.05*elbow+.101*flush-.037*wrist+.1*pore+.056*deep+roughShift,.42,.82);
+  let skinRough=clamp(.666+.05*elbow+.092*flush+.013*wrist+.1*pore+.056*deep+roughShift,.51,.82);
   let rough=mix(skinRough,nailRough,keratin);
-  let lamp=key_at(in.pos);
+  let n=normalize(transpose(undo)*localN);
+  let armAxis=normalize(transpose(undo)*axis);
+  let lamp=key_at(sceneIn.pos);
   let l=lamp.direction;
-  let nv=saturate(dot(ng,v));
+  let nv=saturate(dot(sceneNormal,v));
   let cosLight=dot(n,l);
   let jointContact=select(0.,sqbell((t-.096*u-22.8)/3.7)*.29,left);
   let edge=smoothstep(141.,230.,t);
-  let pocket=smoothstep(689.,727.,-in.pos.y-.26*u+.15*w);
-  let oc=clamp(in.ao*(1.-jointContact)*(1.-.44*pocket),.008,1.);
-  let vis=diffuse_shadow(in.pos,ng,mix(2.3,12.,edge));
+  // Both palms now hang in open light. Only the baked thigh, finger
+  // and bangle visibility terms reduce the local room irradiance.
+  let oc=clamp(sceneIn.ao*(1.-jointContact),.024,1.);
+  let vis=diffuse_shadow(sceneIn.pos,sceneNormal,mix(2.3,12.,edge));
   let light=frame.sun_color.rgb*lamp.gain;
   let direct=light*vis;
   let slant=saturate(.11+.89*cosLight);
   let specOc=oc*oc*smoothstep(.012,.35,nv);
   let f0=vec3f(mix(.026,.039,keratin));
   let fresnel=env_brdf(max(.22,nv),rough,f0);
-  let highlights=direct*(ggx(n,v,l,rough,f0)*.80+.12*ggx(n,v,l,rough*.77,f0))
-                  +ambient_specular(reflect(-v,n),rough)*fresnel;
+  let highlights=direct*(ggx(n,v,l,rough,f0)*.63+.062*ggx(n,v,l,rough*.82,f0))
+                  +.77*ambient_specular(reflect(-v,n),rough)*fresnel;
   // Translucency at grazing incidence and the thin edge by the cuff.
   let through=(1.-smoothstep(.0,.5,cosLight))*(.48+.52*vis)*vec3f(.058,.017,.009);
-  let bounce=vec3f(.92,.94,1.0)*saturate(dot(ng,normalize(vec3f(-1.,.27,.37))));
+  let bounce=vec3f(.92,.94,1.0)*saturate(dot(sceneNormal,normalize(vec3f(-1.,.27,.37))));
   let ambientOc=vec3f(oc)+vec3f(.28,.086,.048)*oc*(1.-oc);
-  let irradiance=ambientOc*(ambient(n)+returnLight+.203*bounce+vec3f(.046,.034,.029)*saturate(-n.y))
-                + (direct*slant+through*light)*oc;
+  // The overhanging cuff blocks the upper hemisphere before the
+  // point source is fully hidden. Leave a warm return inside the roll.
+  let shelter=smoothstep(162.,252.,t-.14*w+.09*u);
+  let room=ambient(n)+returnLight+.093*bounce+vec3f(.033,.024,.020)*saturate(-n.y);
+  let irradiance=ambientOc*room*(1.-vec3f(.33,.39,.41)*shelter)
+                + (direct*slant*(1.-.096*shelter)+through*light)*oc;
   let broad=base*irradiance*(1.-fresnel.x*specOc);
-  let raking=clamp(dot(n-ng,l),-.18,.18)*vis;
-  let hairLight=filament*vis*(.027+.12*sqbell((dot(axis,v)+dot(axis,l))/.39));
+  let raking=clamp(dot(n-sceneNormal,l),-.18,.18)*vis;
+  let hairLight=filament*vis*(.027+.12*sqbell((dot(armAxis,v)+dot(armAxis,l))/.39));
   let sharp=clamp(1.+handContrast+skinWeight*(-.224*pore+.114*fleck-.142*pit+.048*scale*fine)
-                    -.092*crease-1.07*filament+.63*raking,.47,1.26);
-  return SceneOut(vec4f(highlights*specOc+hairLight*light*oc,sharp),vec4f(broad,1./in.clip.w));
+                    -.125*crease-1.09*filament+.63*raking,.47,1.26);
+  return SceneOut(vec4f(highlights*specOc+hairLight*light*oc,sharp),vec4f(broad,1./sceneIn.clip.w));
 }
 
 // Use the upstream cotton fibre footprint and wrapped diffuse response.
@@ -340,7 +371,11 @@ fn shirting(in: Cloth, edge:f32, ng:vec3f) -> vec3f {
   let lamp = key_at(in.pos);
   let key = lamp.gain * sun_shadow(in.pos,ng) * saturate(.28+.72*dot(ng,lamp.direction));
   let light = ambient(ng) + key * frame.sun_color.rgb;
-  return light*hem*(1.+.095*relief);
+  // A folded edge crosses several threads per pixel at full length.
+  // The mean of the rib is zero, so only the resolved picks survive.
+  let pickWidth=max(fwidth(in.weave.x),fwidth(in.weave.y));
+  let ribbon=mix(hem,1.,smoothstep(.39,1.12,pickWidth));
+  return light*ribbon*(1.+.076*relief);
 }
 fn cotton(in: Cloth) -> SceneOut {
   let v = normalize(frame.camera.xyz - in.pos);
@@ -375,11 +410,11 @@ fn cotton(in: Cloth) -> SceneOut {
   let returnRoll=sin(.046*in.pos.y+.041*in.pos.x)+.49*sin(.084*in.pos.y-.06*in.pos.x);
   let pattern = uv.x/pitch+.013*dye+.008*ripple+select(0.,.117*returnRoll,kind==9.);
   let stripe = ink(pattern,select(select(.168,.196,cuff),.145,kind==9.));
-  let linen = mix(vec3f(.664,.633,.629),vec3f(.129,.111,.124),stripe);
+  let linen = mix(vec3f(.743,.713,.715),vec3f(.107,.092,.108),stripe);
   // The portrait film curve lifts dark values. Keep the charcoal
   // overshirt and black trouser wool separate under this same exposure.
-  var base = select(vec3f(.059,.053,.061),linen,panel);
-  base = select(base,vec3f(.0052,.00495,.00613),trouser);
+  var base = select(vec3f(.052,.044,.053),linen,panel);
+  base = select(base,vec3f(.00302,.00279,.00339),trouser);
 
   // Fold-over collar: two rows of topstitching, a recessed channel at
   // each needle hole, and the raised outer bead carried by the edge mesh.
@@ -438,12 +473,22 @@ fn cotton(in: Cloth) -> SceneOut {
   let warpNoise=dye_field(clothMm*vec2f(.44,.081));
   let weftNoise=dye_field(clothMm*vec2f(.063,.634));
   let tuft=dye_field(clothMm*vec2f(.89,.92));
-  let yarnWeight=1.-smoothstep(.82,2.9,fieldWidth);
-  let slubs=(.12*warpNoise+.064*weftNoise+.17*tuft)*yarnWeight;
+  // Subpixel slubs should disappear before the coarse variation of
+  // tension. Filter each direction against its own projected pitch.
+  let yarnWeight=1.-smoothstep(.51,1.55,fieldWidth);
+  let warpSpan=max(fwidth(clothMm.x)*.44,fwidth(clothMm.y)*.081);
+  let weftSpan=max(fwidth(clothMm.x)*.063,fwidth(clothMm.y)*.634);
+  let warpLevel=1.-smoothstep(.36,1.12,warpSpan);
+  let weftLevel=1.-smoothstep(.36,1.12,weftSpan);
+  let slubs=.154*warpNoise*warpLevel+.068*weftNoise*weftLevel+.126*tuft*yarnWeight;
   let cloud=dye_field(clothMm*.087)+.72*dye_field(clothMm*.028);
   let fabric=!arm && !hide && !stud;
   let tuftWeight=select(1.,.36,panel || bound);
-  base *= 1.+.032*dye+.037*dyePool+weave+select(0.,(.058*cloud+slubs)*tuftWeight,fabric);
+  // A few neighbouring warp ends take the same tension. These small
+  // groups are still resolved after individual yarns leave the image.
+  let warpGroup=dye_field(clothMm*vec2f(.191,.031)+.51*dyePool)
+               *(1.-smoothstep(.66,1.53,.19*fieldWidth));
+  base *= 1.+.032*dye+.037*dyePool+weave+select(0.,(.072*cloud+.082*warpGroup+slubs)*tuftWeight,fabric);
   // The compressed edge of the placket. Both sides of the stitch rise
   // above the channel. Keep the thread darker than the white poplin.
   let seamPixel=max(.31,fwidth(uv.x));
@@ -454,7 +499,7 @@ fn cotton(in: Cloth) -> SceneOut {
      base*=.94+.15*ridgeRoll-.33*weltLine;
      base+=vec3f(.018,.015,.017)*weltLine*fibreRow;
   }
-  var rough = select(select(.728,.647,panel),.84,trouser)+.053*dye+.017*weft;
+  var rough = select(select(.79,.72,panel),.878,trouser)+.044*dye+.017*weft;
   // Creases compress the mill scale across the seam.
   let twill=ink((uv.x+.21*uv.y)/.86,.19);
   if (trouser) {
@@ -466,11 +511,12 @@ fn cotton(in: Cloth) -> SceneOut {
   if(sleeve){slope.y+=lip;}
   if(panel && cuff){slope.x+=select(lip,-lip,welt>26.65);}
   if(fabric){
-    slope+=vec2f(.102*warpNoise+.11*tuft,.071*weftNoise-.058*tuft)*yarnWeight;
+    slope+=vec2f(.094*warpNoise*warpLevel+.091*warpGroup,.074*weftNoise*weftLevel)
+          +vec2f(.081,-.054)*tuft*yarnWeight;
     rough=clamp(rough+.042*cloud+.034*tuft,.41,.91);
   }
   if(kind==8. && !stud){slope.x+=.23*weltLine*track;}
-  var f0 = .012;
+  var f0 = select(.010,.006,trouser);
   // Four recessed holes and two thread bridges on the turned button.
   // The outer rim and central dish are mesh geometry.
   let local = uv+vec2f(0.,24.);
@@ -507,6 +553,15 @@ fn cotton(in: Cloth) -> SceneOut {
   let a = rough*rough;
   rough = sqrt(sqrt(saturate(a*a+min(.15,.19*(dot(dx,dx)+dot(dy,dy))))));
   let cottonLight=shirting(in,select(0.,1.,bound),n);
+  // Signed normal change per millimetre. Compress the indirect
+  // response in concave tucks while leaving a flat panel unchanged.
+  // Use the geometric normal so weave roughness cannot cause flecks.
+  let px=dpdx(in.pos);
+  let py=dpdy(in.pos);
+  let curve=dot(dpdx(ng),px)/max(.065,dot(px,px))
+           +dot(dpdy(ng),py)/max(.065,dot(py,py));
+  let valley=smoothstep(.004,.071,-curve);
+  let crest=smoothstep(.014,.086,curve);
   let mmx=length(dpdx(in.pos));
   let mmy=length(dpdy(in.pos));
   if(arm){return forearm(in,v,ng,mmx,mmy);}
@@ -518,58 +573,51 @@ fn cotton(in: Cloth) -> SceneOut {
   let direct = frame.sun_color.rgb*lamp.gain*visibility;
   let sky = ambient(n);
   let ao = clamp(in.ao,.03,1.16);
-  let grazing = pow(1.-saturate(dot(ng,v)),3.5);
-  let pile = select(.024,.005,trouser);
-  let rim = select(pile,0.,hide)*grazing*(.90+.17*warpNoise);
-  let wrap = select(.122,.044,hide);
-  let incident=mix(sky+direct*saturate(wrap+(1.-wrap)*nl),cottonLight,
-                   select(0.,.72,panel || bound));
-  let diffuse = base*incident
-              + rim*(sky+direct*saturate(nl+.44));
-  let r = reflect(-v,n);
-  let env = ambient_specular(r,rough)*env_brdf(max(.28,nv),rough,vec3f(f0));
-  let gloss = ggx(n,v,l,rough,vec3f(f0));
-  let spec = (direct*gloss+env)*select(select(.49,.227,trouser),1.,hide);
-  // Soft return from the unlit side of the studio and grazing fabric pile.
-  let bounce=pow(saturate(dot(n,normalize(vec3f(-.86,.27,-.51)))),2.);
-  let edge=max(0.,dot(n,normalize(vec3f(.66,.30,-.66))));
-  let returnLight=base*(.146*bounce+.14*edge);
-  let nap=select(0.,.0024+.006*edge+.005*bounce,trouser)*(.11+.89*grazing);
-  // A large lateral softbox. The half-angle term describes the
-  // sheen of brushed yarns between the clamped grazing directions.
+  let grazing=1.-saturate(dot(ng,v));
+  let wrap=select(.092,.044,hide);
+  let keyDiffuse=direct*saturate(wrap+(1.-wrap)*nl);
+  let incident=mix(sky+keyDiffuse,cottonLight,select(0.,.72,panel || bound));
+  let r=reflect(-v,n);
+  let env=ambient_specular(r,rough)*env_brdf(max(.28,nv),rough,vec3f(f0));
+  let gloss=ggx(n,v,l,rough,vec3f(f0));
+  let spec=(direct*gloss+env)*select(select(.28,.119,trouser),.89,hide || stud);
+  // A wide reflector on the opposite side carries the dye colour.
+  // Keep its effect on folded textile diffuse. Only leather has a
+  // distinct reflection of the panel on the polished toe.
   let softbox=normalize(vec3f(-1.55*l.x,.25+1.11*l.y,.29*l.z));
-  let area = saturate(.06+.94*dot(n,softbox));
-  let halfDir=normalize(softbox+v);
-  let sin2=1.-pow(max(0.,dot(n,halfDir)),2.);
-  let clothReturn=select(select(.031,.0039,trouser),0.,hide || panel || stud);
-  // Broad off-axis reflection on the brushed surface follows the warp
-  // through the contours of the sleeves, crossover and trousers.
-  let grainAxis=ty*inverseSqrt(max(1.e-15,dot(ty,ty)));
-  let tilt=dot(grainAxis,halfDir);
-  let sheen=clothReturn*area*pow(clamp(sin2,.0,1.),1.18)*(.78+.57*tilt*tilt);
-  let leatherLight=select(0.,.087*pow(saturate(dot(r,softbox)),16.),hide && !sole);
-  let fill=base*vec3f(.24,.23,.25)*area;
+  let area=saturate(.06+.94*dot(ng,softbox));
+  let bounce=pow(saturate(dot(ng,normalize(vec3f(-.86,.27,-.51)))),2.);
+  let edge=saturate(dot(ng,normalize(vec3f(.66,.30,-.66))));
+  let fill=vec3f(.245,.224,.245)*area+.161*bounce+.129*edge;
+  let leatherLight=select(0.,.068*pow(saturate(dot(r,softbox)),16.),hide && !sole);
   let darkFabric=trouser || kind==0. || (kind==8. && !stud);
-  // A satin-like broad lobe on compressed folds. Back-facing valleys
-  // receive bounce but not the bright return from the fabric fibres.
-  let facingShell=dot(ng,softbox);
-  let velvet=pow(1.-saturate(dot(ng,v)),1.85);
-  let softRidge=pow(saturate(.14+.86*facingShell),1.77);
-  let scatter=select(0.,select(.027,.0036,trouser),darkFabric)
-                 *(.54*softRidge+.57*velvet)*(.9+.18*cloud);
-  // The lit faces of folds catch a broad, warp-oriented reflection.
-  // Wool has a lower, more diffuse return than the brushed shirt.
-  let halfKey=normalize(v+l);
-  let bias=dot(grainAxis,halfKey);
-  let rake=pow(saturate(dot(n,halfKey)),select(11.,7.,trouser))*(1.-.62*bias*bias);
-  let yarnSheen=direct*rake*select(0.,select(.024,.0039,trouser),darkFabric)
-                *smoothstep(-.12,.44,nl);
-  let response=select(1.,select(.99,1.04,trouser)*(.92+.36*area-.069*max(0.,ng.x)),darkFabric);
-  let softness=select(select(.053,.63,kind==8.),.045,trouser);
-  let occlusion=pow(mix(ao,1.,softness),select(1.,1.22,darkFabric));
-  let foldLight=select(1.,clamp(1.+.35*ng.y-.29*l.x*ng.x,.65,1.33),trouser);
-  let radiance = foldLight*response*(diffuse+returnLight+nap*.45+fill+sheen+scatter)*occlusion
-               +(spec+leatherLight+yarnSheen)*occlusion*occlusion;
+  let valleyShade=select(1.,1.-.29*valley,darkFabric);
+  let diffuse=base*(incident+fill*valleyShade);
+  // A yarn bundle is brightest when the light grazes the nap across
+  // the grain. This lobe follows both the UV tangent and the real
+  // light, leaving shadowed pleats free of constant additive shine.
+  let grainAxis=ty*inverseSqrt(max(1.e-15,dot(ty,ty)));
+  let halfKey=normalize(v+l*.997);
+  let sin2=saturate(1.-dot(n,halfKey)*dot(n,halfKey));
+  let tilt=dot(grainAxis,halfKey);
+  let fuzz=(.81+.19*warpNoise*warpLevel+.13*cloud)*(1.-.44*tilt*tilt);
+  let keyPile=direct*pow(sin2,1.35)*saturate(.16+.84*nl);
+  let skyPile=(sky+.58*fill)*grazing*grazing;
+  let lint=select(.0085,select(.025,.0057,trouser),darkFabric);
+  let pile=select(vec3f(0.),(keyPile+skyPile)*fuzz*lint,fabric);
+  // A small, broad return from the raised side of each fold. Bias
+  // by the normal's orientation to the main source, not screen x.
+  // Diffuse return on the raised, light-facing nap of a pressed fold.
+  // The return broadens over the shoulder and dies inside the armhole.
+  let roof=saturate(dot(ng,normalize(vec3f(-.51,.84,.19))));
+  let nap=(.63*roof+.37*area)*(.94+.18*warpGroup);
+  let lift=crest*(.12+.27*nap)*saturate(.43+.57*nl);
+  let fold=select(1.,clamp(.864+.286*ng.y+.119*dot(ng,l)+lift+.29*nap,.59,1.61),darkFabric);
+  // Dark wool holds a faint rim along the outside trouser crease.
+  let edgeLift=select(1.,.86+.54*roof+.41*edge+.47*crest-.24*valley,trouser);
+  let softness=select(select(.053,.57,kind==8.),.045,trouser);
+  let occlusion=pow(mix(ao,1.,softness),select(1.,1.55,darkFabric))*valleyShade;
+  let radiance=edgeLift*fold*(diffuse+pile)*occlusion+(spec+leatherLight)*occlusion*occlusion;
   return SceneOut(vec4f(radiance,1.),vec4f(0.));
 }
 @fragment fn fs_shirt(in: Cloth) -> SceneOut { return cotton(in); }

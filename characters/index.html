@@ -6,57 +6,60 @@
 <meta name="theme-color" content="#292b27">
 <title>人间乐园 · THE HUMAN GAME | 林序 · 人物造型室</title>
 <link rel="icon" href="../assets/brand/the-human-game.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./r19/studio.css?v=19.1">
+<link rel="stylesheet" href="./r19/studio.css?v=19.2">
 </head>
 <body>
 <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
- <symbol id="i-face" viewBox="0 0 24 24"><path d="M4 9a8 7 0 0 1 16 0c0 6-3 12-8 12S4 15 4 9Zm4 1h1m6 0h1m-6 5q2 1.5 4 0"/></symbol>
- <symbol id="i-body" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2.25"/><path d="m3 8 9 1 9-1m-12 .7L10 14l-3 8m8-13.3L14 14l3 8m-5-7v5"/></symbol>
- <symbol id="i-shirt" viewBox="0 0 24 24"><path d="m8 3-6 3 1.7 5L6 10v11h12V10l2.3 1L22 6l-6-3q-4 6-8 0Zm0 0 2 6 2-3 2 3 2-6m-4 5v4"/></symbol>
- <symbol id="i-hand" viewBox="0 0 24 24"><path d="M5 15 2.8 12a1.7 1.7 0 0 1 2.5-2L8 13V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6q0 8-7 8c-4 0-5-2-8-7Z"/></symbol>
+ <symbol id="i-compare" viewBox="0 0 24 24"><path d="M12 2v20M9 5H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h5m6-14h5a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-5M3 16l4-4 2 2m6-4 6 6"/></symbol>
+ <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8.8 5.2 12 2l3.2 3.2m-6.4 13.6L12 22l3.2-3.2M5.2 8.8 2 12l3.2 3.2m13.6-6.4L22 12l-3.2 3.2"/></symbol>
+ <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 9.5a8 8 0 1 1-.3 4.8"/></symbol>
+ <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
  <symbol id="i-focus" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></symbol>
  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
 </svg>
 <header>
  <a class="brand" href="../#overview" title="返回制作台"><span>人间乐园</span><small>THE HUMAN GAME</small></a>
- <nav id="modes" aria-label="展示方式" class="pills"><button data-mode="photo">定妆图</button><button data-mode="model" aria-pressed="true">三维模型</button><button data-mode="hands">双手</button></nav>
- <div class="top"><button id="pure" title="纯场景 · H" aria-label="纯场景"><svg><use href="#i-focus"/></svg><span>纯场景</span></button><a class="exit" href="../#overview" aria-label="返回制作台"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></a></div>
+ <nav id="modes" aria-label="展示方式" class="pills"><button data-mode="photo">定妆图</button><button data-mode="model" aria-pressed="true">三维模型</button></nav>
+ <div class="top">
+  <button id="compare" title="按住查看定妆原图" aria-label="按住对照"><svg><use href="#i-compare"/></svg><span>按住对照</span></button>
+  <a id="save" download title="保存选定机位的图片"><svg><use href="#i-save"/></svg><span class="sr">保存实渲</span></a>
+  <button id="pure" title="纯场景 · H" aria-label="纯场景"><svg><use href="#i-focus"/></svg></button>
+  <a class="exit" href="../#overview" aria-label="返回制作台"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></a>
+ </div>
 </header>
 <main>
  <section id="identity">
-  <div><small>LIN XU</small><h1>林序</h1><span class="scene">万界骰庭</span></div>
-  <nav id="tools" aria-label="人物细节">
-   <button data-tool="face"><svg><use href="#i-face"/></svg>面部神态</button>
-   <button data-tool="body"><svg><use href="#i-body"/></svg>身体</button>
-   <button data-tool="coat"><svg><use href="#i-shirt"/></svg>服装造型</button>
-   <button data-tool="hands"><svg><use href="#i-hand"/></svg>双手</button>
-  </nav>
+  <div class="name"><small>LIN XU</small><h1>林序</h1><span class="scene">万界骰庭</span></div>
+  <nav id="views" aria-label="景别"></nav>
  </section>
  <section id="stage" aria-label="人物画面">
   <div id="screen">
-   <div id="frame" data-view="face">
-    <img draggable="false" id="plate" alt="林序 · 面部正面实渲" fetchpriority="high">
+   <div id="frame" data-view="half">
+    <img draggable="false" id="plate" alt="林序 · 半身正面实渲" fetchpriority="high">
     <div id="interactive"></div>
+    <div id="gestures" aria-describedby="help"></div>
     <img draggable="false" id="reference" alt="林序定妆图" hidden>
    </div>
    <div id="triptych" hidden></div>
    <p id="problem" role="alert" hidden>画面未能加载 <button id="retry">重新加载</button></p>
   </div>
-  <nav id="views" class="pills" aria-label="景别"></nav>
  </section>
- <aside>
-  <div class="row"><h2 id="panelTitle">面部神态</h2><span id="status" role="status">三维实渲</span></div>
-  <div id="options">
-   <button id="blink" hidden>自然眨眼</button><button id="compare">按住对照</button><button id="reset">复位</button>
+ <nav id="angles" aria-label="切换角度"></nav>
+ <div id="utility">
+  <div class="readout"><span id="status" role="status">三维实渲</span><output id="degrees"></output></div>
+  <div id="magnify" role="group" aria-label="画面缩放">
+   <button id="blink" hidden aria-label="自然眨眼" title="自然眨眼"><svg><use href="#i-eye"/></svg></button>
+   <button id="move" aria-pressed="false" aria-label="平移" title="平移 · 在画面中拖动"><svg><use href="#i-move"/></svg></button>
+   <button id="smaller" aria-label="缩小" title="缩小">−</button>
+   <button id="scale" aria-label="还原缩放" title="还原缩放">100%</button>
+   <button id="larger" aria-label="放大" title="放大">+</button>
+   <button id="reset" aria-label="复位" title="复位"><svg><use href="#i-reset"/></svg></button>
   </div>
-  <div class="row" id="angleHeader"><span id="angleLabel">角度</span><output id="degrees"></output></div>
-  <nav id="angles" aria-label="切换角度"></nav>
-  <p id="help"></p>
-  <div class="bottom"><span id="caption"></span><a id="save" download><svg><use href="#i-save"/></svg><span>保存实渲</span></a></div>
- </aside>
+ </div>
+ <p id="help" class="sr"></p>
 </main>
 <div id="empty" hidden><p>此位置暂空</p><button id="returnLin">查看林序</button></div>
-<button id="restore" hidden>显示面板</button>
+<button id="restore" hidden>显示控制栏</button>
 <footer>
  <nav id="cast" aria-label="人物选择">
   <button id="lin" aria-pressed="true" aria-label="林序"><img src="./cover.webp" alt="" width="40" height="40"><span>林序</span></button>
@@ -65,6 +68,6 @@
  <div class="credits"><span>林序 R19 改编版</span><span>Based on <a href="https://github.com/ddalcu/super-real" target="_blank" rel="noopener">super-real</a> by David Dalcu</span><a href="./r19/source/">许可与源码</a></div>
 </footer>
 <noscript>请启用 JavaScript 查看模型。<a href="./r19/renders/front.png">查看林序正面实渲</a></noscript>
-<script type="module" src="./r19/studio.js?v=19.1"></script>
+<script type="module" src="./r19/studio.js?v=19.2"></script>
 </body>
 </html>

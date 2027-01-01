@@ -146,67 +146,62 @@ fn ribbon(v:u32, i:u32) -> StrandOut {
     let c = lighting[index-CLIP];
     return StrandOut(vertex,vec3f(c.r,c.g,c.b),uvz,edge,flow);
   }
-  // Separate pigment from cuticle tilt. Adjacent fibres in one lock
-  // share a tone but flash at slightly different points along their arcs.
+  // Project eye and key onto the plane transverse to the fibre. A
+  // tangent facing either ray has a vanishing projected width. Suppress
+  // the specular lobe there instead of lighting the entire bald side of
+  // a lock when the angle between the two projected rays is undefined.
+  let sl = dot(t,l);
+  let sv = dot(t,eye);
+  let projected = sqrt(saturate((1.-sl*sl)*(1.-sv*sv)));
+  let phi = clamp((dot(eye,l)-sl*sv)/max(projected,.02),-1.,1.);
+  let radial = sqrt(.5+.5*phi);
+  let keySide = radial*smoothstep(.08,.56,projected);
+  let seed2 = seed*seed;
   let tilt = fract(seed*13.573+.34)-.5;
   let rough = fract(seed*23.157+.13);
-  let h = normalize(eye + l*.992);
-  let s = dot(t,h)+tilt*.165;
-  let p1 = (s+.056)*(10.45+2.85*rough);
-  let p2 = (s-.109)*(6.15+1.53*rough);
-  let seed2 = seed*seed;
-  let seed4 = seed2*seed2;
-  let surface = exp(-p1*p1);
+  let s = dot(t,normalize(eye+l*.992))+tilt*.151;
+  // Convolve each tilted lobe with its projected footprint. The area
+  // beneath a short glint stays constant when a strand is unresolved.
+  let resolved = smoothstep(.043,.205,r);
+  let spread = mix(.79,1.,resolved);
+  let p1 = (s+.052)*(10.3+3.3*rough)*spread;
+  let p2 = (s-.112)*(5.58+1.42*rough);
+  let surface = exp(-p1*p1)*spread;
   let inner = exp(-p2*p2);
   let visible = smoothstep(.115,.71,openness);
   let exposed = visible*visible;
   let crown = smoothstep(74.,121.,rest.y);
-  // The forehead fringe faces away from the broad overhead source.
-  // Keep the interior folds dark while allowing the crown to catch it.
   let rootNormal = normalize(rest - vec3f(0.,7.,-68.));
   let up = smoothstep(.18,.85,rootNormal.y);
   let shelter = smoothstep(-31.,12.,rest.z)*(1.-up);
-  let gloss = (.75+.24*up-.29*crown)*(1.-.42*shelter);
-  let strand = select(1.,.52,i>SHORT);
-  let subpixel = 1. - smoothstep(.18,.64,r);
-  // Keep brightness coherent along neighbouring shafts. A slowly
-  // varying longitudinal response follows the resolved cuticle only.
-  let phase = dot(rest,vec3f(.22,.14,.173)) + 31.4*seed;
-  let fleck = 1. + .19*(1.-subpixel)*sin(phase);
-  let glint = surface*(.088+.265*seed2+.31*seed4)*fleck;
-  let grazing = 1.-saturate(dot(eye,h));
-  let g2 = grazing*grazing;
-  let fresnel = 1.+4.*g2*g2*grazing;
-  let transmission = saturate(-dot(eye,l));
-  let rim = transmission*transmission*visible*key.gain;
-  let facing = smoothstep(-.2,.72,dot(eye,l));
-  let band = exp(-.66*p1*p1)*(.031+.022*seed)*facing;
-  let reflection = (glint*fresnel+band)*gloss*key.gain*strand*mix(.23,1.21,visible);
-  // Broad upper and reflected lower light travel over the waves as
-  // the head turns. A long reflection follows an exposed cuticle, then
-  // disappears inside the neighbouring lock.
-  let sky = normalize(eye+vec3f(-.54,.89,.16));
-  let skylight = (dot(t,sky)+.046+tilt*.13)*5.26;
-  let fill = (dot(t,eye)+.255+tilt*.149)*5.28;
-  // A long softbox above the part gives a coherent secondary lobe
-  // instead of noise on individual subpixel samples. Evaluate the
-  // half-vector in world space so the reflection slides when orbiting.
-  let ceiling = normalize(eye+vec3f(.25,.91,-.31));
-  let roll = (dot(t,ceiling)+.074+.155*tilt)*7.92;
-  let strip = (.078+.295*seed2)*exp(-roll*roll)*up*exposed;
-  let bounce = (.034+.119*seed2)*exp(-skylight*skylight)*exposed
-             + (.016+.038*seed2)*exp(-fill*fill)*visible;
-  let dye = vec3f(.0161,.0119,.0127)*(.236+.79*seed2);
-  let toe = select(vec3f(.0067,.00485,.00595),vec3f(0.),frame.sh[7].w>.5);
-  let scatter = mix(.23,1.13,visible);
-  let pigment = dye*scatter*(.86+.38*seed+inner*.48*key.gain)*(1.-.25*shelter);
-  let internal = sqrt(dye)*(.027*inner+.038*rim)*scatter;
-  let col = toe*mix(.45,1.15,visible)+pigment+internal
-          + vec3f(.291,.273,.278)*(reflection+(strip+bounce*(1.-.35*shelter))*strand);
-  // Roll off only unresolved peaks before the lens filter. Preserve
-  // contrast between neighbouring fibres in the low and middle tones.
-  let amount = subpixel*pose.filterParams.x;
-  let stable = col*((1.+.13*amount)/(1.+amount*max(0.,col.g-.052)*2.27));
+  let gloss = (.76+.31*up-.33*crown)*(1.-.38*shelter);
+  let strand = select(1.,.52,i>SHORT)*(1.-tip*.34);
+  // A few millimetres of longitudinal variation, locked to bind space.
+  // Keep the random cuticle tilt separate from melanin concentration.
+  let phase = dot(rest,vec3f(.22,.14,.173))+31.4*seed;
+  let fleck = 1.+resolved*.31*sin(phase);
+  let glint = surface*(.074+.198*seed2+.397*seed2*seed2)*fleck;
+  let reflection = glint*gloss*key.gain*strand*mix(.15,1.15,visible)*keySide;
+  // Dark hair transmits a small, warm lobe through a backlit edge.
+  // The projection limits it to strands seen across their width.
+  let rim = (1.-radial)*projected*visible*key.gain;
+  let internal = inner*(.007+.019*keySide*keySide)*key.gain+.039*rim;
+  // One broad sky reflection, shaded by the enclosing volume. No
+  // camera-facing fill stripe, which would follow the view on orbit.
+  let sky = normalize(eye+vec3f(-.267,.938,-.184));
+  let roll = (dot(t,sky)+.067+.15*tilt)*6.78;
+  let reflectedSky = (.071+.219*seed2)*exp(-roll*roll)*exposed
+                   *(.22+.78*up)*strand*(1.-.44*shelter);
+  let dye = vec3f(.0168,.0108,.01295)*(.212+.735*seed2);
+  let toe = select(vec3f(.0063,.00435,.00545),vec3f(0.),frame.sh[7].w>.5);
+  let scatter = mix(.21,1.07,visible);
+  let pigment = dye*(.93+.28*seed+inner*.31*key.gain)*(1.-.21*shelter);
+  let col = toe*mix(.45,1.12,visible)+(pigment+sqrt(dye)*internal)*scatter
+          + vec3f(.369,.349,.368)*(reflection+1.12*reflectedSky);
+  // Compensate only isolated subpixel peaks, never boost every fibre
+  // as the user zooms out. Keep a stable black point at both LODs.
+  let amount = (1.-resolved)*(.49+.51*pose.filterParams.x);
+  let stable = col/(1.+amount*max(0.,col.g-.048)*3.56);
   return StrandOut(vertex,stable,uvz,edge,flow);
 }
 

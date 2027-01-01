@@ -19,8 +19,8 @@
       "sha256": "dc79653fa136b608570ee2149c0b2277274205b9e6ade78e1cd625b99fa8f530"
     },
     "index.html": {
-      "bytes": 4761,
-      "sha256": "3ccedea23b13418ff50bb84878ed6a3f6e44af9ccf9fbd1b42b38ced1848a478"
+      "bytes": 4864,
+      "sha256": "42844bdf81fe48b3db10e90b18b181e0989d75bbf804fc7e071ec409bc3a784f"
     },
     "photos-295c4d34f4c9.js": {
       "bytes": 654052,
@@ -480,7 +480,7 @@
     }
   },
   "display": {
-    "version": "R19",
+    "version": "R19.2",
     "visible": [
       "林序"
     ],

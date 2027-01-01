@@ -72,18 +72,18 @@ fn flash(n: vec3f, v: vec3f, l: vec3f, radius: f32) -> vec3f {
   // The portrait shows one window above and to camera left. Both eyes
   // see this same source from different positions and through their
   // own upper lid. Resolve its footprint in the plane of the light.
-  let source = normalize(l + vec3f(-1.94,-.17,0.)*(2./CORNEA_RADIUS));
+  let source = normalize(l + vec3f(-1.59,.11,0.)*(2./CORNEA_RADIUS));
   let delta = (reflect(-v,n)-source)*(.5*radius);
   let u = normalize(cross(vec3f(.115,1.,0.),source));
   let xy = vec2f(dot(delta,u),dot(delta,cross(source,u)));
   let blur = fwidth(xy);
-  let extent = vec2f(.35,.244);
+  let extent = vec2f(.28,.208);
   let variance = extent*extent + .18*blur*blur;
   let profile = exp(-dot(xy/variance,xy));
   let core = profile*extent.x*extent.y*inverseSqrt(variance.x*variance.y);
   let diffuser = xy + vec2f(.24,.08);
   let halo = exp(-dot(diffuser*vec2f(.93,2.24),diffuser));
-  return vec3f(.98,.98,1.)*(1.63*core+.14*halo)*exp(-.42*dot(delta,delta));
+  return vec3f(.98,.98,1.)*(2.86*core+.104*halo)*exp(-.42*dot(delta,delta));
 }
 
 @fragment fn fs(in: Varyings) -> SceneOut {
@@ -96,7 +96,7 @@ fn flash(n: vec3f, v: vec3f, l: vec3f, radius: f32) -> vec3f {
   // offset during eye turns avoids a rising or wandering entrance pupil.
   // The rig already solves binocular convergence. A second per-eye
   // horizontal correction here would move the pupil off its optical axis.
-  let center = frame.eye[in.side].xyz - .83*up;
+  let center = frame.eye[in.side].xyz - 1.16*up;
   let pupil = clamp(frame.gaze[in.side].w * select(.692,.676,in.side==1u),1.36,3.37);
   let radius = CORNEA_RADIUS;
   let v = normalize(frame.camera.xyz - in.pos);
@@ -152,7 +152,7 @@ fn flash(n: vec3f, v: vec3f, l: vec3f, radius: f32) -> vec3f {
   let inner = 1.93;
   let baked = max(inner + (r - pupil) * (irisRadius - inner) / (irisRadius - pupil), 0.0);
   let iris = tile(vec2f(f32(in.side), 0.0), at * (baked / max(r, 0.01) / IRIS_TILE), 2.0 * IRIS_TILE, select(.6,.91,STUDIO));
-  let fringe = sqrt(.095 + .19*pow(fwidth(r),2.));
+  let fringe = sqrt(.046 + .17*pow(fwidth(r),2.));
   let aperture = smoothstep(pupil - fringe, pupil + fringe, r);
   // The cornea focuses the sun onto the far side of the iris.
   let across = vec2f(dot(l, right), dot(l, up));
@@ -172,12 +172,12 @@ fn flash(n: vec3f, v: vec3f, l: vec3f, radius: f32) -> vec3f {
     // in the same radial coordinate as the dilating pigment texture.
     let amber = smoothstep(-.13,.79,dot(at,-across-vec2f(0.,.65))/irisRadius);
     let collar = exp(-pow(abs(baked-2.96)/.86,2.));
-    let returnLight = indirect*(.16+.82*collar)*(.26+.84*amber);
-    let stroma = iris * (fill + returnLight) * vec3f(.772,.602,.545) *
+    let returnLight = indirect*(.22+.97*collar)*(.26+.84*amber);
+    let stroma = iris * (fill + returnLight) * vec3f(.787,.545,.514) *
                  mix(vec3f(.97),vec3f(1.21,1.095,1.045),amber);
     let pupilLight = vec3f(.0037,.0022,.0017)*(.72+.92*indirect);
     iris_light = mix(pupilLight,stroma,aperture);
-    let transition = .53 + .86*fringe;
+    let transition = .36 + .78*fringe;
     irisMask = 1. - smoothstep(irisRadius-transition,irisRadius+transition,r);
     // The temple side sits in shadow. Anchor the falloff to the eye
     // sockets so that it stays put when the character looks around.
@@ -191,16 +191,16 @@ fn flash(n: vec3f, v: vec3f, l: vec3f, radius: f32) -> vec3f {
     // Reduce the scleral albedo in the upper fornix. The separate
     // fitted occlusion sheet follows the lid as it closes.
     let toLid = 1.-smoothstep(-.27,.22,q.y);
-    let shadeFromBrow = .56 + .51*toLid;
+    let shadeFromBrow = .46 + .57*toLid;
     // Side lighting from the key rolls across the bridge of the nose.
-    let socket = select(.79,.98,in.side==1u);
+    let socket = select(.986,.856,in.side==1u);
     white_color *= socket*(1.+.19*oblique);
     iris_light *= socket;
     // Conjunctiva grows warmer toward the canthi. Keep the cooler
     // translucency along the lateral edge of the limbus.
     let roll = smoothstep(.31,.76,abs(q.x));
     let ring = exp(-pow(abs(r-irisRadius-.31)/1.12,2.));
-    white_color *= vec3f(.775,.709,.664)*shadeFromBrow
+    white_color *= vec3f(.86,.775,.752)*shadeFromBrow
         * (1.-roll*vec3f(.026,.136,.141)-ring*vec3f(.27,.209,.162));
     white_color += roll*vec3f(.011,.003,.002);
     iris_light *= .79+.28*smoothstep(-.11,.34,-q.y);
@@ -230,7 +230,7 @@ fn flash(n: vec3f, v: vec3f, l: vec3f, radius: f32) -> vec3f {
     // the final contact shadow. A low-level sky return rolls off on turns.
     let mirror = reflect(-v,n);
     let sky = smoothstep(-.35,.45,mirror.y)*smoothstep(.19,.86,mirror.z);
-    let coat = vec3f(.0098,.010,.011)*sky + vec3f(.00065,.00053,.00049);
+    let coat = vec3f(.0072,.0074,.0081)*sky + vec3f(.00065,.00053,.00049);
     let glint = flash(n,v,lamp.direction,mix(EYE_RADIUS,radius,clear));
     wet = coat + glint*(.66+.47*visibility)*power*(.067+.93*clear)*(1.-grazing*(.24+.40*upper));
   }
@@ -274,7 +274,7 @@ fn meniscus(in: Varyings, footprint: vec3f) -> vec3f {
   let arc = fold.x+.42*fold.y*fold.y-slope.x;
   let petal = (p-vec2f(.94,1.22))*vec2f(2.75,3.8)-slope;
   let bulb = (p-vec2f(.68,.53))*vec2f(.48,.83);
-  var corner = light*select(1.,lamp.gain,frame.sh[6].w > 0.)*vec3f(1.,.85,.77)*sparkle*select(.43,.88,side);
+  var corner = light*select(1.,lamp.gain,frame.sh[6].w > 0.)*vec3f(1.,.85,.77)*sparkle*select(.74,.51,side);
   corner += vec3f(.073,.031,.024)*exp(-dot(bed,bed)) + vec3f(.084,.051,.041)*exp(-arc*arc-fold.y*fold.y);
   corner += vec3f(.24,.18,.16)*exp(-dot(petal,petal));
   corner *= 1.-.33*smoothstep(.22,.74,abs(slope.x));
@@ -315,7 +315,7 @@ fn meniscus(in: Varyings, footprint: vec3f) -> vec3f {
     let outer = 1. - smoothstep(.015,.325,in.uv.x);
     let inner = smoothstep(.715,.983,in.uv.x);
     let base = smoothstep(.795,1.,in.uv.y);
-    let cover = 1.-(.989-.866*top)*(1.-.64*outer)*(1.-.725*inner)*(1.-.21*base);
+    let cover = 1.-(.987-.902*top)*(1.-.64*outer)*(1.-.725*inner)*(1.-.21*base);
     // At grazing angles the upper edge folds behind the lower one.
     // Suppress the overlay there before it projects over the skin.
     let view = normalize(frame.camera.xyz-in.pos);
