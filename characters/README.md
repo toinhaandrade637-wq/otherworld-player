@@ -1,14 +1,24 @@
-# 人间乐园 · 八人共用角色 R11
+# 人间乐园 · 人物造型室 R16 · 林序试作
 
-[定妆图](https://toinhaandrade637-wq.github.io/otherworld-player/characters/) · [三维审看](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?mode=3d&cast=0) · [徐主任](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?mode=3d&cast=6) · [林序哥哥](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?mode=3d&cast=7) · [历次造型与修图](archive.html) · [资产清单](assets.json) · [来源与许可](r11/NOTICE.md)
+独立分支审看。林序是这次单人试作，其他七人沿用 R15 拟合资产及新版共用着色器。尚未通过实拍级盲审。见 [原版复现与对照](lab/README.md)。保留 R11 的模块路径，避免已引用 characters/actors.js 的场景改动导入路径。云端制作台与各集演员保持原状。
 
-默认打开定妆图。点击肖像或衣装可放大、保存，方向键切换人物。定妆图包括 20 套造型的 99 个视角，周之之的万界骰庭造型没有单独背面。三维页使用本轮重做的八套日常造型。切换到三维时保留人物，返回定妆图时保留已选服装。旧版各集造型、修图和轮廓对照保存在历史入口。
+默认打开定妆面部大图，桌面用左侧头像换人，窄屏使用下方头像。首屏只读取档案内已裁切的定妆素材。20 套造型共有 99 个视角，周之之的万界骰庭造型缺少背面。点「三维人物」进入八套日常造型，进入时保留人物和景别。点「对照」并排查看日常定妆与实时三维，手机上参考图在上。当前各集其他服装只在定妆图内切换。
 
-当前处于三维审看阶段。已完成三轮关键帧复核，尚未通过真人特写成片验收。主要限制是发际和鬓角的束状轮廓、耳下至下颌肤色过渡、帽檐阴影和部分站姿相似。皮肤为参考点拟合的三维控制网格与局部肤色采样，存在参考光照残留。眼部采用眼窝、角膜起伏、眼睑形变和纹理采样，暂不能独立转动眼球。徐主任的正面分辨率有限，面部纹理由较清晰的斜侧图补样。发束与头部联动，服装用骨骼权重近似变形。未做动态布料、发丝碰撞或完整口型捕捉。
+## 头部重建
+
+14 张图板上选择 50 处头部，按定位置信度保留 48 处。每位主角 7 处，徐主任和林序哥哥各 3 处。单人共用一组 GNM 头部系数，按角度分别估算相机，联合拟合 170 个形状分量，用局部残差修正眼眶、颊部和鼻唇。GLR 定位点只用在离线拟合阶段。用视角、法线、分辨率和遮挡筛选多视图取色，再拆分底色和细节，原片光影仍可能有残留。所有后脑、耳周和遮挡部位都有推断成分。材料包含各自展开的底色、毛孔法线、油脂粗糙度、局部遮蔽和发色。以 128 个方向估计面部凹处遮光。眼睛包含独立可转动的角膜、虹膜光学采样和眼睑附着的睫毛。每人共用面部顶点编号，便于表情和附着点复用。
+
+解压 anatomy.bin 得到 UV 和 24,820 个基础三角形。profile-0.bin 到 profile-7.bin 各自含 12,466 个控制顶点、眼球中心、两组相对形变、组织颜色和遮光。长度单位为毫米，坐标精度 0.01 毫米，加载时挂在米制骨架下。full 档面部一次细分到 99,280 个三角形。
+
+半身和面部视图使用可分离的屏幕空间漫反射扩散，要求 WebGL 2、浮点颜色附件及相应尺寸支持。超出能力时回退到普通 PBR。角膜折射和屏幕扩散只在浏览器运行。GLB 存储标准 PBR 和接近正视效果的眼球顶点色。没有完整口腔、可说话的音素表情、实时发丝动力学或跨场景服装碰撞解算。
+
+R15 从下颌到衣领使用同一段面部拓扑。头部与锁骨之间保留 110 个边界点，完整档细分到 220 个。肩颈和头部两侧共用位置、法线和脊柱权重，向上逐渐交给头骨。眼球、眉毛、发束和眼镜保留局部骨架。详见 [R15 复核](REVIEW15.md) 和 [上轮正侧轮廓复测](REVIEW14.md)。
 
 ## 使用和导出
 
-在仓库根目录执行 `python -m http.server 8000`，打开 [本地人物页](http://localhost:8000/characters/)。选择「三维人物」后可拖动旋转、双指或滚轮缩放，选择全身、半身、面部、侧面、背面和灯光。支持白模、线框、播放动作、环绕和 H 键隐藏。需要 WebGL 2。首屏只读定妆资料，三维运行时按需加载。
+在仓库根目录执行 `python -m http.server 8000`，打开 [本地人物页](http://localhost:8000/characters/)。选择「三维人物」后可拖动旋转、滚轮切换全身、半身、特写，按住 Shift 再滚动可精细缩放，选择全身、半身、面部、侧面、背面和灯光。选「骨相」临时隐藏发型、眉毛和镜架，用灰模对照面部，切人时保留观察角度。可暂停、拖动时间轴、切换「看镜头」。支持白模、线框、播放动作、环绕和 H 键隐藏。需要 WebGL 2。首屏只读定妆资料，三维运行时按需加载。
+
+图片上左右滑动换人，上下滑动切景别。数字键 1 至 5 切换全身、半身、面部、侧面和背面。C 切换对照，F 隐藏面板。三维中在取景窗双击恢复当前景别。取景和朝向可以分别选择。换人时保留取景和朝向，重置为本人静止站姿。仅戴表的哥哥提供看表预览，导出保留共有动作。人物链接可以包含 cast、shot、mode。三维模式还支持 crop（0 全身、1 半身、2 面部）及 axis（0 正面、1 朝左、2 朝右、3 背面）。shot 取 full、half、face、side、back。手机上的动作、表面、导出在「试镜设置」中。
 
 每次「导出 GLB」只写出当前演员，包括嵌入材质、44 根骨骼、眨眼和微笑两个形变及五个独立的 4 秒、24 fps 片段。行走片段为原地步态，各动作未承诺首尾无缝。Blender 4.3.2 导入后会将身体与面部拆成不同动作轨道。更换片段时要同步选择。三维网页中的棚灯和相机由场景管理，不随模型导出。
 
@@ -49,12 +59,15 @@ actor.dispose()
 ```sh
 node tools/check_scene_ui.cjs
 node characters/tests/rig11.mjs
+node characters/tests/rest15.mjs
+node characters/tests/cervical15.mjs
+node characters/tests/eyes13.mjs
+python characters/tests/profiles13.py
 node characters/tests/r11-tops.mjs
 node characters/tests/r11-bottoms.mjs
 python characters/tests/navigation.py
 python characters/tests/room11.py
 python characters/tests/reuse.py
-python characters/tests/export11.py --full --all
 python characters/tests/export11.py --full --bundle
 ```
 

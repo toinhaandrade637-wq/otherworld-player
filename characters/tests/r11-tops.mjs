@@ -13,6 +13,10 @@ const rest=new T.Vector3()
 // apart. Exclude the outer sleeve wall beyond the set-in seam and the collar.
 function shoulder(meshes,s){
  const heights=new Float64Array(211)
+ // Horizontal sections through the outer deltoid, independent of the
+ // crown's inner 10 mm step test below. A planar cut across a cylinder
+ // turns most of the silhouette within one section instead of two.
+ const roll=new Float64Array(3)
  for(const m of meshes){
   if(!/^(裁片|双片袖)/.test(m.name))continue
   const {index,attributes:{position:p}}=m.geometry
@@ -20,7 +24,14 @@ function shoulder(meshes,s){
    const a=index.getX(j),b=index.getX(j%3===2?j-2:j+1)
    const x=p.getX(a)*1000*s,y=960+p.getY(a)*1000
    const X=p.getX(b)*1000*s,Y=960+p.getY(b)*1000
-   if(x===X||Math.max(y,Y)<1400)continue
+   if(Math.max(y,Y)<1400)continue
+   for(let k=0;k<3;k++){
+    const h=1460-20*k
+    if(y!==Y&&Math.min(y,Y)<=h&&Math.max(y,Y)>=h){
+     roll[k]=Math.max(roll[k],x+(X-x)*(h-y)/(Y-y))
+    }
+   }
+   if(x===X)continue
    const first=Math.max(105,Math.ceil(Math.min(x,X)))
    const end=Math.min(200,Math.max(x,X))
    for(let k=first;k<=end;k++){
@@ -28,12 +39,55 @@ function shoulder(meshes,s){
    }
   }
  }
+ const inner=roll[1]-roll[0],outer=roll[2]-roll[1]
+ assert(outer>10&&inner>outer&&inner-outer<22,'abrupt sleeve cap turn '+roll)
  let step=0
  for(let k=105;k<=190;k++){
   assert(heights[k]>1400,'missing shoulder section')
   step=Math.max(step,Math.abs(heights[k]-heights[k+10]))
  }
  return step
+}
+
+// Cast lines through the posed upper arm in its own lateral direction.
+// Check through the triceps as well as the cap. On the cropped plaid
+// sleeves the 98 mm deltoid section ends just above the exposed arm.
+function sleeveClearance(arm,sleeve,cropped){
+ const inv=arm.upper.matrixWorld.clone().invert()
+ const pose=m=>inv.clone().multiply(m.matrixWorld)
+ const mat=pose(sleeve),{index,attributes:{position:p}}=sleeve.geometry
+ const P=Array.from({length:p.count},(_,j)=>sleeve.getVertexPosition(j,new T.Vector3()).applyMatrix4(mat))
+ const rows=new Map()
+ for(let k=0;k<index.count;k+=3){
+  const a=P[index.getX(k)],b=P[index.getX(k+1)],c=P[index.getX(k+2)]
+  const end=Math.floor(100*Math.max(a.y,b.y,c.y))
+  if(end< (cropped?-10:-28))continue
+  const tri=[a,b,c]
+  for(let j=Math.floor(100*Math.min(a.y,b.y,c.y));j<=end;j++){
+   if(!rows.has(j))rows.set(j,[])
+   rows.get(j).push(tri)
+  }
+ }
+ const m=arm.mesh,skin=pose(m),q=m.geometry.attributes.position
+ let gap=Infinity
+ for(let j=0;j<q.count;j++){
+  if(q.getY(j)<(cropped?1.34:1.186))continue
+  const pt=m.getVertexPosition(j,vec).applyMatrix4(skin)
+  let left=Infinity,right=-Infinity
+  for(const [a,b,c] of rows.get(Math.floor(pt.y*100))||[]){
+   const d=(b.y-a.y)*(c.z-a.z)-(b.z-a.z)*(c.y-a.y)
+   if(Math.abs(d)<1e-14)continue
+   const u=((pt.y-a.y)*(c.z-a.z)-(pt.z-a.z)*(c.y-a.y))/d
+   if(u<0||u>1)continue
+   const v=((b.y-a.y)*(pt.z-a.z)-(b.z-a.z)*(pt.y-a.y))/d
+   if(v<0||u+v>1)continue
+   const x=a.x+u*(b.x-a.x)+v*(c.x-a.x)
+   left=Math.min(left,x)
+   right=Math.max(right,x)
+  }
+  gap=Math.min(gap,pt.x-left,right-pt.x)
+ }
+ return 1000*gap
 }
 
 for(const detail of ['preview','full'])for(let id=0;id<8;id++){
@@ -76,10 +130,15 @@ for(const detail of ['preview','full'])for(let id=0;id<8;id++){
  }
  const drop10mm=id===1?null:Math.max(...[-1,1].map(s=>shoulder(tops,s)))
  if(drop10mm!==null)assert(drop10mm<10,name+' abrupt shoulder step '+drop10mm)
+ let gap=Infinity
  for(const action of ['walk','watch','point','idle','grip'])for(let j=0;j<=8;j++){
   r.pose(j*.128,action)
   r.root.updateMatrixWorld(true)
   r.deform()
+  if(id!==1)for(const arm of r.arms){
+   const m=tops.find(o=>o.name==='双片袖 · '+arm.side)
+   gap=Math.min(gap,sleeveClearance(arm,m,id===2))
+  }
   for(const m of tops)if(m.isSkinnedMesh){
    for(let k=0;k<m.geometry.attributes.position.count;k+=11){
     m.getVertexPosition(k,vec).applyMatrix4(m.matrixWorld)
@@ -88,5 +147,6 @@ for(const detail of ['preview','full'])for(let id=0;id<8;id++){
    }
   }
  }
- console.log(name,{triangles,maxError,drop10mm})
+ if(id!==1)assert(Number.isFinite(gap)&&gap>1,name+' upper arm outside sleeve '+gap)
+ console.log(name,{triangles,maxError,drop10mm,upperArmClearanceXmm:id===1?null:gap})
 }

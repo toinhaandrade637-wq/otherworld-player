@@ -112,6 +112,9 @@ let topology
 const handSizes=[
  [.99,1.04],[.89,.995],[.91,1.025],[.963,1.045],[1.055,1.02],[1.015,1.015],[.887,1.02],[1.05,1.045]
 ]
+// Forearm relief in the bind pose. The two styloids differ in height,
+// with the ulnar head nearer the little finger, away from the flexor pads.
+const relief=[.88,.61,.73,.83,1.08,1.04,.74,1.]
 const thickness=[.98,.88,.88,.955,1.05,1.02,.88,1.045]
 
 function skin(c,arm){
@@ -133,7 +136,39 @@ function skin(c,arm){
    x+=dorsal*bell(d,3.2)*1.35+smooth(x,1,8)*bell(y+85,9)*bell(z-line,6.4)*1.4
    vein+=dorsal*bell(d-5.7,1.95)
   }
+  // Distal nail plates follow the same subdivided cage and weights as
+  // their finger. Keep the flexor pads untouched where they meet a grip.
+  const j=joints[4*i]
+  let nail=0,tip=0,crease=0,knuckle=0
+  if(j>=3&&j<15){
+   const base=3+3*Math.floor((j-3)/3),dz=z-pivots[base][2]
+   const back=smooth(x,1,5)*bell(dz,8.6)
+   for(let k=base;k<base+3;k++){
+    const d=y-pivots[k][1]+.047*dz
+    crease+=back*(bell(d,1.48)+.57*bell(d+3,1.1))
+    knuckle+=back*bell(d,k===base?8:5)
+   }
+   if(j===base+2){
+    const d=pivots[j][1]-y,w=j===14?5.2:6.1
+    nail=smooth(x,1.6,4.5)*smooth(d,4.4+.073*dz*dz,6.4+.073*dz*dz)*(1-smooth(abs(dz),w-1,w))
+    tip=nail*smooth(d,j===14?14:16,j===14?16:18)
+   }
+   x+=.82*knuckle-.42*crease+.39*nail
+  }else if(j===16){
+   nail=smooth(z,51.8,54.4)*smooth(-y,63,68)*(1-smooth(abs(x+28),6,9))
+   tip=nail*smooth(-y,80,83)
+  }
   const u=smooth(y,0,60),rad=palm+(width-palm)*u
+  const rise=smooth(y,7,21)*(1-smooth(y,190,241))
+  const ridge=relief[c.id]*rise
+  const radial=bell(y-36,14)*bell(z-27,9.3)
+  const ulna=bell(y-31,13)*bell(z+23,12)*smooth(x,0,13)
+  const tendon=bell(z-.091*y-3,5.2)+.59*bell(z+.071*y+11,4.8)
+  const flexor=bell(y-171,56)*smooth(z,0,23)
+  x+=ridge*(1.42*ulna+.81*radial+.82*bell(y-62,55)*smooth(x,8,19)*tendon+
+    1.51*flexor*smooth(x,7,23))
+  z+=ridge*(1.91*radial-1.34*ulna+1.22*flexor)
+  vein+=.68*rise*smooth(x,8,24)*bell(z+4*sin(.043*y+c.id)-.107*y+5,2.9)
   // Only Zhou has a bare shoulder. The hidden deltoid contracts under a sleeve.
   const inset=bare?1-.078*smooth(y,272,381):1-.31*smooth(y,413,562)
   const inner=bare?0:Math.max(0,y-537)*.49
@@ -142,16 +177,17 @@ function skin(c,arm){
    .871+(y*(y<0?length:1)-inner)*.001,
    .01+(depth+z*rad*inset)*.001
   )
-  const j=joints[4*i]
-  const bed=[5,8,11,14,16].includes(j)
-  const nail=!bed?0:j===16?smooth(z,52.2,54.6)*smooth(-y,64,68):
-   smooth(x,1.4,4.2)*smooth(-y,pivots[j][1]*-1+4,pivots[j][1]*-1+8)
   const flushed=bell(y-257,25)*.55+bell(y+91,12)*.57+smooth(-y,107,160)*.64+smooth(-x,4,14)*bell(y+40,66)*.48
   const dye=.96+.014*sin(x*.1+z*.12)*sin(y*.153)+.012*sin(z*.21+y*.08+x*.32+c.id)
   const cavity=1-.072*smooth(y,449,545)*smooth(-x,0,45)-.036*bell(y-261,12)-.065*bell(y+1,2.4)
-  const tint=dye*cavity
-  tones.push(tint*(1+.047*flushed+.062*nail-.073*vein),tint*(1-.107*flushed+.085*nail-.027*vein),tint*(1-.081*flushed+.176*nail))
-  uv.push((z-.42*x)/51,(y+.22*x)/51)
+  const warm=.014*sin(.115*y+.07*z+c.id)+.011*sin(.078*z+.027*y)
+  const inside=rise*smooth(-x,0,17)
+  const tint=dye*cavity*(1-.22*crease+.04*knuckle+.20*tip+.034*inside+.027*ulna)
+
+  tones.push(tint*(1+warm+.047*flushed+.158*nail-.073*vein),tint*(1-.26*warm-.107*flushed+.186*nail-.15*knuckle-.027*vein),tint*(1-.39*warm-.081*flushed+.307*nail-.101*knuckle))
+  // Reserve the final texture strip for smooth keratin.
+  const skinU=(z-.42*x+96)/240
+  uv.push(skinU+(.952-skinU)*nail,(y+.22*x)/51)
  }
  const g=new T.BufferGeometry()
  g.setIndex(s<0?[...tri].reverse():tri)
@@ -167,8 +203,11 @@ function material(c){
  const size=256,pixels=new Uint8Array(size*size*4)
  for(let i=0;i<pixels.length;i+=4){
   const pore=random(),grain=random()
-  pixels[i]=127+37*grain-86*pore**2
-  pixels[i+1]=199-44*pore+31*grain
+  const plate=(i/4)%size>size*.79
+  const arc=(i/4)%size/size*PI*2,j=Math.floor(i/(4*size))/size*PI*2
+  const skinLines=sin(33*j+4*sin(9*arc)+2*sin(13*j-8*arc))
+  pixels[i]=plate?127:127+34*grain-86*pore**2+5*skinLines
+  pixels[i+1]=plate?125:212-30*pore+18*grain+9*sin(5*j+2*arc)+5*skinLines
   pixels[i+2]=140
   pixels[i+3]=255
  }

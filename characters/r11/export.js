@@ -1,4 +1,4 @@
-// Self-contained glTF 2.0 binary for the R11 wardrobe. No viewer, renderer or
+// Self-contained glTF 2.0 binary for the R16 wardrobe. No viewer, renderer or
 // network service is needed beyond the normal cast modules and texture assets.
 import * as T from '../r8/three.js'
 import {build,actions} from './cast.js'
@@ -138,6 +138,27 @@ function finishes(doc,stream){
    use('KHR_materials_specular')
    item.extensions={KHR_materials_specular:{specularFactor:m.specularIntensity}}
   }
+  if(m.sheen>0){
+   use('KHR_materials_sheen')
+   item.extensions??={}
+   item.extensions.KHR_materials_sheen={
+    sheenColorFactor:m.sheenColor.toArray().map(x=>clamp(x*m.sheen)),
+    sheenRoughnessFactor:clamp(m.sheenRoughness)
+   }
+  }
+  if(m.anisotropy>0){
+   use('KHR_materials_anisotropy')
+   item.extensions??={}
+   item.extensions.KHR_materials_anisotropy={anisotropyStrength:m.anisotropy,anisotropyRotation:m.anisotropyRotation}
+  }
+  if(m.clearcoat>0){
+   use('KHR_materials_clearcoat')
+   item.extensions??={}
+   const coat={clearcoatFactor:m.clearcoat,clearcoatRoughnessFactor:m.clearcoatRoughness}
+   if(m.clearcoatRoughnessMap)coat.clearcoatRoughnessTexture=texture(m.clearcoatRoughnessMap)
+   if(m.clearcoatNormalMap)coat.clearcoatNormalTexture={...texture(m.clearcoatNormalMap),scale:m.clearcoatNormalScale.x}
+   item.extensions.KHR_materials_clearcoat=coat
+  }
   const index=append(doc.materials,item)
   materials.set(m,index)
   return index
@@ -157,9 +178,10 @@ function normals(src){
 
 function encodeMesh(obj,doc,accessor,material){
  const g=obj.geometry,a=g.attributes,m=obj.material
- if(Array.isArray(m))throw Error('R11 导出需要按材质拆分衣片')
+ if(Array.isArray(m))throw Error('R16 导出需要按材质拆分衣片')
  const attr={POSITION:accessor(a.position.array,3,true,34962)}
  if(a.normal)attr.NORMAL=accessor(normals(a.normal.array),3,false,34962)
+ if(a.tangent)attr.TANGENT=accessor(a.tangent.array,4,false,34962)
  if(a.uv)attr.TEXCOORD_0=accessor(a.uv.array,2,false,34962)
  if(a.color&&m.vertexColors)attr.COLOR_0=accessor(Float32Array.from(a.color.array,clamp),a.color.itemSize,false,34962)
  if(obj.isSkinnedMesh){
@@ -175,9 +197,12 @@ function encodeMesh(obj,doc,accessor,material){
   const targets=g.morphAttributes.position
   mesh.weights=[...obj.morphTargetInfluences]
   mesh.extras={targetNames:targets.map(t=>t.name)}
-  primitive.targets=targets.map(t=>{
+  primitive.targets=targets.map((t,i)=>{
    const delta=g.morphTargetsRelative?t.array:Float32Array.from(t.array,(v,k)=>v-a.position.array[k])
-   return {POSITION:accessor(delta,3,true,34962)}
+   const target={POSITION:accessor(delta,3,true,34962)}
+   const n=g.morphAttributes.normal?.[i]
+   if(n)target.NORMAL=accessor(g.morphTargetsRelative?n.array:Float32Array.from(n.array,(v,k)=>v-a.normal.array[k]),3,false,34962)
+   return target
   })
  }
  return append(doc.meshes,mesh)
@@ -234,7 +259,7 @@ function animate(actor,takes,start,doc,ids,accessor){
  const input=accessor(times,1,true),tracks=[]
  const clips=takes.map(name=>({name,channels:[],samplers:[]}))
  for(const [o,node] of ids){
-  if(o.isSkinnedMesh)continue
+  if(o.isSkinnedMesh&&!o.morphTargetInfluences?.length)continue
   function record(path,source,width){
    tracks.push({node,path,source,width,curves:takes.map(()=>new Float32Array(frames*width))})
   }
@@ -278,7 +303,7 @@ export async function exportActor(actor,action='idle',time=0){
  try{
   await take.ready
   take.pose(time,takes[0])
-  const doc={asset:{version:'2.0',generator:'人间乐园 · R11'},scene:0,scenes:[{name:take.root.name}],
+  const doc={asset:{version:'2.0',generator:'人间乐园 · R16'},scene:0,scenes:[{name:take.root.name}],
    nodes:[],meshes:[],materials:[],textures:[],images:[],samplers:[],skins:[],accessors:[],bufferViews:[]}
   const stream=writer(doc),materials=finishes(doc,stream)
   const ids=hierarchy(take,doc,stream.accessor,materials.material)

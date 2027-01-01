@@ -3,7 +3,7 @@ import * as T from '../r8/three.js'
 import {bindArms} from './limbs.js'
 import {wristAccessories} from './wrist.js'
 const stanceFraction=.564
-const span=[.192,.174,.170,.19,.20,.193,.176,.202]
+const span=[.184,.168,.158,.181,.20,.187,.164,.190]
 function bone(parent,name,x,y,z){
  const b=new T.Bone()
  b.name=name
@@ -51,17 +51,17 @@ const profiles=[
  [.90,.205,-.56,.019,.38,.012,.016]
 ]
 // Stance measured in the rest frame. Hands settle independently with the
-// loaded shoulder. The last two columns are elbow flexion and forearm roll.
+// loaded shoulder.
 const stance=[
- // foot spread, facing, weight shift, shoulder tilt, right/left elbow, right/left pronation
- [.099,-.048,.027,.036,[.518,.316],[.91,.68]],
- [.096,.068,.029,.032,[.347,.412],[.74,.91]],
- [.102,-.042,.021,.023,[.297,.351],[.93,.72]],
- [.117,.074,.029,.044,[.463,.303],[.83,.65]],
- [.132,-.057,.037,.038,[.337,.57],[.66,1.07]],
- [.111,.024,.019,.025,[.323,.271],[.78,.85]],
- [.092,-.043,.03,.026,[.089,.442],[.028,.86]],
- [.123,.038,.022,.031,[.274,.39],[.81,.71]]
+ // foot spread, facing, weight shift, shoulder tilt
+ [.103,-.097,.046,.044],
+ [.095,.117,.045,.045],
+ [.094,-.073,.048,.038],
+ [.112,.099,.041,.063],
+ [.132,-.093,.048,.05],
+ [.114,.036,.029,.027],
+ [.089,-.062,.04,.035],
+ [.121,.077,.038,.048]
 ]
 function limbPose(leg,foot){
  const a=leg.shin.position,b=leg.foot.position
@@ -81,8 +81,8 @@ function stride(r,i,walk,phase,load){
  const {legs,torso}=r
  const [,step,,,,,stagger]=profiles[i]
  const duty=stanceFraction,air=1-duty
- const hip=walk?.049*cos(phase-.13):.15*stagger
- const pelvis=q(0,hip,(walk?.014:.003)*load)
+ const hip=walk?.049*cos(phase-.13):-.46*stance[i][1]
+ const pelvis=q(0,hip,(walk?.014:.024)*load)
  const targets=[]
  let y=walk?.906:.910
  for(const leg of legs){
@@ -93,7 +93,7 @@ function stride(r,i,walk,phase,load){
   // return has the same velocity at heel-strike and toe-off.
   const travel=u<duty?1-2*u/duty:2*f*f*(3-2*f)-1-(2*air/duty)*f*(1-f)*(1-2*f)
   const lift=sin(PI*f)**2
-  const foot=V(s*(walk?.090:stance[i][0]),.087+(walk?lift*(.023+.245*step):0),-.014+(walk?travel*step:stagger*s))
+  const foot=V(s*(walk?.090:stance[i][0]),.087+(walk?lift*(.023+.245*step):0),-.014+(walk?travel*step:stagger*s*1.94))
   const p=leg.upper.position.set(s*.09,0,0).applyQuaternion(pelvis)
   p.x+=torso.position.x
   const reach=leg.shin.position.length()+leg.foot.position.length()-.00016
@@ -104,6 +104,11 @@ function stride(r,i,walk,phase,load){
  legs.forEach((leg,k)=>{
   leg.upper.position.y+=y
   limbPose(leg,targets[k])
+  if(!walk){
+   // A planted heel with an independently turned toe on each side.
+   const toe=[[-.133,.016],[.046,-.022],[-.039,-.071],[.035,.114],[-.15,.085],[-.044,.148],[-.113,-.021],[-.127,.078]][i][k]
+   leg.foot.quaternion.multiply(q(0,toe,0))
+  }
  })
 }
 
@@ -122,14 +127,20 @@ const wraps=[
 ]
 function digits(a,t,grip,point,B,id){
  const {s,joints}=a
- const idle=.019*sin(t*1.28+s*.47)+.039*cos(id*1.9+s*.92)
+ const idle=.014*sin(t*1.21+s*.47)+.02*cos(id*1.9+s*.92)
+ // Relaxed palms retain the natural cascade from index to little finger.
+ // A working grasp replaces these values, so wrist roll never causes a fist.
+ const tension=[.31,.25,.47,.39,.33,.305,.215,.46][id]+.048*s*sin(id*1.46+1.12)
  for(let k=0;k<4;k++){
   const start=3+3*k
   const curl=grip?
    B.slice(3*k,3*k+3):
    point?k===0?[.013,.025,.014]:[.97+.055*k,1.48,.88]:
-   [.098+.045*k+idle,.199+.096*k+idle,.085+.066*k+idle*.72]
-  const spread=point||grip?(k-1.57)*.006:[-.111,-.025,.049,.157][k]+.008*sin(1.27*id+s)
+   [.064+.098*tension+.027*k+idle,.132+.125*tension+.074*k*tension+idle,.064+.075*tension+.046*k*tension+idle*.72]
+  // Leave a little space at the index web under a heavy curl.
+  const spread=point||grip?
+   (k-1.57)*.006-(k===0?(point?.121:.037):0):
+   [-.062,-.012,.034,.072][k]*(1.16-.31*tension)+.009*sin(1.27*id+s+.93*k)
   joints[start].rotation.set(spread,0,-s*curl[0])
   joints[start+1].rotation.z=-s*curl[1]
   joints[start+2].rotation.z=-s*curl[2]
@@ -139,14 +150,89 @@ function digits(a,t,grip,point,B,id){
   thumb.rotation.set(B[12],-s*B[13],-s*B[14],'ZXY')
   tip.rotation.set(B[15],-s*B[16],-s*B[17])
  }else if(point){
-  thumb.rotation.set(.28,s*.37,-s*.62,'ZXY')
+  thumb.rotation.set(.165,s*.37,-s*.62,'ZXY')
   tip.rotation.set(.74,s*.12,s*.26)
  }else{
-  thumb.rotation.set(.135+idle,s*.102,s*.112,'ZXY')
-  tip.rotation.set(.079,s*.04,s*.092)
+  thumb.rotation.set(.073+.095*tension+idle,s*.115,s*(.146-.069*tension),'ZXY')
+  tip.rotation.set(.068+.123*tension,s*.047,s*.075)
  }
 }
 
+// Resolve the elbow in the torso frame. The palm has its own frame: a
+// contact is tied to the hat or garment instead of driven by a screen angle.
+function reach(arm,target,pole,orientation){
+ const {upper,fore,hand,twist}=arm
+ const a=fore.position,b=hand.position
+ const aim=target.clone().sub(upper.position),length=aim.length()
+ const along=(length*length+a.lengthSq()-b.lengthSq())/(2*length)
+ aim.normalize()
+ pole.addScaledVector(aim,-pole.dot(aim)).normalize()
+ const elbow=aim.multiplyScalar(along).addScaledVector(pole,sqrt(max(0,a.lengthSq()-along*along)))
+ const second=target.clone().sub(upper.position).sub(elbow).normalize()
+ upper.quaternion.setFromUnitVectors(a.clone().normalize(),elbow.normalize())
+ const axis=b.clone().normalize()
+ fore.quaternion.setFromUnitVectors(axis,second.applyQuaternion(upper.quaternion.clone().invert()))
+ hand.quaternion.multiplyQuaternions(upper.quaternion,fore.quaternion).invert().multiply(orientation)
+ // Axial rotation belongs to the radius, with the residual bend in the wrist.
+ const h=hand.quaternion,projection=h.x*axis.x+h.y*axis.y+h.z*axis.z
+ twist.quaternion.set(axis.x*projection,axis.y*projection,axis.z*projection,h.w).normalize()
+}
+function brim(arm,head){
+ // Pin the thumb pad below and the index above the right return of A Ye's
+ // visor. The other fingers curl away from his brow. Head tilt moves all targets.
+ const pivot=V(-.068,.041,.117),roll=q(0,-.207,.041,'YXZ')
+ const wrist=V(-.147416,-.012877,.133498).sub(pivot).applyQuaternion(roll).add(pivot).applyQuaternion(head.quaternion).add(head.position)
+ const orientation=head.quaternion.clone().multiply(roll).multiply(new T.Quaternion(.950881,-.140135,.248615,.119909).normalize())
+ reach(arm,wrist,V(-1,-1.29,.29),orientation)
+ const {joints}=arm
+ const bend=[[.599,1.64,.784],[1.06,1.33,.54],[1.02,1.32,.61],[1,1.27,.72]]
+ for(let k=0;k<4;k++){
+  const j=k*3+3
+  joints[j].rotation.set([-.088,.005,.038,.088][k],0,bend[k][0])
+  joints[j+1].rotation.z=bend[k][1]
+  joints[j+2].rotation.z=bend[k][2]
+ }
+ joints[15].rotation.set(.316,-.144,.505,'ZXY')
+ joints[16].rotation.set(-.198,-.108,-.194)
+}
+// Wrist and elbow targets in the local torso frame, fitted to the
+// opening of each trouser pocket. Pin the fingers below the turned welt.
+function pocket(arm,i,t){
+ const {s,joints}=arm
+ const [x,y,z,pole,pitch,turn,adduct]=i===4?
+   [.186,-.029,.068,.54,-.082,.24,-.165]:
+   s<0?[.173,-.036,.056,.38,-.104,.24,-.16]:[.173,-.035,.056,.41,-.107,.27,-.154]
+ const wrist=V(s*x,y+.00045*sin(t*1.13+s),z)
+ reach(arm,wrist,V(s*pole,-.08,-1),q(pitch,-s*turn,s*adduct,'ZXY'))
+ for(let k=0;k<4;k++){
+  const j=3+3*k
+  joints[j].rotation.set([-.068,-.01,.024,.046][k],0,-s*(.044+.012*k))
+  joints[j+1].rotation.z=-s*(.065+.017*k)
+  joints[j+2].rotation.z=-s*(.042+.005*k)
+ }
+ joints[15].rotation.set(.202,-s*.14,s*.155,'ZXY')
+ joints[16].rotation.set(.14,s*.068,s*.09)
+}
+// Bind-space wrist targets in mm. The elbow follows the two-link solution;
+// the fingers relax toward the hip instead of twisting through the wrist.
+const rests=[
+ null,
+ [[225,-79,62,.122,-.086,.429,-.011],[227,-78,61,.053,-.108,.39,-.008]],
+ [[227,-82,41,.174,-.057,.432,-.04],[225,-79,49,.145,-.089,.406,-.038]],
+ [[234,-76,65,.39,-.069,.437,-.056],[238,-79,56,.397,-.087,.448,-.046]],
+ null,
+ [[216,-86,29,.506,-.052,.351,-.047],[213,-85,34,.527,-.058,.327,-.042]],
+ [null,[182,28,98,.71,-.185,.65,-.40]], // Bag on right, left hand at the jacket hem.
+ [[221,-82,39,.336,-.072,.407,-.031],[224,-84,44,.373,-.082,.382,-.016]]
+]
+function settleAtSide(arm,i,t){
+ const {s}=arm
+ const [x,y,z,pole,pitch,turn,dev]=rests[i][s<0?0:1]
+ const phase=(i===6?.15:1)*sin(t*1.13+s*.75+i*.37)
+ reach(arm,V(s*(x+.61*phase),y+1.49*phase,z+1.8*phase).multiplyScalar(.001),
+   V(s*(pole+.013*phase),-.1,-1),q(pitch+.009*phase,-s*(turn+.017*phase),s*dev,'ZXY'))
+ digits(arm,t,false,false,wraps[i],i)
+}
 function pose(r,i,t,action){
  const {torso,head,arms}=r
  const [hz,,support,bias,turn,splay]=profiles[i]
@@ -155,17 +241,22 @@ function pose(r,i,t,action){
  const phase=t*2*PI*hz,breath=sin((1.42+.065*i)*t+.84*i)
  const shift=sin(.78*t+2.03*i)
  const load=walk?-sin(phase-.17):support+.078*shift
- const lean=bias+.004*breath+(walk?.018:0)
+ const lean=bias+.004*breath+(walk?.018:rest?[.005,.004,.004,.027,.024,0,-.009,.004][i]:0)
  const yaw=walk?-.067*cos(phase-.08):.013*shift+(rest?style[1]:0)+(point?.071:grip?.059:watch?-.058:0)
  const bank=(walk?-.028:rest?-style[3]:-.012)*load
  torso.position.x=(walk?.021:rest?style[2]:.011)*load
  torso.rotation.set(lean,yaw,bank,'YXZ')
  head.rotation.set(-.82*lean+(watch?.4:grip?.16:.01*shift),-.72*yaw+(point?.138:watch?-.05:.022*shift),-.72*bank+.009*sin(i*3+t*.48),'YXZ')
+ if(rest){
+  head.rotation.x+=[.035,-.014,.041,.064,.018,-.009,-.016,.022][i]
+  head.rotation.y+=[.008,-.033,-.019,.044,-.057,.017,.013,-.025][i]+.015*sin(.49*t+i)
+  head.rotation.z+=[-.027,.042,-.031,.047,-.028,.016,-.006,.013][i]
+ }
  stride(r,i,walk,phase,load)
  for(const arm of arms){
   const {upper,fore,hand,s}=arm
   const carrying=i===6&&s<0,active=i===6?s>0:s<0
-  const swing=walk?s*cos(phase-.19):0
+  const swing=walk?s*cos(phase-.19)*[.94,.78,1.04,.92,1.04,1.08,.81,.89][i]:0
   const lift=walk?sin(phase+.29)*s:0
   const settle=.012*shift+.007*breath+.024*s*load
   upper.position.y=.478+.0019*breath
@@ -173,33 +264,36 @@ function pose(r,i,t,action){
   let twist=-s*(turn+.042*swing+.014*shift)
   let wrist=.158+.033*swing+.019*lift+.026*settle
   let dev=s*[-.021,-.054,.002,-.015,-.025,-.022,-.046,-.054][i]+.012*settle
+  if(rest&&i===4&&s<0){
+   brim(arm,head)
+   continue
+  }
+  if(rest&&(i===0||(i===4&&s>0))){
+   pocket(arm,i,t)
+   continue
+  }
+  if(rest&&!carrying){
+   settleAtSide(arm,i,t)
+   continue
+  }
   if(carrying){
-   upper.rotation.set(.026-.112*swing,0,-.118)
+   upper.position.y-=.008
+   upper.rotation.set(.044-.112*swing,0,-.103)
    fore.rotation.set(-.089-.036*swing,0,-.018)
-   twist=.028;wrist=.034;dev=.128
+   twist=.206;wrist=.048;dev=.115
    r.bag.rotation.x=walk?.082*cos(phase-.43):-.006*breath
   }else if(active&&point){
-   upper.rotation.set(-1.226+.011*breath,0,-s*.01)
-   fore.rotation.set(-.468+.011*shift,0,-s*.071)
+   upper.rotation.set(-1.226+.011*breath+.067*sin(i*1.8),0,-s*.01)
+   fore.rotation.set(-.468+.011*shift-.044*sin(i*1.8),0,-s*(.071+.047*cos(i*2.4)))
    twist=-s*.45;wrist=.082;dev=.017*s
   }else if(active&&watch){
    upper.rotation.set(-.74,0,-s*.091)
    fore.rotation.set(-1.72,-s*.063,-s*1.102)
    twist=-s*1.10;wrist=.045;dev=s*.042
   }else if(active&&grip){
-   upper.rotation.set(-.555+.009*breath,0,s*.072)
+   upper.rotation.set(-.555+.009*breath+.071*sin(i*2.7),0,s*.072)
    fore.rotation.set(-1.107-.025*shift,0,-s*.248)
    twist=-s*.128;wrist=.096;dev=.067*s
-  }else if(rest){
-   const side=s<0?0:1,bend=style[4][side]
-   // Let the elbow fall back, never command the wrist directly through a cuff.
-   const restZ=splay-(.019+.044*(bend-.28))+[-.002,.002,.007,-.004,.003,.005,-.009,-.006][i]
-   upper.rotation.set(.035+.104*(bend-.28)+settle*.63,0,s*restZ-.21*bank)
-   const pocket=(i===0&&s<0)||(i===4&&s>0)
-   fore.rotation.set(-bend-.015*breath-.008*shift-(pocket?.14:0),0,s*(.32*splay-.008-(pocket?.124:0))-.48*bank)
-   twist=-s*(style[5][side]+.192+.027*shift)
-   wrist=(pocket?.29:.027)+.026*(bend-.28)+.014*breath
-   dev=s*(-.086+.032*cos(2*i+s)-(pocket?.24:0))
   }else{
    upper.rotation.set(.069+settle-.303*swing,0,s*(splay+.008*s*load))
    fore.rotation.set(-.219-.062*max(0,swing)-settle-.027*lift,0,s*(splay*.32-.015))

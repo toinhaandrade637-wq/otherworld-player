@@ -3,49 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>人间乐园 · THE HUMAN GAME · 人物</title>
+<title>人间乐园 · THE HUMAN GAME · 人物造型室</title>
 <link rel="icon" href="../assets/brand/the-human-game.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./r11/room.css">
+<link rel="stylesheet" href="./r11/room.css?v=16">
 </head>
 <body>
 <header>
- <a href="../#overview" id="wordmark" title="返回制作台"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>人间乐园<small>THE HUMAN GAME</small></span></a>
- <nav class="switch" aria-label="展示方式"><button id="photos" aria-pressed="true">定妆图</button><button id="model" aria-pressed="false">三维人物</button></nav>
+ <a href="../#overview" id="wordmark" aria-label="人间乐园，返回制作台"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>人间乐园<small>THE HUMAN GAME</small></span></a>
+ <nav class="switch" aria-label="展示方式">
+  <button id="photos" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.4"/><path d="m4 18 5-5 3 3 4-5 5 6"/></svg>定妆图</button>
+  <button id="model" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>三维人物</button>
+ </nav>
  <div id="utilities">
-  <label class="photoOnly"><select id="switchLook" aria-label="定妆场景"><option value="0">万界骰庭</option><option value="1">巨人住宅</option><option value="2">重力倒置城市</option></select></label>
-  <span class="modelOnly"><select id="light" aria-label="光照"><option value="0">窗光</option><option value="1">侧光</option><option value="2">柔光</option></select><select id="quality" aria-label="画质"><option value="0">流畅</option><option value="1" selected>精细</option><option value="2">原生</option><option value="3">4K</option></select></span>
+  <button class="modelOnly" id="compare" title="并排对照日常定妆图  C" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M12 4v16"/></svg>对照</button>
+  <button id="lightbox" title="切换背景" aria-label="浅色背景" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg></button>
+  <button id="focus" title="隐藏面板  F" aria-label="隐藏面板" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
  </div>
 </header>
+<aside class="castRail" aria-label="人物名单">
+ <div class="castHeading"><span>人物</span>
+ <button id="prev" aria-label="上一人"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+ <button id="next" aria-label="下一人"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+ </div>
+ <nav id="f-index" aria-label="选择人物"></nav>
+</aside>
 <main>
- <aside>
-  <div class="caption">人物 <span>CAST &nbsp; / &nbsp; 08</span></div>
-  <nav id="f-index" aria-label="选择人物"></nav>
-  <a class="archive" id="archive" href="archive.html">历次造型与修图 <span>↗</span></a>
+ <div class="inspector">
+ <section id="profile">
+  <div class="identity">
+   <div class="meta"><small id="counter"></small><small id="height"></small></div>
+   <h1 id="f-name"></h1><small id="latin"></small>
+   <div id="note"></div>
+  </div>
+  <div class="photoOnly scene"><select id="switchLook" aria-label="定妆场景"><option value="0">万界骰庭</option><option value="1">巨人住宅</option><option value="2">重力倒置城市</option></select></div>
+  <button class="modelOnly" id="settings" aria-expanded="false" aria-controls="workbench">试镜设置</button>
+ </section>
+ <aside id="workbench">
+  <section class="photoOnly" id="wardrobe">
+   <div class="caption">服装造型<small id="lookCount"></small></div>
+   <div id="looks"></div>
+  </section>
+  <section class="modelOnly" id="controls">
+   <div class="caption">试镜<small id="dimensions"></small></div>
+   <div class="pair"><select id="light" aria-label="光照"><option value="0">棚光</option><option value="1">侧光</option><option value="2">柔光</option></select><select id="quality" aria-label="画质"><option value="0">流畅</option><option value="1" selected>精细</option><option value="2">原生</option><option value="3">4K</option></select></div>
+   <div class="pair"><select aria-label="动作" id="action"><option value="idle">站立</option><option value="walk">行走</option><option value="point">指向</option><option value="watch">看表</option><option value="grip">握持</option></select>
+    <select aria-label="表面" id="surface"><option>材质</option><option>白模</option><option>线框</option><option>骨相</option></select></div>
+   <div class="transport"><button id="play" aria-label="播放或暂停">播放</button><input type="range" min="0" max="4" step="0.01" value="0" id="seek" aria-label="动作时间"><output id="elapsed">0.00 s</output></div>
+   <div class="pair"><button id="spin" aria-pressed="false">环绕</button><button id="gaze" aria-pressed="false" title="小角度转动视线，面部朝前时有效">看镜头</button></div>
+   <div class="pair"><button id="pure">纯场景</button><button id="save" title="包含站立、行走、指向、看表、握持五段动作">导出 GLB</button></div>
+  </section>
  </aside>
+  <a class="archive" id="archive" href="archive.html">历次造型与修图 <span>↗</span></a>
+ </div>
  <section id="board" class="photoOnly" aria-label="定妆图">
   <button class="still face" aria-label="放大肖像"><img alt="" id="platePhoto" draggable="false"></button>
-  <button class="still pose" aria-label="放大服装"><img alt="" id="costume" draggable="false"></button>
-  <nav id="angles" aria-label="定妆角度"></nav>
+  <button class="still pose" aria-label="放大服装" hidden><img alt="" id="costume" draggable="false"></button>
+  <div class="framing"><nav id="angles" aria-label="定妆角度"></nav><span class="tip">滚轮切换景别　·　← → 切换人物</span></div>
  </section>
  <section id="viewer" class="modelOnly" aria-label="三维试镜">
-  <div id="stage" tabindex="0" role="region" aria-label="拖动旋转，滚轮缩放，方向键旋转视角"></div>
-  <div class="topline"><span id="dimensions"></span><button id="pure">纯场景</button></div>
-  <nav id="cameras" aria-label="取景"><button>全身</button><button>半身</button><button>面部</button><button>侧面</button><button>背面</button></nav>
-  <div id="controls">
-   <button id="play" aria-label="播放或暂停">播放</button>
-   <select aria-label="动作" id="action"><option value="idle">站立</option><option value="walk">行走</option><option value="point">指向</option><option value="watch">看表</option><option value="grip">握持</option></select>
-   <select aria-label="表面" id="surface"><option>材质</option><option>白模</option><option>线框</option></select>
-   <button id="spin">环绕</button>
-   <button id="save" title="包含站立、行走、指向、看表、握持五段动作">导出 GLB</button>
-  </div>
+  <figure id="match" hidden>
+   <figcaption id="matchTitle"></figcaption>
+   <img id="reference" alt="" draggable="false">
+   <span id="missing" hidden>此造型暂无该角度的定妆图</span>
+  </figure>
+  <span id="liveLabel" hidden>三维人物</span>
+  <div id="stage" tabindex="0" role="region" aria-label="拖动旋转，滚轮切换景别，Shift 加滚轮精细缩放，方向键旋转视角"></div>
+  <div class="framing"><nav id="cameras" aria-label="景别与朝向"><button>全身</button><button>半身</button><button>特写</button><button>正面</button><button title="鼻尖朝画面左侧">朝左</button><button title="鼻尖朝画面右侧">朝右</button><button>背面</button></nav><span class="tip">拖动旋转　·　滚轮切换景别　·　Shift + 滚轮微调</span></div>
  </section>
 </main>
-<footer>
- <div class="title"><span id="counter"></span><h1 id="f-name"></h1><small id="latin"></small></div>
- <span id="note"></span>
- <div class="arrows"><button id="prev" aria-label="上一人">←</button><button id="next" aria-label="下一人">→</button></div>
-</footer>
+
 <dialog id="detail"><img alt=""><div><button id="zoom">放大</button><a id="original" download>保存定妆图</a><button id="close">关闭</button></div></dialog>
 <output id="status" role="status"></output>
-<script type="module" src="./r11/room.js"></script>
+<script type="module" src="./r11/room.js?v=16"></script>
 </body></html>

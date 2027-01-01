@@ -21,8 +21,9 @@ with sync_playwright() as pw:
    catch(e){return e instanceof RangeError&&e.message.includes('暂未定妆')}
  }''')
  for i in range(8):
-  d=p.evaluate('''i=>{
+  d=p.evaluate('''async i=>{
    const parent=new T.Group(),a=lib.createCharacter({id:lib.roster[i].name,episode:i>5?'EP03':i%3,detail:i%2?'full':'preview',pureScene:true})
+   await a.ready
    parent.add(a.root);parent.position.set(3,0,-2)
    a.root.position.set(.1,.2,.3);a.root.rotation.y=.26
    const right=()=>new T.Vector3().setFromMatrixPosition(a.arms[0].hand.matrixWorld)

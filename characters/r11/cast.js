@@ -1,4 +1,4 @@
-// R11 • shared performance in scene coordinates. The caller owns navigation and rendering.
+// R16 • shared performance in scene coordinates. The caller owns navigation and rendering.
 import * as T from '../r8/three.js'
 import {design,cast,looks} from '../r8/design.js'
 import {makeRig} from './rig.js'
@@ -29,7 +29,7 @@ export function build({id=0,episode=0,detail='full',height,pureScene=false}={}){
  })
  let disposed=false,transition=null,lastTime=0
  const actor={root,head:r.head,arms:r.arms,legs:r.legs,torso:r.torso,c,
-  id,episode,height:height??c.height,walkSpeed:r.walkSpeed*r.root.scale.y,look:'R11 · 日常定妆',ready:face?.ready??Promise.resolve(),
+  id,episode,height:height??c.height,walkSpeed:r.walkSpeed*r.root.scale.y,look:'R16 · 日常定妆',ready:face?.ready??Promise.resolve(),
   setAccessory(value){const a=r.root.getObjectByName('Optional');if(!a||disposed)return false;a.visible=!!value;return true},
   setPureScene(value){if(!disposed)root.visible=!value},
   crossfade(action,seconds=.24){
@@ -57,7 +57,7 @@ export function build({id=0,episode=0,detail='full',height,pureScene=false}={}){
   },
   dispose(){
    if(disposed)return
-   disposed=true;transition=null;joints.length=0
+   disposed=true;face.cancel();transition=null;joints.length=0
    const resources=new Set()
    root.traverse(n=>{
     if(n.skeleton)resources.add(n.skeleton)

@@ -66,6 +66,30 @@ function watch(g){
 }
 function bracelet(g,id){
  const {add,pipe,finish}=batch(g)
+ if(id===5){
+  // Flattened alternating links sit on the oval wrist in the radius frame.
+  // Place them by arc length, keeping the link spacing across the curved ends.
+  const a=26.1,b=34.5,count=32,arc=[0],shape=t=>vec(a*cos(t),0,b*sin(t))
+  for(let j=1;j<=256;j++){
+   const t=2*PI*j/256
+   arc.push(arc[j-1]+shape(t).distanceTo(shape(t-2*PI/256)))
+  }
+  for(let j=0;j<count;j++){
+   const length=arc[256]*j/count
+   let n=1
+   while(arc[n]<length)n++
+   const t=2*PI/256*(n-1+(length-arc[n-1])/(arc[n]-arc[n-1]))
+   const tangent=vec(-a*sin(t),0,b*cos(t)).normalize()
+   const axis=vec(0,1,0).applyAxisAngle(tangent,(j%2?1:-1)*.68)
+   const link=Array.from({length:16},(_,k)=>{
+    const u=k*PI/8
+    return shape(t).addScaledVector(tangent,4.76*cos(u)).addScaledVector(axis,3.16*sin(u))
+   })
+   pipe(j===16?gold:j%2?nickel:steel,link,1.02,20,true)
+  }
+  finish()
+  return
+ }
  const leather=id===2
  for(let k=0;k<(leather?2:1);k++){
   const level=k*22
@@ -75,10 +99,10 @@ function bracelet(g,id){
    add(dark,b,0,level)
    for(const dy of [-8,8])pipe(edge,Array.from({length:20},(_,i)=>[27*cos(i*PI/10),level+dy,35*sin(i*PI/10)]),1.2,42,true)
   }
-  const count=id===0?32:leather?14:20
+  const count=leather?14:32
   for(let j=0;j<count;j++){
    const a=2*PI*j/count
-   const r=id===0?3.1:leather?2.55:4.9
+   const r=leather?2.55:3.1
    const m=leather?steel:j%5===0?gold:j%2?nickel:steel
    add(m,new T.SphereGeometry(r,9,6),(leather?27:25.4)*cos(a),level+.36*cos(7*a),(leather?35:33.4)*sin(a))
   }
@@ -134,7 +158,7 @@ export function wristAccessories(c,r){
  for(const a of r.arms){
   const {s,twist}=a
   const i=c.id
-  if((i===7&&s===-1)||(i===0&&s===1)||i===2||i===5){
+  if((i===7&&s===-1)||(i===0&&s===1)||i===2||(i===5&&s===-1)){
    const band=new T.Group()
    band.name=i===7?'旧银表':i===2?'铆钉腕带':'手链'
    band.position.copy(a.hand.position).normalize().multiplyScalar(i===7?-.038:i===2?-.029:-.025)
