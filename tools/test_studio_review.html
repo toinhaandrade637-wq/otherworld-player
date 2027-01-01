@@ -34,7 +34,7 @@ async function run(id){
   check(reachable(expand),'无法选择机位');
   expand.click();
   check(strip.getClientRects().length&&expand.getAttribute('aria-expanded')==='true','无法展开机位列表');
-  const cards=strip.querySelectorAll('button:enabled');
+  const cards=strip.querySelectorAll('button:enabled:not([hidden])');
   if(cards.length){
    const key=k=>a.document.activeElement.dispatchEvent(new a.KeyboardEvent('keydown',{bubbles:true,key:k,cancelable:true}));
    key('End');

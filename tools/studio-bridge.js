@@ -657,7 +657,10 @@ function zeroDisplay(w,d,base){
    if(!native&&s.cameras.some(c=>c.id===s.activeCamera))back=s.activeCamera;
    hud.classList.toggle('studio-walking',walking);
    s.nativePanel={available:true,open:native};
-   s.readout={...s.readout,canFreeWalk:walk,freeWalking:walking,walking,walkLocation:get('title').textContent};
+   const location=get('title').textContent,description=get('place')?.textContent||'';
+   const placeId=location==='空教室'?(description.includes('黑板')?9:8):
+    location.includes('归途门区')?12:location==='第零号世界'||location.includes('云上站台')?0:places.indexOf(location);
+   s.readout={...s.readout,placeId,canFreeWalk:walk,freeWalking:walking,walking,walkLocation:location};
    const intro=actions().find(b=>b.textContent.startsWith('从车厢出发'));
    s.groups.push({id:'route',label:'剧情排演',items:[
     button('zero:story',preview()?'返回排演':intro?'从车厢出发':'继续排演'),

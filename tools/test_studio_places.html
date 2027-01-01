@@ -1,0 +1,99 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人间乐园 · 地点与机位复测</title>
+<style>body{margin:0;background:#16272b;color:#fff;font:14px/1.5 system-ui}iframe{display:block;border:0}pre{white-space:pre-wrap;margin:12px}</style>
+<iframe title="制作台" width="900" height="550" src="../index.html#ep00"></iframe>
+<pre role="status">载入万界骰庭…</pre>
+<script type="module">
+const frame=document.querySelector('iframe'),log=document.querySelector('pre'),a=frame.contentWindow;
+const q=s=>a.document.querySelector(s),all=s=>[...a.document.querySelectorAll(s)],sleep=t=>new Promise(r=>setTimeout(r,t));
+const state=()=>a.OWStudio?.getState(),id=()=>String(state()?.activeCamera),child=()=>q('[data-portal-frame]').contentWindow;
+const visible=()=>all('#film-strip button:not([hidden])').map(b=>b.dataset.camera);
+function check(ok,msg){if(!ok)throw Error(msg)}
+async function until(fn,msg){
+ const end=Date.now()+110000;
+ while(!fn()){check(Date.now()<end,msg);await sleep(150)}
+}
+function hit(b){
+ if(!b||!b.getClientRects().length)return false;
+ const r=b.getBoundingClientRect();
+ return b.contains(a.document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+}
+async function click(el){
+ const b=typeof el==='string'?q(el):el;
+ check(b&&!b.disabled,'控件不可用 '+el);
+ if(!hit(b)){b.scrollIntoView({block:'center',behavior:'instant'});await sleep(100)}
+ check(hit(b),'控件被遮挡 '+(b.id||b.textContent));
+ b.click();await sleep(140)
+}
+async function switchScene(scene){
+ await click('#nav-toggle');
+ await click('#world-tabs [data-scene="'+scene+'"]');
+ await ready(scene)
+}
+async function ready(scene){
+ await until(()=>state()?.scene===scene&&state().ready&&hit(q('#place-toggle')),scene+' 未就绪');
+ check(q('#sidebar').hidden&&q('#camera-drawer').hidden,'面板残留')
+}
+async function coverage(total){
+ await click('#camera-expand');
+ const ids=[];
+ for(const b of all('#shot-areas button')){
+  await click(b);
+  const group=visible();
+  check(group.length>0&&group.length<total,b.textContent+' 分组不正确');
+  ids.push(...group)
+ }
+ check(ids.length===total&&new Set(ids).size===total,'机位重复或遗漏');
+ await click('#camera-expand')
+}
+async function place(n,shot){
+ await click('#place-toggle');await click('[data-place="'+n+'"]');
+ await until(()=>state().readout.placeId===n&&id()===shot,'教室地点或机位错误 '+n+' / '+state().readout.placeId+' / '+id());
+ check(child().EP08.inspect().roomID==='class','未进入教室')
+}
+try{
+ await ready('ep00');
+ await coverage(37);
+ await click('#place-toggle');
+ await click(all('.place-card').find(b=>b.textContent.includes('博物馆')));
+ await until(()=>id()==='mRift','未抵达断桥');
+ await click('#film-prev');check(id().startsWith('m'),'翻页跳出博物馆');
+ await click('#film-next');check(id()==='mRift','断桥无法返回');
+ log.textContent+='\n万界通过';
+ await switchScene('ep03');
+ const season=()=>child().EP03.diagnostics().season;
+ const before=id();
+ for(const [width,height] of [[1366,768],[1024,768],[844,390],[768,540],[390,844],[320,568]]){
+  frame.width=width;frame.height=height;await sleep(280);
+  for(const s of ['#nav-toggle','#place-toggle','#studio-quality','#ep00-white','#camera-expand','#season-bar button']){
+   check(all(s).length&&all(s).every(hit),width+' 挡住 '+s)
+  }
+ }
+ frame.width=900;frame.height=550;await sleep(300);
+ const seasons=all('#season-bar button');check(seasons.length===4,'未显示四季');
+ for(const n of [1,2,3,0]){
+  await click(seasons[n]);
+  await until(()=>season()===n&&seasons[n].getAttribute('aria-pressed')==='true','季节不同步 '+n);
+  check(id()===before,'切换季节改变了机位')
+ }
+ await click('#portal-walk');check(seasons.every(b=>b.disabled),'步行时四季状态错误');
+ await click('#portal-walk');check(seasons.every(b=>!b.disabled),'四季未恢复');
+ log.textContent+='\n森林通过';
+ await switchScene('ep08');
+ check(q('#season-bar').hidden,'四季面板残留');
+ await place(8,'0');await coverage(13);
+ const empty=()=>child().EP08.inspect().empty,initial=empty();
+ await click('#class-cast');check(empty()!==initial&&id()==='0','人物切换改变机位或无效');
+ await click('#class-cast');check(empty()===initial,'人物显示未恢复');
+ frame.width=320;frame.height=568;await sleep(300);
+ for(const s of ['#nav-toggle','#place-toggle','#class-cast','#portal-walk','#camera-expand','#film-next'])check(hit(q(s)),'教室窄屏遮挡 '+s);
+ frame.width=900;frame.height=550;await sleep(280);
+ await click('#film-next');check(id()==='8','未到左侧窗边');
+ await click('#portal-walk');check(state().readout.walking,'步行未启动');
+ await click('#portal-walk');check(id()==='8','步行后未回到窗边');
+ await place(9,'4');await place(12,'5');
+ log.textContent+='\n教室通过';
+ document.body.dataset.result='pass'
+}catch(e){log.textContent+='\n'+e.message+'\n'+e.stack;document.body.dataset.result='fail'}
+</script>
