@@ -34,11 +34,37 @@ footer small{font-size:inherit}footer small,footer output{background:#eeeef0dc;b
 #stage{top:10dvh;height:78dvh}canvas,#plate{height:100%;max-height:154vw;top:50%;transform:translateY(-50%)}#plate{background:none}#photo.tight{height:100%;object-position:50% 50%}nav{bottom:8.6dvh;padding:4px;max-width:98vw}nav button{padding:10px clamp(8px,3vw,15px);font-size:12px}#aids{right:14px;bottom:17dvh;gap:4px}#aids button{padding:0 9px;min-height:32px;font-size:11px}
 footer{justify-content:center;font-size:10px;text-align:center;bottom:2vh}footer small{background:#ffffff91} }
 @media(max-height:540px){aside{display:none}header{top:8px}footer{bottom:4px;font-size:9px}nav{bottom:36px}nav button{font-size:11px;padding:6px 11px}#aids{bottom:16%}}
+#crops button{position:relative;letter-spacing:.16em}
+@media(min-aspect-ratio:1/1) and (min-width:781px) and (min-height:541px){
+ aside{top:30vh}aside p{margin-top:20px}
+ #crops{left:var(--edge);top:calc(30vh + clamp(165px,13vw,205px));bottom:auto;transform:none;flex-direction:column;gap:3px;box-shadow:none;padding:0;background:none;backdrop-filter:none}
+ #crops button{display:flex;align-items:center;gap:12px;background:none;color:#494946;padding:8px 14px 8px 0}
+ #crops button:before{content:'';width:13px;height:1px;background:currentColor;transition:width .22s}
+ #crops button[aria-pressed=true]{color:#171714;font-weight:650}
+ #crops button[aria-pressed=true]:before{width:30px}
+ nav:not(#crops){left:var(--edge);transform:none;bottom:max(68px,10vh);padding:5px 6px}
+ nav:not(#crops) button{padding:10px clamp(9px,1.1vw,20px)}
+ #aids{bottom:max(68px,10vh)}
+}
+@media(max-aspect-ratio:1/1),(max-width:780px){
+ body.model #stage{top:12dvh;height:66dvh}
+ body.model aside{display:none}
+ #crops{bottom:15.25dvh;padding:2px 3px}
+ #crops button{padding:8px 15px}
+ #aids{bottom:24dvh}
+}
+@media(max-height:540px){
+ #crops{bottom:auto;left:var(--edge);top:60px;transform:none;flex-direction:column;background:none;box-shadow:none;padding:0}
+ #crops button{padding:8px 10px}
+ nav:not(#crops){transform:none;left:var(--edge);bottom:38px}
+}
+@media(max-height:645px) and (min-width:781px){aside p{display:none}#crops{top:calc(30vh + 130px)}}
+@media(max-width:365px){.mode button{padding:8px}.brand{font-size:12px}footer small{padding:3px}}
 </style></head>
 <body>
 <div id="panel" hidden></div>
 <div id="stage">
-<canvas aria-label="林序的实时三维头肩模型，可拖动旋转"></canvas>
+<canvas aria-label="林序的实时三维全身模型，可拖动旋转"></canvas>
 <div id="plate"><img id="photo" alt="林序定妆图" draggable="false"></div>
 <div id="wait" hidden>正在加载林序的三维模型</div>
 <p role="alert" hidden></p>
@@ -47,12 +73,15 @@ footer{justify-content:center;font-size:10px;text-align:center;bottom:2vh}footer
 <div class="brand">人间乐园 <span>THE HUMAN<br>GAME</span></div>
 <div class="mode"><button id="still" aria-pressed="true">定妆图</button><button id="mesh" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M10 1 18 5.5V14.5L10 19 2 14.5V5.5Z M2 5.5 10 10 18 5.5M10 10V19"/></svg>三维人物</button></div>
 </header>
-<aside><small>01 &nbsp; / &nbsp; CAST</small><h1>林序</h1><div class="roman">LIN XU</div><p class="photoOnly">定妆照</p><p class="meshOnly">头肩模型</p></aside>
+<aside><small>01 &nbsp; / &nbsp; CAST</small><h1>林序</h1><div class="roman">LIN XU</div><p class="photoOnly">定妆照</p><p class="meshOnly">三维试装</p></aside>
 <nav aria-label="定妆图景别" class="photoOnly" id="phNav">
 <button data-ph="full">全身</button><button data-ph="half">半身</button><button data-ph="face">特写</button><button data-ph="side">侧面</button><button data-ph="back">背面</button>
 </nav>
 <nav class="meshOnly" id="meshNav" aria-label="三维角度">
 <button data-yaw="0">正面</button><button data-yaw="-0.64">斜面</button><button data-yaw="-1.53">左侧</button><button data-yaw="3.03">背面</button><button data-yaw="1.57">右侧</button>
+</nav>
+<nav class="meshOnly" id="crops" aria-label="三维景别">
+<button data-size=".194">全身</button><button data-size=".398">半身</button><button data-size="1.04">特写</button>
 </nav>
 <div id="aids" class="meshOnly">
 <button id="life" aria-pressed="false">自然眨眼</button>
@@ -74,13 +103,15 @@ function photo(key){
  for(const el of all('[data-ph]'))pressed(el,el===btn)
  angle=key
 }
-const controls=()=>all('#meshNav button,#aids button')
+const controls=()=>all('#meshNav button,#aids button,#crops button')
 function update(){
  const l=window.lin
  if(!model||!l)return
  const view=l.view,delta=a=>Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))
  for(const b of all('[data-yaw]'))pressed(b,delta(view.yaw-Number(b.dataset.yaw))<.08)
- get('detail').textContent=view.zoom>1.5?'回到肩像':'眼部特写'
+ const crop=view.zoom<.283?'.194':view.zoom<.7?'.398':'1.04'
+ for(const b of all('[data-size]'))pressed(b,b.dataset.size===crop&&view.zoom<1.5)
+ get('detail').textContent=view.zoom>1.5?'回到特写':'眼部特写'
  pressed(get('detail'),view.zoom>1.5)
  const t='WebGPU　'+Math.round(l.input[0])+' × '+Math.round(l.input[1])+'　·　拖动旋转　滚轮缩放'
  if(get('tip').textContent!==t)get('tip').textContent=t
@@ -96,30 +127,38 @@ function mode(on){
  if(!window.lin){get('tip').textContent='WebGPU　·　准备中';activate();return}
  update();window.lin.wake()
 }
-function select(yaw){
+function select(yaw,zoom){
  if(!window.lin)return
  const side=Math.abs(yaw)>1.2&&Math.abs(yaw)<2.8
- window.lin.select(yaw,side?-.16:yaw===3.03?-.09:-.11,1.04)
+ const z=zoom??(window.lin.goal.zoom>1.5?1.04:window.lin.goal.zoom)
+ window.lin.select(yaw,side?-.16:Math.cos(yaw)<-.88?-.09:-.11,z)
 }
 get('credits').onclick=async()=>{
  get('license').showModal()
  document.querySelector('pre').textContent=window.notices||await Promise.all(['NOTICE','LICENSE'].map(f=>fetch(f).then(x=>x.text()))).then(t=>t.join('\n'))
 }
 get('still').onclick=()=>mode(false)
-get('mesh').onclick=()=>mode(true)
+get('mesh').onclick=()=>{
+ if(model)return
+ mode(true)
+ const match=()=>select(angle==='back'?3.03:angle==='side'?-1.53:0,angle==='full'?.194:angle==='half'?.398:1.04)
+ if(window.lin)match()
+ else addEventListener('lin-ready',match,{once:true})
+}
 for(const b of all('[data-ph]'))b.onclick=()=>photo(b.dataset.ph)
 for(const b of all('[data-yaw]'))b.onclick=()=>select(Number(b.dataset.yaw))
-get('home').onclick=()=>select(0)
+for(const b of all('[data-size]'))b.onclick=()=>select(window.lin.goal.yaw,Number(b.dataset.size))
+get('home').onclick=()=>select(0,1.04)
 get('detail').onclick=()=>{
  const v=window.lin.goal
- if(v.zoom>1.5)return select(0)
+ if(v.zoom>1.5)return select(0,1.04)
  window.lin.select(0,-.11,2.35);v.panY=.098
 }
 get('life').onclick=()=>{
  live=!live;window.lin.play(live)
  pressed(get('life'),live);get('life').textContent=live?'静止观察':'自然眨眼'
 }
-document.querySelector('canvas').ondblclick=()=>select(0)
+document.querySelector('canvas').ondblclick=()=>select(0,1.04)
 const sequence=['full','half','face']
 let rolled=0,wheel=0,fromY=0
 const step=dir=>photo(sequence[Math.min(2,Math.max(0,(sequence.includes(angle)?sequence.indexOf(angle):1)+dir))])
@@ -135,12 +174,12 @@ get('plate').onpointerup=e=>{if(Math.abs(e.clientY-fromY)>34)step(e.clientY>from
 addEventListener('keydown',e=>{
  if(get('license').open||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return
  e.preventDefault()
- if(e.key==='Home')return model?select(0):photo('face')
+ if(e.key==='Home')return model?select(0,1.04):photo('face')
  const dir=e.key==='ArrowLeft'||e.key==='ArrowDown'?-1:1
  if(!model)return step(dir)
  if(!window.lin)return
  const v=window.lin.goal,zoom=e.key==='ArrowUp'||e.key==='ArrowDown'
- window.lin.select(v.yaw+(zoom?0:dir*.25),v.pitch,Math.max(.91,Math.min(3.8,v.zoom*(zoom?Math.pow(1.15,dir):1))))
+ window.lin.select(v.yaw+(zoom?0:dir*.25),v.pitch,Math.max(.176,Math.min(3.8,v.zoom*(zoom?Math.pow(1.15,dir):1))))
 })
 addEventListener('lin-frame',update)
 addEventListener('lin-error',()=>{get('wait').hidden=true;get('tip').textContent='WebGPU 不可用'})

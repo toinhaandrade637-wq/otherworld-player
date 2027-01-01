@@ -66,7 +66,7 @@ pub const Affine = struct {
 };
 
 const near = 300;
-const far = 3000;
+const far = 15000;
 /// Orbit turns around this point and zoom keeps it in place on screen: the middle of the face, inside the head.
 const pivot = Vec{ 0, -30, -50 };
 /// Orbit shows everything this much lower than the photos, as a part of the picture height, so his face is nearer the middle.
@@ -109,17 +109,28 @@ pub fn place(frame: *types.Frame, shot: Shot) Affine {
     const v = if (take) [6]f32{ 0, 0.029670597, 0, 4.675273, 80.38196, -1212.5857 } else fit.views[0];
     const rest = if (take) Affine.euler(v[0], v[1], v[2]).carrying(@splat(0), v[3..6].*) else referenceView(if (orbit) 0 else @min(shot.camera, fit.views.len) - 1);
     // Rotate around the original skull centre, even during the lean.
-    const focus = shot.focus;
-    const view = if (orbit) Affine.euler(v[0] + shot.yaw, v[1] + shot.pitch, v[2]).carrying(focus, rest.apply(focus)) else rest;
-    const zoom = if (orbit) shot.zoom else 1;
-
+    // Lin Xu uses the original portrait lens above 0.91. The wider
+    // shots move a real 90 mm camera backwards; the pivot descends
+    // from the skull to the thorax and pelvis as the frame opens.
+    const crop = if (orbit) @max(0.148,shot.zoom) else 1;
+    const travel = @max(0,1 / crop - 1.0 / 0.91);
+    const widen = @min(1,travel / 0.42);
+    const fraction = widen * widen * (3 - 2 * widen);
+    const zoom = crop + (0.75 - crop) * fraction;
+    const focus = shot.focus + Vec{ 0, -164.5 * travel, -28 * fraction };
+    var center = rest.apply(shot.focus);
+    center[1] *= 1.0 - fraction;
+    center[2] *= zoom / crop;
+    const slope = v[1] + shot.pitch;
+    const elevation = @max(slope, -0.059 * fraction - 0.65 * (1 - fraction));
+    const view = if (orbit) Affine.euler(v[0] + shot.yaw, elevation, v[2]).carrying(focus, center) else rest;
     const sy: f32 = if (take) 3120.0 / 480.0 else fit.focal / (fit.image_size[1] / 2.0);
     const sx = sy * shot.height / shot.width;
-    const c = rest.apply(focus);
+    const c = center;
     // Only the moving take uses the off-centre 960 px film gate.
     const shift_y = if (take) 40.0 / 960.0 else @as(f32, if (orbit) 2 * lower else 0);
     // Shift the film gate, keeping the orbit pivot, focus depth and gaze fixed.
-    const pan = if (orbit) 2 * zoom * shot.pan_y else 0;
+    const pan = if (orbit) 2 * crop * shot.pan_y else 0;
     const shift = [2]f32{ (1 - zoom) * sx * c[0] / c[2], (1 - zoom) * sy * c[1] / c[2] + shift_y + pan };
     inline for (.{ view.x, view.y, view.z, view.t }, 0..) |axis, i| {
         frame.view_proj[4 * i ..][0..4].* = .{
@@ -172,12 +183,14 @@ const sh = if (types.studio) [9][3]f32{
 fn studioFlash(frame: *types.Frame, at: Vec) void {
     const direction = normalize(at);
     const right = normalize(cross(.{ 0, 1, 0 }, direction));
-    const x = scale(right, 1.0 / 300.0);
-    const y = scale(cross(direction, right), 1.0 / 360.0);
+    const span = frame.viewport[1] / @max(frame.params[1], 0.001);
+    const sw = @min(1.0, @max(0.0,(span - 455.0)/1170.0));
+    const x = scale(right, 1.0 / (300.0 + 320.0*sw));
+    const y = scale(cross(direction, right), 1.0 / (360.0 + 820.0*sw));
     // The forward lean puts the fringe beyond the original 390 mm
     // half-depth. Leave room for the swinging tips on both sides.
-    const z = scale(direction, -1.0 / 1120.0);
-    const centre: Vec = .{ 0, -120, -40 };
+    const z = scale(direction, -1.0 / (1120.0 + 1380.0*sw));
+    const centre: Vec = .{ 0, -120 - 612.0*sw, -40 };
     inline for (0..3) |i| {
         frame.sun_view_proj[4 * i ..][0..4].* = .{ x[i], y[i], z[i], 0 };
     }

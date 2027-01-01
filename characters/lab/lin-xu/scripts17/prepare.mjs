@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 const here = process.cwd()
 const cast = path.resolve(here, '../..')
-if(!fs.existsSync(path.join(cast,'r11','profile-0.bin'))) throw Error('Run at characters/lab/lin-xu on review/lin-xu-native')
+if(!fs.existsSync(path.join(cast,'r11','profile-0.bin'))) throw Error('Run at characters/lab/lin-xu on review/lin-xu-r18')
 const r11='repo/characters/r11'
 fs.mkdirSync(r11,{recursive:true})
 for(const f of ['anatomy.bin','profile-0.bin','dermis-0.webp'])fs.copyFileSync(path.join(cast,'r11',f),path.join(r11,f))

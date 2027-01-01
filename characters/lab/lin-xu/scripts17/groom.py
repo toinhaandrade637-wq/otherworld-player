@@ -37,7 +37,7 @@ def step(t):
     t=sat(t)
     return t*t*(3-2*t)
 def line(a):
-    return np.interp(np.abs(a),[0,.41,.72,.98,1.12,1.21,1.33,1.50,1.70,1.84,2.03,2.28,2.62,2.88,3.142],[82,79,69,47,28,15,28,34,35,23,-2,-15,-25,-32,-28])
+    return np.interp(np.abs(a),[0,.41,.72,.98,1.15,1.25,1.43,1.58,1.82,1.98,2.13,2.36,2.62,2.88,3.142],[82,79,70,52,35,16,36,39,40,27,1,-15,-25,-32,-28])
 def angles(pos):
     x,y,z=np.moveaxis(pos,-1,0)
     return np.arctan2(x,z),np.arctan2(y,np.hypot(x,z))
@@ -88,52 +88,69 @@ def family(n,m):
 # camera left and a shorter relaxed fold that clears the opposite temple.
 # Each guide has a family width, a weight, and its own comb path.
 FORE=[
-(11,9,[(12,111,-5),(3,135,11),(-25,137,41),(-55,105,63),(-80,68,50),(-83,41,19)]),
-(9,6,[(19,112,9),(9,136,29),(-13,126,62),(-48,87,82),(-68,69,70),(-82,52,45)]),
-(12,11,[(20,105,10),(7,131,40),(-13,108,78),(-33,76,94),(-65,53,75),(-81,44,46)]),
-(9,8,[(18,101,28),(13,115,60),(-8,94,86),(-41,77,93),(-64,47,78),(-74,35,53)]),
-(8,7,[(11,98,35),(10,101,73),(-11,74,93),(-38,54,93),(-59,43,78),(-71,27,55)]),
-(7,6,[(21,103,35),(19,107,65),(7,72,94),(-16,50,91),(-37,41,86),(-56,36,74)]),
-(5,4,[(16,90,44),(15,96,74),(-10,62,94),(-29,52,89),(-43,43,85),(-53,39,74)]),
-(5,2.6,[(17,89,44),(19,88,76),(8,66,89),(-4,46,89),(-19,34,85),(-34,31,79)]),
-(4,.54,[(25,90,29),(23,93,67),(15,57,92),(1,34,88),(-14,27,84)]),
-(2.8,.21,[(16,87,45),(21,78,75),(14,54,85),(6,34,85),(-4,26,84)]),
-(3.1,.52,[(19,94,35),(23,72,79),(24,53,85),(25,40,83),(20,32,80)]),
-(4,.66,[(24,94,36),(29,81,73),(32,68,87),(45,52,83),(63,47,67)]),
+# Low part and the recessed underlayer. Each arch ends on a separate
+# plane of the forehead, with the curl turning slightly back at its tip.
+(8,7,[(12,111,-5),(-3,134,15),(-30,132,39),(-59,98,57),(-76,68,45),(-80,43,22)]),
+(7,5,[(19,112,9),(11,134,33),(-19,121,65),(-47,94,80),(-68,65,63),(-78,48,40)]),
+(7,6,[(20,105,10),(7,125,41),(-16,98,77),(-34,72,88),(-60,52,75),(-76,43,48)]),
+(7,5,[(17,100,31),(11,108,65),(-8,86,86),(-38,64,88),(-58,48,73),(-67,33,58)]),
+(6,4,[(11,98,35),(6,98,69),(-13,71,86),(-32,56,87),(-51,42,78),(-61,36,69)]),
+(5,3,[(19,99,39),(15,93,71),(5,67,85),(-13,51,87),(-32,42,84),(-48,33,72)]),
+# Irregular outer fringe: successive smaller locks release at staggered
+# lengths and depths. No constant-width ribbon spans the eyebrow.
+(4,1.3,[(16,90,44),(17,95,77),(-5,63,96),(-21,51,94),(-42,43,86),(-55,32,74)]),
+(3.7,.94,[(17,89,44),(20,88,76),(5,64,92),(-13,48,91),(-29,40,87),(-40,30,83)]),
+(3.6,.86,[(18,91,44),(12,90,73),(-5,67,90),(-16,49,95),(-29,37,90),(-37,33,83)]),
+(3.4,.63,[(17,95,43),(16,90,72),(5,66,89),(-5,49,92),(-18,37,87),(-31,32,82)]),
+(3,.42,[(15,94,38),(16,92,69),(8,64,92),(-2,48,91),(-14,34,88),(-25,29,84)]),
+(4,.51,[(21,94,32),(18,88,71),(11,60,91),(-2,43,90),(-17,30,85)]),
+(3.4,.25,[(23,90,31),(22,87,72),(15,57,91),(3,38,89),(-10,28,84)]),
+(3.4,.17,[(21,90,31),(20,86,72),(15,56,88),(6,39,87),(-4,30,83)]),
+(2.9,.09,[(16,87,45),(22,78,75),(16,54,85),(11,37,85),(5,29,83)]),
+(2.7,.06,[(19,94,35),(23,72,79),(22,53,85),(20,42,82),(17,36,81)]),
+(3.1,.33,[(19,94,35),(23,72,79),(27,53,86),(28,41,85),(24,32,82)]),
+(3.5,.15,[(24,94,36),(29,81,73),(32,68,87),(41,54,82),(54,45,69)]),
 (7,5,[(24,100,22),(35,109,56),(45,79,78),(61,61,70),(74,45,48),(78,35,33)]),
 (9,7,[(22,109,12),(45,117,40),(63,94,56),(75,79,47),(84,56,27),(80,40,9)]),
 (8,5,[(22,104,-10),(39,126,13),(62,113,45),(77,82,45),(83,58,23),(79,38,7)]),
 (7,5,[(17,112,-5),(34,125,37),(53,96,69),(60,71,70),(66,52,63),(78,43,36)]),
-(9,6,[(8,112,-22),(-8,129,10),(-50,119,28),(-73,95,35),(-87,57,9),(-82,39,-3)]),
-(8,4,[(20,106,-10),(-6,131,6),(-44,133,38),(-76,90,55),(-87,53,45)]),
+(9,6,[(8,112,-22),(-8,129,10),(-50,119,28),(-73,95,35),(-81,57,9),(-82,39,-3)]),
+(8,4,[(20,106,-10),(-6,131,6),(-44,133,38),(-70,90,53),(-80,53,39)]),
 (6,3,[(15,112,-11),(21,134,14),(-7,137,36),(-32,124,62),(-54,97,76)]),
 (5,2,[(12,112,-18),(37,134,-10),(66,105,6),(77,88,24),(82,65,21)]),
-# Counter-flow locks cross the fringe at a shallower angle, with lifted tips.
-(5,2,[(25,98,36),(28,100,63),(9,77,96),(-17,56,102),(-49,51,90),(-73,59,67)]),
-(4,2,[(12,108,8),(-8,127,60),(-34,97,91),(-64,83,78),(-85,75,47),(-93,69,23)]),
-(4,2,[(18,109,9),(5,126,52),(-23,109,84),(-53,96,84),(-80,91,56)]),
-(3,1,[(19,99,28),(8,100,69),(-7,69,96),(-28,49,98),(-63,43,78)]),
-(3,1,[(21,99,28),(43,97,72),(60,74,78),(74,68,65),(87,69,41)]),
-(5,2,[(19,102,-2),(37,131,13),(66,107,58),(80,76,59),(82,57,38)]),
-(4,1.2,[(13,103,44),(10,103,74),(6,78,92),(-3,55,97),(-13,39,91),(-31,27,85)]),
-(3,.75,[(22,96,31),(20,84,72),(15,63,88),(8,39,88),(-4,28,84)]),
-(3,.36,[(21,98,32),(19,76,78),(16,57,85),(13,39,85),(8,29,82)]),
-(4,2.8,[(26,97,34),(16,103,71),(-15,96,103),(-50,75,97),(-78,69,69),(-90,82,48)]),
-(3.7,2,[(15,104,36),(27,112,68),(9,104,98),(-34,88,102),(-68,80,84),(-85,65,47)]),
-(4.7,3,[(19,96,34),(7,91,79),(-6,69,103),(-34,58,103),(-63,47,87),(-74,34,61)]),
-(3.6,2,[(6,106,10),(-24,129,46),(-47,120,73),(-64,99,90),(-88,89,48)]),
-(5,4,[(22,108,-8),(7,145,15),(-23,139,47),(-49,100,81),(-80,68,56)]),
-(4,3,[(20,112,-8),(42,129,22),(64,110,59),(72,93,74),(92,85,35)]),
-# The whorl divides into diagonal locks which cross the straighter
-# supporting layer. The last knots tuck into it above the hairline.
-(7,5,[(-25,109,-28),(-33,115,-70),(-40,73,-98),(-16,45,-103),(13,29,-95),(34,9,-84)]),
-(8,6,[(15,109,-26),(37,111,-70),(40,78,-97),(17,56,-104),(-25,34,-99),(-46,3,-72)]),
-(5,3,[(5,103,-27),(12,103,-81),(9,71,-104),(-17,51,-105),(-37,26,-87),(-40,-2,-71)]),
-(7,6,[(-4,107,-31),(-29,125,-51),(-59,95,-79),(-72,72,-71),(-53,34,-84),(-39,18,-82)]),
-(7,5,[(18,107,-39),(45,113,-65),(68,91,-73),(73,60,-70),(62,36,-80),(29,15,-90)]),
-(5,5,[(3,108,-31),(18,120,-67),(15,91,-101),(-3,66,-109),(-23,39,-97),(-22,19,-88)]),
-(6,4,[(-42,92,-32),(-71,83,-66),(-84,64,-52),(-68,40,-71),(-43,19,-83),(-5,0,-79)]),
-(5,4,[(12,106,-23),(52,105,-57),(81,80,-54),(89,61,-24),(81,44,-26),(66,34,-55)])]
+# Lifted outer layers follow the same part. Stagger the ends to leave
+# air between the overhanging waves and the shorter hair at each temple.
+(4.6,2.2,[(19,107,20),(9,128,60),(-17,105,95),(-43,81,98),(-69,67,74),(-80,49,44)]),
+(4.2,1.6,[(23,103,18),(17,122,59),(-2,113,91),(-39,94,97),(-63,76,75),(-76,58,59)]),
+(4.5,1.8,[(13,104,25),(11,116,66),(-10,93,94),(-33,68,97),(-56,55,85),(-71,39,60)]),
+(3.4,1.2,[(13,105,30),(15,101,76),(-5,75,97),(-29,58,96),(-47,49,88),(-60,34,73)]),
+(3,.49,[(17,94,38),(21,83,76),(10,61,93),(-9,44,95),(-24,32,86)]),
+# Surface waves vary in arc length and in lift. The shorter tufts comb
+# over the longer strands before rejoining the same general sweep.
+(3.2,.87,[(14,109,9),(9,131,54),(-16,124,88),(-47,103,86),(-63,83,75),(-70,71,64)]),
+(2.5,.54,[(17,104,17),(19,125,62),(-4,115,95),(-32,105,99),(-60,89,88),(-73,63,73)]),
+(3.1,.68,[(16,103,21),(19,119,58),(-9,107,96),(-42,87,103),(-66,63,90),(-75,51,62)]),
+(3.2,.71,[(20,101,21),(14,112,64),(-8,95,94),(-37,74,103),(-60,66,87),(-72,48,67)]),
+(2.9,.64,[(11,103,22),(11,114,67),(-12,95,97),(-30,67,101),(-47,50,94),(-64,43,72)]),
+(2.6,.41,[(15,102,20),(18,99,72),(6,73,98),(-14,56,104),(-38,47,94),(-51,32,78)]),
+(3,.47,[(20,103,25),(21,94,70),(5,73,93),(-8,52,98),(-25,41,91),(-45,38,81)]),
+(2.2,.42,[(21,108,13),(40,126,42),(48,100,74),(62,71,78),(74,54,61),(75,44,43)]),
+(2.4,.68,[(18,112,6),(37,130,22),(57,122,51),(73,93,57),(82,71,40),(82,57,26)]),
+(2.6,.38,[(12,115,-10),(-7,145,27),(-37,138,63),(-59,109,74),(-71,93,61)]),
+(5,1.8,[(10,109,-17),(-7,139,7),(-37,132,50),(-59,103,75),(-79,75,55),(-81,54,29)]),
+(5,2.5,[(19,106,-5),(4,144,30),(-23,136,66),(-44,105,90),(-66,84,78),(-76,68,53)]),
+(4,1.6,[(18,109,-21),(6,143,0),(-25,145,22),(-54,121,43),(-74,93,40),(-81,61,21)]),
+(4,1.3,[(20,107,7),(41,134,19),(60,112,60),(67,86,70),(78,66,50),(80,53,29)]),
+(5,1.9,[(19,108,18),(37,120,55),(52,92,78),(62,72,76),(76,52,53),(75,36,26)]),
+(3,1.4,[(20,101,26),(29,112,58),(40,86,86),(53,66,82),(70,54,62),(75,40,42)]),
+# Swept back from the crown. These do not span the midline at the
+# occiput. The soft cut below is grown separately from a scalp field.
+(7,3,[(11,113,-14),(-5,143,-23),(-31,131,-55),(-42,96,-83),(-39,62,-92),(-40,29,-81)]),
+(7,3,[(13,110,-13),(24,137,-25),(47,122,-50),(61,89,-68),(65,62,-66),(60,36,-64)]),
+(7,3,[(10,112,-19),(22,135,-42),(26,111,-79),(18,81,-98),(16,43,-99),(24,20,-81)]),
+(6,2,[(6,111,-14),(-4,136,-45),(-17,115,-78),(-21,82,-98),(-15,52,-99),(-10,32,-88)]),
+(7,3,[(8,111,-24),(-15,135,-44),(-45,115,-62),(-65,88,-64),(-72,58,-52),(-66,34,-47)]),
+(7,3,[(9,111,-19),(1,135,-46),(9,111,-79),(2,71,-103),(-2,42,-97),(2,24,-87)])]
 def fringe(n,t,wisp):
     out=[]
     weights=np.array([v[1] for v in FORE])
@@ -141,22 +158,36 @@ def fringe(n,t,wisp):
     for (width,_,knots),m in zip(FORE,groups):
         if not m:continue
         path=CubicSpline(np.linspace(0,1,len(knots)),knots,bc_type='natural')
-        length=1+(.079*family(m,33)+.036*N(m))*(1.25 if wisp else 1.)
-        k=np.minimum(1.092,t*length)
+        # Narrow guide groups share a curl but split into free tips. Mix
+        # lengths in physical space so the cusp never ends in a hard line.
+        small=width<=4.6
+        size=7 if small else 15
+        length=.967+(.069*family(m,size)+.033*N(m))*(1.23 if wisp else 1.)
+        k=t*np.minimum(1.105,length)
         guide=path(k)
         tangent=normal(path(k,1))
         across=normal(np.cross(normal(guide-CENTER),tangent))
         up=normal(np.cross(tangent,across))
-        warp=family(m,33)*.5+N(m)*.22
-        phase=tau*family(m,57)
-        wave=np.sin(phase+8*t)*.38*np.sin(t*np.pi*.76)
-        shoulder=width*(warp*(1.30-.65*t)+wave+.069*np.sin(t*11+tau*u(m)))
-        depth=width*(.30*family(m,57)+.13*N(m)+.26*np.sin(9*t+phase))
+        warp=family(m,size)*.47+N(m)*.145
+        phase=tau*family(m,size)
+        wave=np.sin(phase+7.2*k)*.42*np.sin(t*np.pi*.82)
+        shoulder=width*(warp*(1.31-.78*t)+wave+.09*np.sin(t*11+tau*u(m)))
+        depth=width*(.38*family(m,size)+.095*N(m)+.4*np.sin(8*k+phase))
+        # Slightly different curvature within a lock breaks a broad specular
+        # band into a line of highlights without kinks at the control knots.
+        depth+=.52*np.sin(12*k+tau*u(m))
+        depth+=(.96 if small else 1.46)*np.sin(13*k+phase)*np.sin(t*np.pi)
+        shoulder+=.74*np.sin(10*k+phase)*t
+        release=step((t-.49)/.51)
+        shoulder+=release*(1.56*family(m,size)+.68*N(m))
+        depth+=release*(1.38*family(m,size)+.86*N(m))
         guide+=across*shoulder[...,None]+up*depth[...,None]
-        guide+=V(m)*[9,2,7]*(1-t[...,None])**2
+        guide+=V(m)*[6,2,5]*(1-t[...,None])**2
         if wisp:
-            guide+=normal(guide-CENTER)*((2+12*u(m)**2)*np.sin(np.pi*t)**1.3)[...,None]
-            guide+=V(m)*np.sin(12*t+tau*u(m))[...,None]*t[...,None]*1.56
+            guide+=normal(guide-CENTER)*((1+10*u(m)**3)*np.sin(np.pi*t)**1.3)[...,None]
+            guide+=V(m)*np.sin(12*t+tau*u(m))[...,None]*t[...,None]*.83
+        temple=step((np.abs(guide[:,:,0])-44)/26)*step((guide[:,:,2]-6)/25)
+        guide[:,:,1]+=temple*step((78-guide[:,:,1])/37)*7.9
         out.append(support(guide,t))
     return np.concatenate(out)
 
@@ -177,11 +208,11 @@ def fall(n,t,wisp,layer):
     # Different families break up the skyline above the ear and taper
     # in soft V shapes down the centre and both wings of the neckline.
     r=np.abs(a)
-    hairline=np.interp(r,[0,.4,.8,.99,1.15,1.2,1.34,1.49,1.71,1.91,2.11,2.3,2.47,2.69,2.92,3.145],
-          [43,42,39,25,4,2,17,25,26,5,-19,-39,-48,-52,-49,-58])
-    hairline+=4.6*np.sin(14*a)+3.5*np.cos(22*a)+2.7*N(n)
-    hairline+=step((r-2.2)/.45)*(1.5*np.sin(37*a)+1.4*np.cos(57*a)+.7)
-    reach=np.arctan2(hairline-28,np.interp(r,[0,1.8,2.25,2.5,3.15],[78,69,66,64,65]))
+    hairline=np.interp(r,[0,.4,.8,.99,1.16,1.25,1.43,1.57,1.83,2.01,2.19,2.37,2.47,2.69,2.92,3.145],
+          [47,48,46,35,14,1,24,30,30,12,-15,-38,-46,-51,-52,-55])
+    nape=step((r-2.03)/.5)
+    hairline+=(1.-.73*nape)*(2.2*np.sin(14*a)+1.7*np.cos(22*a))+2.5*N(n)
+    reach=np.arctan2(hairline-28,np.interp(r,[0,1.8,2.25,2.5,3.15],[78,69,63,57,56]))
     if layer=='whorl': length=1.23+.29*N(n)
     elif layer=='back': length=.94+.20*N(n)
     elif layer=='temple': length=.71+.17*N(n)
@@ -190,64 +221,71 @@ def fall(n,t,wisp,layer):
     front=1-step((r-.76)/.43)
     rear=step((r-1.85)/.58)
     side=step((r-.9)/.3)*(1-step((r-1.36)/.33))
-    swing=(.055+.135*u(n))*sign*(1-rear)-.04*side*sign+.074*N(n)+rear*.086
-    swing+=front*np.where(a<.3,-.21,.27)
-    if layer=='whorl':swing+=.62-.24*sign
-    # Lock ends should not fold over the ear.
-    under=step((1.13-elev)/.96)
-    swing*=1-.76*under*side
+    # A shared tangent field with one slow rotation at the crown and a
+    # slight curl over the ears. Keep underlayers close to the surface.
+    under=step((1.19-elev)/.98)
+    swing=(.22*sign*(1-rear)+.082*rear)*(.38+.62*(1-under))
+    swing+=front*np.where(a<.30,-.21,.22)
+    if layer=='whorl':swing+=.31-.09*sign
+    swing*=1-.82*under*side
     e=elev+(eend-elev)*t
-    aval=a+swing*t+.067*np.sin(4*t+4*a)*np.sin(t*np.pi)
-    aval+=.026*np.sin(8*t+17*a+3*elev)*t+.016*N(n)*np.sin(t*np.pi*2)
-    # Group flows into slightly converging clumps above the ear
-    # and across the lower occiput. Lock position depends on the root.
-    phase=17*a+3*np.sin(elev*5+2*a)
-    curl=.125*np.sin(5*t+phase)+.075*np.sin(8*t+9*a-4*elev)
-    aval+=curl*step(t/.42)*(.35+.65*step((elev+.25)/1.3))
-    aval-=.038*np.sin(23*aval+4*e)*t*step((e+.62)/.67)
-    aval+=.055*N(n)*t*t*step((-e-.22)/.41)
-    e+=.047*np.sin(12*a+6*t+4*elev)*t
-    ear=step((abs(aval)-1.21)/.23)*(1-step((abs(aval)-1.64)/.32))
-    e=np.maximum(e,np.minimum(elev-.08,ear*1.02-1.05))
-    bend=step(t/.4)*(1-.47*t*t)
-    lift0={'under':6,'temple':13,'back':14,'whorl':19}[layer]
-    lift=lift0*(.85+.082*N(n)+.17*np.sin(9*a+t*8)+.21*np.sin(phase+5*t))*bend
-    lift*=.47+.53*step((e+.67)/1.31)
-    lift+=step(t/.56)*rear*(3+2*u(n))
-    lift*=1.-.42*side*under
+    b=a+swing*t
+    phase=10*a+2.1*elev
+    aval=b+.055*np.sin(phase+4.9*t)*np.sin(t*np.pi)
+    aval+=.034*N(n)*t+.014*np.sin(t*7+tau*u(n))
+    # Pull neighbouring hairs together toward each wave's trailing
+    # edge. Azimuthal modulation continues smoothly across the nape.
+    lock=29*b+3.4*np.sin(3*e+5*b)+1.2*np.sin(8*e+3*b)
+    aval-=.022*np.sin(lock)*step(t/.72)*(1.-.8*step((-e-.5)/.4))
+    e+=.034*np.sin(13*a+4*t+4*elev)*t*(1.-.62*nape)
+    ear=step((abs(aval)-1.27)/.22)*(1-step((abs(aval)-1.82)/.28))
+    e=np.maximum(e,np.minimum(elev-.08,ear*1.094-1.05))
+    bend=step(t/.46)*(1-.36*t*t)
+    lift0={'under':5,'temple':10,'back':12,'whorl':17}[layer]
+    lift=lift0*(.90+.071*N(n)+.12*np.sin(phase+3*t)+.13*np.cos(lock))*bend
+    lift*=.54+.46*step((e+.67)/1.31)
+    lift+=step(t/.56)*rear*(2+2*u(n))
+    lift+=1.45*step((e-.02)/.4)*np.sin(14*aval+8*e)*bend
+    lift*=1.-.5*side*under
     if layer=='whorl':
-        lift+=np.sin(t*np.pi)*(4+4*u(n))
+        lift+=np.sin(t*np.pi)*(2+3*u(n))
     if wisp:
-        lift+=np.sin(t*np.pi)*(2.5+10*u(n)**2)
-        aval+=.042*t*np.sin(t*10+u(n)*tau)
-    pos=shell(aval,e,lift)
-    # Soften the silhouette at the nape and keep tips out of the neck.
-    pos[:,:,2]+=rear*step((-pos[:,:,1]-12)/40)*(2.8+1.5*u(n))
+        lift+=np.sin(t*np.pi)*(2.+7*u(n)**3)
+        aval+=.029*t*np.sin(t*8+u(n)*tau)
+    # The nape turns inward with the neck. Reduce the offset before
+    # sampling the scalp, so the control points never float behind it.
+    lift*=1.-.78*rear*step((-e-.42)/.58)
+    pos=shell((aval+np.pi)%tau-np.pi,e,lift)
     return support(pos,t)
 
 def strands(n,samples,wisp):
     t=np.linspace(0,1,samples)[None,:]
     pieces=[]
-    counts=np.round(n*np.array([.425,.195,.173,.134])).astype(int)
+    counts=np.round(n*np.array([.353,.211,.199,.169])).astype(int)
     pieces.append(fringe(counts[0],t,wisp))
     for m,layer in zip([*counts[1:],n-counts.sum()],['under','back','temple','whorl']):
         pieces.append(fall(m,t,wisp,layer))
     p=np.concatenate(pieces)
-    p=p[R.permutation(n)]
+    # Slight pigmentation differences between neighbouring locks are
+    # assigned before shuffling to preserve them in both detail levels.
+    base=family(n,24).ravel()
+    seed=np.clip(np.rint(31.5+6.2*base+R.uniform(-30,30,n)),0,63).astype(int)
+    order=R.permutation(n)
+    p=p[order]
+    seed=seed[order]
     # Preserve the broad crown and a short taper at the collar. The
     # longest loose fibres are allowed a few extra millimetres.
     y=p[:,:,1]
-    y-=.32*np.maximum(0.,y-(141 if wisp else 136))
-    y+=step((y-112)/22)*(2.3*np.sin(.109*p[:,:,0]+.052*p[:,:,2])+1.25*np.cos(.19*p[:,:,0]-.04*p[:,:,2]))
-    y+=.78*np.maximum(0.,-y-55)
-    diam=(.061 if wisp else .085)*(1+.164*N(n))
-    end=.57+.26*u(n)
+    y+=step((y-105)/32)*(2.6*np.sin(.103*p[:,:,0]+.043*p[:,:,2])+1.4*np.cos(.146*p[:,:,0]-.051*p[:,:,2]))
+    y+=.45*np.maximum(0.,-y-61)
+    diam=(.059 if wisp else .076)*(1+.174*N(n))
+    end=.48+.25*u(n)
     taper=1-(.95 if wisp else .92)*step((t-end)/(1-end))
     width=diam*(.93+.07*step(t/.15))*taper
     # A fraction of front hairs are finer, preserving translucent ends.
-    width*=1-.24*step((p[:,:,2]-64)/21)
-    width*=1-.41*step((-y-25)/32)
-    seed=R.integers(0,64,n)
+    width*=1-.29*step((p[:,:,2]-64)/21)
+    width*=1-.17*step((53-y)/20)*step((p[:,:,2]-67)/15)
+    width*=1-.15*step((-y-25)/32)
     return p-O,width,seed
 
 def encode(p,width,seed,k,limit):

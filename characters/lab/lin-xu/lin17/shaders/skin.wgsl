@@ -118,9 +118,9 @@ fn smileLines(uv: vec2f, side: u32) -> vec3f {
   detail = mix(detail,vec4f(128./255.,128./255.,.625,253./255.),nape);
   let centreLip = centre/.052;
   let p2 = centreLip*centreLip;
-  let upperLine = .51-.004*p2+.008*p2*p2;
-  let lowerLine = .543-.002*p2-.011*p2*p2;
-  let lip = smoothstep(-.002,.002,min(.05-centre,min(region.y-upperLine,lowerLine-region.y)));
+  let upperLine = .512-.002*p2+.014*p2*p2;
+  let lowerLine = .5425-.003*p2-.01*p2*p2;
+  let lip = smoothstep(-.003,.003,min(.05-centre,min(region.y-upperLine,lowerLine-region.y)));
   let cheek = 1.-smoothstep(.02,.073,length(vec2f(centre-.090,region.y-.438)));
   let forehead = 1.-smoothstep(.043,.14,length(vec2f(centre,region.y-.276)));
   let nose = 1.-smoothstep(.01,.049,length(vec2f(centre,region.y-.44)));
@@ -140,11 +140,11 @@ fn smileLines(uv: vec2f, side: u32) -> vec3f {
      mix(.65,1.,smoothstep(1.7,5.,frame.params.y));
   let pore = (tile.z-.19)*weight;
   let ridge = (tile.w-.14)*weight;
-  let pits = follicle(in.uv)*weight*(.27+.30*nose+.46*cheek);
+  let pits = follicle(in.uv)*weight*(.33+.34*nose+.54*cheek);
   let lines = smileLines(region,side);
-  let slope = (detail.xy-128./255.)*(1.12+.26*lip-.28*unfolded)
+  let slope = (detail.xy-128./255.)*(1.20+.08*lip-.28*unfolded)
             + (tile.xy-128./255.)*(.69*weight)+.49*pits.xy+.064*lines.xy;
-  let roughness = detail.z + .052*nose + .061*lip + .046*smoothstep(.54,.57,region.y) + .042*pore-.048*ridge+.068*pits.z+.084*lines.z+.013*top-.026*bottom;
+  let roughness = detail.z + .026*nose + .009*lip + .046*smoothstep(.54,.57,region.y) + .042*pore-.048*ridge+.068*pits.z+.084*lines.z+.013*top-.026*bottom;
   detail = vec4f(slope+128./255.,clamp(roughness,.31,.82),detail.w*(1.-.108*lines.z));
   var relief = clamp(1.-.39*pore+.19*ridge+.46*(detail.w-.99)-.45*pits.z-.25*lines.z,.56,1.12);
   let ng = normalize(in.normal);
@@ -239,8 +239,8 @@ fn smileLines(uv: vec2f, side: u32) -> vec3f {
     shine *= (1.-face*hairShade)*(1.-.43*unfolded)*(1.-.6*pillar*(1.-lip));
     // Compression follows each side of the face without sliding in world space.
     let lift = frame.smile[side]*face;
-    let earLab = smoothstep(63.,73.,abs(in.pos.x)) * (1.-smoothstep(4.,9.,in.pos.y)) * smoothstep(-54.,-46.,in.pos.y) * smoothstep(45.,63.,-in.pos.z);
-    diffuse *= 1.+vec3f(.17,.016,.009)*earLab;
+    let earLab = ear * smoothstep(.303,.342,atlas.y) * (1.-smoothstep(.324,.36,centre));
+    diffuse *= 1.+vec3f(.18,.075,.042)*earLab;
     let cheekAxis = vec2f((centre-.061)/.028,(atlas.y-.518)/.036);
     let furrow = exp(-dot(cheekAxis,cheekAxis))*lift;
     diffuse *= 1.-.115*furrow;
@@ -251,14 +251,26 @@ fn smileLines(uv: vec2f, side: u32) -> vec3f {
       let toBounce = normalize(vec3f(-514.076,113.562,533.767)-in.pos);
       let room = .085*dot(ng,toFill)+.061*dot(ng,toBounce);
       diffuse *= .94+room-.066*face+.05*lip;
-      shine *= mix(.75,.91+.10*lip,face);
+      // The sebum film spreads the light on the malar plane, with
+      // a drier tip and lower lip. Keep small-scale colour after SSS.
+      shine *= mix(.77,1.09+.23*cheek-.28*lip-.29*nose,face);
+      let skinPlane = smoothstep(-151.,-118.,in.pos.y);
+      let textureWeight = mix(.31,1.,skinPlane)*(.19+.10*cheek+.064*forehead);
+      let grain = clamp((tile.w-.17)*.59-(tile.z-.19)*1.13,-.45,.35);
+      relief *= 1.+grain*textureWeight;
+      let flush = clamp((detail.z-.5)*.27,-.05,.05);
+      diffuse *= vec3f(1.)+vec3f(.45,-.37,-.55)*flush;
+      let softBounce = max(dot(ng,normalize(vec3f(-1.1,.27,-.86))),0.);
+      diffuse += vec3f(.049,.052,.061)*softBounce*open;
       let philtrum = 1.-smoothstep(.003,.015,length(vec2f(centre,region.y-.502)));
       diffuse *= 1.-.06*philtrum;
-      let rimUV=region.y+.0009*sin(centre*238.)-.0016*p2;
-      let vermilion = smoothstep(.5208,.5242,rimUV)*(1.-smoothstep(.5339,.5358,rimUV))*lip;
-      diffuse *= vec3f(1.) - vermilion*vec3f(.59,.67,.61);
+      // The opposing inner lip loops are separate in UV space. Restrict
+      // the wet seam to their contact and let the lower lip catch light.
+      let rimUV=region.y+.00053*sin(centre*238.)-.0005*p2;
+      let vermilion = smoothstep(.5217,.5252,rimUV)*(1.-smoothstep(.5287,.5323,rimUV))*lip*(1.-.58*smoothstep(.024,.05,centre));
+      diffuse *= vec3f(1.) - vermilion*vec3f(.38,.51,.49);
       diffuse *= mix(vec3f(1.), vec3f(.98,.903,.891),lip);
-      relief *= 1.-.215*vermilion;
+      relief *= 1.-.105*vermilion;
     }
   }
   // Half of the texture's brightness variation skips the blur in sss.wgsl, so freckles and pores stay crisp.

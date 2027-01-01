@@ -130,7 +130,7 @@ fn ribbon(v:u32, i:u32) -> StrandOut {
   // Minimum projected width only inside dense locks. Fade to the real
   // fibre radius at the tips, silhouette and for every fine strand.
   let core = (1.-smoothstep(.30,.47,openness))*(1.-tip);
-  let solidWidth = max(radius,core*.215/pixels);
+  let solidWidth = max(radius,core*.161/pixels);
   let offset = select(solidWidth, (r + .5) / pixels, FINE) * acrossUnit;
   let vertex = frame.view_proj * vec4f(pos + offset,1.);
   let edge = vec2f(side * (r + .5),r);
@@ -146,72 +146,55 @@ fn ribbon(v:u32, i:u32) -> StrandOut {
     let c = lighting[index-CLIP];
     return StrandOut(vertex,vec3f(c.r,c.g,c.b),uvz,edge,flow);
   }
-  // Two lobes travelling along the tangent, a pale surface reflection
-  // and a wider one tinted by pigment. Variation follows the entire strand.
-  let copper = false;
-  let h = normalize(eye + l * .992);
-  let s = dot(t, h) + (seed - .5) * select(.261,.138,copper);
-  let primary = (s + select(.055, .114, copper)) * select(1.31/.121, 11., copper);
-  let secondary = (s - .104) * 7.5;
-  let seed2 = seed * seed;
-  let glint = exp(-primary * primary) * select(mix(.094, .64, seed2 * seed2), .145 + seed2 * 1.62, copper);
-  // The broad reflection in the fill remains visible on the back of the cut.
-  let ambientLobe = 9. * (dot(t, eye) + .24 + (seed - .5) * .11);
-  let fill = exp(-ambientLobe * ambientLobe) * (.11 + .44 * seed);
-  let tint = exp(-secondary * secondary);
-  let dye = select(vec3f(.0135,.0086,.0091), vec3f(.46, .062, .013), copper);
-  let sheen = select(vec3f(.228,.197,.217), vec3f(1.34, .61, .26), copper);
-  let crown = smoothstep(86.,135.,rest.y);
-  let gloss = select(.75 + .10*smoothstep(25.,75.,rest.y) - .20*crown,
-                     .10 + .9*smoothstep(14.,39.,rest.y), copper);
-  // Dark fibres absorb most of the incident light. Let individual
-  // cuticles catch the flash, especially along the outer silhouette.
-  let absorption = select(.23+.48*seed,.35 + .70*seed,copper);
-  let grain = fract(52.982 * fract(dot(rest,vec3f(.0671,.00584,.0231)) + seed));
-  let strand = select(1.,.51,i > SHORT);
-  // A sample of grain^4 can change the brightness of a subpixel hair by
-  // an order of magnitude. Fade towards its mean (1/5) before rasterizing,
-  // keeping strand-to-strand variation and both moving specular lobes.
-  let subpixel = 1. - smoothstep(.18, .64, r);
-  let grain2 = grain * grain;
-  let fleck = mix(grain2 * grain2, .2, saturate(pose.filterParams.x*(1.+.62*speed)) * subpixel);
-  let highlight = select((.063 + 2.12 * seed2) * (.21 + 4.3*fleck) * strand,
-                         .19 + 3.7 * fleck, copper);
-  // Interactive and playback use a different transfer curve without
-  // the portrait film toe. Keep the same black point on those views.
-  let toe = select(vec3f(.0088,.006,.0078),vec3f(0.),copper || frame.sh[7].w > .5);
-  // Approximate surface reflection, transmitted light and tinted internal
-  // reflection in the existing vertex pass. Use the exposed solid angle
-  // for indirect attenuation and keep the cast shadow map for the key.
-  let visible = smoothstep(.16,.69,openness);
+  // Separate pigment from cuticle tilt. Adjacent fibres in one lock
+  // share a tone but flash at slightly different points along their arcs.
+  let tilt = fract(seed*13.573+.34)-.5;
+  let rough = fract(seed*23.157+.13);
+  let h = normalize(eye + l*.992);
+  let s = dot(t,h)+tilt*.173;
+  let p1 = (s+.061)*(9.2+3.4*rough);
+  let p2 = (s-.129)*(5.4+1.3*rough);
+  let seed2 = seed*seed;
+  let seed4 = seed2*seed2;
+  let surface = exp(-p1*p1);
+  let inner = exp(-p2*p2);
+  let visible = smoothstep(.115,.71,openness);
+  let exposed = visible*visible;
+  let crown = smoothstep(74.,121.,rest.y);
+  let gloss = .81+.12*smoothstep(22.,73.,rest.y)+.05*crown;
+  let strand = select(1.,.62,i>SHORT);
+  let subpixel = 1. - smoothstep(.18,.64,r);
+  let grain = fract(52.982*fract(dot(rest,vec3f(.0671,.00584,.0231))+seed));
+  let grain2 = grain*grain;
+  let fleck = mix(grain2*grain2,.2,saturate(pose.filterParams.x*(1.+.62*speed))*subpixel);
+  let glint = surface*(.035+.23*seed2+.97*seed4)*(.63+2.3*fleck);
   let grazing = 1.-saturate(dot(eye,h));
   let g2 = grazing*grazing;
   let fresnel = 1.+4.*g2*g2*grazing;
   let transmission = saturate(-dot(eye,l));
-  let scatter = mix(select(.31,.84,copper),1.08,visible);
   let rim = transmission*transmission*visible*key.gain;
-  let pigment = dye*absorption;
-  let internal = sqrt(pigment)*(.011*tint+.026*rim);
-  // Recover the flash as a smooth band across neighbouring fibres. Keep
-  // the response modest at the ends and fade it when the key is behind.
   let facing = smoothstep(-.2,.72,dot(eye,l));
-  let exposure = mix(.55+.21*facing,1.08,visible);
-  let broad = select(.016+.013*smoothstep(0.,60.,rest.y),.15,copper)*strand;
-  let band = exp(-.72*primary*primary)*broad*facing;
-  // Fresnel glints become visible on exposed locks. Tip fibres over
-  // other locks should not read as one continuous flash reflection.
-  let reflection = gloss*key.gain*(glint*highlight*fresnel*exposure+band)
-                 * mix(.46,1.14,visible);
-  let col = toe*mix(.53,1.24,visible) + pigment*scatter*(.75+seed*.51+tint*.6*key.gain)
-          + sheen*(reflection+select(fill*.061*scatter,0.,copper)) + internal*scatter;
-  // A hard, bright specular lobe crossing one sample can dominate an
-  // entire pixel. Roll off only the unresolved peaks, before resolving.
+  let band = exp(-.55*p1*p1)*(.019+.021*seed)*facing;
+  let reflection = (glint*fresnel+band)*gloss*key.gain*strand*mix(.33,1.18,visible);
+  // Broad upper and reflected lower light travel over the waves as
+  // the head turns. A long reflection follows an exposed cuticle, then
+  // disappears inside the neighbouring lock.
+  let sky = normalize(eye+vec3f(-.54,.89,.16));
+  let skylight = (dot(t,sky)+.046+tilt*.13)*5.26;
+  let fill = (dot(t,eye)+.255+tilt*.149)*5.28;
+  let bounce = (.014+.185*seed4)*exp(-skylight*skylight)*exposed
+             + (.009+.075*seed2)*exp(-fill*fill)*visible;
+  let dye = vec3f(.0142,.0107,.0105)*(.115+.94*seed2);
+  let toe = select(vec3f(.0075,.0063,.0064),vec3f(0.),frame.sh[7].w>.5);
+  let scatter = mix(.25,1.06,visible);
+  let pigment = dye*scatter*(.88+.38*seed+inner*.56*key.gain);
+  let internal = sqrt(dye)*(.027*inner+.038*rim)*scatter;
+  let col = toe*mix(.45,1.15,visible)+pigment+internal
+          + vec3f(.219,.211,.209)*(reflection+bounce*strand);
+  // Roll off only unresolved peaks before the lens filter. Preserve
+  // contrast between neighbouring fibres in the low and middle tones.
   let amount = subpixel*pose.filterParams.x;
-  let energy = 1.+.14*amount;
-  // Copper carries bright pigment as well as specular light. Applying the
-  // black hair's shoulder to both made that lock look dull in direct light.
-  let shoulder = select(2.75,.57,copper);
-  let stable = col * (energy/(1.+amount*max(0.,col.g-.045)*shoulder));
+  let stable = col*((1.+.13*amount)/(1.+amount*max(0.,col.g-.052)*2.27));
   return StrandOut(vertex,stable,uvz,edge,flow);
 }
 

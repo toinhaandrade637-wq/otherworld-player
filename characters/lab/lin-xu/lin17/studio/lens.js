@@ -45,7 +45,7 @@ export function optics(frame, distance, aperture, zoom) {
   const shift = frame[1]*frame[3] + frame[5]*frame[7] + frame[9]*frame[11];
   const sy = Math.hypot(frame[1]-shift*frame[3],frame[5]-shift*frame[7],frame[9]-shift*frame[11]);
   // Use a 24 mm vertical sensor. Orbit zoom crops the existing image.
-  const focal = 12*sy/zoom;
+  const focal = 12*sy/Math.max(zoom,Math.min(.75,zoom+Math.max(0, .91-zoom)));
   const pixels = .5*sy*frame[45];
   frame[113] = distance;
   frame[114] = .5*pixels*focal/(aperture*Math.max(1,distance-focal));
@@ -161,7 +161,7 @@ export async function createLens({device,pipeline,bind,screen,motion,canvasForma
         return;
       }
       follow ??= autofocus();
-      optics(uniforms,follow(focusTarget(uniforms,cutPose),now),aperture,input[4]);
+      optics(uniforms,focusTarget(uniforms,cutPose),aperture,input[4]);
     },
     body(encoder,drawScreen,postInputs,hasMotion) {
       chain ??= makeChain();

@@ -8,6 +8,7 @@ d=Path('data17')
 rows=json.loads((d/'parts.json').read_text())
 offset=np.array([0.,21.,68.])
 def field(o,k):
+ if "values" in o and k in o["values"]:return o["values"][k]
  n,w=o['fields'][k]
  return np.fromfile(d/n,'<f4').reshape(-1,w)
 def gauss(x,w):return np.exp(-(x/w)**2)
@@ -33,7 +34,11 @@ def pack(o,kind,p,uv,ao,aux,weight,shapes=[]):
    records.append(struct.pack('<32sI',name.encode(),len(k))+data)
  return struct.pack('<4I',kind,len(p),ix.size,len(records))+attr.tobytes()+ix.tobytes()+b''.join(records)
 face=rows[0]
+from fit18 import refine,fit
+from tailor import tailor
+face["values"]=refine(face,field)
 p=xyz(face)
+base=p.copy()
 x,y,z=p.T
 ax=abs(x)
 # The chin, nasal spine and lip projection are calibrated in the same ocular frame.
@@ -99,6 +104,7 @@ for k in range(3):
  q+=np.clip(coef[first,None],0,.65)*(mat.dot(q)/tot-q)
 p[:]=q[remap]
 
+lid_shift=fit(p,base)
 # Rebuild normals with shared UV edges. The locked neck rim uses the joined mesh normal.
 def normals(o,p):
  t=field(o,'ix').reshape(-1,3).astype(int)
@@ -113,7 +119,7 @@ old=field(face,'n');new=normals(face,p)
 rim=1.-smooth((y+134)/12)
 new=unit(new+(old-new)*rim[:,None])
 new.astype('<f4').tofile(d/'normal-corrected')
-face['fields']['n']=['normal-corrected',3]
+face['values']['n']=new
 uv=field(face,'uv');uv[:,1]=1-uv[:,1]
 ao=field(face,'col').mean(axis=1)
 ao*=1.-ea*(.24*bowl+.19*groove+.43*canal-.043*anti-.057*tragus)
@@ -129,7 +135,7 @@ ao*=1-.06*gauss(y-23,18)*gauss(x+18,30)*smooth((z+15)/22)
 shapes=[]
 for suffix,key in [('eyes_closed','b'),('lip_corner_puller','s')]:
  for side,sign in [('r',-1),('l',1)]:
-  delta=field(face,key)*smooth(.5+x[:,None]*sign/14)
+  delta=(field(face,key)-(lid_shift if key=='b' else 0))*smooth(.5+x[:,None]*sign/14)
   shapes.append((suffix+'_'+side,delta))
 parts=[pack(face,0,p,uv,ao,aux,field(face,'w')[:,1],shapes)]
 for o in rows[3:]:
@@ -155,18 +161,24 @@ for o in rows[3:]:
    ca=smooth((-c-64)/67)
    v[:,1]-=ca*(1.12+1.47*smooth((-b-130)/16))
    v[:,0]*=1.+.059*smooth((-c-21)/61)*smooth((-b-124)/25)
-   v[:,2]+=ca*(-.92-3.82*smooth((-b-121)/22))
+   v[:,2]+=ca*(-.17-1.83*smooth((-b-121)/22))
    v[:,2]+=(.78*np.sin(.11*b-.03*a)+.39*np.cos(.121*a+.07*b))*smooth((c+144)/100)
    col*=1-.18*smooth((-b-125)/22)*ca
   if name.startswith('裁片'):
    # Keep the rear panel outside the inner shirt at the center back.
    v[:,2]-=.26*smooth((-c-59.)/41)*smooth((b+187)/27)
+  if name in ('翻领','领底','领尖','领边','翻折','沿边压线','内搭','裁片 · 林序'):
+   ca=smooth((-c-55)/66)
+   # Minor bias under tension and asymmetric compression over the collarbone.
+   v[:,1]+=1.45*np.sin(.063*a+.031*c)*ca+smooth((c+65)/68)*(.97*np.cos(.11*a+.074*b)+.95*np.sin(.054*a-.05*b))
+   v[:,2]+=.84*np.sin(.084*a-.061*b)*smooth((c+76)/83)
   if name.startswith(('裁片','双片袖')):
    # Fabric buckling follows the shoulder seam.
    l=abs(a)+.45*(b+200)
    wr=1.75*np.sin(.086*l+.016*c+.17*np.sin(b*.085))+.54*np.sin(l*.22-.027*b)
    v+=field(o,'n')*(wr*smooth((-b-158)/42)*smooth((abs(a)-91)/54))[:,None]
-  if name in ('翻领','领底') or name.startswith(('裁片','双片袖')):
+  tailor(name,v,col)
+  if name in ('翻领','领底','内搭','门襟','袖口翻边') or name.startswith(('裁片','双片袖','翻折袖口')):
    nn=normals(o,v)
    nn*=np.where((nn*field(o,'n')).sum(axis=1,keepdims=True)<0,-1.,1.)
    m='adjusted'+o['fields']['n'][0]
@@ -202,16 +214,27 @@ for name,k,steps,n,rad in [('Brow fibres',1,5,2,.050),('Cilia',2,7,3,.051)]:
  line=CubicSpline(np.linspace(0,1,steps),src,axis=1)(f)
  if k==1:
   # Follow the slight outer arc on the plate.
-  line[:,:,1]-=.45+.48*gauss(abs(line[:,:,0])-26,9)
+  line[:,:,1]-=1.08+1.63*gauss(abs(line[:,:,0])-27,11)
+  line[:,:,2]+=.74
+  second=line.copy()
+  second[:,:,0]+=rng.normal(.16,.39,(len(line),1))
+  second[:,:,1]+=rng.normal(.34,.41,(len(line),1))
+  second[:,:,2]-=.11
+  line=np.concatenate([line,second])
  else:
-  line[:]=line[:,:1]+.74*(line-line[:,:1])
-  line[:,:,2]-=.16
+  lo=(line[:,0,1]<-3.58)
+  line[:]=line[:,:1]+np.where(lo,.38,.68)[:,None,None]*(line-line[:,:1])
+  line[:,:,1]+=np.where(lo,-.36,.64)[:,None]*np.maximum(0,np.sin(np.pi*(abs(line[:,0:1,0])-20.6)/22.7))**.75
+  line[:,:,2]-=.23
   line[:,:,1]+=.06
  fibre(line,k,rad*(1-.90*f**2.3)*(.62+.65*rng.random((len(line),1))))
 if (d/'eyes.bin').exists():
  parts.append((d/'eyes.bin').read_bytes())
  extra=1
 else:extra=0
+lower=Path('data18/lower.bin')
+parts.append(lower.read_bytes())
+extra+=json.loads(lower.with_suffix('.json').read_text())['count']-1
 curves=np.concatenate(fibres)
 result=struct.pack('<4s4I',b'CLD1',len(parts)+extra,12284,12285,len(curves))+b''.join(parts)+curves.tobytes()
 Path('lin17/core/linxu.bin').write_bytes(result)

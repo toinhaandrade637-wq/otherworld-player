@@ -641,7 +641,7 @@ const spread = () => {
   const [a, b] = pointers.values();
   return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
 };
-const zoomBy = factor => { goal.zoom = Math.min(4, Math.max(studio ? .91 : .7, goal.zoom * factor)); };
+const zoomBy = factor => { goal.panY=0;goal.zoom = Math.min(4, Math.max(studio ? .176 : .7, goal.zoom * factor)); };
 canvas.onpointerdown = event => {
   canvas.setPointerCapture(event.pointerId);
   pointers.set(event.pointerId, event);
@@ -669,14 +669,14 @@ canvas.onpointermove = event => {
   goal.pitch = clampPitch(goal.pitch + (event.clientY - previous.clientY) * 0.005);
 };
 canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = event => {
-  if (!pointers.has(event.pointerId) || !input) return;
+  if (!pointers.has(event.pointerId)) return;
   pointers.delete(event.pointerId);
   if (!studio) {
     released = last;
     goal.yaw = view.yaw + speed.yaw / GLIDE;
     goal.pitch = clampPitch(view.pitch + speed.pitch / GLIDE);
   }
-  if (event.pointerType !== 'mouse') input[7] = 0;
+  if (input && event.pointerType !== 'mouse') input[7] = 0;
 };
 canvas.onpointerleave = () => { if (input) input[7] = 0; };
 canvas.addEventListener('wheel', event => {

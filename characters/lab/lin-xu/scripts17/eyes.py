@@ -95,23 +95,28 @@ def film(mesh,side,wet):
     v=np.linspace(0,1,width)
     uu,vv=np.meshgrid(u,v,indexing='ij')
     eyes=mesh['eye'][side]
-    def path(indices,key):
+    def path(indices,key,shift):
         bind=mesh['v'][indices]
         length=np.r_[0,np.cumsum(np.linalg.norm(np.diff(bind,axis=0),axis=1))]
-        q=mesh[key][indices]
-        return np.stack([np.interp(u,length/length[-1],a) for a in q.T],axis=1)
+        q=mesh[key][indices].copy()
+        # Fit to the reopened rest opening. The blink target already
+        # meets the opposite lid, so keep its coordinates untouched.
+        arc=length/length[-1]
+        if key!='blink':
+            q[:,1]+=shift*np.sin(np.pi*arc)**.75
+        return np.stack([np.interp(u,arc,a) for a in q.T],axis=1)
     def surface(key):
-        upper=path(ring[:21],key)
-        lower=path(ring[(-np.arange(21))%40],key)
+        upper=path(ring[:21],key,.64)
+        lower=path(ring[(-np.arange(21))%40],key,-.36)
         span=np.maximum(0.,upper[:,1]-lower[:,1])
         if wet:
             pos=np.broadcast_to(lower[:,None,:],(steps,width,3)).copy()
             inner=np.exp(-((u-.105)/.081)**2)
             taper=np.sin(np.pi*u)**.65
-            w=np.minimum(span*.56,taper*.72+inner*1.42)
+            w=np.minimum(span*.56,taper*.56+inner*1.28)
             pos[:,:,1]+=w[:,None]*(vv-.20)
-            pos[:,:,2]+=taper[:,None]*(.095+.19*np.sin(np.pi*vv))+.085
-            pos[:,:,2]+=inner[:,None]*.45*np.sin(np.pi*vv)
+            pos[:,:,2]+=taper[:,None]*(.059+.126*np.sin(np.pi*vv))+.055
+            pos[:,:,2]+=inner[:,None]*.31*np.sin(np.pi*vv)
         else:
             pos=upper[:,None,:]*(1-vv[:,:,None])+lower[:,None,:]*vv[:,:,None]
             pos[:,:,2]+=.8*np.sin(np.pi*vv)*np.minimum(1.,span[:,None]/6)
@@ -148,7 +153,9 @@ def atlas():
     def iris(side):
         r=np.hypot(x,y)*6.5
         phi=np.arctan2(y,x)+side*.637
-        along=(r-1.93)/3.54
+        # Irregular collarette and a slightly scalloped outer stroma.
+        r+=.033*np.sin(phi*17)+.017*np.cos(phi*29+side)+.012*np.sin(phi*61)
+        along=(r-1.93)/3.44
         warp=phi+.02*np.sin(phi*15+2*along)+.012*np.cos(37*phi-3*along)
         fibres=np.zeros_like(phi)
         for k in [22,33,51,72,98,111,143,212,247,301]:
@@ -156,15 +163,16 @@ def atlas():
         collar=np.exp(-((along-.23-.049*np.sin(17*phi)-.046*np.cos(33*warp))/.102)**2)
         crypt=np.maximum(0,np.cos(24*warp)+.42*np.sin(16*phi)+.19*np.cos(77*warp))
         band=np.sin(7.75*r+.74*np.sin(phi*7))*.62
-        tone=1.+.053*fibres+.18*collar-.19*crypt*np.exp(-7*(along-.4)**2)+.05*band
-        tone*=1-.49*smooth(4.62,5.46,r)
-        albedo=np.array([89.,58.,41.])*tone[:,:,None]
-        albedo+=np.array([10.,3.,1.])*np.exp(-8*along[:,:,None]**2)
+        sector=.064*np.cos(7*phi+side)+.04*np.sin(13*phi+1.3*along)
+        tone=1.+sector+.054*fibres+.176*collar-.24*crypt*np.exp(-7*(along-.4)**2)+.06*band
+        tone*=1-.35*smooth(4.35,5.36,r)
+        albedo=np.array([66.+2*side,44.+side,32.])*tone[:,:,None]
+        albedo+=np.array([4.,1.,.4])*np.exp(-8*along[:,:,None]**2)
         albedo+=rng.normal(0.,2.8,(size,size,1))
         k=smooth(1.76,1.97,r)[:,:,None]
         return albedo*k+np.array([14.,12.,12.])*(1.-k)
     tint=smooth(.16,.86,np.abs(x))*.62+smooth(.26,.85,np.abs(y))*.32
-    white=np.array([182.,176.,171.])-tint[:,:,None]*[5.,34.,38.]
+    white=np.array([177.,173.,172.])-tint[:,:,None]*[5.,34.,38.]
     white+=rng.normal(0.,1.6,(size,size,1))
     for i in range(43):
         side=(-1)**i

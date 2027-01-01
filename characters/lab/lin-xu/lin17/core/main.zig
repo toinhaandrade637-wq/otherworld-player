@@ -141,7 +141,7 @@ const Avatar = struct {
         // SSS uses partial coverage to recognize silhouette pixels.
         // From behind, even the fully covered shoulders can be closer
         // than the eyes by several hundred mm. Bound all posed skin.
-        var closest: f32 = 3000;
+        var closest: f32 = 15000;
         for (self.vertices[0..self.skin_end]) |v| {
             closest = @min(closest, -view.apply(v.pos)[2]);
         }
