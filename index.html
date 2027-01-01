@@ -221,7 +221,7 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
  function closeQuality(){ $('quality-menu').hidden=true;$('studio-quality').setAttribute('aria-expanded','false'); }
  function renderReview(next){
   const r=next?.ready&&next.review,b=$('ep00-white');
-  b.hidden=!r;b.disabled=!r?.canWhite;
+  b.hidden=!r&&(!row||row.status!=='ready'||next?.ready||!!next?.error);b.disabled=!r?.canWhite;
   b.setAttribute('aria-pressed',String(!!r?.white));
   b.title=!r?.canWhite?'当前视图没有可切换的三维材质':r.white?'恢复实景材质':'切换全场白模';
   const live=r?.playing==='playing',hold=r?.playing==='paused';
@@ -243,7 +243,7 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
  function renderQuality(next){
   renderReview(next);
   const valid=next.ready?qualityChoices(next):[],control=$('quality-control'),button=$('studio-quality'),menu=$('quality-menu'),active=valid.find(i=>i.active);
-  control.hidden=!valid.length;button.disabled=control.hidden||!valid.some(i=>!i.disabled);$('quality-current').textContent=active?'· '+active.label:'';button.setAttribute('aria-label',active?'画质：'+active.label:'画质');button.title=button.getAttribute('aria-label');
+  control.hidden=!valid.length&&(!row||row.status!=='ready'||next.ready||!!next.error);button.disabled=control.hidden||!valid.some(i=>!i.disabled);$('quality-current').textContent=active?'· '+active.label:'';button.setAttribute('aria-label',active?'画质：'+active.label:'画质');button.title=button.getAttribute('aria-label');
   if(control.hidden||button.disabled)closeQuality();
   const sig=JSON.stringify([next.scene,valid]);if(sig===qualitySig)return;qualitySig=sig;const gen=++qualityGeneration,epoch=qualitySceneEpoch;menu.replaceChildren();
   for(const i of valid){const b=el('button','light-choice'+(i.active?' selected':''));b.type='button';b.setAttribute('role',i.role);if(i.role!=='menuitem')b.setAttribute('aria-checked',String(!!i.active));b.disabled=i.disabled;const txt=el('span','light-label',i.label),check=el('span','light-check',i.active?'✓':'');b.append(txt,check);
@@ -388,6 +388,40 @@ const meta=thumbs()[row?.id]||{},m=(meta.entries||[]).find(x=>String(x.id)===Str
   document.body.classList.toggle('ep00-moving',['ep00','ep06'].includes(next.scene)&&!!next.readout?.walking);document.body.classList.toggle('studio-island-walk',next.scene==='ep07'&&(iw||ip));document.body.classList.toggle('studio-house-walk',next.scene==='ep01'&&iw);if(ip&&openPanel)showPanel(null);renderLight(next);renderQuality(next);if(row?.id==='props'){const btn=$('bagua-unfold'),unfolded=!!next.unfolded;btn.hidden=!next.hasUnfold;btn.disabled=!next.ready||!!next.animating;btn.setAttribute('aria-label',unfolded?'折叠八卦骰':'展开八卦骰');btn.title=btn.getAttribute('aria-label');$('bagua-unfold-label').textContent=unfolded?'折叠':'展开'}const inFormal=next.scene==='ep07'&&next.ready&&next.scope&&next.scope!=='director';document.body.classList.toggle('formal-shell',!!inFormal);document.body.classList.toggle('native-open',!!next.nativePanel?.open);if(next.nativePanel?.open&&openPanel)showPanel(null);const close=$('native-close');close.hidden=!inFormal&&!next.nativePanel?.open;close.textContent=inFormal?'返回导演':next.scene==='ep04'?'退出步行':'返回统一界面';close.title=inFormal?'返回导演勘景，保留正式进度':'关闭原生面板，返回统一界面';close.setAttribute('aria-label',close.textContent);const mat=$('stream-state'),photo=next.boot?.photo;mat.hidden=!next.ready||(!loadLabel48&&!['loading','prepared','fallback','canvas'].includes(photo));mat.textContent=loadLabel48||(photo==='canvas'?'兼容预览 · 简化材质':photo==='fallback'?'部分摄影材质未加载，保留原程序材质':'真实三维已可操作 · 摄影材质仍在加载');if(next.ready&&['complete','fallback'].includes(photo)&&perf.materialReady==null)perf.materialReady=performance.now()-sceneStarted;renderFilm();if(openPanel)renderPanel()
  }
  const epFrame=()=>document.querySelector('iframe[data-portal-frame]');
+ // Read the forest's actual renderer once. Its first frame is scheduled after
+ // layout, so select the existing lightweight preset before the shadow pass.
+ function prepareForest(e){
+  const f=e.currentTarget;
+  if(f?.dataset?.worldId!=='ep03'||f!==epFrame())return;
+  const w=f.contentWindow,d=f.contentDocument,boot=d?.getElementById('load');
+  if(!boot||!w?.EP03)return;
+  const started=w.performance.now();
+  const ready=()=>{
+   if(!boot.hidden)return;
+   watch.disconnect();
+   if(f!==epFrame()||f.contentDocument!==d)return;
+   const current=w.EP03.diagnostics(),tier=d.getElementById('tier');
+   if(!current.quality||!tier||tier.textContent!=='切至流畅')return;
+   function changeTier(){
+    tier.click();
+    d.dispatchEvent(new w.Event('input',{bubbles:true}))
+   }
+   changeTier();
+   // First show a real, movable frame. Restore fine automatically only on
+   // fast hardware, before a manual choice. Never keep switching mid-walk.
+   if(current.software||navigator.hardwareConcurrency<=4||navigator.deviceMemory<=4||current.frames)return;
+   w.requestAnimationFrame(()=>{
+    if(f!==epFrame()||f.contentDocument!==d||w.performance.now()-started>850||d.hidden)return;
+    const now=w.EP03.diagnostics();
+    if(now.frames===1&&!now.quality&&tier.textContent==='切至精细'&&$('quality-menu').hidden)changeTier()
+   })
+  };
+  const watch=new MutationObserver(ready);
+  watch.observe(boot,{attributes:true,attributeFilter:['hidden']});
+  w.addEventListener('pagehide',()=>watch.disconnect(),{once:true});
+  ready()
+ }
+
  // Forward the documented EP08 inspector only while its live iframe is selected.
  if(!('__WORLD__' in window))Object.defineProperty(window,'__WORLD__',{
   configurable:true,get:()=>row?.id==='ep08'?epFrame()?.contentWindow?.__WORLD__:undefined
@@ -600,6 +634,7 @@ const meta=thumbs()[row?.id]||{},m=(meta.entries||[]).find(x=>String(x.id)===Str
  // These chapters provide their own cameras. Do not wait for another chapter’s shot index.
  const directShots=new Set(['ep00','ep03','ep04','ep06','ep08']);
  function onSelection(ev){
+  if(ev.detail?.row?.id==='ep03')epFrame()?.addEventListener('load',prepareForest);
   const token=++selection,detail=ev.detail;
   if(directShots.has(detail?.row?.id)||indexReady)return sceneChange(ev);
   const pending=loadShotIndex();
