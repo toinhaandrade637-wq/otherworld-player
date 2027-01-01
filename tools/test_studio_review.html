@@ -26,6 +26,24 @@ async function run(id){
  await until(()=>state()?.scene===id&&state()?.ready&&review()?.canWhite&&reachable(white()),'白模不可用，请确认已进入实时三维');
  const sub=q('[data-portal-frame]'),w=sub.contentWindow,d=w.document,api=w[id.toUpperCase()];
  const camera=state().activeCamera;
+ const playButton=()=>id==='ep00'?d.getElementById('pause'):q('#review-toggle');
+ const resetButton=()=>id==='ep00'?d.getElementById('route-home'):q('#review-reset');
+ const expand=q('#camera-expand'),strip=q('#film-strip');
+ check(!strip.getClientRects().length,'机位列表未默认收起');
+ if(state().cameras?.length){
+  check(reachable(expand),'无法选择机位');
+  expand.click();
+  check(strip.getClientRects().length&&expand.getAttribute('aria-expanded')==='true','无法展开机位列表');
+  const cards=strip.querySelectorAll('button:enabled');
+  if(cards.length){
+   const key=k=>a.document.activeElement.dispatchEvent(new a.KeyboardEvent('keydown',{bubbles:true,key:k,cancelable:true}));
+   key('End');
+   check(a.document.activeElement===cards[cards.length-1],'键盘选择机位失败');
+   key('Escape');
+   check(a.document.activeElement===expand,'关闭后焦点未返回机位名')
+  }else expand.click();
+  check(!strip.getClientRects().length&&camera===state().activeCamera,'收起列表时机位改变');
+ }
  check(!review().white,'初始材质异常');
  white().click();
  await until(()=>review().white&&white().getAttribute('aria-pressed')==='true','白模未生效');
@@ -41,14 +59,35 @@ async function run(id){
   const item=[...a.document.querySelectorAll('#panel-body button')].find(b=>b.textContent.includes(name));
   check(item,'缺少排演入口');item.click()
  }
- if(id==='ep00')api.invoke('space:block');
+ if(id==='ep00'){
+  q('#two-doors').click();
+  await until(()=>review().playing==='playing'&&reachable(playButton())&&reachable(d.getElementById('take')),'两门连走未启动');
+  check(!q('#camera-dock').getClientRects().length&&!q('#review-bar').getClientRects().length,'走线控件重叠');
+  const more=d.getElementById('route-more');
+  check(reachable(more)&&reachable(d.getElementById('seek'))&&reachable(d.getElementById('take')),'走线栏不可操作');
+  more.click();
+  check(reachable(d.getElementById('reverse'))&&reachable(d.getElementById('planToggle')),'走线菜单不可操作');
+  more.click();
+  playButton().click();
+  const seek=d.getElementById('seek');
+  seek.value='120';seek.dispatchEvent(new w.Event('input',{bubbles:true}));
+  const start=api.inspect();
+  check(start.pause&&start.metres>0,'不能拖动进度');
+  d.getElementById('take').click();
+  const walk=api.inspect();
+  check(walk.mode==='walk'&&Math.hypot(...walk.feet.map((v,i)=>v-start.feet[i]))<.08,'步行接手偏移');
+  d.getElementById('end').click();
+  await until(()=>reachable(q('#two-doors'))&&state().activeCamera===camera,'未恢复原机位');
+  log.textContent+=' · 两门连走与接手步行通过';
+  api.invoke('space:block')
+ }
  if(id==='ep03'){route('剧情排演');d.getElementById('play').click()}
  if(id==='ep05')d.getElementById('watch').click();
  if(id==='ep06')api.invoke('tour:0');
  if(id==='ep08')route('车厢出发');
  const meter=()=>id==='ep00'?api.inspect().blocking.time:id==='ep03'?api.diagnostics().time:
    id==='ep06'?api.inspect().remaining:id==='ep05'?api.inspect().progress:api.inspect().state.paused;
- await until(()=>review().playing==='playing'&&reachable(q('#review-toggle')),'未进入可暂停的排演');
+ await until(()=>review().playing==='playing'&&reachable(playButton()),'未进入可暂停的排演');
  await sleep(350);
  const canvas=[...d.querySelectorAll('canvas')].filter(c=>c.getClientRects().length)
    .sort((a,b)=>b.clientHeight*b.clientWidth-a.clientHeight*a.clientWidth)[0];
@@ -58,12 +97,12 @@ async function run(id){
  check(review().playing==='paused','按下画面未停住');
  ev('pointermove',320);ev('pointerup',320);
  canvas.dispatchEvent(new w.WheelEvent('wheel',{bubbles:true,cancelable:true,deltaY:-120}));
- await until(()=>review().viewDraws&&reachable(q('#review-reset')),'检查镜头未绘制，或复位入口被遮挡');
+ await until(()=>review().viewDraws&&reachable(resetButton()),'检查镜头未绘制，或复位入口被遮挡');
  await sleep(330);
  check(hold===meter()&&review().modified,'转动镜头改变了排演进度');
- q('#review-reset').click();
+ resetButton().click();
  check(!review().modified&&review().playing==='paused'&&meter()===hold,'复位改变进度');
- q('#review-toggle').click();
+ playButton().click();
  await until(()=>review().playing==='playing'&&meter()!==hold,'继续后没有进展');
  check(sub===q('[data-portal-frame]'),'操作重载了场景');
  log.textContent+=' · 暂停、转动、缩放、复位与继续通过'

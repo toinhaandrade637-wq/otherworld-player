@@ -2,7 +2,7 @@
 if(!location.hash||/^#(ep00|overview|home)$/i.test(location.hash)){
  const p=document.createElement('link');p.rel='preload';p.as='image';p.href='episodes/ep00/stills/hero.webp?v=r11';document.head.append(p)
 }
-</script><title>人间乐园 · 三维场景</title><link rel="stylesheet" href="portal.css?v=20270101-ui23"><style>
+</script><title>人间乐园 · 三维场景</title><link rel="stylesheet" href="portal.css?v=20270101-ui25"><style>
 #quality-control .quality{padding:0 12px;white-space:nowrap}
 #quality-control .quality svg{color:var(--gold)}
 #quality-control .quality i{font-style:normal;font-size:13px}
@@ -103,8 +103,19 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
  </nav>
  <aside id="studio-panel" class="studio-panel studio-ui" aria-label="场景操作" hidden><div class="panel-heading"><b id="panel-title">机位</b><button class="icon-button sm" id="panel-close" aria-label="关闭工具面板">×</button></div><div id="panel-body"></div></aside>
  <footer class="studio-footer studio-ui" aria-label="当前机位与镜头">
-  <div class="shot-header"><div class="shot-label"><div class="shot-kicker"><i></i><span id="portal-badge">场景</span><span id="portal-title">镜像群岛</span><span id="portal-version"></span></div><div class="shot-titleline"><h1 id="shot-title">镜像群岛</h1><button id="portal-walk" class="pill" title="从当前机位步行（WASD／方向键）" aria-label="步行" aria-pressed="false" hidden>步行</button><button id="ep01-walk-micro" class="pill" type="button" title="从当前机位进入3cm微观步行" aria-label="3cm微观步行" aria-describedby="ep01-walk-note" hidden disabled>3cm步行</button><button id="two-doors" class="pill" title="从三门庭出发，穿过左右门后回到长桌" hidden>两门连走</button></div><div id="walk-location" role="status" hidden></div><div id="ep01-walk-note" hidden></div></div><div class="shot-actions"><span class="hint">拖动旋转 · 滚轮缩放</span><button id="studio-clean" class="icon-button" title="隐藏界面 H" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M3 12c4-6 7-7 9-7s6 1 9 7c-4 6-7 7-9 7s-6-1-9-7ZM3 3l18 18"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
-  <div class="film-row"><div id="film-strip" class="film-strip" aria-label="真实机位胶片条"></div><div class="film-actions"><div id="film-count">— / —</div><div><button id="film-prev" class="icon-button sm" aria-label="上一个机位" title="上一个机位" disabled>‹</button><button id="film-next" class="icon-button sm" aria-label="下一个机位" title="下一个机位" disabled>›</button></div></div></div>
+  <div class="film-row" id="camera-drawer" hidden><div id="film-strip" class="film-strip" aria-label="选择机位"></div></div>
+  <div class="shot-header" id="camera-dock">
+   <div class="shot-label"><div class="shot-kicker"><i></i><span id="portal-badge">场景</span><span id="portal-title">镜像群岛</span><span id="portal-version"></span></div>
+    <div class="shot-titleline">
+     <div class="camera-nav" role="group" aria-label="切换机位">
+      <button id="film-prev" type="button" aria-label="上一个机位" title="上一个机位" disabled><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button id="camera-expand" type="button" aria-controls="camera-drawer" aria-expanded="false" title="展开机位"><span id="shot-title">机位</span><span id="film-count">— / —</span><svg viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></svg></button>
+      <button id="film-next" type="button" aria-label="下一个机位" title="下一个机位" disabled><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+     </div>
+     <button id="portal-walk" class="pill" title="从当前机位步行（WASD／方向键）" aria-label="步行" aria-pressed="false" hidden>步行</button><button id="ep01-walk-micro" class="pill" type="button" title="从当前机位进入3cm微观步行" aria-label="3cm微观步行" aria-describedby="ep01-walk-note" hidden disabled>3cm步行</button><button id="two-doors" class="pill" title="从三门庭出发，穿过左右门后回到长桌" hidden>两门连走</button></div><div id="walk-location" role="status" hidden></div><div id="ep01-walk-note" hidden></div>
+   </div>
+   <div class="shot-actions"><button id="studio-clean" class="icon-button" title="隐藏界面 H" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M3 12c4-6 7-7 9-7s6 1 9 7c-4 6-7 7-9 7s-6-1-9-7ZM3 3l18 18"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+  </div>
   <div id="pathBar" role="group" aria-label="人物动线播放" hidden>
    <button id="pathTitle" title="选择其他动线"></button>
    <button id="pathPlay" aria-label="暂停">Ⅱ</button>
@@ -188,7 +199,7 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
  }
  for(const [type,name] of [['episode','已制作世界'],['asset','公共道具']]){let g=el('section'),h=el('h3',null,name);g.append(h);cat.filter(s=>s.group===type&&s.status==='ready').forEach(s=>g.append(entry(s,'menu-entry')));if(type==='episode')g.append(castEntry('menu-entry'));c.append(g)}let d=el('details'),sum=el('summary',null,'待制作 · '+cat.filter(s=>s.status!=='ready').length);d.id='planned-folder';d.append(sum);cat.filter(s=>s.status!=='ready').forEach(s=>d.append(entry(s,'menu-entry')));c.append(d)}
  function toggleNav(force=!navOpen){navOpen=force;$('sidebar').hidden=!force;$('nav-toggle').setAttribute('aria-expanded',String(force));if(force)showPanel(null)}
- function showPanel(name){if(name==='route'&&openPanel!==name)$('pathList')?.remove();openPanel=name;$('studio-panel').hidden=!name;document.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',String(name===b.dataset.tool)));if(name){toggleNav(false);$('panel-title').textContent=name==='route'&&row?.id==='ep07'?'人物动线':toolNames[name];renderPanel()}}
+ function showPanel(name){if(name)setDrawer(false);if(name==='route'&&openPanel!==name)$('pathList')?.remove();openPanel=name;$('studio-panel').hidden=!name;document.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',String(name===b.dataset.tool)));if(name){toggleNav(false);$('panel-title').textContent=name==='route'&&row?.id==='ep07'?'人物动线':toolNames[name];renderPanel()}}
  function toast(text){const n=$('portal-status');n.dataset.studioNotice='true';n.textContent=text;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{delete n.dataset.studioNotice},3200)}
  // The in-place diagnostic can preserve a current route only for actual,
  // enabled render-probe controls exposed by the ready EP01 adapter in an
@@ -197,7 +208,7 @@ body.path-on .film-row,body.path-on .shot-header,#pathBar[hidden],#pathFace[hidd
   if(row?.id!=='ep01'||studio.scene!=='ep01'||!studio.ready||new URLSearchParams(location.search).get('renderProbe')!=='1'||typeof id!=='string'||!/^ep01:renderProbe:[A-Za-z][A-Za-z0-9_-]*$/.test(id))return false;
   return (studio.groups||[]).some(g=>(g.items||[]).some(i=>i.id===id&&!i.disabled&&['button','toggle','select'].includes(i.type)));
  }
- function command(id,value){if(!id.startsWith('light:')&&!qualityChoices(studio).some(q=>q.id===id)&&!isEP01RenderProbeAction(id))endPath();if(/^(forest:|zero:|space\.walk$)/.test(id)||['space:walk','space:block','space:evidence','space:inspection'].includes(id)||(row?.id==='ep00'&&(id==='space:crane'||id.startsWith('tour:')))||(row?.id==='ep06'&&/^(tour:|space:play|space:plan)/.test(id))||(row?.id==='ep05'&&/^(tour|shot):/.test(id))){showPanel(null);toggleNav(false);closeLight();}return Promise.resolve(api()?.invoke?.(id,value)).then(r=>{if(r===false)toast((id==='space:walk')?(api()?.getState?.()?.readout?.islandWalkError||'当前机位没有可用的真实步行位置，请选择地面或室内机位。'):'当前场景不可执行该操作。');return r}).catch(()=>{toast('操作暂未完成，请重新尝试。');return false})}
+ function command(id,value){setDrawer(false);if(!id.startsWith('light:')&&!qualityChoices(studio).some(q=>q.id===id)&&!isEP01RenderProbeAction(id))endPath();if(/^(forest:|zero:|space\.walk$)/.test(id)||['space:walk','space:block','space:evidence','space:inspection'].includes(id)||(row?.id==='ep00'&&(id==='space:crane'||id.startsWith('tour:')))||(row?.id==='ep06'&&/^(tour:|space:play|space:plan)/.test(id))||(row?.id==='ep05'&&/^(tour|shot):/.test(id))){showPanel(null);toggleNav(false);closeLight();}return Promise.resolve(api()?.invoke?.(id,value)).then(r=>{if(r===false)toast((id==='space:walk')?(api()?.getState?.()?.readout?.islandWalkError||'当前机位没有可用的真实步行位置，请选择地面或室内机位。'):'当前场景不可执行该操作。');return r}).catch(()=>{toast('操作暂未完成，请重新尝试。');return false})}
  let lightSig='';
  function closeLight(){ $('light-menu').hidden=true;$('studio-light').setAttribute('aria-expanded','false'); }
  const LIGHT_ICONS={
@@ -326,7 +337,7 @@ const meta=thumbs()[row?.id]||{},m=(meta.entries||[]).find(x=>String(x.id)===Str
   if(typeof img.decode==='function'){img.src=url;img.decode().then(decoded,error);}
   else{img.addEventListener('load',decoded,{once:true});img.addEventListener('error',error,{once:true});img.src=url;}
  }
- function chooseCamera(id){endPath();if(openPanel==='cameras'||['ep00','ep05','ep06'].includes(row?.id))showPanel(null);if(studio.ready){const p=Promise.resolve(api()?.setCamera?.(id));Promise.resolve(p).then(ok=>{if(ok===false)toast(api()?.getState?.()?.readout?.islandWalkError||'当前机位暂不可切换。')}).catch(()=>toast('机位切换失败，请重试。'));return}const c=(studio.cameras||[]).find(x=>String(x.id)===String(id));if(c?.initial48){
+ function chooseCamera(id){setDrawer(false);endPath();if(openPanel==='cameras'||['ep00','ep05','ep06'].includes(row?.id))showPanel(null);if(studio.ready){const p=Promise.resolve(api()?.setCamera?.(id));Promise.resolve(p).then(ok=>{if(ok===false)toast(api()?.getState?.()?.readout?.islandWalkError||'当前机位暂不可切换。')}).catch(()=>toast('机位切换失败，请重试。'));return}const c=(studio.cameras||[]).find(x=>String(x.id)===String(id));if(c?.initial48){
    previewSelection=c.id;
    studio.cameras=studio.cameras.map(x=>({...x,active:x.id===c.id}));
    $('poster-text').textContent=posterLabel()+(loadLabel48||'准备三维场景');
@@ -351,13 +362,56 @@ const meta=thumbs()[row?.id]||{},m=(meta.entries||[]).find(x=>String(x.id)===Str
   still.style.backgroundPosition=(pos*100/(c.length-1))+'% 0';
   return still
  }
+ function centerFilm(){
+  const strip=$('film-strip'),card=strip.querySelector('.selected');
+  if(card&&!$('camera-drawer').hidden)strip.scrollLeft=Math.max(0,card.offsetLeft-(strip.clientWidth-card.offsetWidth)/2)
+ }
+ function setDrawer(open){
+  const area=$('camera-drawer'),trigger=$('camera-expand');
+  if(area.hidden===!open)return;
+  if(open){toggleNav(false);showPanel(null);closeLight();closeQuality()}
+  area.hidden=!open;trigger.setAttribute('aria-expanded',String(open));
+  trigger.title=open?'收起机位':'展开机位';
+  if(open)requestAnimationFrame(centerFilm);
+  else if(area.contains(document.activeElement))trigger.focus({preventScroll:true})
+ }
+ function focusFilm(){
+  const s=$('film-strip');
+  (s.querySelector('.selected:enabled')||s.querySelector('button:enabled'))?.focus({preventScroll:true})
+ }
+ $('camera-expand').onclick=e=>{
+  setDrawer($('camera-drawer').hidden);
+  if(!e.detail&&!$('camera-drawer').hidden)focusFilm()
+ };
+ $('camera-expand').onkeydown=e=>{
+  if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();setDrawer(true);focusFilm()}
+ };
+ $('film-strip').onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+  const cards=[...$('film-strip').querySelectorAll('button:enabled')];
+  const i=cards.indexOf(e.target);
+  if(i<0)return;
+  e.preventDefault();
+  const n=e.key==='Home'?0:e.key==='End'?cards.length-1:i+(e.key==='ArrowLeft'?-1:1);
+  const next=cards[(n+cards.length)%cards.length];
+  next.focus({preventScroll:true});next.scrollIntoView({block:'nearest',inline:'nearest'})
+ };
+ document.addEventListener('pointerdown',e=>{
+  if(!e.target.closest('#camera-drawer,#camera-expand'))setDrawer(false)
+ },true);
+ window.addEventListener('blur',()=>{
+  if(!$('camera-drawer').hidden)setTimeout(()=>{if(document.activeElement?.tagName==='IFRAME')setDrawer(false)},0)
+ });
  function renderFilm(){const c=filmCameras(),all=studio.cameras||[],s=$('film-strip'),active=String(studio.activeCamera?.id??studio.activeCamera??c.find(x=>x.active)?.id??''),key=row?.id+'|'+c.map(x=>x.id+':'+x.label+':'+cameraThumb(x)).join(';');let idx=c.findIndex(x=>String(x.id)===active||x.active);
   const filmRebuilt=lastFilm!==key;if(filmRebuilt){lastFilm=key;const matched=shotSheets[row?.id]===c.map(x=>x.label).join("|");beginFilm(s);s.replaceChildren();c.forEach((item,pos)=>{const b=el('button','film-card');b.type='button';b.dataset.camera=item.id;b.setAttribute('aria-label',item.label||item.id);b.title=item.label||item.id;const src=cameraThumb(item);if(src){const img=el('img');img.decoding='async';img.fetchPriority='low';img.alt='';img.dataset.image=src;b.append(img);if(filmImages)filmImages.observe(img);else loadThumb(img)}else if(matched){b.append(filmStill(c,pos))}else{b.classList.add('no-image');b.append(el('span','camera-no',String(pos+1).padStart(2,'0')))}const m=cameraMeta(item);b.append(el('span','film-label',(item.label||item.id)+(m.state==='historical'?' · 历史'+(m.version||''):'')));b.onclick=()=>chooseCamera(item.id);s.append(b)})}
   for(const b of s.children){const camera=c.find(x=>String(x.id)===String(b.dataset.camera));b.disabled=!!camera?.disabled||(!studio.ready&&!canStatic(camera||{}));if(b.disabled)b.title='载入完成后可切换';const on=String(b.dataset.camera)===String(c[idx]?.id);b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on));if(on&&(filmRebuilt||lastActiveFilm!==String(c[idx]?.id))&&(b.offsetLeft<s.scrollLeft||b.offsetLeft+b.offsetWidth>s.scrollLeft+s.clientWidth))s.scrollLeft=Math.max(0,b.offsetLeft-8)}lastActiveFilm=String(c[idx]?.id??'');
+  if(!c.length)setDrawer(false);
+  $('camera-expand').disabled=!c.length;
   const actual=all.find(x=>String(x.id)===active||x.active),shot=actual?.label||(idx>=0?c[idx]?.label:null);$('shot-title').textContent=row?.assetTitle?(shot?row.assetTitle+' · '+shot:row.assetTitle):(shot||row?.title||'制作总览');$('film-count').textContent=c.length?(idx>=0?String(idx+1).padStart(2,'0'):'—')+' / '+String(c.length).padStart(2,'0'):'— / —';$('film-prev').disabled=$('film-next').disabled=c.filter(x=>!x.disabled&&(studio.ready||canStatic(x))).length<2;
  }
  let loadLabel48='';
  function updateStudio(ev){const next=ev?.detail||api()?.getState?.();if(!next||!row||next.scene!==row.id)return;
+  if(next.readout?.walking||next.nativePanel?.open)setDrawer(false);
   const previousError=studio.error;const becameReady=!!next.ready&&!studio.ready;
   if(becameReady)loadLabel48='';
   if(next.ready&&next.scene==='ep07'&&next.boot?.device!=='canvas-cpu')addTool('tools/ep07-lighting-v16.js?v=ep07-v16-20261228');
@@ -527,7 +581,7 @@ const meta=thumbs()[row?.id]||{},m=(meta.entries||[]).find(x=>String(x.id)===Str
   const old=activePath,prior=old?.api.state(),preserve=old?.api===api&&old.p.shot==='opening'&&p.voyageKind==='complete'&&prior?.preflightStage==='long-cue'&&prior.t>=prior.duration-.001&&!prior.playing;
   endPath(preserve);
   const epoch=pathEpoch,sceneFrame=epFrame();showPanel(null);closeLight();
-  $('pathBar').hidden=false;document.body.classList.add('path-on');textIf('pathTitle',p.title.startsWith(p.place+' · ')?p.title:p.place+' · '+p.title);textIf('pathRole','导演预演');textIf('pathPhase','准备当前三维机位…');textIf('pathNote','稍候，保留当前场景；不另开页面。');textIf('pathClock','');$('pathPlay').disabled=$('pathTime').disabled=$('pathSpeed').disabled=true;$('pathFace').hidden=true;
+  $('pathBar').hidden=false;setDrawer(false);document.body.classList.add('path-on');textIf('pathTitle',p.title.startsWith(p.place+' · ')?p.title:p.place+' · '+p.title);textIf('pathRole','导演预演');textIf('pathPhase','准备当前三维机位…');textIf('pathNote','稍候，保留当前场景；不另开页面。');textIf('pathClock','');$('pathPlay').disabled=$('pathTime').disabled=$('pathSpeed').disabled=true;$('pathFace').hidden=true;
   requestAnimationFrame(()=>requestAnimationFrame(async()=>{
    const keep=()=>epoch===pathEpoch&&epFrame()===sceneFrame;
    if(!keep())return;
@@ -634,6 +688,7 @@ const meta=thumbs()[row?.id]||{},m=(meta.entries||[]).find(x=>String(x.id)===Str
  // These chapters provide their own cameras. Do not wait for another chapter’s shot index.
  const directShots=new Set(['ep00','ep03','ep04','ep06','ep08']);
  function onSelection(ev){
+  setDrawer(false);document.body.classList.remove('route-compact');
   if(ev.detail?.row?.id==='ep03')epFrame()?.addEventListener('load',prepareForest);
   const token=++selection,detail=ev.detail;
   if(directShots.has(detail?.row?.id)||indexReady)return sceneChange(ev);
@@ -662,7 +717,7 @@ const meta=thumbs()[row?.id]||{},m=(meta.entries||[]).find(x=>String(x.id)===Str
   if(scene.id==='ep07')addTool('tools/studio-mode.js?v=ep07-v16-20261228');
   if(scene.id==='ep02')addTool('tools/studio-legacy.js?v=light-v16-20261228');
   addTool('portal-capture.js?v=ep07-v44-wip-20261229');
-  addTool('tools/studio-review.js?v=ui23');
+  addTool('tools/studio-review.js?v=ui25');
   addTool('tools/studio-bridge.js?v=ui23-ep07-v485-ep05-r1-ep03-r1-ep08r7-ep06-r1-ep01r29-review');
  }
  window.addEventListener('otherworld:leaving',()=>endPath());
@@ -693,7 +748,7 @@ const meta=thumbs()[row?.id]||{},m=(meta.entries||[]).find(x=>String(x.id)===Str
   $('poster-text').textContent='实景预览 · 正在载入三维模型';$('native-close').hidden=true;document.body.classList.remove('native-open','formal-shell');$('stream-state').hidden=true;const poster=perf.warmResume?'':(meta.poster||row?.poster||'');if(poster&&row?.status==='ready'){const p=(meta.entries||[]).find(x=>String(x.id)===String(meta.posterCamera))||{};const gate=openPreviewGate();if(ev?.detail)ev.detail.previewGate=gate;
   showPoster(poster,!isHistorical(p)&&!!p.preview&&p.preview===poster&&!p.thumbnailOnly);$('poster-text').textContent=posterLabel()+'正在载入三维模型';}else{$('stage-preview').removeAttribute('src');$('stage-preview').removeAttribute('data-static-capture');}$('stage-poster').hidden=!poster||row?.status!=='ready';$('studio-tools').hidden=row?.status!=='ready';document.querySelectorAll('[data-tool]').forEach(b=>b.hidden=row?.id==='props'&&['route','space'].includes(b.dataset.tool));$('bagua-unfold').hidden=true;$('bagua-unfold').disabled=true;$('bagua-unfold-label').textContent='展开';$('light-control').hidden=row?.id==='props';closeLight();lightSig='';renderLight({ready:false,groups:[]});closeQuality();qualitySig='';qualitySceneEpoch++;renderQuality({scene:row?.id,ready:false,groups:[]});document.body.classList.toggle('no-scene',row?.status!=='ready');toggleNav(false);showPanel(null);renderFilm();updateStudio();
  }
- function clean(on){closeLight();closeQuality();if(on&&(studio.nativePanel?.open||document.body.classList.contains('formal-shell'))){toast('请先退出原场景操作界面，再切换净画面。');return}document.body.classList.toggle('studio-clean',on);$('studio-restore').hidden=!on;toggleNav(false);showPanel(null)}
+ function clean(on){setDrawer(false);closeLight();closeQuality();if(on&&(studio.nativePanel?.open||document.body.classList.contains('formal-shell'))){toast('请先退出原场景操作界面，再切换净画面。');return}document.body.classList.toggle('studio-clean',on);$('studio-restore').hidden=!on;toggleNav(false);showPanel(null)}
  nav();if(!directShots.has(location.hash.slice(1).toLowerCase()))loadShotIndex();$('nav-toggle').onclick=()=>toggleNav();$('drawer-close').onclick=()=>toggleNav(false);$('catalog').addEventListener('click',e=>{if(e.target.closest('[data-scene]'))toggleNav(false)});
  document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>showPanel(openPanel===b.dataset.tool?null:b.dataset.tool));$('panel-close').onclick=()=>showPanel(null);$('studio-light').onclick=()=>{const open=$('light-menu').hidden;if(open){closeQuality();showPanel(null);toggleNav(false);$('light-menu').hidden=false;$('studio-light').setAttribute('aria-expanded','true')}else closeLight()};$('studio-quality').onclick=()=>{if($('studio-quality').disabled)return;const open=$('quality-menu').hidden;if(open){closeLight();showPanel(null);toggleNav(false);$('quality-menu').hidden=false;$('studio-quality').setAttribute('aria-expanded','true')}else closeQuality()};document.addEventListener('pointerdown',e=>{if(!$('light-control').contains(e.target))closeLight();if(!$('quality-control').contains(e.target))closeQuality()});
  $('two-doors').onclick=()=>command('tour:6');
@@ -713,7 +768,7 @@ const meta=thumbs()[row?.id]||{},m=(meta.entries||[]).find(x=>String(x.id)===Str
    if(child?.EP08?.ready)child.dispatchEvent(new child.KeyboardEvent('keydown',{key:e.key}));
    return
   }
-  if(e.key==='Escape'){if(!$('quality-menu').hidden)closeQuality();else if(!$('light-menu').hidden)closeLight();else if(navOpen)toggleNav(false);else if(openPanel)showPanel(null);else if(document.body.classList.contains('studio-clean'))clean(false);else if(activePath||!$('pathBar').hidden)endPath()}else if(e.key.toLowerCase()==='h'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))clean(!document.body.classList.contains('studio-clean'))});
+  if(e.key==='Escape'){if(!$('camera-drawer').hidden){setDrawer(false);$('camera-expand').focus()}else if(!$('quality-menu').hidden)closeQuality();else if(!$('light-menu').hidden)closeLight();else if(navOpen)toggleNav(false);else if(openPanel)showPanel(null);else if(document.body.classList.contains('studio-clean'))clean(false);else if(activePath||!$('pathBar').hidden)endPath()}else if(e.key.toLowerCase()==='h'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))clean(!document.body.classList.contains('studio-clean'))});
  window.addEventListener('message',e=>{
   const f=epFrame();if(!f||e.source!==f.contentWindow||!['ep00','ep06'].includes(row?.id))return;
   if(e.data?.type===row.id+'-ready')api()?.refresh?.();

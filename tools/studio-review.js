@@ -170,11 +170,138 @@ function nativeWhite(id,w,d){
  return null
 }
 
+// Keep the chapter's range and transport nodes. They also handle keyboards,
+// walk handoff, speed changes and the map. There is no second clock.
+function courtTransport(w,d,signal){
+ const by=k=>d.getElementById(k),tray=by('tray');
+ if(!tray)return null;
+ const expected=['where','pause','seek','meter','pace','reverse','planToggle','end','take','help','pushDoor','waterView'];
+ if(!expected.every(by))return null;
+ const original=[...tray.childNodes];
+ const add=(tag,id)=>{
+  const e=d.createElement(tag);e.id=id;
+  if(tag==='button')e.type='button';
+  return e
+ };
+ const css=add('style','studio-transport');
+ css.textContent=`
+ #tray{bottom:max(17px,env(safe-area-inset-bottom));flex-wrap:nowrap;gap:5px;padding:6px 7px;max-width:calc(100vw - 22px);box-sizing:border-box;color:#f5f5eb;background:rgba(17,23,28,.95);border:1px solid #fff3;border-radius:16px;box-shadow:0 5px 22px #0004;z-index:4}
+ #tray button{position:relative;padding:0 10px;min-width:36px;height:38px;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;border:0;border-radius:10px;background:none;color:#eceeea}
+ #tray button:hover,#tray button[aria-pressed=true]{background:#ffffff21}
+ #tray button:focus-visible,#seek:focus-visible{outline:2px solid #ffdc97;outline-offset:-2px}
+ #tray #pause{background:#f2d39c;border-radius:50%;width:36px;height:36px;font-size:0;color:#171c1f;padding:0}
+ #tray #pause:before{content:"";width:5px;height:13px;border-inline:4px solid currentColor}
+ #tray #pause.play:before{width:0;height:0;margin-left:3px;border:solid transparent;border-width:7px 0 7px 11px;border-left-color:currentColor}
+ #route-track{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:6px;flex:1 1 auto;min-width:0;padding:0 8px}
+ #tray[data-route] #route-track{width:clamp(200px,30vw,406px)}
+ #tray :is(#where,#meter,#help){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #tray #where{padding:0;font-size:14px;line-height:18px;font-weight:550;letter-spacing:.03em}
+ #tray #meter{font:12px/18px ui-monospace,monospace;color:#c3cacf}
+ #tray #seek{grid-column:1/-1;width:100%;height:21px;min-width:0;margin:0;appearance:none;-webkit-appearance:none;background:none;touch-action:pan-y}
+ #seek::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(to right,#f4cf8b var(--played),#ffffff38 var(--played))}
+ #seek::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;height:12px;width:12px;margin-top:-4px;border-radius:50%;background:#f4cf8b}
+ #seek::-moz-range-track{background:#ffffff38;border-radius:5px;height:4px}
+ #seek::-moz-range-progress{background:#f4cf8b;height:4px}
+ #seek::-moz-range-thumb{border:0;background:#f4cf8b}
+ #tray #pace{padding:0 6px;font-variant-numeric:tabular-nums}
+ #tray #take,#tray #pushDoor{background:#edc88320;color:#ffda97}
+ #tray #take svg{display:none;fill:currentColor;width:19px;height:19px}
+ #tray #end{font-size:0;width:36px;padding:0}
+ #tray #end:after,#tray #end:before{content:"";position:absolute;width:16px;height:1.6px;background:currentColor;transform:rotate(45deg)}
+ #tray #end:before{transform:rotate(-45deg)}
+ #tray #route-more{font-size:17px;letter-spacing:1px;padding:0}
+ #route-options{display:contents}
+ #tray[data-route] #route-options{display:none}
+ #tray[data-route] #route-options.open{display:grid;position:absolute;bottom:calc(100% + 8px);right:5px;background:#11171cf7;border:1px solid #fff3;border-radius:13px;padding:5px;min-width:128px;box-shadow:0 4px 14px #0004}
+ #tray #route-home{position:absolute;left:0;bottom:calc(100% + 8px);background:#11171cf2;color:#f9d798;border:1px solid #fff3}
+ #tray #help{font-size:12px;color:#c3cacf}
+ #tray:not([data-route]) #planToggle{background:#ffffff12}
+ @media(max-width:760px),(max-height:500px){
+  #tray{bottom:max(9px,env(safe-area-inset-bottom));gap:3px;max-width:calc(100vw - 14px);padding:5px}
+  #tray #help{display:none}
+  #tray button{min-width:35px;height:40px;padding:0 7px}
+  #tray[data-route] #route-track{width:clamp(165px,44vw,340px)}
+  #tray #where,#tray #meter{font-size:12px}
+ }
+ @media(max-width:550px){
+  #tray[data-route]{width:calc(100vw - 14px)}
+  #tray #take{font-size:0;width:35px}
+  #tray #take svg{display:block}
+  #route-track{padding:0 3px;column-gap:3px}
+  #tray #meter{font-size:10px;letter-spacing:-.5px}
+  #tray button{min-width:32px;font-size:12px;padding:0 5px}
+  #tray #pace{padding:0 2px}
+  #tray #end{width:32px}
+ }
+ @media(max-width:375px){
+  #tray{gap:1px}
+  #tray #pause{height:32px;width:32px}
+  #tray #where{font-size:11px;letter-spacing:0}
+  #tray #meter{font-size:10px;letter-spacing:-.7px}
+ }
+ `;
+ d.head.append(css);
+ const track=add('div','route-track'),options=add('div','route-options'),more=add('button','route-more'),home=add('button','route-home');
+ const pause=by('pause'),seek=by('seek'),meter=by('meter'),end=by('end'),take=by('take');
+ const label=(e,t)=>{e.title=t;e.setAttribute('aria-label',t)};
+ by('pace').title='切换播放速度';label(end,'返回机位');label(take,'接手步行');label(more,'更多路线操作');
+ const feet=d.createElementNS('http://www.w3.org/2000/svg','svg');feet.setAttribute('viewBox','0 0 24 24');feet.setAttribute('aria-hidden','true');
+ feet.innerHTML='<path d="M4 4C4 1 9 0 10 5l-.4 5-5 .7C3.8 8 3.4 6.1 4 4Zm1 8 4.7-.6.2 2.5C10 16.3 6 17 5.4 14.5Zm15 0c0-3-5-4-6 1l.4 5 5 .7c.8-2.7 1.2-4.6.6-6.7Zm-1 8-4.7-.6-.2 2c0 2.4 4 3.1 4.5.6Z"/>';
+ take.prepend(feet);
+ more.textContent='•••';more.setAttribute('aria-controls',options.id);
+ home.textContent='回原镜头';home.hidden=true;home.onclick=()=>window.OWStudio?.reviewAction('reset');
+ track.append(by('where'),meter,seek);
+ options.append(by('reverse'),by('planToggle'));
+ tray.replaceChildren(pause,track,by('help'),by('pushDoor'),by('waterView'),by('pace'),take,more,options,end,home);
+ function expand(on){
+  more.setAttribute('aria-expanded',String(on));
+  options.classList.toggle('open',on)
+ }
+ more.onclick=()=>expand(!options.classList.contains('open'));
+ options.addEventListener('click',()=>expand(false),{signal});
+ const dismiss=e=>{if(!options.contains(e.target)&&e.target!==more)expand(false)};
+ d.addEventListener('pointerdown',dismiss,{capture:true,signal});
+ document.addEventListener('pointerdown',dismiss,{capture:true,signal});
+ w.addEventListener('keydown',e=>{
+  if(e.code==='Space'&&e.target?.closest?.('#tray button')){
+   // Space activates the focused transport button, not a second chapter shortcut.
+   e.stopImmediatePropagation()
+  }
+  if(e.key==='Escape'&&options.classList.contains('open')){
+   e.preventDefault();e.stopImmediatePropagation();expand(false);more.focus()
+  }
+ },{capture:true,signal});
+ function progress(){
+  seek.style.setProperty('--played',100*seek.value/seek.max+'%');
+  if(meter.textContent&&seek.getAttribute('aria-valuetext')!==meter.textContent)seek.setAttribute('aria-valuetext',meter.textContent)
+ }
+ function sync(){
+  const route=!pause.hidden;
+  if(tray.hidden||route!==tray.hasAttribute('data-route'))expand(false);
+  document.body.classList.toggle('route-compact',!tray.hidden);
+  tray.toggleAttribute('data-route',route);
+  more.hidden=!route;pause.classList.toggle('play',pause.textContent==='继续');
+  label(pause,pause.textContent);progress()
+ }
+ const status=new MutationObserver(sync),scrub=new MutationObserver(progress);
+ for(const el of [tray,pause])status.observe(el,{attributes:true,attributeFilter:['hidden'],childList:true});
+ scrub.observe(meter,{childList:true});seek.addEventListener('input',progress,{signal});
+ expand(false);sync();
+ return {
+  update(changed){home.hidden=!changed||pause.hidden},
+  dispose(){
+   status.disconnect();scrub.disconnect();document.body.classList.remove('route-compact');
+   css.remove();feet.remove();tray.removeAttribute('data-route');tray.replaceChildren(...original)
+  }
+ }
+}
+
 // Reversible inspection pass in the active chapter's renderer.
 function inspection(id,w,d,notify){
  const transport=['ep01','ep02','ep07'].includes(id)?legacyControls(id,w,d):studioPlayback(id,w,d);
  const native=nativeWhite(id,w,d);
  const pointers=new Map(),events=new w.AbortController(),signal=events.signal;
+ const tray=id==='ep00'?courtTransport(w,d,signal):null;
  let T=w.THREE,alive=true,playing='idle',override=false,clay=null,whiteDraws=0,viewDraws=0;
  let rig=null,needsFrame=0,release=null,loading=null,dragged=false;
  const mouse={yaw:0,pitch:0,panX:0,panY:0,zoom:0};
@@ -361,6 +488,7 @@ function inspection(id,w,d,notify){
   read(next){
    if(!T)engine();
    sync(transport.status(next));
+   tray?.update(playing==='paused'&&dragged);
    const canInspect=!!T&&!flat();
    // Keep the native river pass (including its exclusions), but give its
    // night scenes the same neutral inspection light as daytime scenes.
@@ -377,7 +505,7 @@ function inspection(id,w,d,notify){
   },
   toggle,
   reset(){reset();refresh();wake()},
-  dispose(){alive=false;events.abort();release?.();native?.dispose?.();loading?.remove();if(needsFrame)w.cancelAnimationFrame(needsFrame);clay?.dispose();pointers.clear()}
+  dispose(){alive=false;events.abort();tray?.dispose();release?.();native?.dispose?.();loading?.remove();if(needsFrame)w.cancelAnimationFrame(needsFrame);clay?.dispose();pointers.clear()}
  }
 }
 

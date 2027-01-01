@@ -13,7 +13,8 @@ for(const p of ['index.html','AGENTS.md','README.md','docs/scene-display.md']){
 }
 assert.match(studio,/id="light-control".*?id="quality-control".*?data-portal-action="capture"/s);
 assert.equal(studio.split('id="studio-quality"').length,2,'画质入口重复');
-for(const id of ['ep00-white','review-bar','review-toggle','review-reset']){
+assert.match(studio,/id="camera-drawer" hidden/);
+for(const id of ['camera-drawer','camera-dock','camera-expand','film-strip','film-prev','film-next','ep00-white','review-bar','review-toggle','review-reset']){
  assert.equal(studio.split('id="'+id+'"').length,2,id+' 入口缺失或重复');
 }
 assert.match(studio,/id="studio-quality".*?id="ep00-white".*?data-portal-action="capture"/s);
