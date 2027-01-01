@@ -1,51 +1,70 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>人间乐园 · THE HUMAN GAME · 人物</title>
+<meta name="theme-color" content="#292b27">
+<title>人间乐园 · THE HUMAN GAME | 林序 · 人物造型室</title>
 <link rel="icon" href="../assets/brand/the-human-game.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./r11/room.css">
+<link rel="stylesheet" href="./r19/studio.css?v=19.1">
 </head>
 <body>
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="i-face" viewBox="0 0 24 24"><path d="M4 9a8 7 0 0 1 16 0c0 6-3 12-8 12S4 15 4 9Zm4 1h1m6 0h1m-6 5q2 1.5 4 0"/></symbol>
+ <symbol id="i-body" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2.25"/><path d="m3 8 9 1 9-1m-12 .7L10 14l-3 8m8-13.3L14 14l3 8m-5-7v5"/></symbol>
+ <symbol id="i-shirt" viewBox="0 0 24 24"><path d="m8 3-6 3 1.7 5L6 10v11h12V10l2.3 1L22 6l-6-3q-4 6-8 0Zm0 0 2 6 2-3 2 3 2-6m-4 5v4"/></symbol>
+ <symbol id="i-hand" viewBox="0 0 24 24"><path d="M5 15 2.8 12a1.7 1.7 0 0 1 2.5-2L8 13V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6q0 8-7 8c-4 0-5-2-8-7Z"/></symbol>
+ <symbol id="i-focus" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></symbol>
+ <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+</svg>
 <header>
- <a href="../#overview" id="wordmark" title="返回制作台"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>人间乐园<small>THE HUMAN GAME</small></span></a>
- <nav class="switch" aria-label="展示方式"><button id="photos" aria-pressed="true">定妆图</button><button id="model" aria-pressed="false">三维人物</button></nav>
- <div id="utilities">
-  <label class="photoOnly"><select id="switchLook" aria-label="定妆场景"><option value="0">万界骰庭</option><option value="1">巨人住宅</option><option value="2">重力倒置城市</option></select></label>
-  <span class="modelOnly"><select id="light" aria-label="光照"><option value="0">窗光</option><option value="1">侧光</option><option value="2">柔光</option></select><select id="quality" aria-label="画质"><option value="0">流畅</option><option value="1" selected>精细</option><option value="2">原生</option><option value="3">4K</option></select></span>
- </div>
+ <a class="brand" href="../#overview" title="返回制作台"><span>人间乐园</span><small>THE HUMAN GAME</small></a>
+ <nav id="modes" aria-label="展示方式" class="pills"><button data-mode="photo">定妆图</button><button data-mode="model" aria-pressed="true">三维模型</button><button data-mode="hands">双手</button></nav>
+ <div class="top"><button id="pure" title="纯场景 · H" aria-label="纯场景"><svg><use href="#i-focus"/></svg><span>纯场景</span></button><a class="exit" href="../#overview" aria-label="返回制作台"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></a></div>
 </header>
 <main>
- <aside>
-  <div class="caption">人物 <span>CAST &nbsp; / &nbsp; 08</span></div>
-  <nav id="f-index" aria-label="选择人物"></nav>
-  <a class="archive" id="archive" href="archive.html">历次造型与修图 <span>↗</span></a>
- </aside>
- <section id="board" class="photoOnly" aria-label="定妆图">
-  <button class="still face" aria-label="放大肖像"><img alt="" id="platePhoto" draggable="false"></button>
-  <button class="still pose" aria-label="放大服装"><img alt="" id="costume" draggable="false"></button>
-  <nav id="angles" aria-label="定妆角度"></nav>
+ <section id="identity">
+  <div><small>LIN XU</small><h1>林序</h1><span class="scene">万界骰庭</span></div>
+  <nav id="tools" aria-label="人物细节">
+   <button data-tool="face"><svg><use href="#i-face"/></svg>面部神态</button>
+   <button data-tool="body"><svg><use href="#i-body"/></svg>身体</button>
+   <button data-tool="coat"><svg><use href="#i-shirt"/></svg>服装造型</button>
+   <button data-tool="hands"><svg><use href="#i-hand"/></svg>双手</button>
+  </nav>
  </section>
- <section id="viewer" class="modelOnly" aria-label="三维试镜">
-  <div id="stage" tabindex="0" role="region" aria-label="拖动旋转，滚轮缩放，方向键旋转视角"></div>
-  <div class="topline"><span id="dimensions"></span><button id="pure">纯场景</button></div>
-  <nav id="cameras" aria-label="取景"><button>全身</button><button>半身</button><button>面部</button><button>侧面</button><button>背面</button></nav>
-  <div id="controls">
-   <button id="play" aria-label="播放或暂停">播放</button>
-   <select aria-label="动作" id="action"><option value="idle">站立</option><option value="walk">行走</option><option value="point">指向</option><option value="watch">看表</option><option value="grip">握持</option></select>
-   <select aria-label="表面" id="surface"><option>材质</option><option>白模</option><option>线框</option></select>
-   <button id="spin">环绕</button>
-   <button id="save" title="包含站立、行走、指向、看表、握持五段动作">导出 GLB</button>
+ <section id="stage" aria-label="人物画面">
+  <div id="screen">
+   <div id="frame" data-view="face">
+    <img draggable="false" id="plate" alt="林序 · 面部正面实渲" fetchpriority="high">
+    <div id="interactive"></div>
+    <img draggable="false" id="reference" alt="林序定妆图" hidden>
+   </div>
+   <div id="triptych" hidden></div>
+   <p id="problem" role="alert" hidden>画面未能加载 <button id="retry">重新加载</button></p>
   </div>
+  <nav id="views" class="pills" aria-label="景别"></nav>
  </section>
+ <aside>
+  <div class="row"><h2 id="panelTitle">面部神态</h2><span id="status" role="status">三维实渲</span></div>
+  <div id="options">
+   <button id="blink" hidden>自然眨眼</button><button id="compare">按住对照</button><button id="reset">复位</button>
+  </div>
+  <div class="row" id="angleHeader"><span id="angleLabel">角度</span><output id="degrees"></output></div>
+  <nav id="angles" aria-label="切换角度"></nav>
+  <p id="help"></p>
+  <div class="bottom"><span id="caption"></span><a id="save" download><svg><use href="#i-save"/></svg><span>保存实渲</span></a></div>
+ </aside>
 </main>
+<div id="empty" hidden><p>此位置暂空</p><button id="returnLin">查看林序</button></div>
+<button id="restore" hidden>显示面板</button>
 <footer>
- <div class="title"><span id="counter"></span><h1 id="f-name"></h1><small id="latin"></small></div>
- <span id="note"></span>
- <div class="arrows"><button id="prev" aria-label="上一人">←</button><button id="next" aria-label="下一人">→</button></div>
+ <nav id="cast" aria-label="人物选择">
+  <button id="lin" aria-pressed="true" aria-label="林序"><img src="./cover.webp" alt="" width="40" height="40"><span>林序</span></button>
+  <button disabled aria-label="空位 2"></button><button disabled aria-label="空位 3"></button><button disabled aria-label="空位 4"></button><button disabled aria-label="空位 5"></button><button disabled aria-label="空位 6"></button><button disabled aria-label="空位 7"></button><button disabled aria-label="空位 8"></button>
+ </nav>
+ <div class="credits"><span>林序 R19 改编版</span><span>Based on <a href="https://github.com/ddalcu/super-real" target="_blank" rel="noopener">super-real</a> by David Dalcu</span><a href="./r19/source/">许可与源码</a></div>
 </footer>
-<dialog id="detail"><img alt=""><div><button id="zoom">放大</button><a id="original" download>保存定妆图</a><button id="close">关闭</button></div></dialog>
-<output id="status" role="status"></output>
-<script type="module" src="./r11/room.js"></script>
-</body></html>
+<noscript>请启用 JavaScript 查看模型。<a href="./r19/renders/front.png">查看林序正面实渲</a></noscript>
+<script type="module" src="./r19/studio.js?v=19.1"></script>
+</body>
+</html>

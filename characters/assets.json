@@ -19,8 +19,8 @@
       "sha256": "dc79653fa136b608570ee2149c0b2277274205b9e6ade78e1cd625b99fa8f530"
     },
     "index.html": {
-      "bytes": 3557,
-      "sha256": "6d289f2ec104c9c00c91e433664a641c4b68ade6668f2485e151e8aa26bd16f4"
+      "bytes": 4761,
+      "sha256": "3ccedea23b13418ff50bb84878ed6a3f6e44af9ccf9fbd1b42b38ced1848a478"
     },
     "photos-295c4d34f4c9.js": {
       "bytes": 654052,
@@ -478,5 +478,13 @@
       "bytes": 28640,
       "sha256": "7ca8a9c6fdb6e3aaee09b87f5d8f537cea1098d0437ba04a75d0032cb8a7cb11"
     }
+  },
+  "display": {
+    "version": "R19",
+    "visible": [
+      "林序"
+    ],
+    "vacant": 7,
+    "manifest": "r19/manifest.json"
   }
 }

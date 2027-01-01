@@ -1,27 +1,17 @@
-# 人间乐园 · 八人共用角色 R11
+# 人间乐园 · 林序 R19 人物造型室
 
-[定妆图](https://toinhaandrade637-wq.github.io/otherworld-player/characters/) · [三维审看](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?mode=3d&cast=0) · [徐主任](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?mode=3d&cast=6) · [林序哥哥](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?mode=3d&cast=7) · [历次造型与修图](archive.html) · [资产清单](assets.json) · [来源与许可](r11/NOTICE.md)
+[打开人物页](https://toinhaandrade637-wq.github.io/otherworld-player/characters/) · [定妆图](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?mode=photo&cast=0) · [双手](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?mode=hands&cast=0) · [模型源码及许可](r19/source/) · [展示资产清单](r19/manifest.json)
 
-默认打开定妆图。点击肖像或衣装可放大、保存，方向键切换人物。定妆图包括 20 套造型的 99 个视角，周之之的万界骰庭造型没有单独背面。三维页使用本轮重做的八套日常造型。切换到三维时保留人物，返回定妆图时保留已选服装。旧版各集造型、修图和轮廓对照保存在历史入口。
+目前仅展示林序的万界骰庭造型。主页面只加载林序的素材，另七个槽位禁用且无缩略图。旧链接中的其他角色编号会打开空位，可点击林序进入。人物仍在调整中，静态插袋造型未做握持或完整动作验收。
 
-当前处于三维审看阶段。已完成三轮关键帧复核，尚未通过真人特写成片验收。主要限制是发际和鬓角的束状轮廓、耳下至下颌肤色过渡、帽檐阴影和部分站姿相似。皮肤为参考点拟合的三维控制网格与局部肤色采样，存在参考光照残留。眼部采用眼窝、角膜起伏、眼睑形变和纹理采样，暂不能独立转动眼球。徐主任的正面分辨率有限，面部纹理由较清晰的斜侧图补样。发束与头部联动，服装用骨骼权重近似变形。未做动态布料、发丝碰撞或完整口型捕捉。
+先显示林序的固定机位实渲。支持 WebGPU 的设备完成加载后可旋转、缩放和眨眼。使用软件适配器时会慢一些。三维加载失败、不支持 WebGPU 或启用节省流量时，可继续看实渲、三视图、定妆与双手。实渲导出保存的是选定机位的原始画面。左右键切换角度，H 切换纯场景，Esc 恢复面板。
 
-## 使用和导出
+## 更新与检查
 
-在仓库根目录执行 `python -m http.server 8000`，打开 [本地人物页](http://localhost:8000/characters/)。选择「三维人物」后可拖动旋转、双指或滚轮缩放，选择全身、半身、面部、侧面、背面和灯光。支持白模、线框、播放动作、环绕和 H 键隐藏。需要 WebGL 2。首屏只读定妆资料，三维运行时按需加载。
-
-每次「导出 GLB」只写出当前演员，包括嵌入材质、44 根骨骼、眨眼和微笑两个形变及五个独立的 4 秒、24 fps 片段。行走片段为原地步态，各动作未承诺首尾无缝。Blender 4.3.2 导入后会将身体与面部拆成不同动作轨道。更换片段时要同步选择。三维网页中的棚灯和相机由场景管理，不随模型导出。
-
-| ID | 人物 | 身高基准 | 识别线索 |
-| --- | --- | --- | --- |
-| 0 | 林序 | 1.81 m | 侧分黑发、条纹翻领 |
-| 1 | 周之之 | 1.75 m | 长发、报童帽、纱裙 |
-| 2 | 程希 | 1.66 m | 双马尾、格纹、条纹袜 |
-| 3 | 陈默 | 1.77 m | 狼尾、耳机、格纹外套 |
-| 4 | 阿野 | 1.86 m | 棒球帽、蓝黄条纹 |
-| 5 | 纪衡 | 1.79 m | 酒红短发、黄色运动服 |
-| 6 | 徐主任 | 1.71 m | 银丝低马尾、眼镜、珍珠、提包 |
-| 7 | 林序哥哥 | 1.84 m | 黑衬衫、银表、浅色长裤 |
+- 入口为 `characters/index.html`，界面和素材独立放在 `r19/` 下。保留旧版 `actors.js` 场景 API 和历史资源。请勿把其他人物的照片包接入此页。
+- 修改模型时，同步重建 `runtime/`、17 张透明机位图、12 张手部图及 `source/` 中对应的开源资料。构建步骤在源码压缩包内。改动主页面后刷新清单及资源版本，核对模型文件摘要。
+- 从仓库根目录运行 `node tools/check_scene_ui.cjs`。本地 HTTP 服务启动后，运行 `python3 characters/tests/pages19.py http://127.0.0.1:3000/characters/`，把端口换成实际值。另在支持 WebGPU 的设备上观察第一帧、左右转向、全身、眨眼、换图后重进。未覆盖所有手机实机。
+- [R11 历史展示版本](https://github.com/toinhaandrade637-wq/otherworld-player/tree/1d4cba7e2ef70b4f18b8d29c993022cdc8a49f70/characters)可以独立取回。以下为场景共用接口，和当前人物页分别维护。
 
 ## 场景调用
 
