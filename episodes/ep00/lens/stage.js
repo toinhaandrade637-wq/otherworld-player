@@ -1,7 +1,7 @@
 import * as T from 'three';
-import {makeSeated,seatDepths,seatCenters} from './roles.js?v=r18';
+import {makeSeated,seatDepths,seatCenters} from './roles.js?v=r19';
 import {makeChair} from './chairs.js';
-import {court} from '../showcase-court.js?v=r18';
+import {court} from '../showcase-court.js?v=r19';
 import {K,batch} from '../kit.js';
 import {makeLedger} from './ledger.js';
 import {loadBagua} from './die.js';

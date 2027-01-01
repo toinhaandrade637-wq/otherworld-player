@@ -1,4 +1,4 @@
-import {makeSeated,seatDepths} from './lens/roles.js?v=r18';
+import {makeSeated,seatDepths} from './lens/roles.js?v=r19';
 // A single open-topped rotunda for the three-room overview. All dimensions are metres.
 export function court(K,root,{setTable=true}={}){
  const {T,group,mesh,box,cyl,ball,rod,tube,mat,tex,shade,glow,light}=K;
@@ -395,7 +395,7 @@ export function court(K,root,{setTable=true}={}){
  // The seat, the open space under the table and arm positions use the
  // same dimensions as the tabletop lens study. Leave people in their own
  // live group so hiding them also excludes their meshes from shadow passes.
- const seatX=2.29/2+.26;
+ const halfWidth=2.29/2;
  const finialGeometry=new T.LatheGeometry([
   [0,.031],[.024,.042],[.031,.042],[.036,.035],[.051,.028],[.071,.043],[.081,.034],
   [.091,.018],[.108,.017],[.113,.03],[.12,.03],[.127,.02],[.141,.018],[.152,.001]
@@ -403,7 +403,7 @@ export function court(K,root,{setTable=true}={}){
  let index=0;
  const castOrder=[1,0,2,5,4,3];
  for(const s of sides)for(const z of [1.72,0,-1.72]){
-  const sx=seatX+seatDepths[castOrder[index]]-.26;
+  const role=castOrder[index++],edge=seatDepths[role],sx=halfWidth+edge;
   const g=group(root,s*sx,0,z,-s*PI/2);
   shade(g,0,.008,0,1.39,1.47,.84);
   box(g,wood,0,.36,-.035,.75,.08,.52);
@@ -434,7 +434,7 @@ export function court(K,root,{setTable=true}={}){
    for(const y of [.92,1.14,1.36])ball(g,brass,.241*a,y,-.366,.026,.026,.017,7);
   }
   const seat=group(people,s*sx,0,z,-s*PI/2);
-  const body=makeSeated(T,castOrder[index++]);
+  const body=makeSeated(T,role);
   seat.add(body);
   // Contact patches live under the actor, not the table. Sample the actual
   // white mesh within 24 mm of the tabletop, so only resting limbs occlude it.
@@ -445,12 +445,17 @@ export function court(K,root,{setTable=true}={}){
    const pos=o.geometry.attributes.position;
    for(let k=0;k<pos.count;k++){
     v.fromBufferAttribute(pos,k).applyMatrix4(o.matrixWorld);
-    if(v.z<.26||v.y<.761||v.y>.789)continue;
+    if(v.z<edge||v.y<.761||v.y>.789)continue;
     const cell=Math.round(v.x/.067)+'/'+Math.round(v.z/.067);
     if(!low.has(cell)||low.get(cell).y>v.y)low.set(cell,v.clone());
    }
   });
-  for(const v of low.values())shade(seat,v.x,.7655,v.z,.142,.158,.42);
+  // shade() adds 5 mm to the plane height. Keep the footprint inside
+  // this seat’s table edge, including when the sitter is pulled closer.
+  for(const v of low.values()){
+   const radius=Math.min(.079,.027+.66*(v.z-edge));
+   shade(seat,v.x,.7605,Math.max(v.z,edge+radius),.142,2*radius,.42);
+  }
  }
  // Keep the clay studies neutral in the copper-lit hall. Vertex occlusion
  // and light intensity survive the desaturation, including the facial detail.

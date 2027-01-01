@@ -19,7 +19,7 @@ from playwright.sync_api import sync_playwright
 
 PROP = dict(bytes=19613764, nodes=173, materials=8,
             sha="638318a17e89fc4508650bc0ce579d848cf9812b651a6c8aa8065c05363b7f2c")
-SHOTS = [18, 14, 24, 28, 50, 50, 100, 75, 85, 135] + [85] * 7 + [35, 35]
+SHOTS = [18, 14, 24, 28, 50, 50, 100, 75, 85, 135] + [85] * 7 + [35, 35, 65]
 ASPECTS = [16 / 9, 2.39, 1.5, 1, 9 / 16]
 
 
@@ -101,7 +101,7 @@ def lens(page):
                   and abs(y) + abs(z) < 1e-6, "正俯视未垂直向下")
         frames.add(image_sample(page))
     check(len(frames) == len(SHOTS), "存在相同画面")
-    print("PASS  A24 八卦骰、十九机位实绘与视角", flush=True)
+    print("PASS  A24 八卦骰、二十机位实绘与视角", flush=True)
 
     page.locator("#settings").click()
     for aspect in ASPECTS[1:] + ASPECTS[:1]:

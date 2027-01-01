@@ -2,7 +2,7 @@
 // +Y up, +Z toward the table, metres. The local origin stays on the floor.
 // A replacement factory returns a new, posed THREE.Object3D with its materials intact.
 // A seated hip uses the seat centre, palms rest at Y=0.765. The reader stands.
-import {makeStandIn,names,seatDepths,seatCenters,eyesAt} from './cast.js?v=r18';
+import {makeStandIn,names,seatDepths,seatCenters,eyesAt} from './cast.js?v=r19';
 export {seatDepths,seatCenters,eyesAt,names};
 const actors=[
  ['lin-xu','seated'],['zhou-zhizhi','seated'],['cheng-xi','seated'],

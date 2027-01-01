@@ -96,3 +96,43 @@ for(const patch of deltoids){
  console.log('纪衡  deltoid %s mm², largest adjacent normal angle %s°',area.toFixed(1),degrees.toFixed(1));
  assert(area>1812.67*.30 && degrees<35,'Compressed or sharply folded shoulder on 纪衡');
 }
+
+// Fixed hm08 landmarks on opposite sides of each joint approximate its centre.
+// These ranges guard the seated, raised-head pose, not arbitrary replacement rigs.
+const midpoint=(...ids)=>[0,1,2].map(k=>ids.reduce((v,i)=>v+ji[3*i+k],0)/ids.length);
+const ear=midpoint(24805,52235);
+const shoulder=midpoint(16968,16741,29902,8274);
+const pelvis=midpoint(44136,4351,50802,10975);
+const rise=ear[1]-shoulder[1],reach=ear[2]-shoulder[2];
+const lean=Math.atan2(shoulder[2]-pelvis[2],shoulder[1]-pelvis[1])*180/Math.PI;
+assert(rise>.130 && rise<.177 && reach>.065 && reach<.121,'纪衡头颈过低或过度前伸');
+assert(lean>20 && lean<27,'纪衡前倾角超出坐姿范围');
+for(const [a,b] of [[[16968,16741],[3393,3371]],[[29902,8274],[33984,33978]]]){
+ const joint=midpoint(...a),elbow=midpoint(...b);
+ const length=Math.hypot(...joint.map((c,i)=>c-elbow[i]));
+ assert(length>.285 && length<.335,'纪衡上臂长度异常');
+}
+console.log('纪衡  lean %s°, ear rise %s mm, forward %s mm',
+ lean.toFixed(1),(1000*rise).toFixed(0),(1000*reach).toFixed(0));
+
+// Check the posterior contour without the chair or camera projection. The
+// four samples in each ring follow the mid-back from the lumbar area to C7
+// and the nape. Adjacent rings should rise without a kink or sideways bow.
+const back=[
+ [22167,50685,50686,4195], [21927,4148,43919,50536], [4016,21789,21816,21819],
+ [21731,43858,50476,3974], [21644,3946,21674,21671], [17063,1599,1598,41411],
+ [1596,17057,17060,17047], [1467,16802,16797,16800], [858,15432,15430,1017]
+].map(ids=>midpoint(...ids));
+const delta=(a,b)=>a.map((v,i)=>v-b[i]);
+const spine=back.slice(1).map((p,i)=>delta(p,back[i]));
+assert(back.every(p=>Math.abs(p[0])<.024),'纪衡背部中线侧移');
+for(const [i,v] of spine.entries()){
+ assert(v[1]>.012,'纪衡后颈折回');
+ if(!i)continue;
+ const prev=spine[i-1];
+ const cosine=v.reduce((s,x,k)=>s+x*prev[k],0)/(Math.hypot(...v)*Math.hypot(...prev));
+ assert(cosine>Math.cos(Math.PI/6),'纪衡腰背或后颈出现锐折');
+}
+const chest=Math.hypot(...delta(midpoint(17653,48320,41701,17663),back[4]));
+const abdomen=Math.hypot(...delta(midpoint(21950,43942,50559,35207),back[2]));
+assert(chest>.212 && chest<.25 && chest-abdomen>.012 && chest-abdomen<.052,'纪衡胸腹厚度偏离坐姿标定');
