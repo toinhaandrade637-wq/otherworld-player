@@ -17,7 +17,7 @@ with sync_playwright() as pt:
  def error(v):errors.append(str(v)[:300]);print('error',errors[-1])
  page.on('console',lambda m:error(m.text) if m.type=='error' else None)
  page.on('pageerror',error)
- page.goto(f'http://127.0.0.1:{server.server_port}/characters/?mode=3d&ep=0&cast={ids[0]}&yaw=90')
+ page.goto(f'http://127.0.0.1:{server.server_port}/characters/archive.html?mode=3d&ep=0&cast={ids[0]}&yaw=90')
  page.wait_for_function("window.syncRig&&document.querySelector('#view').dataset.frame&&!document.getElementById('folio').inert")
  info=dict(shots=[],errors=errors,files={q.name:hashlib.sha256(q.read_bytes()).hexdigest() for q in (root/'characters/r8').glob('*.js')})
  # Deep link and live outfit changes should keep the same pose and camera.

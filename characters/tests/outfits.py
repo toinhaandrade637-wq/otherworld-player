@@ -10,7 +10,7 @@ class Serve(SimpleHTTPRequestHandler):
 server=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Serve,directory=str(web)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 host=f'http://127.0.0.1:{server.server_port}'
-info={'entry':hashlib.sha256((web/'characters/index.html').read_bytes()).hexdigest(),'steps':[],'errors':[]}
+info={'entry':hashlib.sha256((web/'characters/archive.html').read_bytes()).hexdigest(),'steps':[],'errors':[]}
 with sync_playwright() as pw:
  br=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
  t=br.new_page(viewport={'width':1920,'height':1080},accept_downloads=True)
@@ -24,7 +24,7 @@ with sync_playwright() as pw:
   t.screenshot(path=out/(n+'.png'));d=e('__WORLD__.diagnostics()');print(n,d['id'],d['mode'],d.get('pixels'),d.get('elapsed'));info['steps'].append([n,d])
   (out/'shots.json').write_text(json.dumps(info,ensure_ascii=False,indent=1))
 
- t.goto(host+'/characters/?mode=3d&cast=0&ep=0')
+ t.goto(host+'/characters/archive.html?mode=3d&cast=0&ep=0')
  t.wait_for_function("window.syncRig&&document.querySelector('#view').dataset.frame&&!document.getElementById('folio').inert")
  frameBefore=e('__WORLD__.diagnostics().frames')
  t.locator('[data-tab=looks]').click()

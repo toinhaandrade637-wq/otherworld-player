@@ -20,7 +20,7 @@ try:
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('console', lambda m: errors.append(m.text) if m.type=='error' else None)
-        page.goto(f'http://127.0.0.1:{host.server_port}/characters/?mode=3d&cast=0&yaw=90')
+        page.goto(f'http://127.0.0.1:{host.server_port}/characters/archive.html?mode=3d&cast=0&yaw=90')
         page.wait_for_function("window.syncRig && document.querySelector('#view').dataset.frame")
         for tier,w,h in [('performance',960,540),('native',2400,1350),('4k',3840,2160),('quality',1920,1080)]:
             old=page.evaluate('__WORLD__.diagnostics().frames')

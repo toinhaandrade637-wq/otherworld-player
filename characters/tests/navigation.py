@@ -31,7 +31,7 @@ with sync_playwright() as pw:
   }""")
   t.select_option('#switchLook','1')
   t.wait_for_function('platePhoto.dataset.tag==="p15face"')
-  assert t.locator('#f-name').inner_text()=='纪衡' and t.locator('#nowLook').inner_text()=='巨人住宅'
+  assert t.locator('#f-name').inner_text()=='纪衡' and t.locator('#switchLook option:checked').inner_text()=='巨人住宅'
   assert t.evaluate("document.body.scrollWidth<=innerWidth")
   t.reload()
   t.wait_for_function('platePhoto.dataset.tag==="p15face"')
