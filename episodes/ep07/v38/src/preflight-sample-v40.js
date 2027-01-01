@@ -72,7 +72,7 @@ function create(T,{shipObj,centralTransfer,carriages=[]}={}){
   }else{
    // Frame the actual demonstration key, not a distant parametric rail point.
    demo.updateWorldMatrix(true,false);const p=root.worldToLocal(demo.getWorldPosition(V()));
-   target=p.clone();eye=p.clone().add(V(-1.18,.83,1.32));fov=40;
+   target=p.clone();eye=p.clone().add(V(.105,.078,-.432));fov=38;
   }
   eye=root.localToWorld(eye);target=root.localToWorld(target);
   camera.position.copy(eye);camera.up.set(0,1,0);camera.fov=fov;camera.lookAt(target);camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
@@ -92,7 +92,7 @@ function create(T,{shipObj,centralTransfer,carriages=[]}={}){
   }
   const contacts=rail.contacts(),gaps=contacts.map(v=>[v.startGap,v.endGap]),connected=gaps.every(q=>q.every(v=>v<.002));
   const preserved=originalKeys.every((k,i)=>k.uuid===originalIds[i]&&k!==demo);
-  const caption=phase==='connected-rail'?'剖视教学样片：实心原舱标连接实体轨道及扶手；不等于正式玩家可见视线。':phase==='wrong-route-outbound'?'示例钥进入错误支路，实际挡板阻挡。':phase==='actual-key-return'?'原示例钥沿实际轨道返回，不计分。':'正式规则：误交退钥、本窗本班末段录音删除、锁90秒、本班再推无效。此样片不操作真实记录。';
+  const caption=phase==='connected-rail'?'教学剖面 · 沿实心原舱标查看轨道，正式操作时由遮板隔开。':phase==='wrong-route-outbound'?'示例钥进入错误支路，实际挡板阻挡。':phase==='actual-key-return'?'原示例钥沿实际轨道返回，不计分。':'示例钥退回。正式误交会锁窗 90 秒，删除本班本窗末段录音，本班无法再推。';
   st={active:t<3,running:t<3,complete:t>=3,serial:'sample-demo-'+demo.uuid,elapsedSeconds:t,phase,instructionOnly:true,usesDemoKey:!originalIds.includes(demo.uuid),visibleTrack:connected,showsWrongReturn:wrongReturn,noFormalMutation:preserved,physicalCertified:false,demoUUID:demo.uuid,gateHit:shuttle.active.gateHit,progress:shuttle.active.progress,routeGaps:gaps,caption};
   return {...cameraAt(t),...st,status:{...st}};
  }

@@ -44,6 +44,20 @@ let poll=setInterval(async()=>{
  assert.deepEqual(A.stats().loaded,[1]);assert.equal(A.stats().failed,0);
  assert.equal(A.sleep(),true);assert.equal(A.wake(),true);console.log('wake',A.stats());
  assert.ok(P.list().length>=95);
+ assert.doesNotMatch(html,/src\/mooring\.js/);
+ assert.equal(probeCount,4*19*5);
+ // Keep the older forward/aft hull coverage in QA only. A scene startup
+ // requires neither the 196 extra raycasts nor the discarded floating blocks.
+ const ship=ep07.ship,shell=ship.getObjectByName('ship.continuous_shell');
+ ship.updateWorldMatrix(true,true);
+ const nearest=EP07HullProbe48(THREE,shell,true);
+ const dir=new THREE.Vector3(0,0,-1).transformDirection(ship.matrixWorld);
+ for(const x of [-8.8,9.6])for(const y of [.67,-1.78]){
+  for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){
+   const q=new THREE.Vector3(x+i*.075,y+j*.070,20).applyMatrix4(ship.matrixWorld);
+   assert.ok(nearest(new THREE.Raycaster(q,dir,0,25)));
+  }
+ }
  assert.equal(probeCount,4*19*5+4*7*7);console.log('PASS hull probes',probeCount);
  require('./cabin51.cjs')(ep07,THREE);
  const start=new Uint8ClampedArray(pixels);
@@ -91,6 +105,41 @@ let poll=setInterval(async()=>{
     while(P.state()?.voyageLoading&&performance.now()<until)await new Promise(r=>setTimeout(r,10));
     assert.ok(!P.state()?.voyageLoading,'loading timeout');
     assert.ok(!P.state()?.trackError,P.state()?.trackError);
+    if(p.shot==='opening'){
+     // Use the production continuous track in both directions, including
+     // a return from the second curtain to the first landing. Projection
+     // tests check framing. Foreground occlusion needs a rendered review.
+     const points=[[16.9,2],[26.7,6],[42,6],[46,6],[61,1],[92,1],
+      [93.8,0],[94.22,0],[94.9,0],[96,1],[135,2],[139,2],[257,1],[16.9,2]];
+     for(const [when,min] of points){
+      P.seek(when);ep07.draw();ep07.cam.updateMatrixWorld(true);
+      const st=ep07.openingWaterGateState(),q=st.pose;
+      assert.ok(Math.abs(st.time-when)<.01);
+      assert.equal(st.side,when<st.cuts.swapEnd?'lower':'upper');
+      assert.equal(q.rows.length,12);
+      if(min===0){
+       assert.equal(q.preflightStage,'three-second-instruction');
+       const key=ship.getObjectByName('ship.key_demo'),ray=new THREE.Raycaster();
+       assert.ok(key?.userData.instructionOnly);
+       ray.setFromCamera({x:0,y:0},ep07.cam);ray.layers.mask=ep07.cam.layers.mask;
+       const visible=[];
+       ship.traverseVisible(o=>{if(o.isMesh&&o.layers.test(ray.layers))visible.push(o)});
+       const hit=ray.intersectObjects(visible,false)[0];
+       assert.equal(hit?.object.parent?.uuid,key.uuid,'blocked teaching key '+when);
+      }else{
+       assert.equal(ep07.cam.layers.mask,1,'section view leaked '+when);
+       assert.ok(!ship.getObjectByName('ship.key_demo'));
+      }
+      const projected=q.rows.filter(r=>{
+       const v=new THREE.Vector3(...r.foot);v.y+=v.y>0?.92:-.92;
+       v.project(ep07.cam);
+       return v.z>0&&v.z<1&&Math.abs(v.x)<.98&&Math.abs(v.y)<.91;
+      });
+      assert.ok(projected.length>=min,'framing at '+when+' s');
+      if(when===92||when===257)assert.ok(projected.some(r=>r.id===(when===92?'orig:aye':'mirror:aye')));
+      console.log('OPENING',when,q.preflightStage,projected.length);
+     }
+    }
     const t=P.state().duration*.48;
     assert.ok(Number.isFinite(t));
     P.seek(t);ep07.draw();
@@ -117,6 +166,7 @@ let poll=setInterval(async()=>{
   let t=performance.now();if(id!==1)assert.ok(await A.prepareRoute(p.id,()=>true));
   const first=performance.now()-t;
   t=performance.now();assert.ok(await A.prepareRoute(p.id,()=>true));const again=performance.now()-t;
+  ep07.st[id-1].mg.traverse(o=>assert.doesNotMatch(o.name,/mooring independent buoyant pontoon|mooring tension stay|tension-moored dolphins/));
   signature(ep07.st[id-1],id);
   assert.ok(P.start(p.id));assert.equal(A.sleep(),false);
   P.seek(2);ep07.draw();

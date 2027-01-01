@@ -73,7 +73,8 @@ window.EP07CanvasView=function(T){
    else if(bed)col.setRGB(.93,.95,.96);
    else if(mc.userData?.ep07Scan||o.name.startsWith('Poly Haven CC0 '))col.setHex(0x77756a);
    // The standard hull map carries the paint. Preserve the blue boat in the flat pass.
-   if(mc.name==='EP07 deep blue-gray hull plates')col.setHex(0x335a70);
+   if(mc.name==='marine epoxy service shaft paint')col.setHex(0x68787c);
+   else if(mc.name==='EP07 deep blue-gray hull plates')col.setHex(0x335a70);
    else if(mc.name==='EP07 dark saline waterline')col.setHex(0x283d4b);
    else if(mc.name==='EP07 weathered blue-gray upper sheer')col.setHex(0x557784);
    if(o.isInstancedMesh&&o.instanceColor)col.multiply(instanceTint);

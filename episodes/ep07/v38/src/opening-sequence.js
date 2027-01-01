@@ -5,7 +5,7 @@
  * been called by the wall-clock frame loop.
  */
 (function(G){'use strict';
-const IDS=['aye','zhou','cheng','ji','chen','lin'],SIX=['chen','aye','zhou','cheng','ji','lin'],PREP=10,DEPLOY=2.5,RETRACT=2.5,WING=2,CELL=.60,SHORE_PULL=12.65,SWAP_CAM_LEAD=3.4;
+const IDS=['aye','zhou','cheng','ji','chen','lin'],SIX=['chen','aye','zhou','cheng','ji','lin'],PREP=10,DEPLOY=2.5,RETRACT=2.5,WING=2,CELL=.60;
 const sign=f=>f==='lower'?-1:1,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
 function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleHardware,carriages,formalCertification=false}={}){
  const map=new Map(actors?.map(r=>[r.name,r])||[]),ship=shipObj?.group,pass=station?.m?.passenger,RM=G.EP07ActorRouteMotion,D=G.EP07OpeningRouteData;
@@ -16,7 +16,7 @@ function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleH
  if(!shore.ok||!swap.ok)return {ok:false,reason:'水门实体未构建'};
  // The physically parked watergate remains present on the same hull.
  swap.park?.();
- let shoreCameraStart=null,teaching=null,swapActivated=false,shoreActivated=false,shoreFinished=false,preflightSample=null,lastNow=null,swapEndRows=null;
+ let teaching=null,swapActivated=false,shoreActivated=false,shoreFinished=false,preflightSample=null,lastNow=null,swapEndRows=null;
  const boardRoutes=new Map(),demoRoutes=new Map(),readyRoutes=new Map(),startRoomYaw=new Map();
  const roomFor=(id,face)=>shipObj.anchors[face==='upper'?'candidateUpper':'candidateLower'][IDS.indexOf(id.split(':')[1])];
  const rowsId=[...map.keys()];
@@ -103,20 +103,56 @@ function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleH
   camera.position.copy(eye);camera.up.set(0,1,0);camera.lookAt(aim);camera.quaternion.multiply(new T.Quaternion().setFromAxisAngle(V(0,0,1),roll));
   return {eye,aim,fov,quaternion:camera.quaternion.clone(),up:V(0,1,0).applyQuaternion(camera.quaternion)};
  }
- function cameraMix(a,b,v){const u=ease(v),eye=a.eye.clone().lerp(b.eye,u),quaternion=a.quaternion.clone().slerp(b.quaternion,u),distance=a.eye.distanceTo(a.aim)*(1-u)+b.eye.distanceTo(b.aim)*u;return{eye,aim:eye.clone().add(V(0,0,-distance).applyQuaternion(quaternion)),fov:a.fov+(b.fov-a.fov)*u,quaternion,up:V(0,1,0).applyQuaternion(quaternion),distance};}
- // Same-world exterior track: after the character has reached dry shore,
- // pull back through the ocean OUTSIDE the quay before climbing over it.
- // Technical teaching cuts remain intentional, separately labelled.
- function shoreDepartureCam(t){if(!shoreCameraStart)return null;const start=shoreCameraStart,finish=boardCam(cuts.boardStart),u=ease((t-SHORE_PULL)/(cuts.boardStart-SHORE_PULL)),a=ship.worldToLocal(start.eye.clone()),b=ship.worldToLocal(finish.eye.clone()),
-  curve=new T.CubicBezierCurve3(a,V(-20,-4.8,12),V(-2,10,14),b),eye=ship.localToWorld(curve.getPoint(u)),distance=start.eye.distanceTo(start.aim)*(1-u)+finish.eye.distanceTo(finish.aim)*u;
-  const quaternion=start.quaternion.clone().slerp(finish.quaternion,u),aim=eye.clone().add(V(0,0,-distance).applyQuaternion(quaternion));return{eye,aim,fov:start.fov+(finish.fov-start.fov)*u,quaternion,up:V(0,1,0).applyQuaternion(quaternion)};}
- function approachSwapCam(t,rows){const start=cuts.demoBackEnd-SWAP_CAM_LEAD,span=WING+SWAP_CAM_LEAD,a=boardCam(start,rows),b=swapExteriorCam(),u=ease((t-start)/span),pa=ship.worldToLocal(a.eye.clone()),pb=ship.worldToLocal(b.eye.clone()),curve=new T.CubicBezierCurve3(pa,V(6.7,8.6,23),V(7.4,.38,15.2),pb),q=cameraMix(a,b,(t-start)/span);q.eye=ship.localToWorld(curve.getPoint(u));q.aim=q.eye.clone().add(V(0,0,-q.distance).applyQuaternion(q.quaternion));return q;}
- function swapExteriorCam(){return poseCam(ship.localToWorld(V(4.9,.38,15.2)),ship.localToWorld(V(4.65,-.60,8.1)),55);}
- function boardCam(t,rows){
-  // A clearly labelled director exterior overview from the real quay side.
-  // Camera remains outside the hull instead of following an avatar through the roof.
-  const f=clamp((t-cuts.boardStart)/boardDuration),eye=ship.localToWorld(V(-1,8.6,30-7*f)),aim=ship.localToWorld(V(-4.1,-.38,12.9));
-  return poseCam(eye,aim,60);
+ // 07-01 → 07-02. Cut on a physical action. Never interpolate the lens
+ // from an inverted tracking shot through the sea or the raised receiver leaf.
+ // The approach, crossing, corridor and water curtain use the same 12 rigs.
+ function setShot(eye,target,fov,lower=false,label=''){
+  const local=p=>ship.localToWorld(V(p[0],lower?-1.20-p[1]:p[1],p[2]));
+  const pose=poseCam(local(eye),local(target),fov,lower?Math.PI:0);
+  pose.shotLabel=label;
+  return pose;
+ }
+ function corridorCam(lower=false){
+  const mount=shipObj.anchors.previewCameras.corridor;
+  return setShot(mount.eye,[-5.2,2.55,mount.target[2]],61,lower,'沿玻璃走廊进入独立舱位');
+ }
+ function passengerCam(lower=false,z=14.1){
+  return setShot([14.4,6.7,16.3],[3.85,2.07,z],54,lower,
+   lower?'倒面 · 从岸侧通道登蓝船':'上面 · 从岸侧通道登蓝船');
+ }
+ function transferCam(){
+  return setShot([2.06,2.88,12.70],[1.96,2.25,8.05],42,false,'观察位与交付位分开');
+ }
+ function boardCam(t){
+  if(t<cuts.boardStart)return {...passengerCam(),shotLabel:'靠稳后展开侧舷通道'};
+  if(t<cuts.boardEnd){
+   const elapsed=t-cuts.boardStart;
+   if(elapsed<13.2){
+    const center=-14.75+elapsed*.86;
+    return setShot([Math.min(-6.0,center+1.2),6.45,11.15],[center,1.96,22.2],48,false,'沿岸走向右侧登船口');
+   }
+   if(elapsed<33.8){
+    const z=21.8-13.8*ease((elapsed-13.2)/20.6);
+    return passengerCam(elapsed>=21.0&&elapsed<28.4,z);
+   }
+   return corridorCam();
+  }
+  if(t<cuts.boardRetractEnd)return {...passengerCam(),shotLabel:'最后一人进舱，空桥撤收'};
+  if(t<cuts.demoStart)return {...transferCam(),shotLabel:'让出交接区，再展开候验承台'};
+  if(t<cuts.sampleStart)return t-cuts.demoStart<10.7?{...corridorCam(),shotLabel:'从候验室走向交接区'}:transferCam();
+  if(t<cuts.swapStart)return t>cuts.demoReturnStart+7.2&&t<cuts.demoBackEnd?corridorCam():transferCam();
+  if(t<cuts.readyStart)return transferCam();
+  if(t<cuts.readyStart+10.5)return {...corridorCam(),shotLabel:'首站四人从新舱位出发'};
+  return transferCam();
+ }
+ function watergateCam(q){
+  // Split into groups by the actual pair crossing intervals. The sectional
+  // view persists during a pair's passage, even on frames between two pairs.
+  const u=q.time,inTransit=q.pairs.some(p=>u>=p.entry-4.6&&u<=p.exit+4.6);
+  if(inTransit||u<2||u>swap.duration-2)
+   return {...q,...setShot([4.56,-.60,16.40],[3.85,-.60,8.28],60),cameraMode:'section',shotLabel:'第二道水幕 · 两面换位，人数仍为十二'};
+  const entering=q.pairs.filter(p=>u>p.start&&u<p.entry).length;
+  return {...q,...corridorCam(),cameraMode:'world',shotLabel:entering?'下一组从原舱走向水幕':'换面后回到对侧舱位'};
  }
  function initTeaching(){
   if(teaching)return true;
@@ -166,16 +202,17 @@ function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleH
   t=clamp(t,0,duration);
   if(rowsId.some(id=>map.get(id)?.uuid!==uuid[id]))throw Error('opening roster changed');
   if(!shoreActivated){shore.start();shoreActivated=true;}
+  state.time=t;state.side=t>=cuts.swapEnd?'upper':'lower';
   let q,stage=stageAt(t),rows,cameraPose,cameraMode='world',cameraTransit=false;
-  if(t>=SHORE_PULL&&!shoreCameraStart){shoreCameraStart=shore.sample(SHORE_PULL);}
-  if(t<cuts.shoreEnd){q=shore.sample(t);state.count=q.count;state.copied=q.copied;
-   const cam=t>=SHORE_PULL?shoreDepartureCam(t):q;
-   return lastPose={...q,...cam,rows:q.rows,space:'shore',preflightStage:stage,time:t,phase:q.phase,cameraMode:q.cameraMode||'follow',cameraTransit:t>=SHORE_PULL||q.phase==='cross',clock:0,physicalCertified:false,duration};}
+  if(t<cuts.shoreEnd){
+   q=shore.sample(t);state.side=q.phase==='emerge'||q.phase==='complete'?q.to:q.from;state.count=q.count;state.copied=q.copied;
+   return lastPose={...q,space:'shore',preflightStage:stage,time:t,clock:0,physicalCertified:false,duration};
+  }
   if(!shoreFinished){
    const end=shore.sample(shore.duration);shore.finish();shoreFinished=true;state.count=end.count;state.copied=end.copied;
    for(const r of end.rows){const expected=ship.localToWorld(V(...D[r.id].points[0]));actualSeam[r.id]=r.foot.distanceTo(expected);}
   }
-  if(t<cuts.demoStart){rows=boardRows(Math.max(0,Math.min(boardDuration,t-cuts.boardStart)));cameraPose=t<cuts.boardStart?shoreDepartureCam(t):boardCam(t,rows);if(t<cuts.boardStart){cameraMode='follow';cameraTransit=true;}}
+  if(t<cuts.demoStart){rows=boardRows(Math.max(0,Math.min(boardDuration,t-cuts.boardStart)));cameraPose=boardCam(t);}
   else if(t<=cuts.sampleEnd+1e-7){
    rows=demoRows(Math.min(demoTravel,t-cuts.demoStart));
    if(stage==='three-second-instruction'){
@@ -184,10 +221,10 @@ function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleH
      if(p?.eye&&p?.aim&&p?.quaternion&&p?.up)cameraPose=p;
     }
     if(!cameraPose)cameraPose=poseCam(ship.localToWorld(V(4.0,3.5,11.4)),ship.localToWorld(V(-1.65,0,6.57)),50);cameraMode='section';
-   }else cameraPose=boardCam(t,rows);
+   }else cameraPose=boardCam(t);
   }else if(t<cuts.swapStart){
    rows=t<cuts.demoBackEnd?demoRows(Math.max(0,t-cuts.demoReturnStart),true):rowsId.map(roomRow);
-   cameraPose=t>=cuts.demoBackEnd-SWAP_CAM_LEAD?approachSwapCam(t,rows):boardCam(t,rows);
+   cameraPose=boardCam(t);
    if(teaching){const end=teaching.sample(3);preflightSample=end?.status||preflightSample;teaching.dispose?.();teaching=null;}
   }else{
    if(teaching){const end=teaching.sample(3);preflightSample=end?.status||preflightSample;teaching.dispose?.();teaching=null;}
@@ -195,15 +232,14 @@ function create(T,{station,shipObj,actors,castFactory,centralTransfer,setSampleH
    if(t<cuts.swapEnd){
     if(!swap.state().active)swap.start();
     q=swap.sample(t-cuts.swapStart,{focus:false});
-    return lastPose={...q,preflightStage:stage,time:t,space:'ship',cameraMode:q.phase==='cross'?'section':'world',clock:0,physicalCertified:false,duration};
+    return lastPose={...watergateCam(q),preflightStage:stage,time:t,space:'ship',clock:0,physicalCertified:false,duration};
    }
    if(swap.state().active){q=swap.sample(swap.duration);swap.finish();swapEndRows=q.rows.map(r=>({...r,kind:'idle',amount:1,walking:false}));}
    if(!swapEndRows)throw Error('second watergate final roster absent');
    rows=readyRows(Math.max(0,Math.min(readyTravel,t-cuts.readyStart)));
-   const dest=poseCam(ship.localToWorld(V(4.9,.38,15.2)),ship.localToWorld(V(1.8,-.60,7.7)),55);cameraPose=t<cuts.readyStart?cameraMix(swapExteriorCam(),dest,(t-cuts.swapEnd)/WING):dest;
+   cameraPose=boardCam(t);
    if(t>=cuts.readyEnd)rows=rows.map(r=>({...r,kind:'idle',amount:1,walking:false}));
   }
-  state.time=t;state.side=t>=cuts.swapEnd?'upper':'lower';
   return lastPose={...cameraPose,rows,count:12,first:false,copied:true,space:'ship',cameraMode,cameraTransit,phase:t>=duration?'complete':'approach',preflightStage:stage,time:t,clock:0,physicalCertified:false,prepareElapsed:Math.max(0,Math.min(PREP,t-cuts.prepareStart)),longCue:t>=cuts.prepareEnd,sampleStatus:preflightSample,duration};
  }
  function applyActors(q,visible=true){

@@ -1,0 +1,46 @@
+{
+  "version": "52",
+  "scope": "Changes to EP07 from 51.1 only. Paths relative to this folder. Excludes this manifest and shared entry points.",
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 30649,
+      "sha256": "16f60b7d3297b029cd43c09d5e987b6eb32f965d3a5e834c29ae86a4c7251529"
+    },
+    {
+      "path": "README.md",
+      "bytes": 16960,
+      "sha256": "61267ab6467ea3c8b18e20c21b7721d0d77a3f964fbd6755adcded28c204b4d3"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 4846,
+      "sha256": "11ddc166463924f6d37bb28d5a64967c7659f4855dd6de14a45fd7c412b00a94"
+    },
+    {
+      "path": "src/main.js",
+      "bytes": 325378,
+      "sha256": "da5e729095f28c734bc99e358c660e6a5e76af2a232676daeaa8b4114c3d0ffe"
+    },
+    {
+      "path": "src/canvas-view.js",
+      "bytes": 11887,
+      "sha256": "b6fe65314f2302e1492fb3beeb5169fbdf740d635bb81c48595fabb31e8b26ab"
+    },
+    {
+      "path": "src/opening-sequence.js",
+      "bytes": 19840,
+      "sha256": "9d3ec44cc966f772bebe3304618b6fe779431d37835e1e057910a60749b20b34"
+    },
+    {
+      "path": "src/preflight-sample-v40.js",
+      "bytes": 8371,
+      "sha256": "ee81fc9d74f9e45f1308507780f8fe8fa2c98e58673c56c3e1561e113239b7d6"
+    },
+    {
+      "path": "src/qa/progressive48.cjs",
+      "bytes": 11977,
+      "sha256": "ae19fbcc0fa7e591522fddc0102a4443d1cf9880a792403db26497258fa8eb08"
+    }
+  ]
+}
