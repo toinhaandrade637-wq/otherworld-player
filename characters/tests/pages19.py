@@ -54,7 +54,20 @@ def check(browser, url, width, height):
     try:
         page.goto(url, wait_until="domcontentloaded", timeout=45000)
         assert page.evaluate("navigator.gpu === undefined")
-        plate("r19/renders/half.png")
+        plate("p00face.webp")
+        expect(page.locator("#modes button").first).to_have_attribute("aria-pressed", "true")
+        assert not page.locator("#interactive iframe").count()
+        assert not page.locator("[data-tab=act]").is_visible()
+        assert page.locator("#editGroup button").all_text_contents() == ["脸型", "眉眼", "口鼻"]
+        assert page.locator("#views button").all_text_contents() == ["面部", "半身", "全身", "侧向", "背面"]
+        if width == 1600:
+            # Match the R7 recording's original 1600 × 900 viewport.
+            for selector, x, y in [("#modes", 704, 45), ("#editGroup", 1336, 117),
+                                   (".lenses", 704, 771), ("#lin", 353, 847),
+                                   ('button[data-tab="face"]', 118, 408)]:
+                box = page.locator(selector).bounding_box()
+                assert abs(box["x"] + box["width"]/2 - x) < 6, selector
+                assert abs(box["y"] + box["height"]/2 - y) < 6, selector
         cast = page.locator("#cast button")
         expect(cast).to_have_count(8)
         expect(cast.first).to_be_enabled()
@@ -67,8 +80,66 @@ def check(browser, url, width, height):
             assert not OTHER.search(slot.evaluate("e=>[e.textContent,e.title,e.ariaLabel].join(' ')"))
             expect(slot).to_have_text("")
         cast.first.click()
-        pick("mode", "photo")
+        face = page.locator('[data-k="faceWidth"]')
+        face.fill("49")
+        face.dispatch_event("change")
+        edited = page.locator("#retouched")
+        expect(edited).to_be_visible()
+        assert edited.evaluate("""c => {
+            const ctx=c.getContext('2d'), plate=document.getElementById('plate')
+            const ref=document.createElement('canvas')
+            ref.width=c.width; ref.height=c.height
+            ref.getContext('2d').drawImage(plate,0,0)
+            const a=ctx.getImageData(0,0,c.width,c.height).data
+            const b=ref.getContext('2d').getImageData(0,0,c.width,c.height).data
+            return a.filter((v,i)=>Math.abs(v-b[i])>4).length>500
+        }""")
+        page.locator("#original").focus()
+        page.keyboard.down("Space")
+        expect(edited).to_be_hidden()
+        page.keyboard.up("Space")
+        expect(edited).to_be_visible()
+        with page.expect_download() as event:
+            page.locator("#savePhoto").click()
+        assert event.value.suggested_filename.endswith(".png")
+        page.locator("#undo").click()
+        expect(face).to_have_value("0")
+        page.locator("#redo").click()
+        expect(face).to_have_value("49")
+        page.locator("#revert").click()
+        expect(face).to_have_value("0")
+        page.locator("#editGroup button").nth(1).click()
+        expect(page.locator("#sliders input")).to_have_count(5)
+        page.locator("#editGroup button").nth(2).click()
+        expect(page.locator("#sliders input")).to_have_count(6)
+        page.locator("#editGroup button").first.click()
+        pick("view", "half")
         plate("p00half.webp")
+        page.locator('[data-tab="body"]').click()
+        plate("p00full.webp")
+        expect(page.locator("#sliders input")).to_have_count(7)
+        page.locator('[data-tab="looks"]').click()
+        for i in (1, 2):
+            page.locator("#f-titles button").nth(i).click()
+            plate(f"p{i}0full.webp")
+        page.locator("#showPair").click()
+        expect(page.locator("#comparison")).to_be_visible()
+        for lens in ("face", "half", "full", "side", "back"):
+            page.locator(f'[data-lens="{lens}"]').click()
+            page.wait_for_function("""lens => {
+                const list=[...document.querySelectorAll('.rack img')]
+                return list.length===3 && list.every((e,i)=>e.complete&&e.naturalWidth&&
+                    e.currentSrc.endsWith('p'+i+'0'+lens+'.webp'))
+            }""", arg=lens)
+        page.locator(".rack button").first.click()
+        expect(page.locator("#comparison")).to_be_hidden()
+        plate("p00back.webp")
+        page.locator("#pin").click()
+        expect(page.locator("#restore")).to_be_visible()
+        page.wait_for_function("document.getElementById('scale').textContent==='340%'")
+        page.locator("#restore").click()
+        page.locator('[data-tab="face"]').click()
+        plate("p00face.webp")
         pick("mode", "model")
         pick("view", "face")
         pick("angle", "front")
@@ -116,6 +187,8 @@ def check(browser, url, width, height):
         assert abs(frame.bounding_box()["width"] - width) < 1.1, "narrow stage"
         page.locator("#larger").click()
         expect(page.locator("#scale")).to_have_text("125%")
+        page.locator("#larger").click()
+        expect(page.locator("#scale")).to_have_text("156%")
         assert page.locator("#plate").bounding_box()["width"] > width
         page.locator("#move").click()
         box = frame.bounding_box()
@@ -161,7 +234,7 @@ def check(browser, url, width, height):
         page.goto(urlsplit(url)._replace(query="cast=6&v=19.2").geturl(),wait_until="domcontentloaded")
         expect(page.locator("#empty")).to_be_visible()
         page.locator("#returnLin").click()
-        plate("r19/renders/half.png")
+        plate("p00face.webp")
         print(f"{width}x{height} R19 static entry passed", flush=True)
     finally:
         context.close()
@@ -178,7 +251,7 @@ if __name__ == "__main__":
         browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM", "/usr/bin/chromium"),
                                      args=["--disable-dev-shm-usage"])
         try:
-            for size in ((1440, 900), (390, 844)):
+            for size in ((1600, 900), (390, 844)):
                 check(browser, args.url, *size)
         finally:
             browser.close()

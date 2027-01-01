@@ -45,6 +45,21 @@ function sideLight(x,y,z,color) {
 }
 const leftLight = sideLight(-.96,.21,-.185,[.79,1.15,1.76]);
 const rightLight = sideLight(.94,.33,-.085,[1.50,.98,.64]);
+// R7 room control. The key is on studio left, so bounce from a broad
+// reflector at camera right. The preference survives GPU recreation.
+let softEnabled = false;
+const reflector = sideLight(.72,.16,Math.sqrt(1-.72*.72-.16*.16),[.136,.139,.144]);
+function softLights(out, frame) {
+  // Work from the current WASM frame, never from a previous light mix.
+  // Only RGB in sun_color and sh[0..8] belongs to the lighting rig.
+  out.set(frame);
+  for (let c=0;c<3;c++) {
+    out[40+c] *= .85;
+    out[64+c] *= 1.035;
+    for (let band=0;band<9;band++) out[64+4*band+c] += reflector[3*band+c];
+  }
+  return out;
+}
 function openingLights(out, frame, t) {
   out.set(frame);
   const left = ramp(t,95,315)*(1-ramp(t,780,1210));
@@ -404,8 +419,8 @@ async function createRenderer(device, readback) {
   const commands = [];
   // The spare w before frame.params is sh[8].w in common.wgsl. The
   // studio cut and its indirect shadow switch on and off together.
-  const uniforms = groom && new Float32Array(memory.buffer, avatar_buffer(FRAME), avatar_buffer_len(FRAME) / 4);
-  const cueFrame = opening ? new Float32Array(uniforms.length) : null;
+  const uniforms = new Float32Array(memory.buffer, avatar_buffer(FRAME), avatar_buffer_len(FRAME) / 4);
+  const cueFrame = new Float32Array(uniforms.length);
   const skinPose = groom && new Float32Array(memory.buffer, avatar_buffer(VERTICES), avatar_buffer_len(VERTICES) / 4);
   const cutPose = groom && new Float32Array(memory.buffer, avatar_buffer(GROOM), avatar_buffer_len(GROOM) / 4);
   let lens;
@@ -443,7 +458,8 @@ async function createRenderer(device, readback) {
       if (elapsed >= 1480 || input[12] > 0) opening = false;
       else queue.writeBuffer(frame,0,openingLights(cueFrame,uniforms,elapsed));
     }
-    if (!opening || plate) upload(frame, FRAME);
+    if (!opening && !plate && softEnabled) queue.writeBuffer(frame,0,softLights(cueFrame,uniforms));
+    else if (!opening || plate) upload(frame, FRAME);
     if (refresh) {
       upload(vertices, VERTICES);
       if (!poseFibres) upload(strands, STRANDS);
@@ -845,6 +861,10 @@ if(draw){
  motionBlur(false)
  pause()
  window.lin={shot,select,view,goal,input,guide,movement,present,wake,
+   softLight(enabled) {
+     softEnabled=!!enabled
+     wake()
+   },
    crop(scale,x,y) {
      if (![scale,x,y].every(Number.isFinite)) return
      Object.assign(viewportCrop,{scale,x,y})

@@ -1,16 +1,25 @@
+import {photoRoom} from './photos.js?v=19.2.r7'
+import {expressionRig} from './expression.js?v=19.2.r7'
 // 人间乐园 · 林序 R19. Use a still from the same camera until the first GPU frame.
 const $ = id => document.getElementById(id)
 const query = new URLSearchParams(location.search)
-const modelViews = {full:'全身',half:'半身',face:'面部',eyes:'眼部',three:'三视图'}
-const photos = {face:'面部',half:'半身',full:'全身',side:'侧面',back:'背面'}
+const modelViews = {full:'全身',half:'半身',face:'面部',eyes:'眼部特写',three:'三视图'}
+const photos = {face:'面部',half:'半身',full:'全身',side:'侧向',back:'背面'}
 const angles = {front:'正面',oblique:'斜面',side:'左侧',reverse:'右侧',back:'背面'}
 const yaw = {front:0,oblique:-.64,side:-1.53,reverse:1.57,back:3.03}
 const zoom = {full:.218,half:.366,face:1.152,eyes:2.15}
 const sets = {model:modelViews,photo:photos}
 const valid = (values,key,otherwise) => Object.hasOwn(values,key) ? key : otherwise
 const clampView = (values,key) => valid(values,key,Object.keys(values)[0])
-let mode = valid(sets,query.get('mode'),'model')
-let view = valid(sets[mode],query.get('view'),mode==='photo'?'face':'half')
+// Keep the original links to R19 lenses. Enter the room on the portrait.
+const initial=query.get('mode')
+let mode=initial==='photo'||(!initial&&!query.has('view')&&!query.has('angle'))?'photo':'model'
+let view=valid(sets[mode],query.get('view'),initial==='hands'?'half':'face')
+let tab=['full','half','three'].includes(view)&&mode==='model'?'body':'face'
+let world=['1','2'].includes(query.get('ep'))?Number(query.get('ep')):0
+let rig=null,following=true,soft=false,cheek=0,axis=.5,inspect=false
+const editor=photoRoom({changeView,chooseLook,focusDetail})
+
 let angle = query.get('angle') || 'front'
 let empty = /^[1-7]$/.test(query.get('cast')||''), clean = !empty && query.get('pureScene')==='1'
 let gpu = null, host = null, loading = false, tried = false, blinking = false
@@ -18,7 +27,7 @@ let timer, observer, currentShot=0, painted={scale:1,x:0,y:0}
 function followCrop(){
  if(!gpu||!host)return
  const ratio=mag/painted.scale
- const x=(panX-painted.x*ratio)*frame.clientWidth
+ const x=(axis-.5+panX-painted.x*ratio)*frame.clientWidth
  const y=(panY-painted.y*ratio)*frame.clientHeight
  // Avoid introducing side seams. Use an interim transform only while
  // the previous frame covers this viewport. The GPU resolves all details.
@@ -43,16 +52,44 @@ function group(parent,entries,key,selected,click){
  for(const b of el.children)press(b,b.dataset[key]===selected)
 }
 function changeMode(next){
- const old=view
+ if(mode===next&&!empty)return
  mode=next
- view=valid(sets[mode],old,next==='model'?'half':'face')
+ view=valid(sets[mode],view,'face')
+ tab=view==='face'?'face':'body'
  angle='front'
  render()
 }
 function changeView(next){
  if(view==='eyes'||next==='eyes'||view==='three')angle='front'
- view=next;render()
+ if(mode==='model')tab=['face','eyes'].includes(next)?'face':'body'
+ view=next
+ render()
 }
+function chooseLook(ep,lens){
+ world=ep
+ changeView(lens)
+}
+function focusDetail({x,y}){
+ const zoomIn=()=>{
+  if(mode!=='photo'||view!=='full')return
+  const ratio=plate.naturalWidth/plate.naturalHeight
+  mag=3.4
+  panX=(.5-x)*mag*ratio*frame.clientHeight/frame.clientWidth
+  panY=(.5-y)*mag
+  positionImage()
+ }
+ endPure(true)
+ plate.decode().then(zoomIn).catch(()=>{})
+}
+for(const b of $('species').children)b.onclick=()=>{
+ tab=b.dataset.tab
+ $('controls').scrollTop=0
+ if(tab==='looks')mode='photo'
+ view=tab==='face'?'face':'full'
+ angle='front'
+ render()
+}
+
 function changeAngle(next){angle=next;render(true)}
 function choices(){
  if(mode!=='model'||view==='three')return {}
@@ -81,11 +118,11 @@ function alignReference(){
  const [height,top,anchor]=referenceCrop()
  photo.style.height=100*height*mag+'%'
  photo.style.top=(.5+(top-.5)*mag+panY)*100+'%'
- photo.style.left=(.5+panX)*100+'%'
+ photo.style.left=(axis+panX)*100+'%'
  photo.style.transform='translateX('+(-100*anchor)+'%)'
 }
 function file(){
- if(mode==='photo')return 'photos/p00'+view+'.webp'
+ if(mode==='photo')return 'photos/p'+world+'0'+view+'.webp'
  if(view==='eyes')return 'renders/'+(angle==='front'?'frontal_eyes':'eye')+'.png'
  if(view==='three')return 'renders/full.png'
  return 'renders/'+(view==='face'?angle:view+(angle==='front'?'':'_'+angle))+'.png'
@@ -98,6 +135,7 @@ function updateUrl(){
   u.searchParams.set('cast','0')
   u.searchParams.set('mode',mode==='model'?'3d':mode)
   u.searchParams.set('view',view)
+  if(mode==='photo'&&world)u.searchParams.set('ep',world)
   if(choices()[angle])u.searchParams.set('angle',angle)
   if(clean)u.searchParams.set('pureScene','1')
  }
@@ -106,13 +144,29 @@ function updateUrl(){
 function notice(){
  const live=mode==='model'&&view!=='three'&&gpu
  $('status').textContent=mode==='photo'?'定妆原图':live?'实时三维':mode==='model'&&view!=='three'&&loading?'载入三维中':'实渲静帧'
- $('help').textContent=mode==='photo'?'滚轮或双指放大，拖动查看细节。':
-  view==='three'?'点击任一角度查看全身。':
-  live?'拖动旋转，滚轮或双指缩放。平移可查看画面两侧。':
-  loading?'正在载入三维模型，可先缩放实渲图或切换角度。':'滑动切换角度，放大后拖动查看细节。'
- $('blink').hidden=!live
+ $('help').textContent=view==='three'?'点击任一角度查看全身。':
+  live&&tab==='face'&&view==='face'?'向上轻拖脸颊，松开后自然回弹。拖动空白处旋转。':
+  live?'拖动旋转，滚轮或双指缩放。按住 Shift 拖动平移。':
+  loading?'正在载入三维模型，可先查看各角度实渲。':'滑动切换角度，放大后拖动查看细节。'
+ $('expression').hidden=!live||tab!=='face'
+ $('soft').hidden=!gpu?.softLight
+ // With a live camera, leave the face panel as in R7. Fixed renders
+ // always show their angle choices, even before WebGPU is ready.
+ const foldable=!!live&&tab==='face'
+ $('cameraToggle').hidden=!foldable
+ $('cameraToggle').setAttribute('aria-expanded',String(inspect))
+ $('inspect').hidden=mode!=='model'||view==='three'||(foldable&&!inspect)
+ $('blink').textContent=blinking?'神态 · 眨眼':'神态 · 自然'
  press($('blink'),blinking)
+ press($('soft'),soft)
+ press($('follow'),following)
 }
+function resetPose(){
+ blinking=false
+ rig?.reset()
+ cheek=0
+}
+
 function tiltForView(){
  return angle==='back'?-.09:angle==='side'||angle==='reverse'||(view==='eyes'&&angle==='oblique')?-.16:-.11
 }
@@ -120,10 +174,10 @@ function sync(){
  const show=mode==='model'&&!empty&&view!=='three'
  if(gpu){
   host.contentWindow.stageHidden=!show
-  if(!show&&blinking){gpu.play(false);blinking=false}
+  if(!show){resetPose();soft=false;gpu.softLight?.(false)}
   if(show){
    const tilt=tiltForView()
-   if(currentShot!==0||gpu.view.zoom!==zoom[view]||angle!=='front'||mag!==1)frame.classList.add('waiting')
+   frame.classList.add('waiting')
    currentShot=gpu.select(view==='eyes'&&angle==='oblique' ? .69:yaw[angle],tilt,zoom[view])
    gpu.wake()
   }
@@ -135,7 +189,7 @@ function sync(){
 function fail(){
  clearTimeout(timer)
  observer?.disconnect()
- loading=false;blinking=false;gpu=null
+ rig?.dispose();rig=null;soft=false;loading=false;blinking=false;gpu=null
  host?.remove();host=null
  frame.classList.remove('live','waiting')
  notice()
@@ -172,7 +226,7 @@ async function boot(){
       followCrop()
       frame.classList.remove('waiting')
      })
-     clearTimeout(timer);gpu=w.lin;loading=false;sync()
+     clearTimeout(timer);gpu=w.lin;rig=expressionRig(gpu);loading=false;sync()
     }
     if(w.lin)ready()
     else w.addEventListener('lin-ready',ready,{once:true})
@@ -180,7 +234,7 @@ async function boot(){
   }
   sub.onerror=fail
   const opening = view==='eyes'&&angle==='oblique' ? .69:yaw[angle]
-  sub.src='./r19/runtime/?v=19.2&zoom='+zoom[view]+'&yaw='+opening+'&pitch='+tiltForView()
+  sub.src='./r19/runtime/?v=19.2.r7&zoom='+zoom[view]+'&yaw='+opening+'&pitch='+tiltForView()
   host=sub
   $('interactive').append(sub)
  }catch{fail()}
@@ -218,10 +272,15 @@ function render(keepCrop=false){
  $('degrees').textContent=Math.round((view==='eyes'&&angle==='oblique' ? .69:yaw[angle])*180/Math.PI)+'°'
  $('compare').hidden=mode!=='model'||three
  $('save').hidden=three
- $('utility').hidden=three
- $('magnify').hidden=three
- $('move').hidden=mode==='photo'
- $('save').querySelector('span').textContent=mode==='photo'?'保存定妆图':'保存实渲'
+ $('motionPane').hidden=mode!=='model'
+ $('motionTitle').textContent=tab==='face'?'面部神态':'身形与比例'
+ $('rigBar').hidden=mode!=='model'
+ $('expand').hidden=mode!=='photo'
+ $('species').querySelector('span').textContent=mode==='photo'?'面部精修':'面部神态'
+ const lookButton=$('species').querySelector('[data-tab=looks]')
+ lookButton.title=mode==='model'?'查看三套定妆图':''
+ for(const button of $('species').children)press(button,button.dataset.tab===tab)
+ if(mode==='photo')delete document.body.dataset.env
  frame.hidden=three;triptych.hidden=!three
  frame.dataset.view=mode==='model'?view:mode
  $('problem').hidden=true
@@ -242,11 +301,13 @@ function render(keepCrop=false){
   $('save').href=path
   $('save').download='林序_'+file().split('/').pop()
  }
+ editor.show(mode==='photo',tab,world,view)
  sync();updateUrl()
  // Give the still and navigation priority on slow links.
  if(!three&&mode==='model'&&!tried)plate.decode().catch(()=>{}).then(boot)
 }
 function endPure(on){
+ if(!on&&mode==='photo'){mag=1;panX=panY=0}
  clean=on
  document.body.classList.toggle('clean',on)
  $('restore').hidden=!on
@@ -255,12 +316,34 @@ function endPure(on){
 }
 $('pure').onclick=()=>endPure(true)
 $('restore').onclick=()=>endPure(false)
-$('reset').onclick=()=>{blinking=false;gpu?.play(false);angle='front';render()}
-$('lin').onclick=$('returnLin').onclick=()=>{empty=false;view='half';changeMode('model')}
+$('expand').onclick=()=>endPure(true)
+$('reset').onclick=()=>{
+ resetPose()
+ following=true;soft=false;gpu?.softLight?.(false)
+ delete document.body.dataset.env
+ angle='front'
+ render()
+}
+$('lin').onclick=$('returnLin').onclick=()=>{
+ if(!empty)return
+ empty=false;mode='photo';view='face';tab='face';world=0;render()
+}
 for(const b of $('modes').children)b.onclick=()=>changeMode(b.dataset.mode)
-$('blink').onclick=()=>{if(gpu){blinking=!blinking;gpu.play(blinking);notice()}}
+$('blink').onclick=()=>{if(rig){blinking=!blinking;rig.blink(blinking);notice()}}
+$('follow').onclick=()=>{following=!following;rig?.gaze(0,0);notice()}
+$('soft').onclick=()=>{soft=!soft;gpu?.softLight?.(soft);notice()}
+$('cameraToggle').onclick=()=>{
+ inspect=!inspect
+ notice()
+ if(inspect)$('inspect').scrollIntoView({block:'nearest'})
+}
+$('environment').onclick=()=>{
+ const d=document.body.dataset
+ d.env=(Number(d.env||0)+1)%3
+}
+
 plate.onerror=()=>{$('problem').hidden=false}
-plate.onload=()=>{$('problem').hidden=true}
+plate.onload=()=>{$('problem').hidden=true;editor.paint();positionImage()}
 $('retry').onclick=()=>{plate.src='./r19/'+file()+'?retry='+Date.now()}
 function displayReference(){
  if($('compare').getAttribute('aria-pressed')!=='true'||!$('reference').naturalWidth)return
@@ -300,6 +383,9 @@ const pointers=new Map()
 function positionImage(){
  const w=frame.clientWidth, h=frame.clientHeight
  if(!w||!h)return
+ // The lens bar shares its optical centre with the R7 portrait.
+ const lens=document.querySelector('.lenses').getBoundingClientRect()
+ axis=clean ? .5:(lens.left+lens.width/2)/w
  document.body.classList.toggle('zoomed',mag>1)
  frame.style.setProperty('--mag',mag)
  const extent = (mag-1)*.5
@@ -307,15 +393,17 @@ function positionImage(){
  const reachX=Math.min(.42+subjectWidth*mag*.26/w,Math.max(.0,(mag*subjectWidth/w-1)*.5+.44))
  panX=limit(panX,-reachX,reachX)
  panY=limit(panY,-extent,extent)
- frame.style.setProperty('--center',(.5+panX)*100+'%')
+ frame.style.setProperty('--center',(axis+panX)*100+'%')
  frame.style.setProperty('--floor',(.5+.458*mag+panY)*100+'%')
+ if(mode==='photo')frame.style.setProperty('--base',(plate.offsetTop+plate.offsetHeight*.46+panY*h)+'px')
  if(!$('reference').hidden)alignReference()
  const scale = mag.toFixed(5)
  // Keep a still ready at the same crop if the GPU device is lost.
  plate.style.transform='translate(-50%,-50%) translate('+panX*w+'px,'+panY*h+'px) scale('+scale+')'
+ $('retouched').style.transform=plate.style.transform
  if(gpu&&mode==='model'&&view!=='three'){
   followCrop()
-  gpu.crop(mag,panX,panY)
+  gpu.crop(mag,panX+axis-.5,panY)
  }
  $('scale').textContent=Math.round(mag*100)+'%'
  $('smaller').disabled=mag<=1
@@ -323,10 +411,10 @@ function positionImage(){
  press($('move'),moving)
  surface.classList.toggle('panning',moving||mag>1&&(!gpu||mode==='photo'))
 }
-function magnify(factor,cx=.5,cy=.5){
+function magnify(factor,cx=axis,cy=.5){
  const prev=mag
  mag=limit(mag*factor,1,4)
- panX=(panX+.5-cx)*mag/prev+cx-.5
+ panX=(panX+axis-cx)*mag/prev+cx-axis
  panY=(panY+.5-cy)*mag/prev+cy-.5
  if(mag===1){panX=panY=0;moving=false}
  positionImage()
@@ -341,9 +429,16 @@ const two=()=>{
  return {x:(a.x+b.x)*.5,y:(a.y+b.y)*.5,d:Math.hypot(a.x-b.x,a.y-b.y)}
 }
 const point=e=>{const r=frame.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
-let start=null
+let start=null, wheelAt=0
 surface.addEventListener('wheel',e=>{
  e.preventDefault()
+ if(mode==='photo'&&!clean&&!e.ctrlKey&&mag===1){
+  if(Date.now()-wheelAt<260)return
+  wheelAt=Date.now()
+  const keys=['face','half','full']
+  changeView(keys[limit(Math.max(0,keys.indexOf(view))+(e.deltaY>0?1:-1),0,2)])
+  return
+ }
  const p=point(e)
  magnify(Math.exp(-e.deltaY*(e.deltaMode===1 ? .06 : e.ctrlKey ? .009 : .0019)),p.x/frame.clientWidth,p.y/frame.clientHeight)
 },{passive:false})
@@ -354,10 +449,21 @@ surface.onpointerdown=e=>{
  const p=point(e)
  pointers.set(e.pointerId,p)
  start=pointers.size===1?p:null
+ const faceX=(p.x-axis*frame.clientWidth)/frame.clientHeight,faceY=p.y/frame.clientHeight
+ if(start&&mode==='model'&&view==='face'&&rig&&!moving&&mag===1&&!e.shiftKey&&e.button===0&&
+    Math.abs(gpu.goal.yaw)<.15&&Math.abs(gpu.goal.pitch+.11)<.18&&Math.abs(faceX)>.058&&Math.abs(faceX)<.205&&faceY>.45&&faceY<.68){
+  cheek=Math.sign(faceX)
+ }else if(cheek){cheek=0;rig?.relax()}
 }
 surface.onpointermove=e=>{
  const last=pointers.get(e.pointerId)
- if(!last)return
+ if(!last){
+  if(mode==='model'&&view==='face'&&following&&rig&&e.pointerType==='mouse'){
+   const p=point(e)
+   rig.gaze((p.x/frame.clientWidth-axis)*3,(.43-p.y/frame.clientHeight)*2)
+  }
+  return
+ }
  const pair=pointers.size===2?two():null
  const p=point(e), w=frame.clientWidth, h=frame.clientHeight
  pointers.set(e.pointerId,p)
@@ -369,7 +475,10 @@ surface.onpointermove=e=>{
  }
  const dx=p.x-last.x, dy=p.y-last.y
  const live=gpu&&mode==='model'
- if(moving||e.shiftKey||(e.buttons&2)||(!live&&mag>1)){
+ if(cheek&&start){
+  const amount=limit((start.y-p.y)*9/h,0,1)
+  rig?.smile(cheek>0?amount:0,cheek<0?amount:0)
+ }else if(moving||e.shiftKey||(e.buttons&2)||(!live&&mag>1)){
   panX+=dx/w;panY+=dy/h;positionImage()
  }else if(live){
   gpu.goal.yaw+=dx*.005/Math.sqrt(mag)
@@ -380,15 +489,20 @@ surface.onpointermove=e=>{
 }
 surface.onpointerup=e=>{
  if(!pointers.delete(e.pointerId)||!start)return
- const dx=point(e).x-start.x
+ if(cheek){cheek=0;rig?.relax();start=null;return}
+ const dx=point(e).x-start.x,dy=point(e).y-start.y
  start=null
  if(mag>1||moving)return
  if(Math.abs(dx)>30&&(mode==='photo'||!gpu))step(dx<0?1:-1)
- else if(mode==='photo'&&Math.abs(dx)<6)endPure(!clean)
+ else if(mode==='photo'&&Math.abs(dy)>45){
+  const keys=['face','half','full']
+  changeView(keys[limit(Math.max(0,keys.indexOf(view))+(dy<0?1:-1),0,2)])
+ }
 }
-surface.onpointercancel=surface.onlostpointercapture=e=>{pointers.delete(e.pointerId);start=null}
+surface.onpointercancel=surface.onlostpointercapture=e=>{pointers.delete(e.pointerId);start=null;cheek=0;rig?.relax()}
+surface.onpointerleave=()=>{if(!pointers.size)rig?.gaze(0,0)}
 surface.ondblclick=e=>{
- if(mode==='photo')return
+ if(mode==='photo'&&!clean){endPure(true);return}
  const p=point(e)
  magnify(mag>1?0:1.7,p.x/frame.clientWidth,p.y/frame.clientHeight)
 }
@@ -396,7 +510,13 @@ window.addEventListener('resize',layout)
 new ResizeObserver(positionImage).observe(frame)
 layout()
 function shortcuts(e){
- if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing||empty)return
+ if($('comparison').open||e.isComposing||empty)return
+ if((e.ctrlKey||e.metaKey)&&mode==='photo'&&e.key.toLowerCase()==='z'){
+  e.preventDefault()
+  $(e.shiftKey?'redo':'undo').click()
+  return
+ }
+ if(e.ctrlKey||e.altKey||e.metaKey||(e.target.tagName==='INPUT'&&e.key!=='Escape'))return
  if(e.key==='Escape')clean?endPure(false):magnify(0)
  if(e.key==='+'||e.key==='=')magnify(1.25)
  if(e.key==='-')magnify(.8)

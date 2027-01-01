@@ -1,5 +1,5 @@
 {
-  "version": "R19.2",
+  "version": "R19.2-r7",
   "status": "in-progress",
   "active": [
     "林序"
@@ -9,12 +9,16 @@
   "renderer": "https://github.com/hidoba/claudia.actor/tree/1c082d5c5d3f546f1460ea197a1447b5a308c7a9",
   "files": {
     "index.html": {
-      "bytes": 4864,
-      "sha256": "42844bdf81fe48b3db10e90b18b181e0989d75bbf804fc7e071ec409bc3a784f"
+      "bytes": 8111,
+      "sha256": "f89acfe0889b9dcceb8e8e5489efd54f13cc1e33b0a94e4812736251a14d6ccf"
     },
     "cover.webp": {
       "bytes": 48204,
       "sha256": "dc79653fa136b608570ee2149c0b2277274205b9e6ade78e1cd625b99fa8f530"
+    },
+    "r19/expression.js": {
+      "bytes": 3700,
+      "sha256": "5266eae37689f57a0b50249e7cbaa92e73b9a20ada04b17c8958113e175c3bb8"
     },
     "r19/photos/p00back.webp": {
       "bytes": 38080,
@@ -35,6 +39,50 @@
     "r19/photos/p00side.webp": {
       "bytes": 32802,
       "sha256": "98569fc37b596951bd9e665a61ecf84712e148224cabfca5c58bffc74949ba0a"
+    },
+    "r19/photos/p10back.webp": {
+      "bytes": 65168,
+      "sha256": "6a5108c88545de94e9d3170c1f2f6a70d6e6dc90c4d3dda6f57d1001ea61f626"
+    },
+    "r19/photos/p10face.webp": {
+      "bytes": 60374,
+      "sha256": "77def5150a2b6fe6146a0fe1062dede592117b16c5e047b516fffe404754a635"
+    },
+    "r19/photos/p10full.webp": {
+      "bytes": 67176,
+      "sha256": "530496d3188052cabda95d6f8af97d8dc72ef7803789b6b044c1e9f61bec28b8"
+    },
+    "r19/photos/p10half.webp": {
+      "bytes": 38548,
+      "sha256": "ae72dc1b57387f78ec6462173faa2cf10032445286d7ea25b68f97e398122f0e"
+    },
+    "r19/photos/p10side.webp": {
+      "bytes": 51484,
+      "sha256": "2a5476d9770710f9878134fb8a0683d5b586bb13ac42086b0e3e842777de3745"
+    },
+    "r19/photos/p20back.webp": {
+      "bytes": 48340,
+      "sha256": "633bfd34c9cf4fc766921d3343b18215b2a2d313d659200df40a6601023e8109"
+    },
+    "r19/photos/p20face.webp": {
+      "bytes": 52404,
+      "sha256": "ead98df3abd449b15202e7a04a443de5f8267fac6b8b86a721a280d51cc8164a"
+    },
+    "r19/photos/p20full.webp": {
+      "bytes": 47352,
+      "sha256": "80b1ce54d8d04d7802b87a55ec65c29d79cad8d5f5db9e12ad3428ae9acd4687"
+    },
+    "r19/photos/p20half.webp": {
+      "bytes": 31990,
+      "sha256": "1f8a8f8d4c871b3679625f210af64c6332f556669235a08ab6f2e1124e4edad0"
+    },
+    "r19/photos/p20side.webp": {
+      "bytes": 34832,
+      "sha256": "9f0eadf7a02c5ddf1196ffc424d3ed182450a300ad36cdc9487d69c74f11999f"
+    },
+    "r19/photos.js": {
+      "bytes": 7358,
+      "sha256": "157cb33ff5ea6dc95a19fbc5bca25cbe44ee2ae527015b947f2474e13406f64b"
     },
     "r19/renders/back.png": {
       "bytes": 756329,
@@ -104,6 +152,10 @@
       "bytes": 777365,
       "sha256": "3dc60b2ada91c9c1c4fb71ea793946685b4571be5b8f74414d70b1c96a7e587d"
     },
+    "r19/retouch.js": {
+      "bytes": 7878,
+      "sha256": "3c076285117f98224a1274f0b8ff3b99fea1c01ad373b96adb6fea3f351410fb"
+    },
     "r19/runtime/LICENSE": {
       "bytes": 34523,
       "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
@@ -113,8 +165,8 @@
       "sha256": "ce85a5abbefd2e0a8831ad4306a85839546d31f9d6d1a2138ea8479f0f5ed468"
     },
     "r19/runtime/avatar.js": {
-      "bytes": 42247,
-      "sha256": "20e0f22350a03fe94668b1b2544aeeee34536bf40d6a46cf4879e54d53287291"
+      "bytes": 43006,
+      "sha256": "8386433416b79c760f38158f0d35b3a8c3f4bdce754c636c4fa81ff627d3cf5e"
     },
     "r19/runtime/avatar.wasm": {
       "bytes": 17240971,
@@ -149,8 +201,8 @@
       "sha256": "69152f6e7a781acf17c6567411d4abe5f5765fd5d77392f40524b713e9de01a3"
     },
     "r19/runtime/index.html": {
-      "bytes": 3092,
-      "sha256": "8e951fdb3172b8bf1bdc2d5c8d8196f60c763122b17f5fd68b85e8b4f6740781"
+      "bytes": 3098,
+      "sha256": "4eb5e64d365804f71f0d4b7310119b58d7cc78bfd762652ad3792dec2a0cb878"
     },
     "r19/runtime/lens.js": {
       "bytes": 7920,
@@ -305,20 +357,20 @@
       "sha256": "77d69467af9d9d845a07883d10c5d93d414ed81efa49b369808421f57fe8826b"
     },
     "r19/source/index.html": {
-      "bytes": 58496,
-      "sha256": "c67993b7b0d0d6403fbd65a636e7f81a9739da62672b7c39bcf7b2b7a88414a9"
+      "bytes": 58568,
+      "sha256": "45b4c369295d8bae81ffa62a7183bf2200bb9997761ca7c16c07a655b462101d"
     },
     "r19/source/source.zip": {
-      "bytes": 8230164,
-      "sha256": "61c8f64eb52bfff3e9a64165501a87a8308e9f1d12e77db920146bb801cc0d86"
+      "bytes": 8230987,
+      "sha256": "c57db479b823b39f3fe1a5b5fcb7425a19f4fec1f294c733c7eef1d26d4812e2"
     },
     "r19/studio.css": {
-      "bytes": 11809,
-      "sha256": "719b570c6e00cd189274282531077b1808a248bab15bf601dff7d12e6ebe3a78"
+      "bytes": 24866,
+      "sha256": "e76776327a6543378d6a9415f6022d9a5b9c56eb7e7033f9bb082c6090b58cae"
     },
     "r19/studio.js": {
-      "bytes": 16184,
-      "sha256": "35da93c86aeaa964315be287a5c81d4e75c4276b69df6d637281ee886b66e9ff"
+      "bytes": 20842,
+      "sha256": "cbe096ce1d2a3a58cb09dbc0cbf39a5ee10f80f38ac0b3a5856d39a9fa985f17"
     }
   }
 }
