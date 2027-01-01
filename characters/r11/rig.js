@@ -55,13 +55,13 @@ const profiles=[
 const stance=[
  // foot spread, facing, weight shift, shoulder tilt
  [.103,-.097,.046,.044],
- [.095,.117,.045,.045],
- [.094,-.073,.048,.038],
- [.112,.099,.041,.063],
- [.132,-.093,.048,.05],
- [.114,.036,.029,.027],
- [.089,-.062,.04,.035],
- [.121,.077,.038,.048]
+ [.091,.088,.034,.039],
+ [.093,-.048,.027,.031],
+ [.101,.081,.032,.045],
+ [.139,-.073,.039,.043],
+ [.108,.022,.018,.019],
+ [.079,-.055,.026,.031],
+ [.123,.042,.027,.032]
 ]
 function limbPose(leg,foot){
  const a=leg.shin.position,b=leg.foot.position
@@ -130,13 +130,16 @@ function digits(a,t,grip,point,B,id){
  const idle=.014*sin(t*1.21+s*.47)+.02*cos(id*1.9+s*.92)
  // Relaxed palms retain the natural cascade from index to little finger.
  // A working grasp replaces these values, so wrist roll never causes a fist.
- const tension=[.31,.25,.47,.39,.33,.305,.215,.46][id]+.048*s*sin(id*1.46+1.12)
+ const tension=[.31,.32,.51,.44,.33,.51,.39,.53][id]+.048*s*sin(id*1.46+1.12)
  for(let k=0;k<4;k++){
   const start=3+3*k
+  // Relax the distal joints in succession, starting at the little finger.
+  // Do not apply this bias to the grip socket or the visor contact.
+  const free=(id!==0&&id!==4?.015*k+.022:0)
   const curl=grip?
    B.slice(3*k,3*k+3):
    point?k===0?[.013,.025,.014]:[.97+.055*k,1.48,.88]:
-   [.064+.098*tension+.027*k+idle,.132+.125*tension+.074*k*tension+idle,.064+.075*tension+.046*k*tension+idle*.72]
+   [.064+.098*tension+.027*k+idle,.132+.125*tension+.074*k*tension+idle+free,.064+.075*tension+.046*k*tension+idle*.72+.46*free]
   // Leave a little space at the index web under a heavy curl.
   const spread=point||grip?
    (k-1.57)*.006-(k===0?(point?.121:.037):0):
@@ -217,14 +220,17 @@ function pocket(arm,i,t){
 // the fingers relax toward the hip instead of twisting through the wrist.
 const rests=[
  null,
- [[225,-79,62,.122,-.086,.429,-.011],[227,-78,61,.053,-.108,.39,-.008]],
- [[227,-82,41,.174,-.057,.432,-.04],[225,-79,49,.145,-.089,.406,-.038]],
+ [[225,-64,88,.204,-.144,.576,-.033],[227,-79,57,.102,-.083,.354,.027]],
+ [[225,-79,46,.21,-.070,.362,-.012],[225,-68,67,.139,-.129,.565,.008]],
  [[234,-76,65,.39,-.069,.437,-.056],[238,-79,56,.397,-.087,.448,-.046]],
  null,
- [[216,-86,29,.506,-.052,.351,-.047],[213,-85,34,.527,-.058,.327,-.042]],
- [null,[182,28,98,.71,-.185,.65,-.40]], // Bag on right, left hand at the jacket hem.
- [[221,-82,39,.336,-.072,.407,-.031],[224,-84,44,.373,-.082,.382,-.016]]
+ [[220,-72,69,.337,-.124,.538,-.026],[217,-82,33,.35,-.064,.347,.019]],
+ [null,[181,32,108,.47,-.152,.548,-.266]], // Bag on right, left hand at the jacket hem.
+ [[225,-77,49,.364,-.054,.503,.005],[222,-64,85,.312,-.151,.618,-.032]]
 ]
+// At rest the long fingers fold towards the palm in succession. The
+// watch, bracelets and bag retain their own sockets and axial rotation.
+const easeAtRest=[null,[.59,.45],[.71,.82],null,null,[1.02,.84],null,[.88,.74]]
 function settleAtSide(arm,i,t){
  const {s}=arm
  const [x,y,z,pole,pitch,turn,dev]=rests[i][s<0?0:1]
@@ -232,6 +238,19 @@ function settleAtSide(arm,i,t){
  reach(arm,V(s*(x+.61*phase),y+1.49*phase,z+1.8*phase).multiplyScalar(.001),
    V(s*(pole+.013*phase),-.1,-1),q(pitch+.009*phase,-s*(turn+.017*phase),s*dev,'ZXY'))
  digits(arm,t,false,false,wraps[i],i)
+ if(easeAtRest[i]){
+  const bend=easeAtRest[i][s<0?0:1],{joints}=arm
+  for(let k=0;k<4;k++){
+   const j=3+3*k,f=sin(t*.97+i+s*.85+k*.55)
+   const arc=bend*(.76+.19*k+.056*f)
+   joints[j].rotation.x+=[-.048,-.006,.016,.056][k]+.007*f
+   joints[j].rotation.z-=s*.056*arc
+   joints[j+1].rotation.z-=s*.215*arc
+   joints[j+2].rotation.z-=s*.094*arc
+  }
+  joints[15].rotation.x-=.072*bend
+  joints[16].rotation.x+=.136*bend
+ }
 }
 function pose(r,i,t,action){
  const {torso,head,arms}=r
@@ -241,14 +260,14 @@ function pose(r,i,t,action){
  const phase=t*2*PI*hz,breath=sin((1.42+.065*i)*t+.84*i)
  const shift=sin(.78*t+2.03*i)
  const load=walk?-sin(phase-.17):support+.078*shift
- const lean=bias+.004*breath+(walk?.018:rest?[.005,.004,.004,.027,.024,0,-.009,.004][i]:0)
+ const lean=bias+.004*breath+(walk?.018:rest?[.005,.003,.001,.012,.022,-.007,-.009,-.003][i]:0)
  const yaw=walk?-.067*cos(phase-.08):.013*shift+(rest?style[1]:0)+(point?.071:grip?.059:watch?-.058:0)
  const bank=(walk?-.028:rest?-style[3]:-.012)*load
  torso.position.x=(walk?.021:rest?style[2]:.011)*load
  torso.rotation.set(lean,yaw,bank,'YXZ')
  head.rotation.set(-.82*lean+(watch?.4:grip?.16:.01*shift),-.72*yaw+(point?.138:watch?-.05:.022*shift),-.72*bank+.009*sin(i*3+t*.48),'YXZ')
  if(rest){
-  head.rotation.x+=[.035,-.014,.041,.064,.018,-.009,-.016,.022][i]
+  head.rotation.x+=[.035,-.014,.036,.046,.018,.001,-.01,.018][i]
   head.rotation.y+=[.008,-.033,-.019,.044,-.057,.017,.013,-.025][i]+.015*sin(.49*t+i)
   head.rotation.z+=[-.027,.042,-.031,.047,-.028,.016,-.006,.013][i]
  }
@@ -259,7 +278,9 @@ function pose(r,i,t,action){
   const swing=walk?s*cos(phase-.19)*[.94,.78,1.04,.92,1.04,1.08,.81,.89][i]:0
   const lift=walk?sin(phase+.29)*s:0
   const settle=.012*shift+.007*breath+.024*s*load
-  upper.position.y=.478+.0019*breath
+  // Chest expansion and the loaded shoulder move the cloth with the arm.
+  const asym=rest&&i!==0&&i!==4?[0,.0029,.0018,.0042,0,.0015,.0024,.0022][i]*s*load:0
+  upper.position.y=.478+.0019*breath-asym
   upper.position.z=.002*swing
   let twist=-s*(turn+.042*swing+.014*shift)
   let wrist=.158+.033*swing+.019*lift+.026*settle

@@ -271,3 +271,13 @@ dialog div>*{padding:8px}
  #cameras button{font-size:12px;padding:8px 0}
  #cameras button:nth-child(4){margin-left:6px}
 }
+#changeRig{font-size:12px;letter-spacing:.08em;color:var(--muted);border-bottom:1px solid var(--rule);padding-block:6px}
+#optics,#nativeByline,.portrait #controls,.portrait #stage>canvas{display:none}
+.portrait #stage{background:#dedfdf;border-radius:6px;isolation:isolate}
+.portrait #optics{display:grid;gap:14px}
+.portrait #blink[aria-pressed=true]{background:var(--ink);color:var(--film)}
+.portraitFrame{display:block;width:100%;height:100%;border:0;position:absolute;inset:0;background:#dedfdf}
+.portrait #nativeByline{display:block;position:absolute;top:8px;left:10px;z-index:2;border-radius:3px;color:#434543;font:10px/1.4 Arial,sans-serif;padding:4px 7px;background:#fefefec7}
+#nativeByline a{text-decoration:underline}
+.compare #nativeByline{left:auto;right:8px;top:31px}
+@media(max-width:930px){.portrait #nativeByline{font-size:9px;top:3px}.portrait.compare #nativeByline{top:53%}#changeRig{font-size:11px;padding:3px 6px}}

@@ -131,7 +131,10 @@ function fibreBatch(parent,low,id,tile){
   // Interpolate the continuous guide, preserving curvature between knots.
   // Extra collinear controls would introduce a visible kink at every turn.
   const guide=path.map(a=>V(...a))
-  const finePart=id===0&&!seam
+  // Brow-level wisps and nape guards need different optical footprints
+  // from the opaque undercoat. Do not disturb garment seams or hat threads.
+  const dressHair=id!==0&&!seam
+  const finePart=!seam&&(id===0||feather||bang||flow&&end[1]>30)
   if(finePart){
    // The part arcs over the parietal ridge. Fair the interior knots in
    // arc length so a row of adjacent locks never turns at a hard corner.
@@ -147,13 +150,14 @@ function fibreBatch(parent,low,id,tile){
   }
   const curve=new T.CatmullRomCurve3(guide),col=new T.Color(color)
   const rate=flow?(low?2.62:4.5):thick?(low?1.72:3.07):(low?1.15:2.21)
-  const refinement=finePart&&(bang||thick)&&guide[0].y>75?1.18:1
+  const refinement=finePart&&(bang||thick)&&guide[0].y>75?(dressHair?1.10:1.18):1
   const steps=Math.ceil((path.length-1)*rate*refinement),line=curve.getPoints(steps)
   if(!seam){
    const last=line[steps],root=line[0]
    const tail=last.y< -125,atBack=last.z< -31
-   const fade=tail?36:atBack?15:9
-   const kick=(tail?.24:atBack?.57:.19)*sin(1.7*root.x+2.93*root.y-.375*last.z)
+   const forelock=bang&&(id===2||id===3||id===6)&&root.y>68
+   const fade=tail?54:atBack?15:forelock?26:9
+   const kick=(tail?.37:atBack?(id===3||id===4?.47:.25):forelock?.31:.19)*sin(1.7*root.x+2.93*root.y-.375*last.z)
    const axis=V(sin(root.x*.37),.27,cos(root.x*.37)).normalize()
    const offset=V(0,0,0)
    const arc=new Float32Array(steps+1)
@@ -165,6 +169,23 @@ function fibreBatch(parent,low,id,tile){
     offset.add(turn).sub(v)
     line[h].add(offset)
    }
+   if(forelock)for(const p of line){
+    const a=abs(p.x)
+    if(id===6){
+     // Clear both the hinge and the outer surface of the spectacle arm.
+     // Keep the turn continuous into the fine lock below the cheekbone.
+     const f=ease((60-p.y)/24)*ease((p.y+20)/34)*ease((p.z-9)/23)
+     p.x+=Math.sign(p.x)*max(0,72.6-a)*f
+    }else{
+     // Drape the swept front over the forehead, matching its lateral
+     // recession. A strand crossing the orbit bends away at the canthus.
+     const w=ease((80-p.y)/39)*ease((p.z-51)/27)
+     const z=(id===2?81.5:87.3)-.0088*a*a+1.6*sin(p.y*.081+root.x)
+     p.z+=w*(z-p.z)*(id===2?.54:.70)
+     const orbit=bell(a-29,15)*ease((p.z-48)/19)
+     p.y+=orbit*max(0,(id===2?26:24.8)-p.y)
+    }
+   }
   }
   const strip=r>.86?Math.floor(2*rnd()):r>.41?1+Math.floor(2*rnd()):3
   const ribs=seam?5:thick?3:2,turn=(rnd()-.5)*(thick?.63:1.04)
@@ -173,7 +194,7 @@ function fibreBatch(parent,low,id,tile){
   // A strand approaching the brow fades at a different distance from its
   // neighbours. Its optical thickness falls faster than its footprint.
   const density=seam?1:cl(.2+r*1.36)*(bang?(finePart?1:.86):feather?.85:1)
-  const onset=(feather?.31:bang?(id===0?.63:.56):.53)+.077*cos(phase)
+  const onset=(feather?.31:bang?(id===0?.63:.56):end[1]<-125?.63:.53)+.105*cos(phase)
   let wide
   for(let j=0;j<=steps;j++){
    const t=j/steps,q=line[j],tan=line[min(steps,j+1)].clone().sub(line[max(0,j-1)]).normalize()
@@ -187,7 +208,10 @@ function fibreBatch(parent,low,id,tile){
    const waist=.58+.42*ease(t/.26)
    const fall=ease((t-onset)/(1-onset))
    const narrow=finePart?(thick?.665:.91)+.073*sin(phase+9*t)-.19*(bang?ease((t-.39)/.52):0):1
-   const radius=seam?r:broad*narrow*waist*(1-(layer===0?.84:.55)*fall)
+   // Independently stagger the last third of a guide. A broad ribbon
+   // rendered edge-on otherwise reads as a rigid wire at the hairline.
+   const fineness=dressHair?(.96+.061*sin(8*t+phase))*(1.-(feather?.22:bang?.14:.085)*ease((t-.54)/.45)):1
+   const radius=seam?r:broad*narrow*waist*fineness*(1-(layer===0?.84:.55)*fall)
    const ring=pos.length/3,shade=seam?1:(.58+.53*ease(t/.32))*(.98+.1*sin(7*t+phase))
    for(let k=0;k<ribs;k++){
     const s=k/(ribs-1),a=s*tau
@@ -210,6 +234,14 @@ function fibreBatch(parent,low,id,tile){
     if(id===6&&p.y> -26&&p.y<31&&p.z< -70){
      const limit=-81-22*ease((p.y+12)/40)
      p.z=mix(p.z,max(p.z,limit),ease((p.y+26)/19)*(1-ease((p.y-16)/15)))
+    }
+    if(id===6&&!seam&&p.z>4&&p.z<53&&abs(p.x)>51){
+     // Tuck down under the arm and leave the longer sidelock outside.
+     // Both sides of a translucent ribbon must stay on the same side.
+     const outside=abs(end[0])>70||bang&&line[0].y>68
+     const t=ease((p.z-4)/12)*ease((53-p.z)/12)*ease((abs(p.x)-51)/8)
+     const clear=ease((12-abs(p.y-28.8))/8)
+     p.x+=Math.sign(p.x)*(outside?max(0,71.64-abs(p.x)):min(0,66.9-abs(p.x)))*clear*t
     }
     if(id===4&&!seam&&p.y>32){
      const rim=Math.hypot(p.x/87,(p.z+10)/114),limit=sqrt(1-cl((p.y-55)/93)**2)
@@ -248,10 +280,10 @@ function fibreBatch(parent,low,id,tile){
     side:T.DoubleSide,transparent:veil,depthWrite:!veil,alphaTest:layer===0?.31:0,alphaToCoverage:layer===0
    })
    mat.forceSinglePass=true
-   if(id===0&&!seam){
+   if(!seam){
     mat.defines.LIN_PART=1
-    mat.roughness=.665
-    mat.specularIntensity=.20
+    mat.roughness=[.665,.647,.626,.663,.672,.699,.609,.651][id]
+    mat.specularIntensity=[.20,.218,.226,.235,.210,.239,.245,.211][id]
    }
    if(!seam)filamentResponse(mat)
    mat.name=['发束 · 内层吸光','发丝 · 透光层','帽冠缝线'][layer]
@@ -456,9 +488,11 @@ export function groom(c,g,atlas){
     // the turn continuously across the fan so fibres retain their order.
     const gathering=sin(u*7.4+width)*sin(t*PI*1.14)
     const fan=(width+(fringe?i===2?1.1:4.8:0))*(.32+.79*sin(PI*t*.81))
-    const displacement=loose*((u+.12*gathering)*fan+width*(.21*sin(t*7+phase)*t+sway*t**3*.46)+(fringe?(i===2?1.8:4.9)*sin(t*5+phase)*t:0))
+    const close=(wolf||i===2||sleek)&&path.at(-1)[2]>25
+    const clump=close?1-.64*ease((t-.4)/.48):1
+    const displacement=loose*((u+.12*gathering)*fan*clump+width*(.21*sin(t*7+phase)*t+sway*t**3*.46)+(fringe?(i===2?1.8:4.9)*sin(t*5+phase)*t:0))
     const depth=width*(.41*v+.19*sin(phase+4*t)+.17*(1-u*u))*(.3+.7*t)
-    const tip=(end*min(9,width*1.42)+sway*min(4,width*.5))*(long?1.42:1)*(fringe?i===2?.91:1.32:1)
+    const tip=(end*min(9,width*1.42)+sway*min(4,width*.5))*(long?1.42:1)*(fringe?i===2?.91:1.32:close?1.89:1)
     const h=q.clone().addScaledVector(wide,displacement).addScaledVector(up,depth)
      .addScaledVector(axis,tip*t**3)
     // Round the crest into the same cranial volume as its short underfur.
@@ -503,6 +537,13 @@ export function groom(c,g,atlas){
    if(i===2&&fringe)for(const a of p){
     const q=ease((a[2]-52)/30)*ease((111-a[1])/61)
     a[2]-=q*(10.1+u*3);a[1]-=q*(8+2.5*v)
+   }
+   if(i===2||wolf||i===7)for(const a of p){
+    // Keep a sparse veil near the canthi but break thick clumps well
+    // above the iris. The left temple of Chen Mo carries the longer lock.
+    const local=bell(abs(a[0])-29,16)*ease((a[2]-53)/27)
+    const floor=i===2?27.1:wolf&&a[0]<0?20.8:29.3
+    a[1]+=local*max(0.,floor+1.7*sin(phase)-a[1])*(long?.34:.92)
    }
    lock(p,r,shade||color(long?1.56:1.17),.46,true)
   }
@@ -606,21 +647,17 @@ export function groom(c,g,atlas){
  }else if(i===2){
   // A broad rounded fringe bends towards the brow. Denser, softly draped
   // central strands contrast with two narrow airy windows at the temples.
-  for(let j=0;j<16;j++){
-   const x=-49+j*6.5+rand()*1.25,z=97-.006*x*x
-   const bias=3.8*sin(.094*x)+1,tip=24+6*(x/48)**2+4*sin(.15*x)+2*rand()
+  for(const [x,fan,tip,bias] of [[-50,7,36,-9],[-42,6,46,2],[-36,9,29,-4],
+    [-29,7,39,-4],[-21,5,34,3],[-14,6,25,4],[-6,7,38,1],[2,8,32,7],
+    [13,9,34,8],[22,6,40,6],[29,7,29,4],[36,9,35,9],[46,8,39,9]]){
+   const z=97-.006*x*x
    tuft([[x*.46,120,20],[x*.72-6,115,z*.67],[x*.91-6,83,z*.95],
-     [x-3,52,z+3],[x+bias,tip,z-2]],7.5,25)
+     [x-3,52,z+3],[x+bias,tip,z-2]],fan,Math.round(4.35*fan))
   }
-  for(let j=0;j<11;j++){
-   const x=-47+9.2*j,z=95-.005*x*x
+  for(const x of [-42,-34,-20,-12,2,16,32,43]){
+   const z=95-.005*x*x
    tuft([[x*.48,124,26],[x*.73-7,108,z*.82],[x-6,76,z+4],[x-2,47,z+5],
-    [x+1+rand()*3,22+rand()*3.7+6*(x/48)**2,z-3]],4.5,8)
-  }
-  // Two detached sidelocks fall from temple to jaw ahead of the ties.
-  for(const s of [-1,1]){
-   tuft([[s*25,113,31],[s*45,94,69],[s*57,56,77],[s*62,9,68],[s*58,-31,69],[s*51,-62,64]],6.1,28)
-   tuft([[s*28,111,32],[s*49,89,70],[s*63,52,73],[s*66,18,64],[s*62,-27,56],[s*56,-84,53]],3.6,13)
+    [x+4+rand()*4,25+rand()*4.7+6*(x/48)**2,z-3]],3.5,6)
   }
  }
  if(wolf||i===4){
@@ -689,7 +726,8 @@ export function groom(c,g,atlas){
      const u=k/9
      const [x,y,z]=M(a+arc*sin(u*7),min(.999,end*u))
      const f=lift*sin(PI*u)+flare*u**4-7*(1-u)**5+12*ease((u-.6)/.4)
-     p.push([x+sin(a)*f,y+(reach-37-150*max(0,end-1))*u**4,z+cos(a)*f])
+     const twist=sin(3*a+u*9+phase)*ease((u-.28)/.63)
+     p.push([x+sin(a)*f+8*twist,y+(reach-37-150*max(0,end-1))*u**4,z+cos(a)*f+13*twist])
     }
     lock(p,j%5===0?1.53:rnd()*.52+.09,color(j%15?1.12:1.45),.36,j%6===0)
    }
@@ -757,8 +795,8 @@ export function groom(c,g,atlas){
     tuft([[s*66,76,-10],[s*94,50,-8],[s*93,-9,-12],[s*91,-65,-20],[s*100,-128,-52]],5,13)
     // The cheek is exposed in profile. A single wispy side lock follows
     // the outer cheekbone, short of the jaw, well clear of the eye.
-    tuft([[s*44,111,28],[s*58,79,59],[s*68,40,54],[s*68,6,52],[s*64,-24,46],[s*57,-61,48]],5,23)
-    tuft([[s*53,95,39],[s*65,55,48],[s*69,23,42],[s*70,-15,41],[s*66,-42,31]],3.1,11)
+    tuft([[s*44,111,28],[s*59,79,62],[s*65,40,55],[s*67,6,52],[s*64,-24,48],[s*54,-52+s*6,54]],5.2,38)
+    tuft([[s*53,95,39],[s*66,55,47],[s*71,23,39],[s*69,-10,33],[s*64,-24+s*4,34]],2.3,8)
     for(let j=0;j<(low?25:66);j++){
      const f=rand(),h=rand(),z=-27+19*f
      lock([[s*63,59+h*11,z],[s*82,68+h*10,z+4],[s*(104+9*h),55+5*f,z+5],
@@ -785,8 +823,9 @@ export function groom(c,g,atlas){
    const tie=new T.MeshStandardMaterial({color:0x241c22,roughness:.87})
    surface(g,'低马尾发圈',tie,42,8,(u,t)=>[sin(tau*u)*(24+sin(PI*t)), -32-12*t,-91-6*t+cos(tau*u)*21])
    for(const s of [-1,1]){
-    const line=[[-5,105,52],[s*24,84,77],[s*49,58,70],[s*60,15,64],[s*57,-36,60],[s*45,-82,59]]
-    tuft(line,s<0?2.3:3.4,s<0?15:23)
+    const line=[[-5,105,52],[s*24,84,77],[s*52,62,64],[s*70,39,54],[s*74,12,50],
+     [s*65,-20,49],[s*54,-43,54],[s*43,-59+s*8,46]]
+    tuft(line,s<0?1.73:2.65,s<0?12:20)
     tuft([[-6,84,57],[s*22,100,73],[s*58,79,66],[s*77,54,39],[s*78,34,-1],[s*66,15,-47],[s*29,-21,-91]],6.7,31)
     tuft([[-7,96,54],[s*30,116,63],[s*65,89,53],[s*80,58,12],[s*74,22,-42],[s*48,5,-75],[s*18,-12,-85]],5.5,20)
     // A narrow, asymmetric grey streak follows the actual root
@@ -887,11 +926,11 @@ export function groom(c,g,atlas){
   for(let j=0;j<N;j++){
    const a=1.69+(PI-1.69)*(j+rnd())/N,back=ease((a-1.69)/.77)
    const jitter=.57*sin(13*a+side+i)+.43*sin(24*a+i*1.39)
-   const len=wolf?34:i===4?27:i===0?16:red?11:14
+   const len=wolf?29:i===4?24:i===0?16:red?7.8:11.8
    const reach=len*(.56+.46*back)*(.4+.91*rnd()+.37*jitter)
    const sweep=flipped?.27*sin(8*a+i):red?-.16+.19*sin(6*a):i===7?.22+.17*sin(4*a):.25*sin(8*a)+.12
    const roll=(flipped?.17:.083)*sin(12*a+side),phase=tau*rnd()
-   const arc=(flipped?13:5)*(.73+.49*jitter+.61*rnd())
+   const arc=(wolf?9.1:i===4?11.2:red?2.5:i===7?3.8:5)*(.73+.49*jitter+.61*rnd())
    const crown=.21+.26*rnd(),width=flipped?2.2:red?1.16:1.37
    for(let l=0;l<(low?3:layer);l++){
     const u=rand(),v=rand(),p=[],fine=l>2
@@ -969,7 +1008,7 @@ export function groom(c,g,atlas){
    if(!face||v===1)continue
    const contact=face-1.6+2.2*ease(v/.36)
    const front=ease((1.68-abs(a))/.33),nape=ease((abs(a)-1.97)/.44)
-   const w=(1-ease((v-.32)/.68))*(front+nape*(gathered?.73:flipped?.18:.59))
+   const w=(1-ease((v-.32)/.68))*(front+nape*(gathered?.84:flipped?.43:i===0?.59:.84))
    const size=mix(r,contact,w)
    position.setXYZ(j,size*sin(a),y,size*cos(a)-8)
   }
@@ -1026,6 +1065,54 @@ export function groom(c,g,atlas){
     p.push([sin(b)*f,h,cos(b)*f-8])
    }
    if(p.length===6)fuzz.strand(p,.1+.31*rnd(),color(1.26),.35)
+  }
+  if(i>0){
+   // Short roots are bound to the measured mastoid, not a cylinder.
+   // They disappear into the elastic on a collected style, lie against
+   // the neck on a crop, and flare into the longer layers of the wolf cut.
+   const n=low?103:285
+   for(let j=0;j<n;j++){
+    const s=j%2===0?1:-1
+    const a=s*(2.04+rnd()*1.10),h=edge(a)+2+4*rand()
+    const length=(red?9:i===7?12:gathered?17:23)*(.83+.77*rnd())
+    const sweep=(gathered?.16:flipped?.21:.13)*rand()
+    const phase=rnd()*tau,loft=(flipped?3.1:1.15)*(.6+.78*rnd())
+    const path=[]
+    for(let k=0;k<=7;k++){
+     const t=k/7,b=a+sweep*t+.025*sin(t*5+phase)
+     const y=h+length*(gathered?t-.27:.68-t)
+     const r=radiusAt(Math.atan2(sin(b),cos(b)),y)
+     if(!r)break
+     const w=r+loft*sin(PI*t)+1.1*ease(t/.17)-1.32*(1.-t)**5
+     path.push([w*sin(b),y,w*cos(b)-8])
+    }
+    if(path.length===8)fuzz.strand(path,.081+.129*rnd(),color(.93+rnd()*.48),.42)
+   }
+   // One fan per lock with short, irregular split ends. Keep a natural
+   // weight gradient from the tie down to the last few centimetres.
+   if(i===1||i===2||sleek)for(let j=0;j<(low?32:98);j++){
+    const s=j%2?1:-1,h=rand(),w=rand(),phase=rnd()*tau
+    const path=[]
+    for(let k=0;k<=9;k++){
+     const t=k/9,loose=ease((t-.51)/.49)
+     let x,y,z
+     if(i===1){
+      x=s*(64+51*t+8*h+8*sin(9*t+phase))
+      y=44-375*t+24*loose*w
+      z=-54-98*t+17*h+13*sin(8*t+phase)
+     }else if(i===2){
+      x=s*(84+31*t+17*w+5*sin(t*6+phase))
+      y=54-419*t+32*loose*h
+      z=-27-113*ease(t/.76)+21*h+5*sin(t*11+phase)
+     }else{
+      x=18*s*(1.+.62*sin(t*4))+10*w+t*(8.-19*t)+3*sin(t*8+phase)
+      y=-32-298*t+22*loose*h
+      z=-95-52*ease(t/.59)+17*h+5*sin(t*6+phase)
+     }
+     path.push([x,y,z])
+    }
+    fuzz.strand(path,.086+.192*rnd(),color(1.19+rnd()*.37),.39)
+   }
   }
   fuzz.finish('细绒发与胎毛_'+i)
  }

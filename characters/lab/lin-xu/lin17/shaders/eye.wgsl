@@ -88,16 +88,16 @@ fn flash(n: vec3f, v: vec3f, l: vec3f, radius: f32, side: u32) -> vec3f {
 }
 
 @fragment fn fs(in: Varyings) -> SceneOut {
-  let gaze = frame.gaze[in.side].xyz;
+  let gaze = normalize(frame.gaze[in.side].xyz);
   let axis = normalize(frame.eye[1].xyz - frame.eye[0].xyz);
   let right = select(normalize(cross(vec3f(0.,1.,0.),gaze)), normalize(axis - dot(axis,gaze)*gaze), STUDIO);
   let up = cross(gaze, right);
   // Per-eye registration in the rotating frame. The rest gaze is +z.
   // Measured openings centre below the bone pivot. Keeping this physical
   // offset during eye turns avoids a rising or wandering entrance pupil.
-  let skew = select(-.035,.21,in.side==1u);
-  let lift = select(-.62,-.55,in.side==1u);
-  let center = frame.eye[in.side].xyz + skew*right + lift*up;
+  // The rig already solves binocular convergence. A second per-eye
+  // horizontal correction here would move the pupil off its optical axis.
+  let center = frame.eye[in.side].xyz - .59*up;
   let pupil = clamp(frame.gaze[in.side].w * select(.692,.676,in.side==1u),1.36,3.37);
   let radius = CORNEA_RADIUS;
   let v = normalize(frame.camera.xyz - in.pos);
@@ -181,7 +181,12 @@ fn flash(n: vec3f, v: vec3f, l: vec3f, radius: f32, side: u32) -> vec3f {
     white_color *= vec3f(.735,.713,.696)*shadeFromBrow;
     iris_light *= vec3f(.97,.959,.948)*(1.+.21*oblique);
   }
-  let body = mix(white_color, iris_light, irisMask * smoothstep(LIMBUS - 1.12, LIMBUS - 0.58, height) * f32(reach > 0.0));
+  // Reject a hit on a projected extension of the optical sphere. A
+  // refracted pupil is visible only through the front corneal cap and
+  // always uses the same coverage as its surrounding iris.
+  let cap = smoothstep(.745,.833,dot(n_white,gaze));
+  let lens = cap*smoothstep(LIMBUS-1.12,LIMBUS-.58,height)*f32(reach>0.);
+  let body = mix(white_color, iris_light, irisMask*lens);
   let f = fresnel(select(nv,max(.39,nv),STUDIO));
   var wet = mirrored(reflect(-v, n), mix(EYE_RADIUS, CORNEA_RADIUS, clear)) * f
     + min(frame.sun_color.rgb * sunlit * ggx(n, v, l, 0.12, vec3f(F0)), vec3f(12.0));

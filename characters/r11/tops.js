@@ -11,11 +11,11 @@ const torsoBlocks=[
  [[981,144,95,103],[1003,153,113,113],[1021,174,123,120],[1054,185,123,129],[1150,177,116,126,0,-36],[1250,181,125,126,0,-34],[1296,186,125,121,1,-31],[1400,191,116,102,42,-12],[1450,193,98,89,53,0],[1476,172,83,78,62],[1498,84,68,74,59],[1510,57,56,66,54]],
  [[785,220,164,166],[865,207,152,157],[1005,177,128,132],[1130,150,111,114],[1196,139,107,102],[1212,138,105,100],[1273,151,123,99],[1300,153,124,100],[1330,151,115,98],[1360,149,104,93]],
  [[900,182,118,118],[1010,152,103,103],[1070,138,94,94],[1115,131,95,92],[1180,134,101,92],[1280,159,129,100],[1322,160,128,100],[1346,157,120,98,1],[1400,159,104,89,36],[1462,167,85,80,58],[1485,133,75,73,59],[1501,73,56,68,55]],
- [[855,211,158,167,57],[888,205,155,161,55],[1014,182,129,138,50],[1146,179,121,131,46],[1282,192,128,132,41],[1380,197,124,114,40],[1453,199,100,91,52],[1476,180,87,81,64],[1496,97,69,74,57],[1511,60,64,71,54]],
- [[997,167,121,123],[1046,184,126,126],[1194,185,131,129],[1310,194,134,127],[1384,198,125,114,0],[1451,209,98,90,37],[1475,196,88,83,47],[1496,97,72,74,50],[1512,62,60,67,55]],
+ [[843,204,156,158,50],[886,202,154,155,53],[1014,182,129,138,50],[1146,179,121,131,46],[1282,192,128,132,41],[1380,197,124,114,40],[1453,199,100,91,52],[1476,180,87,81,64],[1496,97,69,74,57],[1511,60,64,71,54]],
+ [[1004,177,122,124],[1046,185,126,126],[1194,193,131,129],[1310,199,134,127],[1407,201,121,111,0],[1451,209,98,90,32],[1475,196,88,83,47],[1496,97,72,74,50],[1512,62,60,67,55]],
  [[995,164,116,119],[1040,165,119,119],[1068,176,125,125],[1122,175,120,121,0],[1272,180,127,119,58],[1362,181,120,109,71],[1434,186,104,92,74],[1473,179,84,80,73],[1495,98,69,75,65],[1510,58,62,72,57]],
- [[932,175,122,131,141],[970,169,119,124,114],[1010,157,113,119,85],[1080,144,108,111,36],[1150,132,103,102,0],[1197,135,106,99,11],[1260,148,124,101,27],[1310,158,128,104,38],[1370,161,115,96,49],[1441,172,95,87,59],[1480,169,78,78,60],[1496,82,62,71,55],[1504,56,54,65,53]],
- [[973,140,94,96],[1004,148,107,113],[1026,158,115,121],[1060,163,115,123],[1132,157,110,117],[1234,168,119,120],[1313,185,129,121,0],[1378,189,124,109,32],[1448,198,102,95,57],[1473,188,86,84,60],[1498,90,69,75,57],[1510,61,60,70,53]]
+ [[931,175,122,131,111],[970,169,119,124,84],[1010,157,113,119,60],[1080,144,108,111,21],[1150,132,103,102,0],[1197,135,106,99,11],[1260,148,124,101,27],[1310,158,128,104,38],[1370,161,115,96,49],[1441,172,95,87,59],[1480,169,78,78,60],[1496,82,62,71,55],[1504,56,54,65,53]],
+ [[973,140,94,96],[1004,148,107,113],[1026,155,115,119],[1060,163,115,123],[1132,157,110,117],[1234,168,119,120],[1313,185,129,121,0],[1378,189,124,109,32],[1448,198,102,95,57],[1473,188,86,84,60],[1498,90,69,75,57],[1510,61,60,70,53]]
 ]
 const sleeveBlocks=[
  [[-56,4,7],[-45,32,38],[-19,55,68],[31,63,79],[125,65,80],[203,67,79],[260,68,79],[278,67,77]],
@@ -48,11 +48,11 @@ const vec=([x,y,z])=>new T.Vector3(x/1000,(y-960)/1000,z/1000)
 export function addTops(c,r){
   const i=c.id,f=c.female,low=c.detail==='preview',swatch=cloth(c)
   const cuts=torsoBlocks[i], hem=cuts[0][0], top=cuts.at(-1)[0]
-  const main=[['slate',0x4b484e],['voile'],['plaid'],['flannel'],['rugby'],['linen',0xf1d075],['suit',0x242326],['suit',0x1f1e20]][i]
+  const main=[['slate',0x4b484e],['voile'],['plaid'],['flannel'],['rugby'],['track',0xf3d47e],['suit',0x28272b],['poplin',0x252529]][i]
   const fabric=swatch(...main)
-  const white=[3,4,6].includes(i)&&swatch('linen',0xf5f3ed),blue=i===5&&swatch('linen',0xafc5df)
+  const white=[3,4,6].includes(i)&&swatch('linen',0xf5f3ed),blue=i===5&&swatch('poplin',0xb2c6de)
   const trim=[i===0&&swatch('stripe'),fabric,fabric,fabric,white,blue,white,fabric][i]
-  const black=(i===2||i===5)&&swatch('suit',0x17171c)
+  const black=(i===2||i===5)&&swatch(i===2?'rib':'track',i===2?0x1f1d23:0x1d191c)
   const plain=(color,roughness=.5,metalness=0)=>new T.MeshStandardMaterial({color,roughness,metalness,side:T.DoubleSide})
   const skin=plain(c.skin,.56),nickel=plain(0xe0dcd6,.28,.58),pearl=plain(0xffefda,.28,.24),gum=plain(0x1c191c,.68)
   const skeletons=new Map()
@@ -266,17 +266,64 @@ export function addTops(c,r){
     const strain=h-(w-abs(x))*(.36+.12*s)+11*s+8*cos(3*a)
     const drag=gauss(abs(x)-w*.64,76)*(5.1*gauss(strain,25)-4.1*gauss(strain+20,13)
       +3.6*gauss(h-47+18*s+.29*(w-abs(x)),18))*(i===3||i===7||i===5?1:.44)
-    const winkle=(folded+belly+relief+drag+shear*(3*diagonal+2.1*sin(a*22+.032*y+s)))*
-     free*edgeEase*(1-.55*yoke*(1-fall))+box+dart
+    // Pressed folds depend on the garment's actual fastener and support.
+    // The wider lobe is the hanging fabric, the undercut is its shadow.
+    const pleat=(v,k)=>gauss(v,k)-.64*gauss(v+k*.82,k*.47)
+    const frontFace=max(0,d),backFace=max(0,-d)
+    const station=abs(x)/w,armhole=gauss(station-.80,.25)
+    const drift=sin(i*.8+s)*.12,freeHem=gauss(y-hem,111)
+    let pull=0
+    if(i===1){
+      // Gather most of the cloth under the empire tape. Let it open
+      // along the bias and disappear by the hem.
+      const pleats=7.6*a+.22*sin(7*a+1.6*s)+.00078*(y-1150)
+      const draw=gauss(y-1182,106)
+      pull=(2.83+draw*2.62)*sin(pleats*2+.84*cos(3*a))*(1-smooth(y,1184,1241))
+        +draw*1.9*sin(36*a+.008*y+1.16*s)
+        +1.84*pleat(y-1228-(abs(x)-40)*.13,12)*frontFace
+    }else if(i===2){
+      pull=armhole*(3.3*pleat(y-1110-(w-abs(x))*.48-s*6,13)+
+        2.6*pleat(y-1150+(w-abs(x))*.31,11))
+    }else if(i===3){
+      // Long flannel tails hang from the yoke, with one deep side fold.
+      pull=(5.1*pleat(abs(x)-119-(y-1230)*(.093+drift),21)-
+        2.4*pleat(abs(x)-84+(y-1280)*.056,15))*gauss(y-1081,245)
+        +4.4*armhole*pleat(y-1313+.64*(w-abs(x)),21)
+    }else if(i===4){
+      // One hand lifts the visor, the other pulls the welt down.
+      const lifted=s<0
+      pull=(lifted?1:.38)*frontFace*(
+        6.95*pleat(y-1330+.69*(w-abs(x)),27)+3.8*pleat(y-1272+.52*(w-abs(x)),20))
+        +(lifted?.46:1)*armhole*6.3*pleat(y-1077-.38*(w-abs(x)),20)
+    }else if(i===5){
+      // Jacket blouses over the ribbed elastic hem.
+      pull=armhole*5.2*pleat(y-1104-(w-abs(x))*.4-14*s,21)
+        +(4.45*pleat(abs(x)-112-(y-1170)*.09,17)-3.6*pleat(abs(x)-81+drift*(y-1181),13))*gauss(y-1128,131)
+    }else if(i===6){
+      // The blazer's button sets the pivot of a shallow fan of tension.
+      pull=frontFace*(3.9*pleat(y-1152-abs(x)*.36,12)+
+        2.54*pleat(y-1152+abs(x)*.47,14))*gauss(abs(x)-72,66)
+        -backFace*2.7*gauss(abs(x)-52-.12*(y-1151),6)*gauss(y-1163,185)
+    }else if(i===7){
+      pull=frontFace*(4.25*pleat(abs(x)-100+(y-1180)*(.12+drift),18)*gauss(y-1159,134)+
+        4.4*pleat(y-1065-abs(x)*(.26+drift),14)*armhole)
+        +backFace*3.85*pleat(y-1062-.23*abs(x)+8*s,19)
+    }
+    const drape=mode==='body'?pull*edgeEase:0
+    const rattle=[1,.55,.45,.49,.54,.53,.4,.49][i]
+    const winkle=(rattle*folded+belly+relief+drag+shear*(3*diagonal+2.1*sin(a*22+.032*y+s))*rattle)*
+     free*edgeEase*(1-.55*yoke*(1-fall))+box+dart+drape
     const r=inflate+winkle
     const bust=f&&d>0?gauss(y-1301,63)*(9.6*gauss(abs(x)-70,36)-4.7*gauss(x,31)):0
     // Ease at the back waist, tapering into the yoke and the waistband.
     // Keep the placket and closing edges on the original front plane.
     const release=mode==='body'&&d<0?[16,14,5,32,4,3,11,5][i]*gauss(y-1075,i===3?197:124)*d*d:0
     const z=(d>0?zp:zb)*d+r*d+bust*d-release
+    const hemShape=i===3?-14*d*d+4.5*sa*sa:i===4?8*s*-sa:0
     const drop=(3*sin(6*a+i+s*.4)+2*sin(11*a+1.5*s)+3*d)*hemFold*free*smooth(u,0,.11)*smooth(1-u,0,.09)
+      +hemShape*freeHem*(mode==='body'?1:0)
     const foldSeam=yoke*gauss(y-1363+10*cos(2*a),4)
-    const ao=1-.28*foldSeam-.21*underarm-.105*gathered*max(0,-crease)-.12*seam-.21*gauss(y-1452,49)*gauss(x,134)-.031*max(0,-winkle)
+    const ao=1-.28*foldSeam-.21*underarm-.105*gathered*max(0,-crease)-.12*seam-.21*gauss(y-1452,49)*gauss(x,134)-.031*max(0,-winkle)-.021*max(0,-drape)
     const tuck=i===6&&rows===cuts?gauss(y-1065,69)*s*37*max(0,d):0
     const rise=i===5&&mode==='inner'&&rows!==cuts?
       gauss(y-934,36)*(19*sa*sa-12*d*d+7*sin(4*a+s*.7)+18*gauss(u,.028)):0
@@ -351,7 +398,15 @@ export function addTops(c,r){
       const bend=d-284+34*outer+14*s+11*sin(2*a+s)
       const compression=(i===3||i===4||i===5||i===7)?innerElbow*(
         7.3*valley(bend,19)+4.7*valley(d-324-24*outer-10*s+12*front,13)):0
-      const folds=seam*(tuck+flute+compression+(1.6*sin(7*a+d*.014)+.65*cos(13*a+.006*d))+
+      // The gravity crease falls from the sleeve crown into the long
+      // axis of the arm. Keep both sleeve and turned cuff on this line.
+      const tensionLine=outer-.49+.0017*(d-151)+.21*front+.065*s
+      const fluteBias=(4.2*gauss(tensionLine-.18,.21)-4.75*gauss(tensionLine,.14))*
+        gauss(d-134,i===2?38:109)*[0,0,.37,.95,.84,.93,.46,.80][i]
+      const bunch=(i===5||i===7)?gauss(d-317,51)*(
+        5.6*valley(d-315-19*front-33*outer-s*7,16)+
+        3.45*valley(d-346+29*outer+s*5,11)):0
+      const folds=seam*(tuck*(i===0?1:.53)+flute+fluteBias+bunch+compression+(1.6*sin(7*a+d*.014)+.65*cos(13*a+.006*d))+
         (i===2?
           press*(4.2*sin(turn*.159+s)+2.7*cos(turn*.073+a+.6*s))+
           tension*(cos(.103*turn+.7*a)*3.3+2.8*sin(.078*turn+a*2)):
@@ -372,10 +427,15 @@ export function addTops(c,r){
     const band=(u,v)=>{
       const angle=PI*(u*2-1),y=mix(a,b,v),lip=(1-v)**4+v**4
       const extra=(i===0||i===5)?8*(1-v):0
-      const flare=i===0?17*max(0,cos(angle))**4*(1-v):0
+      const flare=i===0?17*max(0,cos(angle))**4*(1-v):
+        i===5?8.2*gauss(angle-.18*s,.53)*(1-v):i===7?3.7*gauss(angle+.5,.67)*(1-v):0
       const p=sleeve(angle,y,w-1.3*lip+extra+sin(PI*v)+flare)
       p[1]+=(i===0||i===5)?7*cos(angle):0
       if(i===0){p[3]=p[1];p[4]=u*450}
+      if(i===5||i===7){
+        p[1]+=(i===5?4.3:2.7)*sin(2*angle-.52*s)+2.1*cos(3*angle+v*.34+s)
+        p[5]*=.98-.14*gauss(v-.09,.09)-.1*gauss(v-.94,.12)
+      }
       return p
     }
     patch('翻折袖口 · '+arm.side,i===4?white:i===6?fabric:trim,40,12,band,arm,s<0)
@@ -431,7 +491,18 @@ export function addTops(c,r){
   if(under)panel('内搭',under,i===3?white:trim,'inner',0,29,42)
   if(i===2){
     const vest=[[1128,134,99,94],[1183,138,106,97],[1284,163,135,106],[1310,165,136,105,0],[1360,161,122,100,31],[1412,150,109,92,67],[1454,141,88,84,83],[1479,129,78,75,88],[1494,86,68,72,81]]
-    panel('针织背心',vest,black,'inner',2,39,43)
+    // The back of the vest terminates below the plaid yoke.
+    for(const s of [-1,1]){
+      const vestPoint=(u,v,extra=0)=>{
+        const roof=1494-185*smooth(u,.22,.61)
+        const p=shell(vest,s,u,mix(1128,roof,v),2+extra,'inner')
+        p[5]*=1-.18*gauss(v-.02,.026)-.17*gauss(u,.023)
+        return p
+      }
+      patch('针织背心',black,48,49,vestPoint,null,s<0)
+      patch('罗纹收腰',black,47,5,(u,v)=>vestPoint(u,.039*v,1+sin(v*PI)),null,s<0)
+      thread('背心领口包边',gum,along(45,t=>vestPoint(0,t,1.2)),1.7)
+    }
     for(let j=0;j<3;j++)oval('包边纽扣',nickel,front(vest,0,1165+j*65,3),5,5,3)
   }
   if(i===6){
@@ -470,7 +541,7 @@ export function addTops(c,r){
   if(i!==1){
     const row=(i===6||i===5)?under:cuts
     // A folded facing catches a broader highlight than the shirt body.
-    const col=i===6?white:i===5?blue:i===7?swatch('suit',0x353437):trim
+    const col=i===6?white:i===5?blue:i===7?swatch('poplin',0x313134):trim
     const facingWool=i===6?swatch('suit',0x363438):fabric
     const start=[1310,0,1343,864,1381,1192,1253,1315][i]
     for(const s of [-1,1]){
@@ -485,57 +556,102 @@ export function addTops(c,r){
       const outside=[[s*119*scale,point,82],[s*104*scale,1447,82],[s*89*scale,1474,66],[s*81*scale,1487,29],
         [s*80*scale,1489,-21],[s*65*scale,1491,-57],[s*40*scale,1490,-77],[0,1490,-82]]
       if(i===7){
-        inside[0]=[s*27,1405,109]
-        inside[1]=[s*48,1458,94]
-        outside[1]=[s*105,1442,91]
+        inside[0]=[s*45,1406,109]
+        inside[1]=[s*61,1458,94]
+        inside[2]=[s*59,1501,48]
+        outside[0]=[s*112,1388,91]
+        outside[1]=[s*99,1442,83]
+        outside[2]=[s*85,1481,70]
+        outside[3]=[s*78,1498,29]
+        outside[4]=[s*77,1496,-21]
       }
       if(f)for(const p of [...inside,...outside]){p[0]*=.96;p[1]-=4}
       const spline=arr=>new T.CatmullRomCurve3(arr.map(p=>new T.Vector3(...p)))
       const inner=spline(inside),outer=spline(outside)
       function lapel(u,v){
         const a=inner.getPoint(v),b=outer.getPoint(v),p=a.lerp(b,u)
-        const tension=i===0?sin(2*PI*u+s*1.25+v*28)*gauss(v-.24,.21)*1.7:0
+        const tension=i===0?sin(2*PI*u+s*1.25+v*28)*gauss(v-.24,.21)*1.7:
+          gauss(v-.13,.22)*sin(PI*u+7*v+s*1.32)*[0,0,1.4,2.3,1.55,1.85,.94,1.27][i]
         const puff=sin(u*PI)*(5+tension),roll=sin(PI*(.55-v))
         const tuck=1-smooth(v,.13,.31)
-        const seat=front(cuts,p.x,p.y,6+3*sin(u*PI)+(i===7?7+6*u:0))[2]
+        if(i===7){
+          // Seat the open poplin collar directly on the cut front. The
+          // undercollar overlaps the placket and rolls over the shoulder.
+          const turn=smooth(v,.207,.30)
+          const [,,,,opening]=section(cuts,p.y)
+          const x=s*mix(max(abs(p.x),opening+2),abs(p.x),turn)
+          const facing=1-smooth(abs(x)-opening,11,19)
+          const ease=1-smooth(v,.12,.27)
+          const rise=2.7+2.2*facing+1.6*sin(PI*u)*ease
+          const seat=front(cuts,x,p.y,rise)[2]
+          const y=p.y+turn*puff*.42
+          const z=mix(seat,p.z+2.1*sin(u*PI)*roll,turn)
+          return [x,y,z,58*u,v*216,.80+.20*u]
+        }
+        const seat=front(cuts,p.x,p.y,6+3*sin(u*PI))[2]
         const fold=i===0?.86*sin(PI*u)*sin(v*31+4.1*u)+1.4*gauss(u-.22,.13)*gauss(v-.18,.16):0
         // Carry the break line above both layers through the turn.
         const z=i===0?mix(max(seat+3.4,p.z+1.8),p.z,smooth(v,.224,.453))+fold:
           max(mix(p.z,seat,tuck),seat-190*smooth(v,.24,.40))
         return [p.x+s*puff*cos(roll*PI*.5),p.y+puff*.48,z+puff*roll,i===0?v*216:58*u,i===0?u*58:v*216,.84+.16*u]
       }
-      patch('翻领',col,i===0?24:12,i===0?78:30,lapel,null,s<0)
-      if(i===0){
+      patch('翻领',col,i===0?24:18,i===0?78:52,lapel,null,s<0)
+      if(i!==1){
         // Fold the underside over a radiused hem, with continuous stripe coordinates.
         const turn=(u,v,h)=>{
           const [x,y,z,a,b]=lapel(u,v)
           const t=smooth(v,.19,.55)
           return [x-s*h*.91,y-h*(.58+.52*t),z-h*(1.25-1.55*t),a,b,.69+.15*u]
         }
-        patch('领底',col,18,64,(u,v)=>turn(u,v,1),null,s>0)
-        for(const side of [0,1])patch('领边',col,4,64,(w,v)=>{
+        patch('领底',col,18,i===0?64:52,(u,v)=>turn(u,v,1),null,s>0)
+        for(const side of [0,1])patch('领边',col,4,i===0?64:52,(w,v)=>{
           const p=turn(side,v,w)
           p[0]+=s*(2*side-1)*.5*sin(PI*w)
           return p
         },null,side===1?s>0:s<0)
         patch('翻折',col,24,3,(u,v)=>turn(u,0,v),null,s>0)
+        if(i===7){
+          // A narrow, dark seam allowance joins the underside to the
+          // placket. The tip doubles back into the shirt, closing the welt.
+          patch('领座',col,4,26,(w,v)=>{
+            const p=turn(0,.297*v,1)
+            const q=shell(cuts,s,.007,p[1]-1)
+            return [mix(p[0],q[0],w),mix(p[1],q[1],w),mix(p[2],q[2]-1,w),w*7,v*72,.64]
+          },null,s>0)
+          patch('领角内折',col,24,3,(u,w)=>{
+            const [x,y,z]=turn(u,0,1)
+            return [x-s*w*1.5,y+1.5*w,z-5*w,u*62,w*5,.64]
+          },null,s>0)
+        }
       }
-      const piping=plain(i===0||i===4||i===6?0xdedbd8:i===5?0x9bb3cf:i===3?0x787468:i===7?0x48464a:0x242229,.85)
+      const piping=plain(i===0||i===4||i===6?0xdedbd8:i===5?0x9bb3cf:i===3?0x89867c:i===7?0x424044:0x382830,.85)
       thread('沿边压线',piping,along(i===0?72:24,v=>lapel(.989,v)),i===0?.41:.85)
       thread('领尖',piping,along(16,u=>lapel(u,0)),i===0?.46:.8)
       if(i===5||i===6){
         const notchLapel=(u,v)=>{
-          const y=mix(i===5?1119:1155,i===5?1498:1477,v)
+          // Tuck the top of the track jacket under the blue shirt collar.
+          const tuck=i===5?smooth(v,.87,1):0
+          const y=mix(i===5?1119:1155,i===5?1498:1477,v)-22*tuck
           const [,w,,,a]=section(cuts,y)
           const flare=i===5?mix(8,36,smooth(v,.68,1)):mix(7,77,smooth(v,.015,.73))*(1-.49*smooth(v,.76,1))
           const notch=i===6?27*max(0,1-abs(v-.82)/.042):0
           const x=s*(a+u*(flare-notch))
           const p=front(cuts,s*min(w*.97,abs(x)),min(y,1464),4+3*sin(PI*u))
-          const roll=i===6?4+sin(PI*u)*7.6+3.4*gauss(u-.94,.09):0
-          return [x,y,p[2]-smooth(y,1450,1498)*24+roll,x,y,.72+.27*u]
+          // The blazer's roll flattens as it reaches the fastening.
+          const spring=smooth(y,1190,1365)
+          const roll=i===6?mix(-1.6-2.2*sin(PI*u),4+sin(PI*u)*7.6+3.4*gauss(u-.94,.09),spring):0
+          return [x,y,p[2]-smooth(y,1450,1498)*24+roll-8*tuck,x,y,.72+.27*u]
         }
         patch(i===5?'立式风领':'驳领',facingWool,14,72,notchLapel,null,s<0)
-        if(i===6)thread('驳领滚边',plain(0x444145,.87),along(68,v=>notchLapel(.988,v)),1.3)
+        if(i===6){
+          // Return the facing to the cut edge of the jacket front.
+          patch('驳领折边',facingWool,3,46,(u,v)=>{
+            const [x,y,z]=notchLapel(0,v*.67)
+            const q=shell(cuts,s,.002,y)
+            return [mix(x,q[0],u),mix(y,q[1],u),mix(z,q[2]-.8,u),u*7,y,.67]
+          },null,s>0)
+          thread('驳领滚边',plain(0x444145,.87),along(68,v=>notchLapel(.988,v)),1.3)
+        }
       }
     }
     if(i===7||i===6||i===3||i===5){
@@ -558,9 +674,9 @@ export function addTops(c,r){
       function flounce(u,v){
         const a=PI*v
         const t=sin(a),curl=sin(v*29*PI+u*2.4-s*.3)
-        const gather=smooth(u,.43,.97)*(.4+.6*t)
+        const gather=smooth(u,.36,.96)*(.6+.4*t)
         const x=s*(89+17*t+u*(53+14*t)+curl*5*gather+sin(v*13)*2)
-        const y=1341+152*t-14*u*u*t+curl*9*gather*t
+        const y=1341+152*t-14*u*u*t+curl*12.6*gather*t
         const z=cos(a)*(89+8*t-40*u+10*curl*gather)+5*t
         return [x,y,z,u*60,v*390,.87+gather*curl*.09]
       }
@@ -579,14 +695,23 @@ export function addTops(c,r){
         return p
       },null,s<0)
     }
-    const threadMat=plain(0xd6d9bb,.8)
+    const threadMat=plain(0xbec4a7,.79)
     for(const s of [-1,1]){
       thread('束带蝴蝶结',threadMat,[[0,1207,118],[30*s,1217,116],[45*s,1208,114],[33*s,1200,117],[0,1207,118]],2.4)
       thread('束带垂尾',threadMat,[[0,1207,118],[15*s,1192,122],[26*s,1155,124],[(37+s*6)*s,1125+s*10,126]],1.9)
     }
   }
   if(i===3){
-    const steel=plain(0xbbbcc2,.26,.68),padding=plain(0x232329,.62),inlay=plain(0x45464a,.38,.45)
+    const steel=plain(0xc6c5c7,.29,.62),padding=plain(0x232329,.62),inlay=plain(0x45464a,.38,.45)
+    const flex=plain(0x29282a,.54)
+    // The two lengths of cable lie on the cotton T-shirt under the flannel.
+    thread('耳机 · 插头',inlay,[[-46,1393,121],[-42,1381,119]],2.7)
+    const wire=[[ -42,1381,119],[-31,1364,119]]
+    for(let n=0;n<=45;n++){
+      const h=1347-n*7.37,x=-27+13*sin(n*.146)+n*.53
+      wire.push(front(under,x,h,3.0,'inner'))
+    }
+    thread('耳机 · 耳机线',flex,wire,1.42)
     // The spring band runs behind the collar. Its terminal sections meet
     // the two sliders at the same attachment coordinates.
     function bridge(a,radius=0,h=0){
@@ -712,7 +837,7 @@ export function addTops(c,r){
     },null,s<0)
   }
   if(i===5){
-    const tape=plain(0xceb05b,.77),zip=plain(0xb59856,.37,.31)
+    const tape=plain(0xd4b869,.77),zip=plain(0xb49753,.37,.31)
     for(const s of [-1,1])thread('拉链边',tape,along(27,u=>{
       const y=mix(1116,1470,u),x=s*section(cuts,y)[4]
       return front(cuts,x,y,4)

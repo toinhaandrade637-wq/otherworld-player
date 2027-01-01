@@ -104,6 +104,11 @@ def film(mesh,side,wet):
         arc=length/length[-1]
         if key!='blink':
             q[:,1]+=shift*np.sin(np.pi*arc)**.75
+        from profiles import canthus
+        rest=bind-ORIGIN
+        fitted=rest.copy()
+        canthus(fitted)
+        q+=fitted-rest
         return np.stack([np.interp(u,arc,a) for a in q.T],axis=1)
     def surface(key):
         upper=path(ring[:21],key,.64)

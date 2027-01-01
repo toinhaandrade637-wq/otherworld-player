@@ -36,6 +36,8 @@ def pack(o,kind,p,uv,ao,aux,weight,shapes=[]):
 face=rows[0]
 from fit18 import refine,fit
 from tailor import tailor
+from drape import pattern
+from sleeves import sleeves
 face["values"]=refine(face,field)
 p=xyz(face)
 base=p.copy()
@@ -105,6 +107,9 @@ for k in range(3):
 p[:]=q[remap]
 
 lid_shift=fit(p,base)
+from profiles import align
+before_profile=p.copy()
+align(p,field(face,"ix"))
 # Rebuild normals with shared UV edges. The locked neck rim uses the joined mesh normal.
 def normals(o,p):
  t=field(o,'ix').reshape(-1,3).astype(int)
@@ -116,12 +121,24 @@ def normals(o,p):
  summed=np.zeros_like(p);np.add.at(summed,inv.ravel(),out)
  return unit(summed[inv.ravel()])
 old=field(face,'n');new=normals(face,p)
+# Guard against the under-chin deformation inadvertently catching the
+# sternocleidomastoid on either side of the neck.
+px,py,pz=before_profile.T
+side=(abs(px)>=30)&(abs(px)<50)&(py< -96)&(pz< -38)&(pz> -79)
+distance=np.linalg.norm(p-before_profile,axis=1)[side]
+cosine=(normals(face,before_profile)*new).sum(axis=1)[side]
+angle=np.degrees(np.arccos(np.clip(cosine,-1,1)))
+print('neck side',len(angle),'vertices, max displacement/mm',round(distance.max(),3),'normal turn/deg',round(angle.max(),3))
+assert distance.max()<.8 and angle.max()<6., 'Sagittal correction crossed into the lateral neck'
 rim=1.-smooth((y+134)/12)
 new=unit(new+(old-new)*rim[:,None])
 new.astype('<f4').tofile(d/'normal-corrected')
 face['values']['n']=new
 uv=field(face,'uv');uv[:,1]=1-uv[:,1]
 ao=field(face,'col').mean(axis=1)
+# Blend the lower ear's painted occlusion into the cheek.
+root=gauss(abs(x)-57,11)*gauss(y+48,14)*gauss(z+70,18)
+ao=ao+(.947-ao)*root
 ao*=1.-ea*(.24*bowl+.19*groove+.43*canal-.043*anti-.057*tragus)
 ao*=1.-.23*gauss(ax-9.1,3.1)*gauss(y+42.0,2.6)*smooth((z-13)/6)
 # Transmitted light at the ear and ala.
@@ -130,7 +147,7 @@ ala=gauss(ax-13,7)*gauss(y+43,6)*smooth((z-9)/12)
 aux=14.7-10.5*aur-6*ala
 # A shadow under the brow and the underside of the mandible follows the live surface.
 ao*=1-.095*gauss(y-2,5.8)*gauss(ax-31,16)*smooth((z+6)/9)
-ao*=1-.21*gauss(y+111,18)*gauss(z+32,18)
+ao*=1-.12*gauss(y+111,18)*gauss(z+32,18)
 ao*=1-.06*gauss(y-23,18)*gauss(x+18,30)*smooth((z+15)/22)
 shapes=[]
 for suffix,key in [('eyes_closed','b'),('lip_corner_puller','s')]:
@@ -138,7 +155,7 @@ for suffix,key in [('eyes_closed','b'),('lip_corner_puller','s')]:
   delta=(field(face,key)-(lid_shift if key=='b' else 0))*smooth(.5+x[:,None]*sign/14)
   shapes.append((suffix+'_'+side,delta))
 parts=[pack(face,0,p,uv,ao,aux,field(face,'w')[:,1],shapes)]
-for o in rows[3:]:
+for part_id,o in enumerate(rows[3:],3):
  name=o['name']
  coords=field(o,'p')
  # Neck seam in head millimetres. The shoulder endpoints use identical weights.
@@ -177,10 +194,29 @@ for o in rows[3:]:
    l=abs(a)+.45*(b+200)
    wr=1.75*np.sin(.086*l+.016*c+.17*np.sin(b*.085))+.54*np.sin(l*.22-.027*b)
    v+=field(o,'n')*(wr*smooth((-b-158)/42)*smooth((abs(a)-91)/54))[:,None]
-  tailor(name,v,col)
+  if name.startswith(('双片袖','翻折袖口','袖口翻边')):
+   sleeves(name,v,col,uv)
+  elif part_id in (4,5,16,24):
+   v,col,uv=pattern(part_id,o,v,col,uv)
+   aux=8 if name=='门襟' else 0
+  else:
+   tailor(name,v,col)
+  if name=='内搭':
+   # Open the striped stand at its top. Let both edges roll out to
+   # meet the collar, keep the seam slightly raised down the centre.
+   x0,y0,z0=v.copy().T
+   side=-1 if part_id==14 else 1
+   near=smooth((z0+36)/39)*smooth((-y0-168)/51)
+   inset=abs(x0)
+   v[:,2]-=near*(1.58+.9*gauss(inset-14,4))
+   v[:,2]+=near*gauss(inset-2,4)*(3.1 if side==1 else 1.93)
+   v[:,0]+=near*(-2.4 if side==1 else .4)*gauss(inset,13.)
+   col*=1-.21*near*gauss(inset,5.5)
+   uv[:,0]=v[:,0]+.045*(v[:,1]+214)*np.sign(x0)
+   aux=9
   if name in ('翻领','领底','内搭','门襟','袖口翻边') or name.startswith(('裁片','双片袖','翻折袖口')):
    nn=normals(o,v)
-   nn*=np.where((nn*field(o,'n')).sum(axis=1,keepdims=True)<0,-1.,1.)
+   if part_id not in (4,5,16,24):nn*=np.where((nn*field(o,'n')).sum(axis=1,keepdims=True)<0,-1.,1.)
    m='adjusted'+o['fields']['n'][0]
    nn.astype('<f4').tofile(d/m)
    o['fields']['n']=[m,3]
@@ -235,6 +271,8 @@ else:extra=0
 lower=Path('data18/lower.bin')
 parts.append(lower.read_bytes())
 extra+=json.loads(lower.with_suffix('.json').read_text())['count']-1
+from visibility import occlude
+parts=occlude(parts)
 curves=np.concatenate(fibres)
 result=struct.pack('<4s4I',b'CLD1',len(parts)+extra,12284,12285,len(curves))+b''.join(parts)+curves.tobytes()
 Path('lin17/core/linxu.bin').write_bytes(result)

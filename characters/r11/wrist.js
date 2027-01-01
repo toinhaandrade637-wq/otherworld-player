@@ -41,7 +41,7 @@ function batch(parent){
  return {add,pipe,box,disc,finish}
 }
 function watch(g){
- const {box,disc,pipe,finish}=batch(g)
+ const {add,box,disc,pipe,finish}=batch(g)
  const tau=2*PI
  for(let j=0;j<28;j++){
   const a=tau*j/28
@@ -61,7 +61,14 @@ function watch(g){
  }
  for(const [dy,dz] of [[-10.9,-7.4],[-5,8.3]])pipe(dark,[[-32.7,0,0],[-32.7,dy,dz]],.72,3)
  pipe(gold,[[-33.6,0,0],[-33.6,13,-4]],.29,3)
+ // Worn bezel, crown knurl and minute chapter ring follow the case plane.
+ add(steel,new T.TorusGeometry(18.45,.72,6,48),-32.25,0,0,new T.Quaternion().setFromAxisAngle(vec(0,1,0),PI/2))
+ for(let j=0;j<60;j++)if(j%5){
+  const a=tau*j/60
+  pipe(nickel,[[-32.12,16.1*cos(a),16.1*sin(a)],[-32.12,16.97*cos(a),16.97*sin(a)]],.19,2)
+ }
  box(steel,-26,21.8,0,5,3.2,5)
+ for(let k=-2;k<=2;k++)box(nickel,-26,23.44,k*.92,4.2,.42,.31)
  finish()
 }
 function bracelet(g,id){
@@ -111,7 +118,7 @@ function bracelet(g,id){
 }
 function casework(mount){
  const {add,pipe,box,finish}=batch(mount)
- const leather=[0x201e23,.49,.06]
+ const leather=[0x242226,.48,.035]
  // A pinched gusset and rolled seams, with a bevel around the bottom.
  const rows=[[-333,4,9],[-332,55,137],[-330,61,142],[-322,65,145],[-310,65,145],[-244,58,139],[-193,50,132],[-168,43,127],[-154,43,124],[-151,41,121],[-150,5,16]]
  const N=48,geo=new T.BufferGeometry(),pos=[],idx=[]
@@ -150,6 +157,10 @@ function casework(mount){
   pipe(edge,[[side*43-14,-171,-96],[side*51-14,-222,-102],[side*56-14,-230,0],[side*51-14,-222,102],[side*43-14,-171,96]],1.8)
   box(dark,side*55-14,-214,0,6,61,29)
   box(gold,side*58-14,-223,0,9,20,24)
+  for(const h of [-1,1]){
+   pipe(nickel,[[side*45-14,-167,h*93],[side*52-14,-213,h*101],[side*55-14,-224,h*81]],.61,14)
+   add(steel,new T.SphereGeometry(1.53,8,5),side*63-14,-223,h*8)
+  }
   box(dark,side*63-14,-223,0,4,9,12)
  }
  finish()

@@ -41,14 +41,14 @@ fn cotton(in: Cloth) -> SceneOut {
   let ng = select(-normal,normal,dot(normal,v)>0.);
   let uv = in.weave.xy;
   let kind = round(in.weave.z);
-  let panel = kind==1.;
+  let panel = kind==1. || kind==9.;
   let bound = kind==2.;
   let arm = kind==3.;
-  let trouser = kind==4.;
-  let hide = kind>=5.;
+  let trouser = kind==4. || kind==6.;
+  let hide = kind==5. || kind==7.;
   let sole = kind==7.;
   let nail = arm && uv.x>190.;
-  let collar = panel && uv.x<224. && uv.y<61.;
+  let collar = kind==1. && uv.x<224. && uv.y<61.;
   let cuff = uv.x>1100.;
   let fw = max(fwidth(uv.x),fwidth(uv.y));
   let dye = dye_field(uv*vec2f(.048,.072));
@@ -62,11 +62,12 @@ fn cotton(in: Cloth) -> SceneOut {
   let diagonal = sin(turn)*(1.-smoothstep(1.55,4.48,fwidth(turn)));
   let weft = sin(pick)*(1.-smoothstep(1.55,4.48,fwidth(pick)));
   let weave = .066*diagonal+.042*weft+.156*yarn+.094*fibre;
-  let pattern = uv.x/7.2+.011*dye;
-  let stripe = ink(pattern,.156);
-  let linen = mix(vec3f(.744,.731,.704),vec3f(.038,.041,.054),stripe);
-  var base = select(vec3f(.083,.078,.086),linen,panel);
-  base = select(base,vec3f(.0167,.0160,.0181),trouser);
+  let pitch = select(7.2,9.6,kind==9.);
+  let pattern = uv.x/pitch+.011*dye;
+  let stripe = ink(pattern,.168);
+  let linen = mix(vec3f(.806,.791,.76),vec3f(.070,.071,.086),stripe);
+  var base = select(vec3f(.074,.067,.073),linen,panel);
+  base = select(base,vec3f(.0134,.0127,.0145),trouser);
 
   // Fold-over collar: two rows of topstitching, a recessed channel at
   // each needle hole, and the raised outer bead carried by the edge mesh.
@@ -86,8 +87,22 @@ fn cotton(in: Cloth) -> SceneOut {
   if (bound) {
     base = vec3f(.53,.516,.492)*(.76+.33*dashed);
   }
-  base *= 1.+.045*dye+weave;
-  var rough = select(.776,.836,trouser)+.044*dye+.017*weft;
+  // A repeated pick is subpixel at the full-body distance. Keep the
+  // large variations in yarn tension; filter the needle impressions.
+  let fibreRow=ink(uv.y/3.24,.74);
+  let binding=abs(uv.x-2.64);
+  let perf=1.-smoothstep(.03,.35+.55*fwidth(binding),binding);
+  if(kind==8.){
+    let edgeRoll=smoothstep(.04,.8,uv.x)*(1.-smoothstep(9.6,12.,uv.x));
+    base*=.95+.082*edgeRoll+.087*perf*fibreRow;
+  }
+  if(kind==9.){
+    let overlap=abs(uv.x-3.);
+    base*=1.-.31*exp(-.12*overlap*overlap);
+  }
+  let dyePool = dye_field(uv*vec2f(.012,.019));
+  base *= 1.+.033*dye+.042*dyePool+weave;
+  var rough = select(.724,.85,trouser)+.044*dye+.017*weft;
   // Creases compress the mill scale across the seam.
   let twill=ink((uv.x+.21*uv.y)/.86,.19);
   if (trouser) {
@@ -131,7 +146,8 @@ fn cotton(in: Cloth) -> SceneOut {
   let sky = ambient(n);
   let ao = clamp(in.ao,.03,1.16);
   let grazing = pow(1.-saturate(dot(ng,v)),3.5);
-  let rim = select(select(.036,.015,trouser),0.,arm || hide)*grazing;
+  let pile = select(.024,.005,trouser);
+  let rim = select(pile,0.,arm || hide)*grazing;
   let wrap = select(.154,.044,arm || hide);
   let diffuse = base*(sky+direct*saturate(wrap+(1.-wrap)*nl))
               + rim*(sky+direct*saturate(nl+.44));
@@ -145,7 +161,19 @@ fn cotton(in: Cloth) -> SceneOut {
   let edge=max(0.,dot(n,normalize(vec3f(.66,.30,-.66))));
   let returnLight=base*(.175*bounce+.16*edge);
   let nap=select(0.,.0046+.011*edge+.008*bounce,trouser)*(.21+.79*grazing);
-  let radiance = (diffuse+through+returnLight+nap)*ao+spec*ao*ao;
+  // A large lateral softbox. The half-angle term describes the
+  // sheen of brushed yarns between the clamped grazing directions.
+  let softbox=normalize(vec3f(-1.,.66,.16));
+  let area = saturate(.06+.94*dot(n,softbox));
+  let halfDir=normalize(softbox+v);
+  let sin2=1.-pow(max(0.,dot(n,halfDir)),2.);
+  let clothReturn=select(select(.018,.004,trouser),0.,arm || hide || panel);
+  let sheen=clothReturn*area*pow(clamp(sin2,.0,1.),1.18);
+  let fill=base*vec3f(.33,.32,.34)*area;
+  let response=select(select(.98,.91,trouser),1.,arm || hide || panel);
+  let softness=select(select(.115,.55,kind==8.),.073,trouser);
+  let occlusion=mix(ao,1.,softness);
+  let radiance = response*(diffuse+through+returnLight+nap*.45+fill+sheen)*occlusion+spec*occlusion*occlusion;
   return SceneOut(vec4f(radiance,1.),vec4f(0.));
 }
 @fragment fn fs_shirt(in: Cloth) -> SceneOut { return cotton(in); }

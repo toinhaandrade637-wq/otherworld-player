@@ -1,8 +1,20 @@
-# 人间乐园 · 人物造型室 R16 · 林序试作
+# 人间乐园 · 八人造型室 R19
 
-新增 [R18 林序全身 WebGPU 试装](lab/lin-xu/README.md)。三维模式支持全身、半身、特写和多角度检查。制作工程与 R16 造型室分开，尚未通过实拍质感盲审。
+**审看分支。** 林序有两种三维版本。精修试装使用 WebGPU、静态插袋站姿、独立眼球和可切换的自然眨眼。动作版使用与其他七人相同的 Three.js 场景接口，可换动作、导出 GLB。其他七人只提供各自的动作版。目前还未达到实拍标准，未更新剧集入口。
 
-独立分支审看。林序是这次单人试作，其他七人沿用 R15 拟合资产及新版共用着色器。尚未通过实拍级盲审。见 [原版复现与对照](lab/README.md)。保留 R11 的模块路径，避免已引用 characters/actors.js 的场景改动导入路径。云端制作台与各集演员保持原状。
+本轮重新调整七人的眼睑开度、鼻梁、颧弓、下颌和颈侧。徐主任另调镜架、鼻托与鬓发，纪衡和林序哥哥缩短下唇至颏底的距离。各身服装使用分区织物、袖口、裤脚和腰部张力。七人的局部轮廓在 r11/head.js 中对各自的拟合网格逐人调整。人物日常服装分别在 r11/tops.js 和 r11/bottoms.js 中建模。
+
+## 在浏览器里打开
+
+先按[林序工程说明](lab/lin-xu/README.md)准备 Zig、Python 和 Node。下列命令从仓库根目录执行。单文件随附原程序署名与许可，打包后不需要网络。网页分目录运行时，先生成同一份 LinXu.html，随后启动本地 HTTP 服务。没有 WebGPU 支持时，页面提供 Three.js 动作版。
+
+```sh
+(cd characters/lab/lin-xu && npm install && python3 -m pip install -r requirements.txt && bash author.sh)
+node characters/standalone.cjs Cast.html
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+重建后可用 Playwright 与 Chromium 运行 `python3 characters/tests/switch19.py` 测试离线切人、侧脸机位与对照布局。`python3 characters/tests/group19.py` 用一次性同场布景检查七人侧面与服装，OUTPUT 可指定新的输出目录。林序单独的 WebGPU 检查见子项目。
 
 默认打开定妆面部大图，桌面用左侧头像换人，窄屏使用下方头像。首屏只读取档案内已裁切的定妆素材。20 套造型共有 99 个视角，周之之的万界骰庭造型缺少背面。点「三维人物」进入八套日常造型，进入时保留人物和景别。点「对照」并排查看日常定妆与实时三维，手机上参考图在上。当前各集其他服装只在定妆图内切换。
 
@@ -16,7 +28,7 @@
 
 R15 从下颌到衣领使用同一段面部拓扑。头部与锁骨之间保留 110 个边界点，完整档细分到 220 个。肩颈和头部两侧共用位置、法线和脊柱权重，向上逐渐交给头骨。眼球、眉毛、发束和眼镜保留局部骨架。详见 [R15 复核](REVIEW15.md) 和 [上轮正侧轮廓复测](REVIEW14.md)。
 
-## 使用和导出
+## 动作版的使用和导出
 
 在仓库根目录执行 `python -m http.server 8000`，打开 [本地人物页](http://localhost:8000/characters/)。选择「三维人物」后可拖动旋转、滚轮切换全身、半身、特写，按住 Shift 再滚动可精细缩放，选择全身、半身、面部、侧面、背面和灯光。选「骨相」临时隐藏发型、眉毛和镜架，用灰模对照面部，切人时保留观察角度。可暂停、拖动时间轴、切换「看镜头」。支持白模、线框、播放动作、环绕和 H 键隐藏。需要 WebGL 2。首屏只读定妆资料，三维运行时按需加载。
 
@@ -54,7 +66,7 @@ actor.dispose()
 - `detail` 可用 `preview` 和 `full`。动作有 `idle`、`walk`、`point`、`watch`、`grip`。每次切换调用一次 `crossfade`，每帧以秒为单位调用 `pose`。按 `actor.walkSpeed` 向前移动可匹配平地支撑步速。右手为 `arms[0].hand`，左手为 `arms[1].hand`。徐主任右手提包，操作使用左手。外接资源应在销毁前卸下。
 - 独立页支持 `?mode=3d&cast=2&yaw=45`、`?pureScene=1`、`window.__WORLD__.setPureScene(true)`。共享入口不会创建相机、灯光或动画循环。
 
-## 验证
+## 既有动作版的回归测试
 
 在仓库根目录运行以下命令。Python 测试使用 Playwright，设置 CHROMIUM 指向本机 Chromium。导出验证可选 `--output` 后接新的本地输出目录。
 
@@ -73,4 +85,4 @@ python characters/tests/reuse.py
 python characters/tests/export11.py --full --bundle
 ```
 
-复核覆盖桌面和手机宽度的 Chromium 模拟视口、八人五动作写出与回读、选定表面与绑定检查。Blender 复核为实际导入和姿态抽查。没有真机移动端、独立显卡帧率、每个关节角度或每个场景的实地验收。白模和同角度回看见 [制作记录](LESSONS.md)。旧版专用脚本保留为历史回归。
+历史复核覆盖桌面和手机宽度的 Chromium 模拟视口、八人五动作写出与回读、选定表面与绑定检查。Blender 复核为实际导入和姿态抽查。没有真机移动端、独立显卡帧率、每个关节角度或每个场景的实地验收。白模和同角度回看见 [制作记录](LESSONS.md)。旧版专用脚本保留为历史回归。

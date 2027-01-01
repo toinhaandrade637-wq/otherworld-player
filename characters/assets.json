@@ -1,5 +1,5 @@
 {
-  "version": "R16",
+  "version": "R19",
   "actors": 8,
   "looks": 20,
   "angles": 99,
@@ -21,8 +21,8 @@
       "sha256": "dc79653fa136b608570ee2149c0b2277274205b9e6ade78e1cd625b99fa8f530"
     },
     "index.html": {
-      "bytes": 6033,
-      "sha256": "9c012c967a47a67a0cb4527b569951e4dea872354d0fa2d82208a610b9439ae2"
+      "bytes": 6509,
+      "sha256": "bb129ab1a2c27d49b7a7f5ace104507bcb67a75b022e30d5253c9ec4b260bfc8"
     },
     "lab/compare.py": {
       "bytes": 5687,
@@ -81,20 +81,20 @@
       "sha256": "02c095a8448151e1e9a9ba8244e85f947c4b8a5cc25be384dfa352d58ddbf926"
     },
     "r11/bottoms.js": {
-      "bytes": 31285,
-      "sha256": "63e5f66caa03a5703bf3774d4c4a21a57fc284f6e3c637c4dc68a97bf3406ac3"
+      "bytes": 34209,
+      "sha256": "400b0d001eef55d80068098db3933941bad61193ad36e52a83914b6a5752cc8c"
     },
     "r11/cast.js": {
       "bytes": 3770,
       "sha256": "7e8c37dc43c9aeca39b580e0ff4621f2fa452109d1e3220db4c79396547555c8"
     },
     "r11/cilia.js": {
-      "bytes": 8409,
-      "sha256": "334aa08478bafa7e7d35fb6155d3ebe7a8d365f666fa5ea6be43b48ad4e376e4"
+      "bytes": 8814,
+      "sha256": "592381d360fc66a991877207b3d2ea3f0d6517bbcb1d4efe1e48fac3a66e1a29"
     },
     "r11/cornea.js": {
-      "bytes": 19030,
-      "sha256": "4af4c70c8f838538946d606cae1b3d508b51ebe9b869c437806a3b45f79a4924"
+      "bytes": 19734,
+      "sha256": "01c7d15e396fc01a8e067fde6884214c6d2b224c49bf939394fcda292ab270ff"
     },
     "r11/dermis-0.webp": {
       "bytes": 457194,
@@ -129,8 +129,8 @@
       "sha256": "49e03ac8ada2f1afc3b8efad285772247026c7ee12ef28dd84dea4ac3836b160"
     },
     "r11/dermis.js": {
-      "bytes": 13327,
-      "sha256": "11401c320faffc523edfafc568c97a707df44e9714e8ae47cb453dcb83a22666"
+      "bytes": 14116,
+      "sha256": "8ef4b856b7965fd7348eaec46147d03f9ee7314f3c4018ccfcbbef9222ed6d32"
     },
     "r11/diffusion.js": {
       "bytes": 11726,
@@ -141,8 +141,8 @@
       "sha256": "9b31308c77b5e9833f435e643bd40c8be577ad1fc363cff1bc2d88faa5547699"
     },
     "r11/groom.js": {
-      "bytes": 57797,
-      "sha256": "29a5ca62fa8469f9068a3111c338e5c8d234b2803cdfd23007e42a5387ee21c4"
+      "bytes": 61966,
+      "sha256": "17443f87365165ab3e64783091c9d3f8ab6bdaa25737d89e2dc9f419f0f0601e"
     },
     "r11/hair-0.webp": {
       "bytes": 22510,
@@ -177,12 +177,16 @@
       "sha256": "b4b3cf72d5a2892303ca1f7132ca11ed15f4bcc2b1a8f18a4893ccafd9863773"
     },
     "r11/head.js": {
-      "bytes": 15554,
-      "sha256": "8ad21c67a208392425a470e6e801f63f5993ba01f635c1a4f5d3737da9495581"
+      "bytes": 24330,
+      "sha256": "41d0f9ffe3e24347f587add3eaf9851a40fc4914c1e4e1103d68eb4ae3ab116b"
     },
     "r11/limbs.js": {
-      "bytes": 10384,
-      "sha256": "bab3a0ea40631a16cdc46d9f02b7e56d44bd66f8f929d0f69fcdb0df3c959e2e"
+      "bytes": 10734,
+      "sha256": "67f5b95c610f24c417b80e84ccecc79ae429415faf54313dc950efe17cd17b66"
+    },
+    "r11/portrait.js": {
+      "bytes": 4783,
+      "sha256": "1ad50f17420f628d557c0b8513995834220a3f13211def8ba8af4b8e2ff39d27"
     },
     "r11/profile-0.bin": {
       "bytes": 110857,
@@ -217,36 +221,36 @@
       "sha256": "38edb6e3797724ab3f2ac163d5b5549f47232bdc6b1285c8b78a709aca5d5476"
     },
     "r11/rig.js": {
-      "bytes": 13912,
-      "sha256": "c5c8b8f708b567043a902f0361e726ad907c842e1d2e202a68533ff4a85bfcce"
+      "bytes": 14925,
+      "sha256": "7b8922a9f290d7b9d9a4374ac43a6db9071fefaba313fa59568d21ec7b46e86f"
     },
     "r11/room.css": {
-      "bytes": 18830,
-      "sha256": "f877c7b98835a6b9c02e273a8aeb0a525854c8f5e49754f0274157113f0b4eee"
+      "bytes": 19764,
+      "sha256": "ff1cfb27260a16ba1812c5b4e6d8d2a530debb6dfe4d34b8121a47c377b01a77"
     },
     "r11/room.js": {
-      "bytes": 15999,
-      "sha256": "6a6dca92e393b7a797d507979776a4631778cf056a344c376bb3a5c927c92bed"
+      "bytes": 16940,
+      "sha256": "992b594bbc819041195f300e3636b013a399d0fbc2e12ce0d171ad621be682fa"
     },
     "r11/studio.js": {
       "bytes": 4364,
       "sha256": "b170c4b9264ec0a0b098473cbeb43e0ad70c3a3c4a72a667d8ecb8494c62068a"
     },
     "r11/tops.js": {
-      "bytes": 38183,
-      "sha256": "32981ac655ed713a9fd07f174287b7308f2b2a4c750e884e7af6c7f470393d9b"
+      "bytes": 44497,
+      "sha256": "c2ed53085282910774e7dfd6c1dbd8c452de1833ee5b8bc71ac9a6f023ab4cef"
     },
     "r11/viewer.js": {
       "bytes": 10410,
       "sha256": "dc041459b888050a678e7277f600820336aafe819edded7f0f57fd71f9c7fbf8"
     },
     "r11/weave.js": {
-      "bytes": 4623,
-      "sha256": "4807f98b7e2e163071f8255183b889ec8e2303dab14d69f0bf137abdf47589d1"
+      "bytes": 5884,
+      "sha256": "5e5b21150ba11ad03667973ed4f8155f51da3ffe9b2686bd1c96bb7ddefe81af"
     },
     "r11/wrist.js": {
-      "bytes": 7303,
-      "sha256": "4df7293a8b96bc0fd72946a966a1612e6e8e11579b40fe83fe279f1b25682bc6"
+      "bytes": 7892,
+      "sha256": "4de1fc79deb040724594b808721d89e6dad654cfe4d19d5900ec8335d7af920e"
     },
     "r8/LICENSE.txt": {
       "bytes": 1081,
@@ -540,6 +544,10 @@
       "bytes": 28640,
       "sha256": "7ca8a9c6fdb6e3aaee09b87f5d8f537cea1098d0437ba04a75d0032cb8a7cb11"
     },
+    "standalone.cjs": {
+      "bytes": 3354,
+      "sha256": "bc27aa8795cf8afcdc73b04902ddac4b68586010756a3e4dbf65170ee18a6625"
+    },
     "tests/armature.py": {
       "bytes": 1260,
       "sha256": "5aa8d61afbbc97ce2ae5d6848afe0a945e8aa4faed375241861a789944639cc6"
@@ -555,6 +563,10 @@
     "tests/eyes13.mjs": {
       "bytes": 7369,
       "sha256": "66882f49448c2272aeb137e41b872b2c5fdc233513951779e373188637b6af8e"
+    },
+    "tests/group19.py": {
+      "bytes": 5331,
+      "sha256": "07ee0d7079f51235ffe65798fb5b4f2584f77f7e0b3fd7fd59949bbb24179a62"
     },
     "tests/handview.py": {
       "bytes": 6148,
@@ -611,6 +623,10 @@
     "tests/room11.py": {
       "bytes": 8676,
       "sha256": "e83f46c9d8d040739506856caebca90fd096e92b71c0bafc1f2a657d0f326c9e"
+    },
+    "tests/switch19.py": {
+      "bytes": 3718,
+      "sha256": "43c1ce5798f888fe08016cd703c1d69615847cbb58febf6ccd546f0eed705158"
     },
     "tests/visual.py": {
       "bytes": 2861,

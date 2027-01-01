@@ -178,7 +178,11 @@ function skin(c,arm){
    .01+(depth+z*rad*inset)*.001
   )
   const flushed=bell(y-257,25)*.55+bell(y+91,12)*.57+smooth(-y,107,160)*.64+smooth(-x,4,14)*bell(y+40,66)*.48
-  const dye=.96+.014*sin(x*.1+z*.12)*sin(y*.153)+.012*sin(z*.21+y*.08+x*.32+c.id)
+  // The turnback shades the skin close to its edge. This term follows
+  // the garment length and falls off along the arm, not the world Y axis.
+  const cuffLine=[0,0,455,12,5,180,3,188][c.id]
+  const contact=c.id===0||bare?0:.17*bell(y-cuffLine,22)*smooth(y,-6,12)
+  const dye=.96+.014*sin(x*.1+z*.12)*sin(y*.153)+.012*sin(z*.21+y*.08+x*.32+c.id)-contact
   const cavity=1-.072*smooth(y,449,545)*smooth(-x,0,45)-.036*bell(y-261,12)-.065*bell(y+1,2.4)
   const warm=.014*sin(.115*y+.07*z+c.id)+.011*sin(.078*z+.027*y)
   const inside=rise*smooth(-x,0,17)
@@ -216,7 +220,8 @@ function material(c){
  texture.magFilter=T.LinearFilter
  texture.minFilter=T.LinearMipmapLinearFilter
  texture.generateMipmaps=texture.needsUpdate=true
- const m=new T.MeshStandardMaterial({name:'手臂 · 肤色',color:c.skin,vertexColors:true,roughness:.726,bumpMap:texture,bumpScale:.000054,roughnessMap:texture})
+ const roughness=[.726,.756,.74,.72,.768,.752,.731,.744][c.id]
+ const m=new T.MeshStandardMaterial({name:'手臂 · 肤色',color:c.skin,vertexColors:true,roughness,bumpMap:texture,bumpScale:c.id===0?.000054:.000068,roughnessMap:texture})
  return m
 }
 

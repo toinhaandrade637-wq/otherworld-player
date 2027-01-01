@@ -1,5 +1,5 @@
 {
-  "private": true, "type":"module", "name":"lin-xu-webgpu-study", "version":"18.0.0",
+  "private": true, "type":"module", "name":"lin-xu-webgpu-study", "version":"19.0.0",
   "scripts":{"build":"bash rebuild.sh","author":"bash author.sh","check":"node scripts17/test.mjs"},
   "devDependencies":{"esbuild":"0.25.12","sharp":"0.35.6"}
 }

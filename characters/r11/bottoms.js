@@ -47,11 +47,21 @@ function weave(kind) {
    let d=Math.hypot(u-.5,v-.5)
    const lobe=cos(Math.atan2(v-.5,u-.5)*6)
    a-=68*gauss(d-.16-.042*lobe,.024)+95*gauss(d,.045)
-  }else if(kind==='denim')a-=7*sin(s)-5*cos(PI*i*.125)
+  }else if(kind==='denim'){
+   // Indigo twill broken by unequal pale fill threads.
+   a-=8*sin(s)-6*cos(PI*i*.125)+4*sin(tau*(v*7+u*4))*cos(tau*v*29)
+   rr=227+7*cos(tau*(u*11+v*15))
+  }else if(kind==='calfskin'||kind==='patent'){
+   const pore=sin(tau*39*u+1.4*sin(11*tau*v))*cos(tau*36*v+.57*sin(14*tau*u))
+   const pull=sin(6*tau*v+.85*cos(3*tau*u))
+   const grain=kind==='patent'?.29:1
+   rr=224+grain*(16*pore+10*pull)
+   a=243+grain*(10*pore+5*pull)
+  }
   const glow=kind==='tartan'?1.06:1
   yarn.set([min(a,255),min(a,255),min(a*glow,255),255],k)
   normal.set([128+(kind==='cord'?22*rib:8*yarnX)+8*(random()-.5),128+10*yarnY+6*sin(s),254,255],k)
-  orm.set([255,rr+17*yarnX+12*yarnY+10*(random()-.5),0,255],k)
+  orm.set([255,min(255,rr+17*yarnX+12*yarnY+10*(random()-.5)),0,255],k)
  }
  return {n,yarn,normal,orm}
 }
@@ -84,8 +94,12 @@ function atelier(c,r) {
   const m=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.9})
   m.name=name
   if(name==='hardware'){m.metalness=.54;m.roughness=.31}
+  else if((name==='calfskin'||name==='patent')&&c.id!==0){
+   Object.assign(m,swatch(name))
+   m.roughness=name==='patent'?.249:.514
+   m.normalScale.setScalar(name==='patent'?.25:.58)
+  }
   else if(name==='calfskin'){m.roughness=.46}
-  else if(name==='patent'){m.roughness=.22}
   else if(name==='dermis'){m.roughness=.63}
   else if(name==='tulle'){
    Object.assign(m,swatch('lace'),{transparent:true,opacity:.61,depthWrite:false})
@@ -230,7 +244,7 @@ const legCuts={
  7:[[39,13,191,131,109],[96,16,192,117,108],[171,23,190,106,102],[362,22,189,99,98],[471,18,187,103,99],[617,12,186,106,105],[792,0,186,115,120],[873,0,178,121,134],[922,0,170,115,125],[978,0,155,111,111]]
 }
 const fabrics=['plain','denim','','cord','denim','plain','','plain']
-const dye=[0x1e1e20,0x9db2c3,0x201e25,0xdfd6c9,0x242c40,0xf0ce7d,0x363238,0xb9b0a4]
+const dye=[0x1e1e20,0xa1b4c5,0x201e25,0xd2c7b9,0x293144,0xf1d17b,0x363238,0xb8afa3]
 function trousers(A,s,clearance) {
  const {panel,cord,id,detail}=A,cut=legCuts[id],hem=cut[0][0],fork=cut.find(row=>row[1]===0)[0]
  const inserted=id===0||(id===4&&s>0)
@@ -241,7 +255,7 @@ function trousers(A,s,clearance) {
   const radial=mix(q,sin(PI*u),t),depth=mix(l,cos(PI*u),t)
   // The front crease takes the light along a pressed line. Pleats split
   // into two softer valleys under the waistband.
-  const cutWidth=[6,-3,0,-3,5,-7,0,-16][id]*smooth(hem+54,hem+196,y)*smooth(fork+26,fork-170,y)
+  const cutWidth=[6,-6,0,-2,6,-5,0,-9][id]*smooth(hem+54,hem+196,y)*smooth(fork+26,fork-170,y)
   const x=mix(mix(i,o+cutWidth,.5+.5*q),o*sin(PI*u),t)
   // Taper toward each measured knee section, leaving the crotch seam
   // and the shoe clearance unchanged. Piping follows this same cut.
@@ -278,7 +292,18 @@ function trousers(A,s,clearance) {
   const grain=a+.13*sin(.006*y+seed)+.09*cos(.009*y+angle)
   const slack=((2.45+soft)*sin(4*grain+seed)+1.44*sin(7*grain-.0023*y+angle)+
    1.18*cos(10*grain+.003*y-1.3*seed))*smooth(972,788,y)*(tailored?.68:1)
-  const wrinkle=(high*abs(depth)+ripples+bend+slack+drag+pressed*crease*(id===7?4.7:3.5)+pleat+raise)
+  // Denim hangs in broad planes. The worsted trousers carry a
+  // narrow central press, with a shorter separate fold on the seat.
+  const stack=gauss(y-hem-72,96)
+  const bias=fold(y-hem-104-.51*load*(x-93)-13*s,16)*front
+  const backBreak=fold(y-hem-54+.36*load*(x-97),22)*back
+  const shoeLoad=(bias*4.7+backBreak*5.9)*[0,.65,0,.26,1.42,.88,0,.85][id]
+  const insetCrease=gauss(x-95-.012*(y-450),8.2)*abs(depth)*smooth(hem+99,hem+173,y)
+  const press=id===7?5.27*insetCrease:id===5?4.65*insetCrease:crease*3.5
+  const pressedSeat=id===7||id===3?3.4*fold(y-841+.19*(x-102),21)*back:0
+  const fall=id===0?1:(.58+.29*stack)
+  const wrinkle=(high*abs(depth)+ripples+fall*(bend+slack+drag)+pressed*press+
+    pressedSeat+shoeLoad+pleat+raise)
   const fade=mix(smooth(0,14,x),smooth(0,50,x),t)
   const pinch=gauss(u-.5,.009)
   const inset=inserted?smooth(.105,.225,u)*smooth(.535,.436,u)*smooth(703,762,y)*smooth(972,918,y):0
@@ -292,7 +317,8 @@ function trousers(A,s,clearance) {
   // Cavity weighting at the inseam, waistband, folded valleys and seam grooves.
   const occlusion=1-.32*gauss(x,33)*smooth(fork+85,fork,y)-.12*pinch
   const shade=occlusion*(1+min(0,wrinkle)*.017)*(1-.16*gauss(y-974,22))
-  const wear=jean?1+.13*gauss(y-505,270)*depth+.115*sin(6*a+.7*sin(y*.012)):1
+  const wear=jean?1+.117*gauss(y-505,270)*depth+.073*sin(6*a+.7*sin(y*.012))
+    +.24*gauss(y-hem-8,7)+.12*gauss(abs(u-.5)-.015,.009)+.14*gauss(y-503,66)*front:1
   // Under the gathered slip, grade the jeans back to the fitted block. The
   // exposed bell stays at full width below the lower tier.
   const tucked=id===1?smooth(433,724,y):0
@@ -302,7 +328,7 @@ function trousers(A,s,clearance) {
  // between rings a tiny diamond opens below the fly during a long stride.
  const junction=Math.round((fork-hem)/(982-hem)*h)/h
  panel(kind,cloth,s,'leg',n,h,(u,v)=>tailor(u,v===junction?fork:mix(hem,982,v)),s<0,false)
- const yarn=id===4?0x91694f:id===1?0xacc0cd:cloth
+ const yarn=id===4?0x876c56:id===1?0xb5c5cc:cloth
  for(const u of jean?[.489,.506]:[.5])
   cord('stitches',yarn,s,'leg',sample(h,v=>tailor(u,mix(hem+3,966,v),.8)),jean?.79:.65)
  cord('stitches',yarn,s,'leg',sample(n,u=>tailor(u,hem+2,1)),1.45)
@@ -310,6 +336,10 @@ function trousers(A,s,clearance) {
   const a=tailor(u,hem+v*11,1.2);a[3]*=.87
   return a
  },s<0)
+ if(id===5||id===7){
+  // A real second row of topstitching tracks the turned cuff.
+  cord('stitches',id===5?0xd6b264:0xa19688,s,'leg',sample(n,u=>tailor(u,hem+10,1.54)),.62)
+ }
  if(id===5)for(const a of [.472,.501,.53])panel('stitches',0x302825,s,'leg',3,h,
   (u,v)=>tailor(a+(u-.5)*.016,mix(hem+5,963,v),2),s<0,false)
  if(id!==1){
@@ -391,7 +421,7 @@ function belt(A) {
   }
  }
  for(let j=0;j<(crossed?2:1);j++){
-  const tint=white?0xcfc7bb:0x242125,height=crossed?35:31
+  const tint=white?0xebe6db:0x242125,height=crossed?35:31
   const stripe=(a,v,d=0)=>wrap(a,(crossed?(j?997:1059)+(j?25:-13)*sin(a):991)+(v-.5)*height,(crossed?1+j*5:5)+d)
   panel('calfskin',tint,0,'skirt',88,5,(u,v)=>stripe(u*tau,v,1.4*sin(PI*v)))
   for(const v of [0,1])cord('calfskin',tint,0,'skirt',sample(88,u=>stripe(tau*u,v)),1.56)
@@ -460,7 +490,10 @@ function skirts(A){
      *(ruffle?10-5*v:cotton?10:6)*(.4+free*.6)
    const gather=cotton?gauss(y-650,84)*2.6*sin(31*a+.4):0
    const stagger=ruffle?j*3+free*9:cotton?(outer?9:-4):0
-   const radius=folds+gather+stagger+d
+   const fan=checked?gauss(y-850,95)*(
+    2.75*gauss((y-884+48*sin(a*2.)),12)-1.86*gauss(y-872+48*sin(a*2.),8)):0
+   const seam=checked?gauss(abs(a)-1.59,.035)*1.5:0
+   const radius=folds*(checked?.68:1)+gather+stagger+fan-seam+d
    const edge=ruffle?4.6*sin(17*a+j)+3*sin(28*a):cotton?6*sin(a*7)+4*cos(a*5):4*sin(4*a)
    const scallop=outer&&!checked?3*cos((cotton?46:53)*a):0
    const Y=y+free*edge+scallop*gauss(y-start,13)
@@ -469,11 +502,28 @@ function skirts(A){
    return [(w+radius)*sin(a),Y,(b+radius)*cos(a),ao,u*(checked?7:cotton&&outer?33:9),y/swatch]
   }
   const kind=checked?'tartan':cotton&&outer?'tulle':'plain'
-  const color=checked?0x9f979a:cotton?0xfff9ec:0x242126
+  const color=checked?0x938e97:cotton?0xfffaf4:0x27232a
   panel(kind,color,0,'skirt',n,ruffle?14:detail?65:35,cut,false,!checked)
   cord('stitches',checked?0x383438:color,0,'skirt',sample(n,u=>cut(u,0,1)),1.68)
   if(checked){
    for(const u of [0,1])cord('stitches',0x343137,0,'skirt',sample(80,t=>cut(u,t,1)),1.46)
+  }
+  if(ruffle){
+   // Pleated lace at the free edge of each tier. Keep the three
+   // layers out of phase and attach their scallops to the parent cut.
+   panel('plain',0x211e24,0,'skirt',n,5,(u,v)=>{
+    const p=cut(u,v*.104,1.35)
+    p[1]-=(1-v)*(6.6+3.4*cos(tau*41*u+j))
+    p[3]*=.8+.15*cos(tau*23*u+j)
+    return p
+   })
+  }
+  if(cotton&&outer){
+   panel('tulle',0xffffff,0,'skirt',n,5,(u,v)=>{
+    const p=cut(u,v*.027,1.21)
+    p[1]-=5*(1-v)*(1+cos(tau*51*u))
+    return p
+   })
   }
   if(cotton&&outer)for(const y of [372,386,642,649])
    cord('stitches',0xfff7e7,0,'skirt',sample(n,u=>cut(u,(y-start)/(end-start),1)),1.69)
@@ -497,7 +547,7 @@ function stockings(A,s){
  const top=id===3?184:id===6?443:758
  panel(id===3?'plain':'dermis',id===3?0xe1dcd0:skin,s,'leg',36,43,(u,v)=>skinPoint(u,mix(53,top,v)),s<0)
  if(id!==2)return
- panel('sock',0xbc8590,s,'leg',36,29,(u,v)=>skinPoint(u,272+v*397,2.2),s<0)
+ panel('sock',0xa17481,s,'leg',36,50,(u,v)=>skinPoint(u,272+v*397,2.2),s<0)
  panel('plain',0x251f26,s,'leg',36,6,(u,v)=>skinPoint(u,655+v*36,3.7+1.2*sin(PI*v)),s<0)
  panel('plain',0x19171c,s,'leg',44,45,(u,v)=>{
    const y=113+v*284,a=tau*u
@@ -572,7 +622,9 @@ function shoe(A,s) {
  function upper(u,t,d=0){
   const {w,h,z,mid,b}=section(t),a=PI*u,rounded=spow(sin(a),.74)
   const open=court?1-.86*gauss(t-.404,.204):1
-  const thigh=1+.04*min(.9,sin(t*51+2*u))*gauss(t-.62,.10)
+  const leatherFold=id===7||id===1?.046*gauss(t-.607,.097)*
+    (sin(t*79+4*u+1.4*s)+.47*sin(t*119-4*u)):0
+  const thigh=1+.04*min(.9,sin(t*51+2*u))*gauss(t-.62,.10)+leatherFold
   const y=b+sole-1+(h*open*thigh+d)*rounded
   return [...point(mid-(w+d)*spow(cos(a),.86),y,z),.82+.18*rounded,u*2,t*3]
  }
@@ -601,6 +653,21 @@ function shoe(A,s) {
  })
  cord(skin,tint,s,'foot',sample(36,u=>point(width*.68*sin(tau*u),collar-9*sin(tau*u)**2,-11+46*cos(tau*u))),3)
  if(canvas||boot){
+  if(id===4||id===5){
+   // Overlay panels follow the curved vamp. Twill inserts turn toward
+   // the heel, with paired thread rows cut on the same pattern.
+   for(const outer of [.108,.892]){
+    const station=outer<.5?1:-1
+    if(id===4){
+     const rand=(u,v)=>upper(outer+station*.173*u,.152+.237*v+.067*u,1.34)
+     panel('stitches',0xe5e1da,s,'foot',6,18,rand,station*s>0,false)
+     for(const edge of [.07,.93])cord('stitches',0xbca99a,s,'foot',sample(19,t=>rand(edge,t)),.56)
+    }else{
+     for(let k=0;k<3;k++)panel('stitches',0xe8e4da,s,'foot',4,8,
+       (u,v)=>upper(outer+station*.2*v,.501-k*.079-.12*v+.045*u,1.9),s*station>0,false)
+    }
+   }
+  }
   const tongue=boot?0x222127:id===4?0xe5dfd5:tint
   panel(skin,tongue,s,'foot',12,20,(u,v)=>upper(.29+.42*u,mix(.345,.749,v),3),s>0,false)
   for(const a of [.29,.71])cord(skin,tint,s,'foot',sample(22,v=>upper(a,mix(.34,.744,v),3)),2.3)

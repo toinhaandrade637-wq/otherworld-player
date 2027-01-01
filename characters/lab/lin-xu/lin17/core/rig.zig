@@ -60,7 +60,9 @@ pub const Rig = struct {
         // Where he looks: into the lens, or at a point beside it when the viewer points somewhere.
         var target = lens;
         if (look) |l| target += camera.scale(view.unrotate(.{ 0.35 * l.x, 0.26 * l.y, 0 }), distance);
-        const wanted = comfortable(anglesTo(target));
+        // Orbit and pointer motion inspect the character. In the live
+        // portrait they must not move the actor's fixation point.
+        const wanted = if (types.studio) resting else comfortable(anglesTo(target));
         const jump = self.eyes.update(dt, wanted, look != null, random);
         self.blink.update(dt, jump, random);
 
@@ -100,11 +102,16 @@ pub const Rig = struct {
         var pose = Pose{ .head = head, .body = chest.after(body) };
         const ahead = head.rotate(direction(guide.look));
         const tracked = types.studio and self.idle and guide.idle_detail[2] > 0.5;
-        const at = if (tracked) trackedFixation(lens, guide) else if (self.idle) idleFixation(head, lens, guide.look) else @as(Angles, @splat(alone)) * self.eyes.at + @as(Angles, @splat(whole)) * Angles{ std.math.atan2(ahead[0], ahead[2]), std.math.asin(std.math.clamp(ahead[1], -1, 1)) };
+        const at = if (types.studio)
+            // Preserve the paired saccade clock. At portrait distance
+            // these are millimetric shifts, shared by both eyes.
+            self.eyes.at * @as(Angles, .{ 0.09, 0.18 }) * @as(Angles, @splat(alone)) +
+                @as(Angles, guide.look) * @as(Angles, @splat(whole))
+        else if (tracked) trackedFixation(lens, guide) else if (self.idle) idleFixation(head, lens, guide.look) else @as(Angles, @splat(alone)) * self.eyes.at + @as(Angles, @splat(whole)) * Angles{ std.math.atan2(ahead[0], ahead[2]), std.math.asin(std.math.clamp(ahead[1], -1, 1)) };
         var shut = self.blink.shut();
         for (&shut, guide.shut) |*s, guide_shut| s.* = mix(s.*, std.math.clamp(guide_shut, 0, 1), whole);
         const seen = head.unrotate(direction(at));
-        const raised = std.math.asin(seen[1]) - resting[1];
+        const raised = if (types.studio) at[1] else std.math.asin(seen[1]) - resting[1];
 
         // Lips keep up with speech, and hurry when they shut, because an m or b lasts less than a tenth of a second. The rest of the
         // face takes its time.
@@ -168,9 +175,9 @@ pub const Rig = struct {
     pub fn rest(self: *Rig, view: Affine) Pose {
         self.pupil = rest_pupil;
         if (types.studio) {
-            // Portrait F uses zero eye rotation, even on a camera orbit.
-            self.gaze = @splat(.{ 0, 0, 1 });
-            return .{ .body = .{ .t = self.shoulders } };
+            var pose = Pose{ .body = .{ .t = self.shoulders } };
+            self.aim(&pose, resting, portrait_distance);
+            return pose;
         }
         var pose = Pose{};
         const lens = camera.position(view);
@@ -180,17 +187,25 @@ pub const Rig = struct {
 
     /// Both eyes converge on one point.
     fn aim(self: *Rig, pose: *Pose, angles: Angles, distance: f32) void {
-        const point = eye_middle + camera.scale(direction(angles), distance);
+        // Solve one fixation point from the head midpoint. The physical
+        // pivot offsets alone determine vergence. A common excursion
+        // bound protects the lid margins even for an external guide.
+        const point = if (types.studio) blk: {
+            const local: Angles = .{
+                std.math.clamp(angles[0], -0.085, 0.085),
+                std.math.clamp(angles[1], -0.064, 0.055),
+            };
+            break :blk pose.head.apply(eye_middle + camera.scale(direction(local), portrait_distance));
+        } else eye_middle + camera.scale(direction(angles), distance);
         for (types.eye_center, &self.gaze, &pose.eyes, 0..) |center, *gaze, *eye, i| {
             const at = pose.head.apply(center);
             gaze.* = camera.normalize(point - at);
             if (types.studio) {
-                // The visual axis through the lens differs slightly from the
-                // MetaHuman bone axis. Calibrated against the opening pose.
+                // Lin Xu's fitted optical axis is +Z. The mesh and the
+                // fragment shader must both use this exact, unmodified ray.
                 const ray = pose.head.unrotate(gaze.*);
-                const yaw = std.math.atan2(ray[0], ray[2]) + @as(f32, if (i == 0) 0.0216 else 0.0289);
-                const pitch = std.math.asin(std.math.clamp(ray[1], -1, 1)) - @as(f32, if (i == 0) 0.075 else 0.107);
-                gaze.* = pose.head.rotate(direction(.{ yaw, pitch }));
+                const yaw = std.math.atan2(ray[0], ray[2]);
+                const pitch = std.math.asin(std.math.clamp(ray[1], -1, 1));
                 const channels = [2][4]Channel{
                     .{ .eyes_look_left_r, .eyes_look_right_r, .eyes_look_up_r, .eyes_look_down_r },
                     .{ .eyes_look_left_l, .eyes_look_right_l, .eyes_look_up_l, .eyes_look_down_l },
@@ -307,7 +322,8 @@ fn mix(a: f32, b: f32, t: f32) f32 {
 
 const rest_pupil = if (types.studio) 3.32 else 1.6;
 /// Gaze in the reference photos.
-const resting = blk: {
+const portrait_distance: f32 = 2450;
+const resting: Angles = if (types.studio) @splat(0) else blk: {
     @setEvalBranchQuota(10000);
     break :blk anglesTo(camera.restPosition());
 };

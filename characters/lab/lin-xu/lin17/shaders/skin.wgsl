@@ -116,6 +116,10 @@ fn smileLines(uv: vec2f, side: u32) -> vec3f {
   let baseNeck = pow(vec3f(.75294,.58824,.52156),vec3f(2.2));
   albedo = select(mix(albedo,baseNeck,.75*fold),mix(baseNeck,body,smoothstep(0.,24.,-135.-in.pos.y)),torso);
   detail = mix(detail,vec4f(128./255.,128./255.,.625,253./255.),nape);
+  // Fade the stretched crease at the earlobe into the adjoining neck.
+  let earRoot = 1.-smoothstep(.13,1.,length((vec3f(abs(in.pos.x),in.pos.yz)-vec3f(57.,-47.,-72.))/vec3f(13.,24.,29.)));
+  albedo = mix(albedo,baseNeck,.73*earRoot);
+  detail = mix(detail,vec4f(128./255.,128./255.,.56,.98),.65*earRoot);
   let centreLip = centre/.052;
   let p2 = centreLip*centreLip;
   let upperLine = .512-.002*p2+.014*p2*p2;
@@ -125,7 +129,7 @@ fn smileLines(uv: vec2f, side: u32) -> vec3f {
   let forehead = 1.-smoothstep(.043,.14,length(vec2f(centre,region.y-.276)));
   let nose = 1.-smoothstep(.01,.049,length(vec2f(centre,region.y-.44)));
   let temple = smoothstep(.088,.192,centre)*(1.-smoothstep(.28,.41,region.y));
-  let ear = smoothstep(.244,.292,centre)*(1.-smoothstep(.485,.56,region.y));
+  let ear = smoothstep(-51.,-34.,in.pos.y)*smoothstep(.244,.292,centre)*(1.-smoothstep(.485,.56,region.y));
   let underJaw = smoothstep(.59,.676,region.y)*(1.-smoothstep(.731,.815,region.y));
   let pillar = 1.-smoothstep(.01,.056,length((vec2f(centre,region.y)-vec2f(.048,.535))*vec2f(1.,1.05)));
   albedo *= 1. + vec3f(.02,-.018,-.022)*cheek + vec3f(.02,-.025,-.027)*nose

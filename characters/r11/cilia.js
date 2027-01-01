@@ -140,7 +140,13 @@ function fibres(out,path,c,side,upper){
   const bend=upper?curl*.84+curve*.78+.055*noise()+.064*sin(group*.49):-.17+.045*noise()
   const inclination=upper?-.125+.05*noise():-.24+.08*noise()
   const size=length*(upper?.91:.47)*(.45+.6*bow+.13*noise())
-  const radius=(upper?.107:.064)*(1+.21*noise())*(low?1.21:1)
+  // Thickness is independent of length. Taper lashes under a cap
+  // sooner so the shadowed upper eyelid retains a continuous rim.
+  // The Lin Xu studio fibre baker extracts centre lines from these
+  // triangles. Keep his rest cage bit-identical across both pipelines.
+  const radius=c.id===0?(upper?.107:.064)*(1+.21*noise())*(low?1.21:1)
+    :(upper?.087:.048)*(1+.25*noise())*(low?1.29:1)
+    *[1.0,1.03,1.06,.97,.94,.96,1.03,.99][c.id]
   const dye=new T.Color(hex).multiplyScalar((upper?1.23:2.75)*(.91+.26*noise()))
   // Roots start inside the fleshy rim. Rolling the upper shafts down on a
   // blink keeps the tips moving even where the canthus itself hardly moves.
@@ -155,7 +161,7 @@ function fibres(out,path,c,side,upper){
    const axis=V(fan,inclination+2*bend*f,.98-.28*f).normalize()
    const across=V(0,1,0).cross(axis).normalize()
    const up=axis.clone().cross(across)
-   const r=radius*(1-.81*f**1.42)
+   const r=radius*(c.id===0?1-.81*f**1.42:1-.93*f**1.39)
    let first
    for(let j=0;j<3;j++){
     const a=2*PI*j/3

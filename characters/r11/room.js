@@ -1,3 +1,4 @@
+import {portrait} from './portrait.js'
 import {cast,looks} from '../r8/design.js'
 const $=id=>document.getElementById(id),param=new URLSearchParams(location.search)
 const bounded=(k,m)=>Math.max(0,Math.min(m,parseInt(param.get(k))||0))
@@ -189,13 +190,31 @@ function identity(){
  selected($('photos'),!model);selected($('model'),model)
  url()
 }
+let useMotion=false
+let supported=!!navigator.gpu
+function fallback(){
+ supported=false;useMotion=true;update().then(()=>status('WebGPU 暂不可用，已切换到动作模型',3600))
+}
+const native=portrait($,stepShot,fallback)
+$('changeRig').onclick=()=>{useMotion=!useMotion;pendingFrame=true;update()}
 async function update(){
  identity();syncMatch()
+ $('changeRig').hidden=!model||id!==0||!supported
+ $('changeRig').textContent=useMotion?'查看精修模型':'切换动作模型'
  if(!model){view?.stop();pendingFrame=true;crop=0;axis=undefined;showPhoto();choices();return}
  const n=++ticket
  const stage=$('stage');stage.setAttribute('aria-busy','true');$('save').disabled=true
  status('载入三维人物…')
  try{
+  if(id===0&&!useMotion&&supported){
+   if(view!==native)view?.stop()
+   view=native
+   await native.load(shots.indexOf(angle),crop,axis,hide)
+   if(n!==ticket)return
+   pendingFrame=false;stage.setAttribute('aria-busy','false');stage.style.visibility='visible';status()
+   return
+  }
+  if(view===native){native.stop();pendingFrame=true}
   loading??=import('./viewer.js').then(m=>m.createViewer($,status))
   view=await loading
   if(ticket!==n)return
@@ -204,10 +223,12 @@ async function update(){
   if(ticket!==n)return
   pendingFrame=false;stage.setAttribute('aria-busy','false');stage.style.visibility='visible';$('save').disabled=false;status()
  }catch(e){
+  if(n===ticket&&view===native&&supported){native.stop();fallback();return}
   if(n===ticket){stage.setAttribute('aria-busy','false');console.error(e);status('三维加载失败，请检查 WebGL 2 与网络，仍可切回定妆图。');loading=null}
  }
 }
 function choose(i){
+ if(id===0&&view===native&&i!==id)pendingFrame=true
  id=(i+8)%8;ep=id>5?0:lookPreference;panels(false);update()
 }
 $('stage').addEventListener('framingchange',e=>{angle=shots[e.detail.index];crop=e.detail.view;axis=e.detail.bearing;url();syncMatch()})

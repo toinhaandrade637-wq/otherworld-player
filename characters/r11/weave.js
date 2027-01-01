@@ -2,11 +2,11 @@
 // Cross-grain irregularity modulates both reflectance and the tangent normal.
 import * as T from '../r8/three.js'
 
-const repeats = {slate:70,stripe:64,voile:80,plaid:78,flannel:112.5,rugby:169,linen:64,suit:72}
+const repeats = {slate:70,stripe:64,voile:80,plaid:78,flannel:107,rugby:169,linen:64,suit:72,poplin:64,rib:56,track:69}
 const palettes = {
-  plaid:[0x272329,0x5b2c39,0x756668,0xac9395,0x221d22],
-  flannel:[0x414239,0x807e73,0xd2cabf,0xa29e90,0x66645a],
-  rugby:[0x3366aa,0xebc65e],stripe:[0xeeeae9,0x504e57],voile:[0xd2d6c5,0xa7b29a]
+  plaid:[0x28252a,0x653340,0x766668,0x968688,0x201e22],
+  flannel:[0x40413d,0x77746f,0xd6cec6,0xa29e99,0x65645f],
+  rugby:[0x3265a1,0xedc75e],stripe:[0xeeeae9,0x504e57],voile:[0xd5d8c5,0xbcc2ab,0xe0e1d0]
 }
 const nearestLine = a => Math.abs(a-Math.round(a))
 function swatch(kind,u,v){
@@ -24,7 +24,14 @@ function swatch(kind,u,v){
     if(g>.406||h>.406)return 4
   }
   if(kind==='rugby')return v<.5?0:1
-  if(kind==='voile'&&nearestLine((u+Math.round(v*3)/6)*3)**2+nearestLine(v*3)**2<.009)return 1
+  if(kind==='voile'){
+    // Tiny embroidered sprigs on a staggered gauze ground.
+    const x=3*u+Math.round(3*v)*.5,y=3*v
+    const a=x-Math.round(x),b=y-Math.round(y)
+    const r=Math.hypot(a,b),petal=.074+.034*Math.cos(5*Math.atan2(a,b))
+    if(r<.032)return 2
+    if(r<petal || (Math.abs(a+b*.26)<.011 && b>0 && b<.18))return 1
+  }
   return 0
 }
 export function cloth(c){
@@ -39,6 +46,9 @@ export function cloth(c){
     const nap=new Uint8Array(surface.length)
     const wool=kind==='suit'||kind==='flannel'
     const jersey=kind==='rugby'||kind==='voile'
+    const track=kind==='track',poplin=kind==='poplin',rib=kind==='rib'
+    const pitch=c.id===0?0:Math.PI*2
+    const response=track?.64:poplin?.45:rib?.98:wool?.87:.74
     let state=728+77*c.id
     for(let y=0,k=0;y<n;y++){
       const v=y/n
@@ -54,16 +64,24 @@ export function cloth(c){
         const slub=grain*Math.cos(2*Math.PI*7*v+1.7*Math.cos(2*Math.PI*13*u))
         const raise=jersey?Math.sin(2*Math.PI*42*u+1.6*Math.sin(2*Math.PI*21*v)):twill
         const fleck=kind==='flannel'?Math.sin(2*Math.PI*37*u)*.019:0
-        const yarn=.973+fuzz*(wool?.13:.088)+.026*woof+.027*raise+.021*slub+fleck
+        // Fabric families have distinct fibre directions and a subtle
+        // broader nap. Integer repeats preserve the tiled seam at all LODs.
+        const ridge=c.id===0?0:rib?Math.cos(pitch*26*u+.5*Math.sin(pitch*2*v)):
+          track?Math.sin(pitch*(41*u+2*v)):poplin?Math.sin(pitch*(40*v-u)):
+          Math.cos(pitch*(12*u+13*v)+.47*Math.sin(pitch*(6*u+v)))
+        const mottling=c.id===0?0:Math.sin(pitch*(2*u-3*v)+.39*Math.sin(pitch*4*v))*
+          Math.cos(pitch*(3*u+4*v)+.45*Math.sin(pitch*5*u))
+        const yarn=.973+fuzz*(wool?.13:.088)+.026*woof+.027*raise+.021*slub+fleck+
+          response*(ridge*(rib?.092:.029)+mottling*(wool?.047:.031))
         const col=palette[swatch(kind,u+a,(v+b+1)%1)]
         for(let j=0;j<3;j++)pixels[k+j]=Math.min(255,(col>>(16-j*8)&255)*yarn)
         pixels[k+3]=255
-        surface[k]=128+woof*34+fuzz*38+grain*7+raise*7
-        surface[k+1]=128+raise*33+fuzz*35+slub*11
+        surface[k]=128+woof*34+fuzz*38+grain*7+raise*7+ridge*(rib?33:9)
+        surface[k+1]=128+raise*33+fuzz*35+slub*11+ridge*(track?19:7)
         surface[k+2]=243
         surface[k+3]=255
         nap[k]=255
-        nap[k+1]=Math.round((wool?231:218)+14*fuzz+7*raise+5*slub+3*grain)
+        nap[k+1]=Math.min(255,Math.round((wool?231:218)+14*fuzz+7*raise+5*slub+3*grain+7*mottling-10*ridge))
         nap[k+3]=255
       }
     }
@@ -85,17 +103,18 @@ export function cloth(c){
       slate:[.22,.27,.84,.093],stripe:[.23,.27,.89,.066],voile:[.19,.21,.93,.06],
       plaid:[.31,.34,.89,.072],flannel:[.43,.35,.98,.055],rugby:[.37,.44,.94,.063],
       linen:c.id===5?[.17,.23,.73,.119]:[.37,.31,.91,.06],
-      suit:c.id===6?[.36,.26,.92,.067]:[.19,.24,.80,.091]
+      suit:c.id===6?[.36,.26,.94,.067]:[.19,.24,.80,.091],
+      poplin:[.25,.29,.817,.085],rib:[.44,.24,.936,.046],track:[.21,.28,.799,.102]
     })[kind]??[.25,.25,.89,.07]
     const normal=texture(surface)
     // Yarn nap varies along the warp. The glTF metalness channel remains zero.
     const m=new T.MeshPhysicalMaterial({color:tint,map:texture(pixels,true),normalMap:normal,
       normalScale:new T.Vector2(wx,wy),roughness:rough,roughnessMap:texture(nap),side:T.DoubleSide,
       specularIntensity:.39+gloss*2,vertexColors:true})
-    if(wool||jersey){
+    if(wool||jersey||track||rib||poplin){
       // Grazing fabric response is independent of the warp normal.
-      m.sheen=wool?.105:.059
-      m.sheenColor.setHex(kind==='suit'?0x8a8079:0xd7cabe)
+      m.sheen=track?.087:poplin?.053:rib?.074:wool?.12:.067
+      m.sheenColor.setHex(kind==='suit'||poplin||rib?0x938d87:track?0xe6cd94:0xd7cabe)
       m.sheenRoughness=wool?.87:.76
     }
     m.name='织样 · '+kind

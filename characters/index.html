@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>人间乐园 · THE HUMAN GAME · 人物造型室</title>
 <link rel="icon" href="../assets/brand/the-human-game.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./r11/room.css?v=16">
+<link rel="stylesheet" href="./r11/room.css?v=19">
 </head>
-<body>
+<body class="light">
 <header>
  <a href="../#overview" id="wordmark" aria-label="人间乐园，返回制作台"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>人间乐园<small>THE HUMAN GAME</small></span></a>
  <nav class="switch" aria-label="展示方式">
@@ -16,7 +16,7 @@
  </nav>
  <div id="utilities">
   <button class="modelOnly" id="compare" title="并排对照日常定妆图  C" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M12 4v16"/></svg>对照</button>
-  <button id="lightbox" title="切换背景" aria-label="浅色背景" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg></button>
+  <button id="lightbox" title="切换背景" aria-label="浅色背景" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg></button>
   <button id="focus" title="隐藏面板  F" aria-label="隐藏面板" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
  </div>
 </header>
@@ -36,6 +36,7 @@
    <div id="note"></div>
   </div>
   <div class="photoOnly scene"><select id="switchLook" aria-label="定妆场景"><option value="0">万界骰庭</option><option value="1">巨人住宅</option><option value="2">重力倒置城市</option></select></div>
+  <button class="modelOnly" id="changeRig" hidden>切换动作模型</button>
   <button class="modelOnly" id="settings" aria-expanded="false" aria-controls="workbench">试镜设置</button>
  </section>
  <aside id="workbench">
@@ -43,6 +44,7 @@
    <div class="caption">服装造型<small id="lookCount"></small></div>
    <div id="looks"></div>
   </section>
+  <section id="optics"><div class="caption">精修试装<small>WebGPU</small></div><div class="pair"><button id="blink" aria-pressed="false">自然眨眼</button><button id="macro">眼部特写</button></div></section>
   <section class="modelOnly" id="controls">
    <div class="caption">试镜<small id="dimensions"></small></div>
    <div class="pair"><select id="light" aria-label="光照"><option value="0">棚光</option><option value="1">侧光</option><option value="2">柔光</option></select><select id="quality" aria-label="画质"><option value="0">流畅</option><option value="1" selected>精细</option><option value="2">原生</option><option value="3">4K</option></select></div>
@@ -67,6 +69,7 @@
    <span id="missing" hidden>此造型暂无该角度的定妆图</span>
   </figure>
   <span id="liveLabel" hidden>三维人物</span>
+  <div id="nativeByline">林序改编版　Based on <a href="https://github.com/ddalcu/super-real" rel="noopener" target="_blank">super-real</a> by David Dalcu</div>
   <div id="stage" tabindex="0" role="region" aria-label="拖动旋转，滚轮切换景别，Shift 加滚轮精细缩放，方向键旋转视角"></div>
   <div class="framing"><nav id="cameras" aria-label="景别与朝向"><button>全身</button><button>半身</button><button>特写</button><button>正面</button><button title="鼻尖朝画面左侧">朝左</button><button title="鼻尖朝画面右侧">朝右</button><button>背面</button></nav><span class="tip">拖动旋转　·　滚轮切换景别　·　Shift + 滚轮微调</span></div>
  </section>
@@ -74,5 +77,5 @@
 
 <dialog id="detail"><img alt=""><div><button id="zoom">放大</button><a id="original" download>保存定妆图</a><button id="close">关闭</button></div></dialog>
 <output id="status" role="status"></output>
-<script type="module" src="./r11/room.js?v=16"></script>
+<script type="module" src="./r11/room.js?v=19"></script>
 </body></html>

@@ -52,7 +52,9 @@ function aperture(g,center,scale,side,id){
  // Fit the entrance pupil inside each individual's aperture. Symmetric
  // rotations alone cannot correct an asymmetric pair of lid openings.
  const registration=[.42,.35,.12,.06,.2,-.12,-.06,.18][id]
- const x=clamp(mx*.91+.36*bias-side*registration,-1.95,1.95)
+ // The aperture and axis must not both compensate for the same lid
+ // asymmetry. Use only the principal component along the palpebral slit.
+ const x=clamp(mx*.76+.28*bias-side*registration,-1.54,1.54)
  const index=clamp(16*(x-start)/(end-start),2,14)
  const k=Math.floor(index)
  const measured=knots[k].clone().lerp(knots[k+1],index-k)
@@ -268,7 +270,7 @@ function optics(field,orientation,lids){
     vec2 stromaPoint=entry.xy+depthToIris*inward.xy;
     irisCoord=stromaPoint/irisSize;
     float rr=length(stromaPoint);
-    float filterWidth=clamp(.72*fwidth(rr),1.08,1.74);
+    float filterWidth=clamp(.67*fwidth(rr),.43,1.47);
     float lensRegion=smoothstep(4.45,5.62,entry.z)*smoothstep(0.,4.,inside);
     irisWeight=(1.-smoothstep(irisSize-filterWidth,irisSize+filterWidth,rr))*lensRegion;
     vec3 stromalColor=texture2D(stroma,stromaPoint/14.+.5).rgb;
@@ -290,7 +292,7 @@ function optics(field,orientation,lids){
     float insideCorner=1.-smoothstep(.02,.26,fraction);
     float outsideCorner=smoothstep(.68,1.06,fraction);
     float edgeShade=(.74+.26*smoothstep(-.24,1.77,above))*(1.-.3*outsideCorner-.15*insideCorner);
-    float exposure=edgeShade*(.23+.77*underLid)*(1.-.34*lashShade);
+    float exposure=edgeShade*(.29+.71*underLid)*(1.-.30*lashShade);
     float waterline=1.-smoothstep(.12,1.65,above);
     exposure*=1.-.15*waterline;
     float angle=1.-smoothstep(.31,.89,dot(normalize(eyePoint),opticRay));
@@ -315,17 +317,17 @@ function optics(field,orientation,lids){
     vec3 sourceWorld=sourceDirection*mat3(viewMatrix);
     // Integrate the broad lens-facing diffuser. The falloff at the
     // outer baffle is softer than the central transmitting fabric.
-    float key=.37*pane(ray,sourceWorld,vec2(.249,.183))
-             +.63*pane(ray,sourceWorld,vec2(.182,.142));
+    float key=.37*pane(ray,sourceWorld,vec2(.162,.127))
+             +.63*pane(ray,sourceWorld,vec2(.113,.094));
     float fill=pane(ray,normalize(vec3(-.57,.36,.74)),vec2(.098,.142));
-    float wet=mix(.23,1.,lensRegion);
+    float wet=mix(.20,.96,lensRegion);
     float transmission=(1.-smoothstep(.22,.85,lidPose.x))*smoothstep(.10,2.06,below);
     float luminance=clamp(.99*windowGain,0.,1.59);
     float keyPower=clamp(sourcePower,.0,1.62);
     // The integrated source replaces the analytic point reflection.
     // Keep the room contribution and a little of the moist sheen.
     outgoingLight-=.90*reflectedLight.directSpecular;
-    outgoingLight+=vec3(.94,.98,1.)*wet*transmission*(.42*keyPower*key+.142*luminance*fill);
+    outgoingLight+=vec3(.94,.98,1.)*wet*transmission*(.57*keyPower*key+.085*luminance*fill);
     // The lower tear meniscus has a water-like surface sloping away
     // from the globe. Integrate a 0.34 mm strip over the pixel footprint,
     // so the highlight tapers continuously at the canthi and in motion.
@@ -334,13 +336,13 @@ function optics(field,orientation,lids){
     float meniscus=smoothstep(.11,.31,fraction)*(1.-smoothstep(.72,.95,fraction));
     vec3 halfFilm=normalize(geometryViewDir+sourceDirection+eyeUp*.00001);
     float slip=dot(halfFilm,eyeRight)-.76*socket.x/14.6;
-    float wetArc=.012+.206*exp(-27.*slip*slip);
+    float wetArc=.008+.186*exp(-38.*slip*slip);
     outgoingLight+=vec3(.98,.96,1.)*ridge*meniscus*wetArc*keyPower*transmission;
     // Diffuse reflection of the lower sky and tear film prevents
     // the neutral tone curve from pinning dark-brown irides to black.
     float coat=1.-smoothstep(-.24,.88,ray.y);
     float lowLight=.63+.37*underLid;
-    vec3 darkReturn=vec3(.016,.017,.018)*pupilMix+
+    vec3 darkReturn=vec3(.005,.005,.006)*pupilMix+
        vec3(.018,.017,.016)*(1.-pupilMix)*(.55+1.13*coat);
     outgoingLight+=darkReturn*irisWeight*lowLight*clamp(windowGain*1.5,0.,1.);
     outgoingLight*=1.-.85*lidPose.x*lidPose.x;
@@ -373,17 +375,25 @@ export function addCorneas(c,parent,centers,scale=1){
   // Brief fixations share the same target in both eyes. Attenuate the
   // individual baseline as a director's explicit look target takes over.
   const settle=1-smoothstep(hypot(gaze,tilt),.01,.105)
-  const aimX=[-.005,.016,.011,-.026,.035,-.009,-.015,.01][c.id]
+  const aimX=[-.005,.013,.007,-.018,.021,-.004,-.008,.009][c.id]
   const aimY=[.004,.002,-.035,-.041,-.014,.013,.007,-.019][c.id]
   const sweep=.011*Math.tanh(14*sin(t*1.71+sin(t*.77)))+.005*sin(2.2*t)
-  const yaw=clamp(gaze+settle*aimX+sweep,-.23,.23)
-  const pitch=clamp(tilt+settle*aimY+.006*Math.tanh(9*sin(2.07*t+.57)),-.13,.13)
+  // Limit the *shared* target before vergence. Independently clipping
+  // the rotating globes loses convergence at the extremes. The visible
+  // pupil stays between the tarsal margins when the head turns away.
+  const hLimit=[.145,.134,.143,.149,.131,.146,.138,.151][c.id]
+  const vLimit=[.085,.071,.093,.084,.064,.079,.083,.078][c.id]
+  const yaw=hLimit*Math.tanh((gaze+settle*aimX+sweep)/hLimit)
+  const pitch=vLimit*Math.tanh((tilt+settle*aimY+.0048*Math.tanh(9*sin(2.07*t+.57)))/vLimit)
   const tx=focus*Math.tan(yaw),ty=focus*Math.tan(pitch)
   for(const {group,orientation,orbit} of eyes){
    orbit.update(lids.x,lids.y)
    const ax=clamp(Math.atan2(tx-group.position.x,focus),-.23,.23)
    const ay=clamp(Math.atan2(ty,Math.hypot(tx-group.position.x,focus)),-.13,.13)
-   group.rotation.set(open*ay,open*ax,0,'YXZ')
+   // Rotate about the centre of the sclera. Bell's reflex is deliberately
+   // small and occurs only under an already closed upper lid.
+   const blinkRoll=.017*smoothstep(lids.x,.73,.96)
+   group.rotation.set(open*ay-blinkRoll,open*ax,0,'YXZ')
    group.updateMatrixWorld(true)
    orientation.setFromMatrix4(group.matrix).multiplyScalar(1/scale)
   }

@@ -108,10 +108,15 @@ function surface(c){
       (.125*patch+.18*mid+.26*grain+.16*stipple)*(.52+.37*blush+.17*nose))
    rough[k]=Math.round(128+127*Math.max(-1,Math.min(1,vessels*face*(1-.84*lip))))
    rough[k+1]=Math.round(255*Math.max(.295,sat(r)))
-   rough[k+2]=0;rough[k+3]=255
+   // The B channel records a scale-independent pigmentation variation.
+   // Avoid applying pigment over the lips or across the crown seam.
+   const local=face*edge*(1-lip)*(.27+.45*cheek+.18*forehead+.21*chin)
+   const warmth=local*(.31*patch+.39*mid+.27*grain+.21*stipple)
+   rough[k+2]=Math.round(128+127*Math.max(-1,Math.min(1,warmth)))
+   rough[k+3]=255
 
    const activity=(.055+.22*cheek+.25*nose+.127*ala+.094*chin+.068*forehead)*(.92+.38*mid)
-   const gain=1.29*relief*edge*(.47+.53*face)*(1-.43*orbit-.23*wet)
+   const gain=1.37*relief*edge*(.47+.53*face)*(1-.43*orbit-.23*wet)
    if(edge===1&&random()<density*activity*(1-lip)*(1-orbit))
     pore(x,y,gain*(c.detail==='preview'?.63:1))
    for(let j=0;j<2;j++)for(let i=0;i<2;i++){
@@ -197,7 +202,14 @@ const epidermis=`
  diffuseColor.rgb*=1.-press*vec3(.092,.125,.12);
  roughnessFactor+=.026*press;
  float blood=(texelRoughness.r*255.-128.)/127.+.17*smile*cheek;
- diffuseColor.rgb*=1.+blood*vec3(.046,-.175,-.132);
+ float pigment=(texelRoughness.b*255.-128.)/127.;
+ diffuseColor.rgb*=1.+blood*vec3(.063,-.206,-.14)-pigment*vec3(.140,.171,.194);
+ // The vermilion edge and two nostril wings reflect a broader lobe
+ // than the narrow film on the lip roll. This is evaluated per pixel.
+ float alaEdge=skinArea((uvFace-vec2(.034,.542))/vec2(.017,.016));
+ float vermilionEdge=skinArea((uvFace-vec2(.022,.479))/vec2(.035,.006));
+ roughnessFactor+=.042*alaEdge+.048*vermilionEdge;
+ diffuseColor.rgb*=1.-vec3(.039,.067,.061)*alaEdge;
  diffuseColor.rgb*=1.-.092*smile*tuck-.068*(1.-lidClose)*crease;
  float cavity=relief.a;
  roughnessFactor=clamp(roughnessFactor+.26*(1.-cavity)
@@ -246,7 +258,7 @@ export function makeDermis(c,map,stature=1,clavicle=map){
   specularIntensity:variations[c.id][4]*.85,...surface(c)
  })
  m.clearcoat=[.117,.107,.105,.13,.079,.144,.088,.128][c.id]
- m.clearcoat*=.68
+ m.clearcoat*=.52
  m.clearcoatRoughness=.8
  m.clearcoatNormalMap=m.normalMap
  m.clearcoatNormalScale.setScalar(1.05)
