@@ -1,6 +1,6 @@
 import * as T from 'three';
-import {buildStage,dieZ} from './stage.js?v=r19';
-import {names,seatCenters,seatDepths,eyesAt} from './roles.js?v=r19';
+import {buildStage,dieZ} from './stage.js?v=r20';
+import {names,seatCenters,seatDepths,eyesAt} from './roles.js?v=r20';
 import {film} from './film.js';
 const $=id=>document.getElementById(id),deg=Math.PI/180,V=(...v)=>new T.Vector3(...v);
 const {clamp}=T.MathUtils,params=new URLSearchParams(location.search);
@@ -18,7 +18,7 @@ const camera=new T.PerspectiveCamera(58,16/9,.014,50),render=film(renderer);
 const ext=gl.getExtension('WEBGL_debug_renderer_info');
 const cpu=!ext||/swiftshader|llvmpipe|software|lavapipe/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL));
 const shots=[
- ['骰尖仰拍',18,[-.003,.905,1.336],null,16,[13.55,4.35],.602],
+ ['骰尖仰拍',18,[-.003,.873,1.397],null,12.2,[13.9,4.12],.67],
  ['三门庭全景',14,[0,1.66,4.99],[0,2.26,-1.4],0],
  ['长桌俯拍',24,[1.54,2.51,2.74],[0,.94,-.22],-4],
  ['六席对望',28,[0,1.12,1.995],[0,1.054,-.65],0],
@@ -32,16 +32,16 @@ const shots=[
 // Aim the portrait lenses at the same seated figures used in the wide view.
 for(const [id,yaw,rise] of [[1,-10,-.025],[0,-26,-.036],[2,-35,.01],[6,0,-.188],[3,38,.012],[4,35,.04],[5,55,.181]]){
  const [x,y,z]=eyesAt[id],side=id<3?-1:id<6?1:0;
- const face=V(side?side*(.742+seatDepths[id]-z):x,y-(id===5?.157:id===6?.018:.034),seatCenters[id]+(side?side*x:z));
- // Leave room for the crossed arms below Ji Heng’s lifted head.
- if(id===5)face.x+=.026;
+ const face=V(side?side*(.742+seatDepths[id]-z):x,y-(id===5?.060:id===6?.018:.034),seatCenters[id]+(side?side*x:z));
+ // Frame the chin and crossed forearms together.
+ if(id===5)face.x+=.018;
  const dir=V(side?-side*Math.cos(yaw*deg):0,rise,side?side*Math.sin(yaw*deg):1);
- shots.push([names[id],85,face.clone().addScaledVector(dir,id===5?2.92:id===6?1.54:1.53).toArray(),face.toArray(),0]);
+ shots.push([names[id],85,face.clone().addScaledVector(dir,id===5?2.1:id===6?1.54:1.53).toArray(),face.toArray(),0]);
 }
 shots.push(['七人平视',35,[0,1.047,2.515],[0,1.146,-.431],0]);
 // Center on the seven shoulders, clear of the hanging loops at the south end.
 shots.push(['七人正俯视',35,[0,6.18,-.355],[0,1.04,-.355],0]);
-shots.push(['纪衡侧后',65,[2.625,1.605,3.236],[.777,.91,.52],0]);
+shots.push(['纪衡侧后',65,[2.625,1.605,3.236],[.769,.835,.52],0]);
 const lenses=[14,18,24,28,35,50,65,85,100,135],state={mm:18,roll:13,ev:0,distance:.62,stop:0,quality:'auto',mode:7,light:'soft',white:false,gi:true,aspect:16/9,shot:0};
 let saved=null,stage,started=false,complete=false,frameId=0,queued=false,fast=false,lock=null,delayed=null,tipTime,previousMode=7;
 const pivot=V(0,1,0);
@@ -73,7 +73,7 @@ function sync(){
  $('white').setAttribute('aria-pressed',state.white);
  const sig=String(state.white)+'_'+state.mode;
  if(complete&&!resting&&sig!==lastSync){lastSync=sig;notifyParent('change')}
- $('back').href='./showcase.html?v=r19'+(state.white?'&white=1':'')+(state.mode===0?'&pureScene=1':'');
+ $('back').href='./showcase.html?v=r20'+(state.white?'&white=1':'')+(state.mode===0?'&pureScene=1':'');
 }
 function fit(){
  const w=$('frame').clientWidth,h=$('frame').clientHeight,a=state.aspect;

@@ -1,7 +1,7 @@
 {
   "episode": "EP00",
   "title": "万界骰庭",
-  "status": "R19 · 纪衡交臂坐姿与取景 · 在制",
+  "status": "R20 · 纪衡伏臂看骰与七人取景 · 在制",
   "date": "2027-01-01",
   "unit": "m",
   "up": "Y",
@@ -215,8 +215,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 31947,
-      "sha256": "1b51588ae5913a48525260c9c090208fb9232a2f9abd4d9be4fc02ebaf89dcdc",
+      "bytes": 31847,
+      "sha256": "ce30a85976a02a43a17f55ccb620cffbdb84d23cdd084bb43a29cbc11fb027a1",
       "kind": "使用与空间说明"
     },
     {
@@ -288,7 +288,7 @@
     {
       "path": "index.html",
       "bytes": 12181,
-      "sha256": "1ee38254d245027ab799ed965d6925ce41e21d656b383410f92ae5d090f1f6b8",
+      "sha256": "3e75e89afb87d6d6f4740954c0146757aa7d307cc2a097e522765a83a0378679",
       "kind": "运行入口"
     },
     {
@@ -648,14 +648,14 @@
     {
       "path": "CHANGELOG.md",
       "kind": "版本记录",
-      "bytes": 5588,
-      "sha256": "381ab4038ce54a526a16c97d18951a850f4c76ea69728aefcacd0bfb76f7ed0f"
+      "bytes": 6141,
+      "sha256": "ac5ea09e2821c6bfc7499d533b102577d00c58e48ab5552b1839b23e873465e1"
     },
     {
       "path": "lens/cast.js",
       "kind": "场景源码",
-      "bytes": 4466164,
-      "sha256": "ca8f7643cf3de08765d4234c56e5da2900b935dd30802e5e48c68214596bd2c2"
+      "bytes": 4466166,
+      "sha256": "3383c6f5ef8198869f97b8795a039cf122d3c33138a46d4d638bf21a611e345b"
     },
     {
       "path": "lens/chairs.js",
@@ -666,8 +666,8 @@
     {
       "path": "lens/check-cast.mjs",
       "kind": "场景源码",
-      "bytes": 6630,
-      "sha256": "cc3e7d21479f17409743b782bc0780ae05a63f3cc9f2208d9d42bb72405f35fa"
+      "bytes": 7226,
+      "sha256": "10c11c0ea5f733f19b623152184f591d5a8fe60b80c985f8cca76e5ae168a648"
     },
     {
       "path": "lens/die.js",
@@ -691,7 +691,7 @@
       "path": "lens/roles.js",
       "kind": "场景源码",
       "bytes": 1232,
-      "sha256": "a7f4f234701127cbb9a0e9c6fa71203ba88c0da6472fe4f29b3a2b22efe87a69"
+      "sha256": "90ded83e0d3bb143850eab6ec75f798426db4d6a14e64c3c425403f028014faf"
     },
     {
       "path": "lens/smoke.py",
@@ -703,25 +703,25 @@
       "path": "lens/stage.js",
       "kind": "场景源码",
       "bytes": 9631,
-      "sha256": "13d3fc9edea8ec19613eaaa65277b1b44d4842aa7c9776a5c485c31bd88cb2d9"
+      "sha256": "433e3c8a4d1272c10f25dc0cda83d79878a3ff6796d064db1362371b2019dc2a"
     },
     {
       "path": "lens/view.js",
       "kind": "场景源码",
-      "bytes": 17570,
-      "sha256": "b165b3cde4a6c39d917600072bcdbdcf5a6f9edf7c3eef7f39559738942ab382"
+      "bytes": 17553,
+      "sha256": "435f1df19484ada90a54179ac972046cca28824e9f055c77c965756edc17b586"
     },
     {
       "path": "lens.html",
       "kind": "运行入口",
       "bytes": 14366,
-      "sha256": "5f2b80b01933f4fbd657474235bca0d3c60b4ba2a350184c04ce2d9cb10af9b9"
+      "sha256": "fa01631155c8afaff4aae366b81ff1626245bb1b997ab1ee980f95dce0327bd3"
     },
     {
       "path": "showcase-court.js",
       "kind": "场景源码",
       "bytes": 24301,
-      "sha256": "85a006d19754b5b3e08926b7e6cddbe7e7698450d11034a3d2448588418c622f"
+      "sha256": "2d923227d2d44d1728ee3b56dddc9e1503fe15693aa63f77aec07a599d57dd1e"
     },
     {
       "path": "showcase-garden.js",
@@ -739,13 +739,13 @@
       "path": "showcase-view.js",
       "kind": "场景源码",
       "bytes": 37859,
-      "sha256": "b33bf408303f93628f1dd5e9ade989449796cfdb1aad0372b5af9b30b248a1df"
+      "sha256": "82467097b5db60c1a3871723edc30b33d6aa6fcdba5b144698d4f22c1baa17fa"
     },
     {
       "path": "showcase.html",
       "kind": "运行入口",
       "bytes": 23014,
-      "sha256": "f8b2570b103e97a9b80bb6edb3122023cbb769821f8b47b2f4102081e37d6a2d"
+      "sha256": "486996934d8b9c378555c1c64b08520e4782f56a62bef5727125ae3aa8b40148"
     },
     {
       "path": "stills/showcase-hd-r12.webp",
@@ -792,10 +792,10 @@
     "standingRole": "xu",
     "courtSource": "showcase-court.js",
     "jiheng": {
-      "seatDepth": 0.324,
+      "seatDepth": 0.397,
       "portrait": 17,
       "rearView": 20,
-      "pose": "交臂支桌，抬头看骰"
+      "pose": "坐姿前倾，下巴轻搭交叠的前臂看骰"
     }
   }
 }

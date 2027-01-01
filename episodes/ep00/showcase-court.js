@@ -1,4 +1,4 @@
-import {makeSeated,seatDepths} from './lens/roles.js?v=r19';
+import {makeSeated,seatDepths} from './lens/roles.js?v=r20';
 // A single open-topped rotunda for the three-room overview. All dimensions are metres.
 export function court(K,root,{setTable=true}={}){
  const {T,group,mesh,box,cyl,ball,rod,tube,mat,tex,shade,glow,light}=K;

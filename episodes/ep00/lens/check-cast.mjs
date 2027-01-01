@@ -98,15 +98,15 @@ for(const patch of deltoids){
 }
 
 // Fixed hm08 landmarks on opposite sides of each joint approximate its centre.
-// These ranges guard the seated, raised-head pose, not arbitrary replacement rigs.
+// These ranges guard the seated, folded-arm resting pose. Recalibrate for a different rig.
 const midpoint=(...ids)=>[0,1,2].map(k=>ids.reduce((v,i)=>v+ji[3*i+k],0)/ids.length);
 const ear=midpoint(24805,52235);
 const shoulder=midpoint(16968,16741,29902,8274);
 const pelvis=midpoint(44136,4351,50802,10975);
 const rise=ear[1]-shoulder[1],reach=ear[2]-shoulder[2];
 const lean=Math.atan2(shoulder[2]-pelvis[2],shoulder[1]-pelvis[1])*180/Math.PI;
-assert(rise>.130 && rise<.177 && reach>.065 && reach<.121,'纪衡头颈过低或过度前伸');
-assert(lean>20 && lean<27,'纪衡前倾角超出坐姿范围');
+assert(rise>.022 && rise<.065 && reach>.154 && reach<.19,'纪衡伏臂时头颈高度或前伸幅度异常');
+assert(lean>38 && lean<45,'纪衡前倾角超出坐姿范围');
 for(const [a,b] of [[[16968,16741],[3393,3371]],[[29902,8274],[33984,33978]]]){
  const joint=midpoint(...a),elbow=midpoint(...b);
  const length=Math.hypot(...joint.map((c,i)=>c-elbow[i]));
@@ -117,7 +117,7 @@ console.log('纪衡  lean %s°, ear rise %s mm, forward %s mm',
 
 // Check the posterior contour without the chair or camera projection. The
 // four samples in each ring follow the mid-back from the lumbar area to C7
-// and the nape. Adjacent rings should rise without a kink or sideways bow.
+// and the nape. The last segments flatten as the head rests on the arms.
 const back=[
  [22167,50685,50686,4195], [21927,4148,43919,50536], [4016,21789,21816,21819],
  [21731,43858,50476,3974], [21644,3946,21674,21671], [17063,1599,1598,41411],
@@ -127,7 +127,7 @@ const delta=(a,b)=>a.map((v,i)=>v-b[i]);
 const spine=back.slice(1).map((p,i)=>delta(p,back[i]));
 assert(back.every(p=>Math.abs(p[0])<.024),'纪衡背部中线侧移');
 for(const [i,v] of spine.entries()){
- assert(v[1]>.012,'纪衡后颈折回');
+ assert(v[2]>.020 && v[1]>(i < 6 ? .012 : -.015),'纪衡腰背或后颈折回');
  if(!i)continue;
  const prev=spine[i-1];
  const cosine=v.reduce((s,x,k)=>s+x*prev[k],0)/(Math.hypot(...v)*Math.hypot(...prev));
@@ -136,3 +136,13 @@ for(const [i,v] of spine.entries()){
 const chest=Math.hypot(...delta(midpoint(17653,48320,41701,17663),back[4]));
 const abdomen=Math.hypot(...delta(midpoint(21950,43942,50559,35207),back[2]));
 assert(chest>.212 && chest<.25 && chest-abdomen>.012 && chest-abdomen<.052,'纪衡胸腹厚度偏离坐姿标定');
+
+// Pairs of opposing surface vertices on the exported mesh, in metres.
+// Distances are sample checks. Also run triangle intersection tests when posing.
+for(const [above,below,limit] of [[5167,20891,.003],[20949,10173,.005]]){
+ const offset=delta(midpoint(above),midpoint(below));
+ assert(offset[1]>0 && Math.hypot(...offset)<limit,'纪衡下巴与交臂支撑点错位');
+}
+for(const [finger,arm] of [[2760,33895],[10572,20877]]){
+ assert(Math.hypot(...delta(midpoint(finger),midpoint(arm)))<.004,'纪衡手指离开交臂位置');
+}

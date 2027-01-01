@@ -4,7 +4,7 @@ import {RoomEnvironment} from '../../assets/props/vendor/three-r170/environments
 import {finish} from './finish.js?v=r11';
 import {garden} from './showcase-garden.js?v=r13';
 import {vault} from './showcase-vault.js?v=r13';
-import {court} from './showcase-court.js?v=r19';
+import {court} from './showcase-court.js?v=r20';
 
 const $=id=>document.getElementById(id),canvas=$('view'),T=K.T;
 const {sin,cos,PI,hypot,min,max,abs,sign}=Math,clamp=T.MathUtils.clamp;
@@ -630,7 +630,7 @@ async function openLens(){
   return;
  }
  try{
-  const params=new URLSearchParams({v:'20270101-r19'});
+  const params=new URLSearchParams({v:'20270101-r20'});
   if(whiteModel)params.set('white','1');
   if(!foyer.people.visible)params.set('pureScene','1');
   const source=window.__lensURL?await window.__lensURL(params):'./lens.html?'+params;
