@@ -111,5 +111,41 @@ else {
  }else document.getElementById('view').style.background='center / cover url(stills/hero.webp?v=r11)';
 }
 const fail=message=>{let n=document.getElementById('load');n.hidden=false;if(top!==self)parent.postMessage({type:'ep00-fail',reason:message},location.origin);n.textContent='场景未能载入 · '+message};
-import('./main.js?v=r11.1').catch(e=>{if(e.name==='AbortError'&&e.message==='场景已经关闭')return;fail(e.message+'。请使用支持 WebGL 2 的浏览器通过 HTTP 打开。');console.error(e)});
+// Presentation controls use only the published scene's public toolbar interface.
+function connectShowcase(){
+ const api=window.EP00;
+ const key='space:showcase',title='三域同框 · 展示页';
+ const open=()=>{
+  const dest=new URL('./showcase.html?v=20270101-r12',location.href);
+  const host=window.frameElement?.hasAttribute('data-portal-frame')?parent:window;
+  host.location.assign(dest.href);
+  return true
+ };
+ const state=api.getStudioState.bind(api),invoke=api.invoke.bind(api);
+ api.getStudioState=()=>{
+  const view=state(),space=view.groups.find(g=>g.id==='space');
+  if(space&&!space.items.some(b=>b.id===key))space.items.unshift({id:key,type:'button',label:title});
+  return view
+ };
+ api.invoke=(id,value)=>id===key?open():invoke(id,value);
+ if(self===top){
+  for(const id of ['shot','action']){
+   const menu=document.getElementById(id);
+   const item=new Option(title,'showcase');
+   const first=menu.options[0]; first.after(item);
+   menu.addEventListener('change',event=>{
+    if(menu.value!=='showcase')return;
+    event.stopImmediatePropagation();
+    menu.value=id==='shot'?state().activeCamera:'';
+    open()
+   },true);
+  }
+ }
+ const query=new URLSearchParams(location.search);
+ if(query.get('shot')==='cAtlas'&&query.has('crane'))return;
+ const tour=query.get('tour');
+ if(tour&&state().groups.some(g=>g.id==='route'&&g.items.some(o=>o.id==='tour:'+tour)))invoke('tour:'+tour);
+ else if(query.get('walk')==='1')invoke('space:walk')
+}
+import('./main.js?v=r11.1').then(connectShowcase).catch(e=>{if(e.name==='AbortError'&&e.message==='场景已经关闭')return;fail(e.message+'。请使用支持 WebGL 2 的浏览器通过 HTTP 打开。');console.error(e)});
 </script></body></html>

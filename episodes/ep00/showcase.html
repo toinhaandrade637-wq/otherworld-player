@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a09">
+<title>万界骰庭 · 三域同框 | 人间乐园 · THE HUMAN GAME</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--ink:#fff5df;--light:#edca90;--dim:#dfd6c9;--hair:#edca903d;--glass:rgba(18,15,12,.78);--edge:clamp(14px,2.4vw,44px)}
+*{box-sizing:border-box} [hidden]{display:none!important}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:radial-gradient(ellipse at 13% 50%,#0e201c,transparent 50%),radial-gradient(ellipse at 91% 50%,#101b21,transparent 50%),#090807;color:var(--ink);font:14px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-tap-highlight-color:transparent}
+button,select,summary,a{color:inherit;font:inherit;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+button,a,summary{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;min-height:38px;padding:0 12px;background:none;border:0;transition:color .16s,background .16s}
+button,summary{user-select:none}button:disabled{opacity:.4;cursor:default}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--light);outline-offset:-3px;border-radius:5px}
+button:not(:disabled):hover,summary:hover,a:hover{color:#ffe1a4}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#stage{position:absolute;inset:0;overflow:hidden;touch-action:none;outline:none;cursor:zoom-in;user-select:none;-webkit-user-select:none}
+#stage.magnified{cursor:grab}#stage.drag{cursor:grabbing}
+#art{display:block;position:absolute;left:50%;top:50%;width:min(100vw,177.777778vh);height:auto;max-width:none;transform-origin:50% 50%;transform:translate(-50%,-50%);pointer-events:none}
+#stage:focus-visible:after{content:"";position:absolute;inset:3px;border:1px solid var(--light)}
+#feedback{position:fixed;top:36%;left:50%;transform:translate(-50%,-50%);padding:9px 16px;font-size:13px;text-align:center;width:max-content;max-width:88%;z-index:4}
+#retry{color:var(--light);text-decoration:underline}
+.glass,details[open] nav{background:var(--glass);border:1px solid var(--hair);border-radius:8px;box-shadow:0 3px 20px #0002;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
+#interface{position:absolute;inset:0;pointer-events:none}
+#interface :is(a,button,label,details,select,summary,.glass){pointer-events:auto}
+header,footer{position:absolute;inset-inline:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-inline:max(var(--edge),env(safe-area-inset-left)) max(var(--edge),env(safe-area-inset-right))}
+header{top:0;padding-top:max(18px,env(safe-area-inset-top));padding-bottom:50px;background:linear-gradient(#030405cc,transparent)}
+footer{bottom:0;padding-bottom:max(22px,env(safe-area-inset-bottom));padding-top:62px;background:linear-gradient(transparent,#040506de);text-shadow:0 1px 4px #060403}
+.brand,.tools,.modes,.focus,.access,.zoom,.journey,.icon{display:flex;align-items:center}
+.brand{gap:17px}
+.brand a{padding:0}.brand img{width:clamp(92px,8.6vw,134px);height:auto;filter:drop-shadow(0 1px 7px #0008)}
+h1{margin:0;padding-left:16px;border-left:1px solid #dec8a45c;font:500 20px/1.18 "Songti SC",STSong,"Noto Serif CJK SC","SimSun",serif;letter-spacing:.15em;white-space:nowrap;text-shadow:0 1px 7px #000}
+.modes,.zoom{position:absolute;left:50%;transform:translateX(-50%)}
+.modes{padding:3px;font-size:13px;letter-spacing:.04em}
+.modes button{border-radius:5px;min-height:33px;padding:0 15px;letter-spacing:.06em}
+.modes button[aria-pressed=true]{color:#ffdfa2;background:#c992402e;box-shadow:inset 0 0 0 1px #edbc7626}
+.tools,.journey{gap:9px}
+.access label,.access{display:flex;align-items:center}
+.access label{position:relative;gap:5px;height:39px;padding:0 11px;color:var(--dim);font-size:13px;white-space:nowrap}
+.access label+label:before,.icon button+button:before,.zoom button+button:before,.journey .glass>a:before{content:"";width:1px;height:14px;position:absolute;left:0;top:50%;transform:translateY(-50%);background:var(--hair)}
+select{appearance:none;-webkit-appearance:none;border:0;color:var(--light);background:transparent;padding:0 15px 0 0;height:100%;border-radius:0;font-size:13px}
+option{background:#1b1713;color:var(--ink)}
+.access label:after{content:"";position:absolute;right:11px;width:5px;height:5px;border:solid #edd7ab;border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg);pointer-events:none}
+.icon button,.zoom button,.journey .glass>a{position:relative}
+.icon button,.zoom button{width:39px;padding:0}
+#reset{width:72px;font:13px ui-monospace,SFMono-Regular,Consolas,monospace}
+#reset svg{height:14px;width:14px}
+.focus{gap:10px}
+.focus button{min-height:34px;padding:0;letter-spacing:.08em;font:500 17px "Songti SC",STSong,"Noto Serif CJK SC","SimSun",serif;text-shadow:0 1px 6px #000}
+.focus button[aria-pressed=true]{color:var(--light)}
+.focus i{width:4px;height:4px;transform:rotate(45deg);background:#f7cf8e;opacity:.82}
+#caption{display:block;font-size:12px;color:var(--dim);letter-spacing:.03em;line-height:1.7}
+.journey .glass{display:flex;align-items:center}
+.journey a,.journey summary{font-size:13px}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+summary svg{width:13px;height:13px}
+details{position:relative}
+details[open] summary{color:var(--light)}
+details[open] nav{position:absolute;bottom:calc(100% + 12px);right:0;width:176px;padding:6px;display:grid;background:#12110ff7;max-height:calc(100vh - 112px);overflow:auto}
+details[open] nav a{justify-content:space-between;min-height:36px;border-radius:4px}
+details[open] nav a:after{content:'↗';color:var(--light)}
+details[open] nav a:hover{background:#c7984326}
+#walk{border-radius:8px;background:linear-gradient(125deg,#f4dfb5,#d4ae76);box-shadow:inset 0 1px #fff3d085,0 3px 19px #11050138;color:#291c11;text-shadow:none;height:40px;font-weight:600;padding:0 15px}
+#walk:hover{background:#ffedc5}
+#walk:focus-visible{outline-color:#421e05}
+body.clean #stage{cursor:default}
+body.clean #stage.drag{cursor:grabbing}
+@media(max-width:1060px){
+ h1{font-size:17px;letter-spacing:.08em;padding-left:10px}
+ .brand{gap:10px}
+ .focus button{font-size:15px}.focus{gap:8px}
+}
+@media(max-width:850px){
+ :root{--edge:13px}
+ h1{display:none}
+ header,footer{gap:6px;padding-bottom:30px}
+ footer{padding-bottom:max(13px,env(safe-area-inset-bottom));padding-top:42px}
+ header{padding-top:max(10px,env(safe-area-inset-top))}
+ .journey,.tools{gap:6px}
+ .journey a,.journey summary{padding:0 10px}
+ .access label{padding-inline:9px;font-size:12px}
+ .access label:after{right:9px}
+ .access select{font-size:12px}
+ #walk{padding:0 10px}
+ .modes button{padding:0 10px}
+ .icon button,.zoom button{width:36px}
+ #reset{width:65px}
+}
+@media(max-width:790px){
+ .modes,.zoom{position:static;transform:none}
+}
+@media(max-width:690px) and (min-height:471px){
+ header,footer{flex-wrap:wrap;gap:12px}
+ .modes{order:4;margin-inline:calc(50% - 84px);width:168px;justify-content:center}
+ .titlebar{width:100%;text-align:center}
+ .focus{justify-content:center}
+ .brand img{width:82px}
+ .focus button{font-size:17px}
+ .access label{padding-inline:8px}
+ .access label:after{right:8px}
+ .journey{flex-wrap:nowrap}
+}
+@media(max-width:550px) and (min-height:471px){
+ header,footer{justify-content:center}
+ header{justify-content:space-between}
+ .zoom{order:-1}
+ .journey{gap:8px}
+ .titlebar{margin-top:-7px}
+ details[open] nav{left:0;right:auto}
+}
+@media(max-width:380px){
+ :root{--edge:9px}
+ .brand img{width:68px}
+ .icon button{width:33px}
+ .access label{padding-inline:6px}
+ .access label:after{right:6px}
+ .tools{gap:4px}
+}
+@media(max-width:345px){
+ header{gap:6px}
+ .brand img{width:62px}
+ .access label{padding-inline:4px;gap:4px}
+ .access label:after{right:5px}
+}
+@media(max-width:690px) and (min-height:600px) and (max-aspect-ratio:2/3){
+ h1{display:flex;gap:17px;align-items:center;position:fixed;left:50%;top:calc(50% - 28.125vw - 26px);transform:translate(-50%,-100%);padding:0;border:0;font-size:21px;letter-spacing:.18em}
+ h1:before,h1:after{content:"";height:1px;width:36px;background:var(--hair)}
+ #stage.magnified~#interface h1{display:none}
+}
+@media(max-height:470px){
+ :root{--edge:10px}
+ header,footer{gap:5px}
+ header{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:20px}
+ footer{padding-bottom:max(7px,env(safe-area-inset-bottom));padding-top:26px}
+ h1{display:none}
+ .brand img{width:76px}
+ .focus button{font-size:14px;min-height:29px}
+ .icon button,.zoom button{width:33px}
+ .modes button{padding-inline:9px;min-height:28px}
+ .access label,.icon button,.zoom button,.journey a,.journey summary,#walk{height:34px;min-height:34px}
+ .journey a,.journey summary,#walk{padding:0 8px}
+ .access label{padding:0 6px}
+ .access label:after{right:6px}
+ #caption{font-size:11px}
+ #reset{width:54px}#reset svg{display:none}
+ .journey,.tools{gap:4px}
+}
+@media(max-width:640px) and (max-height:470px){
+ .brand img{width:63px}
+ .focus{gap:5px}.focus button{font-size:13px}
+ .access label span{display:none}
+ #caption{font-size:10px;letter-spacing:0}
+ .journey svg:not(summary svg){display:none}
+ .modes button{padding:0 6px;font-size:12px}
+ .journey a,.journey summary,#walk{padding:0 6px;font-size:12px}
+}
+@media(max-width:560px) and (max-height:470px){
+ header,footer{flex-wrap:wrap;justify-content:center}
+ .tools{margin-left:auto}
+ .modes{order:4;margin-inline:calc(50% - 77px);width:154px;justify-content:center}
+ .titlebar{width:100%;text-align:center}.focus{justify-content:center}
+ .journey a,.journey summary,#walk{padding:0 4px}
+ .zoom button{width:28px}#reset{width:43px}
+ details[open] nav{right:auto;left:0}
+}
+</style>
+</head>
+<body>
+<main id="stage" tabindex="0" aria-label="万界骰庭同框展示。点选画面放大，拖动平移，滚轮或双指缩放，按 0 复位，H 隐藏或恢复操作栏。">
+ <img id="art" width="2048" height="1152" src="stills/showcase-r12.webp" alt="万象花园的仙树、三门庭的长桌和遗失博物馆的旋梯同框俯视" fetchpriority="high" draggable="false">
+</main>
+<div id="feedback" role="status" class="glass" hidden><span id="message"></span><button id="retry" hidden>重试</button></div>
+<div id="interface">
+ <header>
+  <div class="brand">
+   <a href="../../index.html#ep00" title="返回制作台"><img src="../../assets/brand/the-human-game.svg" width="1100" height="494" alt="人间乐园 · THE HUMAN GAME"></a>
+   <h1>万界骰庭</h1>
+  </div>
+  <div class="modes glass" role="group" aria-label="展示比例">
+   <button id="compact" aria-pressed="true" title="过渡距离已压缩">三域同框</button>
+   <button id="atlas" aria-pressed="false" title="查看三维场景的实际空间关系">实际比例</button>
+  </div>
+  <div class="tools">
+   <div class="access glass">
+    <label><span>光照</span><select id="light" aria-label="光照" title="调整展示画面亮度"><option value="neutral">原光</option><option value="dim">柔暗</option><option value="bright">提亮</option></select></label>
+    <label><span>画质</span><select id="quality" aria-label="画质" title="自动使用标准图，精细加载高分辨率图"><option value="auto">自动</option><option value="high">精细</option></select></label>
+   </div>
+   <div class="icon glass">
+    <button id="clean" title="净画面 · 单击恢复（H）" aria-label="隐藏界面，单击恢复" aria-keyshortcuts="H"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.3"/></svg></button>
+    <button id="full" title="全屏（F）" aria-label="全屏" aria-keyshortcuts="F" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+   </div>
+  </div>
+ </header>
+ <footer>
+  <div class="titlebar">
+   <div class="focus" role="group" aria-label="局部放大">
+    <button data-focus="garden" aria-pressed="false" title="放大蟠桃仙树（1）">万象花园</button><i></i>
+    <button data-focus="court" aria-pressed="false" title="放大点名长桌（2）">三门庭</button><i></i>
+    <button data-focus="museum" aria-pressed="false" title="放大螺旋石阶（3）">遗失博物馆</button>
+   </div>
+   <span id="caption" aria-live="polite">过渡距离已压缩 · 点选画面看细节</span>
+  </div>
+  <div class="zoom glass" role="group" aria-label="视图缩放">
+   <button id="minus" title="缩小（−）" aria-label="缩小" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+   <button id="reset" title="复位（0）" aria-label="复位"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4H3v4m14-4h4v4M3 16v4h4m14-4v4h-4"/></svg><span id="ratio">100%</span></button>
+   <button id="plus" title="放大（+）" aria-label="放大"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+  </div>
+  <div class="journey">
+   <div class="glass">
+    <details id="cameras">
+     <summary>实景机位<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 10 4-4 4 4"/></svg></summary>
+     <nav aria-label="进入三维实景">
+      <a href="index.html?v=20270101-r12&amp;shot=cAtlas">三域俯瞰</a>
+      <a href="index.html?v=20270101-r12&amp;shot=gTree">蟠桃仙树</a>
+      <a href="index.html?v=20270101-r12&amp;shot=court">三门庭</a>
+      <a href="index.html?v=20270101-r12&amp;shot=mClock">钟表大厅</a>
+      <a href="index.html?v=20270101-r12&amp;shot=mShaft">螺旋石阶</a>
+     </nav>
+    </details>
+    <a id="tour" href="index.html?v=20270101-r12&amp;tour=6">两门连走</a>
+   </div>
+   <a id="walk" href="index.html?v=20270101-r12&amp;shot=court&amp;walk=1">进入步行<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a>
+  </div>
+ </footer>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const stage=$('stage'),menu=$('cameras'),quality=$('quality'),light=$('light');
+const focusButtons=[...document.querySelectorAll('[data-focus]')];
+const files={auto:'stills/showcase-r12.webp',high:'stills/showcase-hd-r12.webp',atlas:'stills/atlas-r11.webp'};
+const points={
+ compact:{garden:[.20,.5,2.65],court:[.5,.5,2.4],museum:[.79,.5,2.65]},
+ atlas:{garden:[.255,.368,2.45],court:[.5,.368,3.25],museum:[.847,.368,3.45],clock:[.68,.368,3.3],lounge:[.50,.82,3]}
+};
+let art=$('art'),mode='compact',requested=mode,tier='auto',region='',generation=0,notice;
+function say(text,keep=false){
+ clearTimeout(notice);$('message').textContent=text;$('feedback').hidden=!text;$('retry').hidden=!keep;
+ if(text&&!keep)notice=setTimeout(()=>{$('feedback').hidden=true},2500);
+}
+function appearance(){
+ art.style.filter={neutral:'none',dim:'brightness(.78)',bright:'brightness(1.25)'}[light.value];
+}
+function caption(){
+ $('caption').textContent=mode==='compact'?'过渡距离已压缩 · 点选画面看细节':'原场景比例 · 右门经钟厅通往旋梯';
+ for(const b of focusButtons)b.setAttribute('aria-pressed',String(b.dataset.focus===region));
+}
+async function selectView(next){
+ const version=++generation,level=quality.disabled?tier:quality.value;
+ requested=next;
+ const key=next==='atlas'?'atlas':level;
+ if(mode===next&&(mode==='atlas'||level===tier)&&art.naturalWidth){
+  stage.removeAttribute('aria-busy');say('');return
+ }
+ stage.setAttribute('aria-busy','true');
+ const pending=setTimeout(()=>{if(version===generation)say('正在载入画面…')},330);
+ try{
+  const image=new Image();
+  image.src=files[key];
+  await image.decode();
+  if(version!==generation)return;
+  const changed=mode!==next;
+  image.id='art';image.alt=next==='atlas'?'万界骰庭实景比例俯瞰，左接花园、右经钟表大厅到旋梯，下接休息区':'左园、圆庭、右馆三域同框';
+  image.draggable=false;
+  art.replaceWith(image);art=image;mode=next;
+  if(mode==='compact'){
+   tier=level;
+   quality.querySelector('[value="atlas"]')?.remove();
+   quality.value=tier;
+  }else{
+   quality.add(new Option('原图','atlas'));quality.value='atlas';
+  }
+  quality.disabled=mode==='atlas';
+  quality.title=quality.disabled?'实际比例仅提供原始截帧':'自动使用标准图，精细加载高分辨率图';
+  $('compact').setAttribute('aria-pressed',String(mode==='compact'));
+  $('atlas').setAttribute('aria-pressed',String(mode==='atlas'));
+  say('');appearance();
+  if(changed){stop();region='';pose={z:1,x:0,y:0};pointers.clear();stage.classList.remove('drag')}
+  paint();caption();
+ }catch(e){
+  if(version!==generation)return;
+  requested=mode;quality.value=mode==='atlas'?'atlas':tier;
+  say(art.naturalWidth?'未能切换画面，已保留当前视图':'画面载入失败',true);
+  $('retry').onclick=()=>{if(!quality.disabled)quality.value=level;selectView(next)};
+ }finally{
+  clearTimeout(pending);if(version===generation)stage.removeAttribute('aria-busy');
+ }
+}
+$('compact').onclick=()=>selectView('compact');
+$('atlas').onclick=()=>selectView('atlas');
+quality.onchange=()=>selectView(requested);
+light.onchange=appearance;
+if(!art.complete||!art.naturalWidth){
+ const first=setTimeout(()=>{if(!generation&&!art.complete)say('正在载入同框展示…')},400);
+ art.onload=()=>{clearTimeout(first);if(!generation)say('')};
+ const failed=()=>{if(!generation){say('画面载入失败',true);$('retry').onclick=()=>selectView('compact')}};
+ art.onerror=failed;if(art.complete)failed();
+}
+// x/y are the displacement of the image centre, in image-width and
+// image-height units at the current zoom. They survive viewport changes.
+let pose={z:1,x:0,y:0},w,h,vw,vh,animation=0;
+const pointers=new Map(),clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
+function bound({z,x,y}){
+ const bx=Math.max(0,(1-vw/(w*z))/2),by=Math.max(0,(1-vh/(h*z))/2);
+ return {z,x:clamp(x,-bx,bx),y:clamp(y,-by,by)}
+}
+function paint(){
+ const {z,x,y}=pose=bound(pose);
+ art.style.width=w+'px';
+ art.style.transform='translate(-50%,-50%) translate3d('+(x*w*z)+'px,'+(y*h*z)+'px,0) scale('+z+')';
+ stage.classList.toggle('magnified',z>1);
+ $('ratio').textContent=Math.round(z*100)+'%';$('minus').disabled=z<=1;$('plus').disabled=z>=6;
+}
+function stop(){cancelAnimationFrame(animation);animation=0}
+function measure(){
+ stop();vw=stage.clientWidth;vh=stage.clientHeight;
+ if(!vw||!vh)return;
+ w=Math.min(vw,vh*16/9);h=w*9/16;
+ paint();
+}
+function fly(target){
+ stop();const a=pose,b=bound(target),start=performance.now();
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){pose=b;paint();return}
+ function frame(t){
+  const u=clamp((t-start)/300,0,1),f=u*u*(3-2*u),z=a.z+(b.z-a.z)*f;
+  const move=k=>(a[k]*a.z*(1-f)+b[k]*b.z*f)/z;
+  pose={z,x:move('x'),y:move('y')};paint();
+  if(u<1)animation=requestAnimationFrame(frame)
+ }
+ animation=requestAnimationFrame(frame)
+}
+function reset(){region='';caption();fly({z:1,x:0,y:0})}
+function focusPoint(id){
+ if(region===id&&pose.z>1){reset();return}
+ const [x,y,z]=points[mode][id];
+ region=id;caption();
+ fly({x:.5-x,y:.5-y,z:Math.min(5,Math.max(z,Math.min(3.2,vh/h)))})
+}
+function zoom(scale,p={x:0,y:0},q=p){
+ stop();
+ const old=pose.z,z=clamp(old*scale,1,6);
+ pose={z,x:pose.x+(q.x/z-p.x/old)/w,y:pose.y+(q.y/z-p.y/old)/h};
+ if(region){region='';caption()}
+ paint()
+}
+function position(e){
+ const rect=stage.getBoundingClientRect();
+ return {x:e.clientX-rect.left-vw/2,y:e.clientY-rect.top-vh/2}
+}
+function inspect(p){
+ const x=.5+p.x/w/pose.z-pose.x,y=.5+p.y/h/pose.z-pose.y;
+ if(x<0||x>1||y<0||y>1)return;
+ if(pose.z>1){reset();return}
+ if(mode==='compact')focusPoint(x<.327?'garden':x>.674?'museum':'court');
+ else focusPoint(y>.66&&Math.abs(x-.5)<.17?'lounge':x<.395?'garden':x<.59?'court':x<.782?'clock':'museum');
+}
+for(const button of focusButtons)button.onclick=()=>focusPoint(button.dataset.focus);
+$('plus').onclick=()=>zoom(1.35);$('minus').onclick=()=>zoom(1/1.35);$('reset').onclick=reset;
+window.addEventListener('resize',measure);
+stage.addEventListener('wheel',e=>{
+ e.preventDefault();zoom(Math.exp(-clamp(e.deltaY*(e.deltaMode?15:1),-240,240)*.002),position(e))
+},{passive:false});
+let anchor=null;
+function pair(){
+ const [a,b]=pointers.values();
+ return {x:(a.x+b.x)*.5,y:(a.y+b.y)*.5,d:Math.max(1,Math.hypot(b.x-a.x,b.y-a.y))}
+}
+stage.onpointerdown=e=>{
+ if(e.button!==0||pointers.size>=2)return;
+ stop();stage.setPointerCapture(e.pointerId);
+ const p=position(e);pointers.set(e.pointerId,p);
+ anchor=pointers.size===1&&!menu.open?p:null;
+ if(pose.z>1)stage.classList.add('drag')
+};
+stage.onpointermove=e=>{
+ if(!pointers.has(e.pointerId))return;
+ const prev=pointers.size===2?pair():pointers.get(e.pointerId);
+ const p=position(e);pointers.set(e.pointerId,p);
+ if(anchor&&Math.hypot(p.x-anchor.x,p.y-anchor.y)>5)anchor=null;
+ if(pointers.size===2){const now=pair();zoom(now.d/prev.d,prev,now)}
+ else if(pose.z>1)zoom(1,prev,p)
+};
+function release(e){
+ if(!pointers.delete(e.pointerId))return;
+ if(!pointers.size){
+  stage.classList.remove('drag');
+  if(e.type==='pointerup'&&anchor){
+   if($('interface').hidden)clean();else inspect(position(e))
+  }
+ }
+ anchor=null;
+}
+stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=release;
+function clean(){
+ menu.open=false;
+ $('interface').hidden=!$('interface').hidden;
+ document.body.classList.toggle('clean',$('interface').hidden);
+ if($('interface').hidden){stage.focus({preventScroll:true});stage.blur()}
+}
+$('clean').onclick=clean;
+document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))menu.open=false});
+document.addEventListener('focusin',e=>{if(!menu.contains(e.target))menu.open=false});
+const full=$('full');
+if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){
+ full.hidden=false;
+ full.onclick=async()=>{
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+  catch{say('浏览器未开启全屏权限')}
+ };
+ document.addEventListener('fullscreenchange',()=>{
+  const label=document.fullscreenElement?'退出全屏':'全屏';
+  full.title=label+'（F）';full.setAttribute('aria-label',label);measure()
+ })
+}
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='SELECT')return;
+ const k=e.key.toLowerCase(),a={arrowleft:[-1,0],arrowright:[1,0],arrowup:[0,-1],arrowdown:[0,1]}[k];
+ if(k==='escape'){
+  if(menu.open){menu.open=false;menu.querySelector('summary').focus()}
+  else if($('interface').hidden)clean();else reset()
+ }else if(k==='h')clean();
+ else if(k==='f'&&!full.hidden)full.click();
+ else if(k==='+'||k==='=')zoom(1.35);
+ else if(k==='-')zoom(1/1.35);
+ else if(k==='0')reset();
+ else if(['1','2','3'].includes(k))focusPoint(['garden','court','museum'][+k-1]);
+ else if(a&&pose.z>1)zoom(1,{x:a[0]*60,y:a[1]*60},{x:0,y:0});
+ else return;
+ e.preventDefault()
+});
+measure();appearance();
+</script>
+</body>
+</html>
