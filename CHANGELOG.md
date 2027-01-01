@@ -1,5 +1,10 @@
 # 版本记录
 
+## 2027-01-01 · R17 林序 WebGPU 头肩试作
+
+- 在[独立目录](characters/lab/lin-xu/README.md)接入 Claudia 的 Zig、WebAssembly 和 WebGPU 渲染。导入林序自有网格、眼球、皮肤、发型和领片，提供离线单文件构建与三维检查。
+- 保留默认定妆图和手动三维切换。三轮静帧未达实拍标准，保留原八人造型室与线上入口。
+
 ## 2027-01-01 · R16 林序单人试作 · 审看分支
 
 - 在独立目录构建 Claudia 原版，增加[双机位拍摄与静帧对照工具](characters/lab/README.md)。

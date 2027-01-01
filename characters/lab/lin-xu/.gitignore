@@ -1,0 +1,10 @@
+/node_modules/
+/native17/
+/LinXu.html
+/repo/
+/data17/
+/app17/*.webp
+/lin17/core/linxu.bin
+/lin17/studio/textures/
+/lin17/studio/groom*.bin
+__pycache__/

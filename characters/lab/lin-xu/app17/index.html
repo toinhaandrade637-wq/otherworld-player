@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN" data-portrait="linxu" data-groom data-download-bytes="0">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e3e4e3">
+<title>人间乐园 · THE HUMAN GAME　/　林序</title>
+<link rel="icon" href="data:,">
+<style>
+:root{font-family:"PingFang SC","Microsoft Yahei",sans-serif;color:#222320;font-size:14px;--paper:#e1e2e1;--edge:clamp(18px,3.5vw,72px);--line:#2a2a2926}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);overflow:hidden}button,a{font:inherit;color:inherit}button{border:none;background:none;cursor:pointer;padding:0;touch-action:manipulation;letter-spacing:.055em}button:hover{color:#966438}button:focus-visible,a:focus-visible{outline:2px solid #a67238;outline-offset:3px}a{text-underline-offset:3px}button:disabled{opacity:.35;cursor:default}button[aria-pressed=true]{color:#201f1d;font-weight:650}
+[hidden],body.model .photoOnly,body:not(.model) .meshOnly{display:none!important}
+header,footer,aside,nav,#aids{position:fixed;z-index:2}header,footer{left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between}
+header{top:clamp(16px,4vh,46px);pointer-events:none}header>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:13px;font-size:14px;font-weight:600;letter-spacing:.16em}.brand span{font-size:9px;letter-spacing:.22em;font-weight:500;line-height:1.35;border-left:1px solid #2224;padding-left:14px}
+.mode{padding:4px;display:flex;background:#fafaf9af;border:1px solid #ffffff72;border-radius:40px;backdrop-filter:blur(18px);box-shadow:0 3px 18px #00000006}.mode button{padding:10px 19px;border-radius:32px;font-size:13px}.mode [aria-pressed=true]{background:#232423;color:#fff;font-weight:500}.mode svg{height:15px;vertical-align:-3px;margin-right:5px}
+#stage,#plate,canvas{position:absolute;inset:0;width:100%;height:100dvh}#stage{overflow:hidden}
+#plate{background:radial-gradient(ellipse at 49% 44%,#fafaf9 4%,#eeefed 60%,#dedfdd);display:flex;align-items:end;justify-content:center;touch-action:none}
+#photo{height:96%;width:100%;object-fit:contain;object-position:50% 100%;user-select:none;pointer-events:none;filter:drop-shadow(-8px 8px 18px #352d2210)}
+#photo.tall{height:90%;object-position:center;align-self:center}#photo.tight{height:min(100%,101vw);object-position:50% 100%}
+canvas{display:block;touch-action:none;cursor:grab;opacity:0}canvas:active{cursor:grabbing}
+.model canvas.ready{opacity:1}.model #plate{display:none}
+aside{left:var(--edge);top:38%;pointer-events:none}aside h1{margin:15px 0 10px -3px;font:500 clamp(39px,4.25vw,82px)/1.18 "Songti SC","STSong","SimSun",serif;letter-spacing:.14em}
+aside .roman{font:400 13px/1.3 Georgia,serif;letter-spacing:.36em}aside small{font:11px monospace;letter-spacing:.135em}aside p{margin:31px 0 0;font-size:12px;color:#63625d;letter-spacing:.17em}aside p:before{content:'';display:block;width:30px;height:1px;background:#888;margin-bottom:15px}
+nav{bottom:7.7vh;left:50%;transform:translateX(-50%);background:#fdfcf9e5;padding:6px 9px;border-radius:32px;display:flex;box-shadow:0 8px 28px #1d201818;backdrop-filter:blur(22px);white-space:nowrap}
+nav button{font-size:13px;padding:11px 19px;color:#5c5c56;border-radius:26px}nav button[aria-pressed=true]{background:#222321;color:white;font-weight:500}
+#aids{right:var(--edge);bottom:12vh;display:flex;flex-direction:column;gap:7px}#aids button{background:#fafaf9db;border-radius:26px;font-size:12px;min-height:39px;padding:0 16px}
+footer{bottom:max(15px,2.5vh);font:11px/1.55 Arial,sans-serif;color:#383938;gap:18px}
+footer small{font-size:inherit}footer small,footer output{background:#eeeef0dc;border-radius:4px;padding:4px 9px}footer output{font:11px monospace}
+#wait,[role=alert]{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);text-align:center;max-width:min(84vw,480px);line-height:1.75;font-size:14px}
+#wait:before{display:block;margin:0 auto 24px;content:'';width:25px;height:25px;border-radius:50%;border:1px solid #0002;border-top-color:#1b1c19;animation:spin .95s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}[role=alert]{white-space:pre-line}
+@media(max-aspect-ratio:1/1),(max-width:780px){
+.brand span,aside small,aside p,footer output{display:none}aside{top:calc(4vh + 48px);left:var(--edge)}aside h1{font-size:23px;margin:8px 0 3px}aside .roman{font-size:9px}.mode button{font-size:12px;padding:9px 12px}
+#stage{top:10dvh;height:78dvh}canvas,#plate{height:100%;max-height:154vw;top:50%;transform:translateY(-50%)}#plate{background:none}#photo.tight{height:100%;object-position:50% 50%}nav{bottom:8.6dvh;padding:4px;max-width:98vw}nav button{padding:10px clamp(8px,3vw,15px);font-size:12px}#aids{right:14px;bottom:17dvh;gap:4px}#aids button{padding:0 9px;min-height:32px;font-size:11px}
+footer{justify-content:center;font-size:10px;text-align:center;bottom:2vh}footer small{background:#ffffff91} }
+@media(max-height:540px){aside{display:none}header{top:8px}footer{bottom:4px;font-size:9px}nav{bottom:36px}nav button{font-size:11px;padding:6px 11px}#aids{bottom:16%}}
+</style></head>
+<body>
+<div id="panel" hidden></div>
+<div id="stage">
+<canvas aria-label="林序的实时三维头肩模型，可拖动旋转"></canvas>
+<div id="plate"><img id="photo" alt="林序定妆图" draggable="false"></div>
+<div id="wait" hidden>正在加载林序的三维模型</div>
+<p role="alert" hidden></p>
+</div>
+<header>
+<div class="brand">人间乐园 <span>THE HUMAN<br>GAME</span></div>
+<div class="mode"><button id="still" aria-pressed="true">定妆图</button><button id="mesh" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M10 1 18 5.5V14.5L10 19 2 14.5V5.5Z M2 5.5 10 10 18 5.5M10 10V19"/></svg>三维人物</button></div>
+</header>
+<aside><small>01 &nbsp; / &nbsp; CAST</small><h1>林序</h1><div class="roman">LIN XU</div><p class="photoOnly">定妆照</p><p class="meshOnly">头肩模型</p></aside>
+<nav aria-label="定妆图景别" class="photoOnly" id="phNav">
+<button data-ph="full">全身</button><button data-ph="half">半身</button><button data-ph="face">特写</button><button data-ph="side">侧面</button><button data-ph="back">背面</button>
+</nav>
+<nav class="meshOnly" id="meshNav" aria-label="三维角度">
+<button data-yaw="0">正面</button><button data-yaw="-0.64">斜面</button><button data-yaw="-1.53">左侧</button><button data-yaw="3.03">背面</button><button data-yaw="1.57">右侧</button>
+</nav>
+<div id="aids" class="meshOnly">
+<button id="life" aria-pressed="false">自然眨眼</button>
+<button id="detail" aria-pressed="false">眼部特写</button>
+<button id="home">复位</button></div>
+<footer><small>林序改编版　Based on <a href="https://github.com/ddalcu/super-real" target="_blank" rel="noopener noreferrer">super-real</a> by David Dalcu　<button id="credits">许可</button></small><output id="tip">滚轮切换景别</output></footer>
+<dialog id="license"><form method="dialog"><button autofocus>关闭</button></form><h3>林序 · 改编版</h3><p>改编自 <a href="https://github.com/hidoba/claudia.actor/tree/8996021b7f17e76a9d71eca8c226ab709e116cdc" target="_blank" rel="noopener noreferrer">Claudia</a>，程序及对应源码随同制作工程提供。</p><pre style="white-space:pre-wrap;max-width:min(72vw,650px);max-height:48vh;overflow:auto;line-height:1.5"></pre></dialog>
+<script>
+if(/iPad|iPhone|Android/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform)))document.documentElement.dataset.ios=''
+const get=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)]
+let activate,model=false,angle='face',live=false,pending=false
+window.enterStudio=new Promise(resolve=>activate=resolve)
+const pressed=(el,state)=>el.setAttribute('aria-pressed',String(state))
+function photo(key){
+ const im=get('photo'),btn=document.querySelector('[data-ph="'+key+'"]')
+ im.src='p00'+key+'.webp'
+ im.alt='林序 · 定妆图 · '+btn.textContent
+ im.className=key==='face'?'tight':key==='half'?'':'tall'
+ for(const el of all('[data-ph]'))pressed(el,el===btn)
+ angle=key
+}
+const controls=()=>all('#meshNav button,#aids button')
+function update(){
+ const l=window.lin
+ if(!model||!l)return
+ const view=l.view,delta=a=>Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))
+ for(const b of all('[data-yaw]'))pressed(b,delta(view.yaw-Number(b.dataset.yaw))<.08)
+ get('detail').textContent=view.zoom>1.5?'回到肩像':'眼部特写'
+ pressed(get('detail'),view.zoom>1.5)
+ const t='WebGPU　'+Math.round(l.input[0])+' × '+Math.round(l.input[1])+'　·　拖动旋转　滚轮缩放'
+ if(get('tip').textContent!==t)get('tip').textContent=t
+}
+function mode(on){
+ model=on;window.stageHidden=!on
+ document.body.classList.toggle('model',model)
+ pressed(get('still'),!on);pressed(get('mesh'),on)
+ for(const b of controls())b.disabled=!window.lin
+ get('wait').hidden=!on||!!window.lin||!document.querySelector('[role=alert]').hidden
+ document.querySelector('[role=alert]').style.display=on?'':'none'
+ if(!on){get('tip').textContent='滚轮切换景别';return}
+ if(!window.lin){get('tip').textContent='WebGPU　·　准备中';activate();return}
+ update();window.lin.wake()
+}
+function select(yaw){
+ if(!window.lin)return
+ const side=Math.abs(yaw)>1.2&&Math.abs(yaw)<2.8
+ window.lin.select(yaw,side?-.16:yaw===3.03?-.09:-.11,1.04)
+}
+get('credits').onclick=async()=>{
+ get('license').showModal()
+ document.querySelector('pre').textContent=window.notices||await Promise.all(['NOTICE','LICENSE'].map(f=>fetch(f).then(x=>x.text()))).then(t=>t.join('\n'))
+}
+get('still').onclick=()=>mode(false)
+get('mesh').onclick=()=>mode(true)
+for(const b of all('[data-ph]'))b.onclick=()=>photo(b.dataset.ph)
+for(const b of all('[data-yaw]'))b.onclick=()=>select(Number(b.dataset.yaw))
+get('home').onclick=()=>select(0)
+get('detail').onclick=()=>{
+ const v=window.lin.goal
+ if(v.zoom>1.5)return select(0)
+ window.lin.select(0,-.11,2.35);v.panY=.098
+}
+get('life').onclick=()=>{
+ live=!live;window.lin.play(live)
+ pressed(get('life'),live);get('life').textContent=live?'静止观察':'自然眨眼'
+}
+document.querySelector('canvas').ondblclick=()=>select(0)
+const sequence=['full','half','face']
+let rolled=0,wheel=0,fromY=0
+const step=dir=>photo(sequence[Math.min(2,Math.max(0,(sequence.includes(angle)?sequence.indexOf(angle):1)+dir))])
+get('plate').addEventListener('wheel',e=>{
+ e.preventDefault()
+ if(performance.now()-rolled<240)return
+ wheel+=e.deltaY
+ if(Math.abs(wheel)<18)return
+ step(wheel<0?1:-1);wheel=0;rolled=performance.now()
+},{passive:false})
+get('plate').onpointerdown=e=>{fromY=e.clientY;get('plate').setPointerCapture(e.pointerId)}
+get('plate').onpointerup=e=>{if(Math.abs(e.clientY-fromY)>34)step(e.clientY>fromY?-1:1)}
+addEventListener('keydown',e=>{
+ if(get('license').open||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return
+ e.preventDefault()
+ if(e.key==='Home')return model?select(0):photo('face')
+ const dir=e.key==='ArrowLeft'||e.key==='ArrowDown'?-1:1
+ if(!model)return step(dir)
+ if(!window.lin)return
+ const v=window.lin.goal,zoom=e.key==='ArrowUp'||e.key==='ArrowDown'
+ window.lin.select(v.yaw+(zoom?0:dir*.25),v.pitch,Math.max(.91,Math.min(3.8,v.zoom*(zoom?Math.pow(1.15,dir):1))))
+})
+addEventListener('lin-frame',update)
+addEventListener('lin-error',()=>{get('wait').hidden=true;get('tip').textContent='WebGPU 不可用'})
+addEventListener('lin-ready',()=>{get('wait').hidden=true;for(const b of controls())b.disabled=false;update()})
+photo('face')
+mode(!!window.manualReview||new URLSearchParams(location.search).get('mode')==='3d'||location.hash==='#3d')
+</script>
+<script type="module" src="avatar.js"></script>
+</body></html>
