@@ -4,7 +4,7 @@
 <style>body{background:#181715;color:#f6ebd7;max-width:940px;margin:auto;padding:24px;font:15px/1.7 sans-serif}a{color:#ecbd78}iframe{width:100%;aspect-ratio:2.15;border:none}pre{white-space:pre-wrap}h1{font:24px serif}</style>
 </head><body>
 <a href="../../index.html#ep00">返回制作台</a><h1>万界骰庭 · 路线复测</h1>
-<iframe title="勘景场景" id="frame" src="index.html?eco&amp;v=r11.1"></iframe>
+<iframe title="勘景场景" id="frame" src="index.html?eco&amp;v=r21"></iframe>
 <pre id="status">正在准备 WebGL 场景…</pre>
 <script type="module">
 import {layout,basinWakes} from './museum.js?v=r8';
@@ -51,7 +51,7 @@ try {
  const block=api.verifyBlocking();
  check(block.samples===8646&&block.spacing>=.64&&block.aspects===4,'六人走位间距不足');
  const {cameras,groups}=api.getStudioState();
- check(cameras.length===35&&new Set(cameras.map(s=>s.id)).size===35,'机位数或编号异常');
+ check(cameras.length===37&&new Set(cameras.map(s=>s.id)).size===37,'机位数或编号异常');
  const routes=groups.find(g=>g.id==='route').items,rows=api.verify();
  check(routes.length===7&&rows.length===42,'路线数或采样组数异常');
  for(const r of rows){
@@ -88,7 +88,25 @@ try {
  }
  check(api.inspect().feet[2]>3&&Object.values(api.inspect().doors).every(v=>v===0),'回庭终点或关门异常');
  api.setCamera('court');
- check(cameras[1].id==='cAtlas'&&cameras[2].id==='cZenith','俯视机位未排在三门庭后');
+ check(cameras.slice(0,5).map(c=>c.id).join(',')==='court,cSky,mRift,cAtlas,cZenith','三域俯视和断桥应排在三门庭后');
+ const canvas=w.document.querySelector('#view'),url=w.location.href;
+ const cancelled=api.setCamera('cSky');
+ api.setCamera('court');
+ check(!await cancelled&&api.inspect().active==='court','切走后仍强制升到俯视');
+ for(const id of ['cSky','mRift']){
+  const button=w.document.querySelector('#quickShots [data-shot="'+id+'"]');
+  check(button?.offsetWidth,'底栏缺少机位 '+id);
+  button.click();
+  for(let i=0;i<600&&api.inspect().active!==id;i++)await wait(100);
+  const a=api.inspect();
+  check(a.active===id&&a.compact&&a.looking[1]<-.9999&&button.getAttribute('aria-pressed')==='true','俯视方向或机位选中有误 '+id);
+  check(w.location.href===url&&canvas===w.document.querySelector('#view'),'切机位更换了页面或画布');
+  api.invoke('space:walk');
+  check(api.inspect().zone===(id==='mRift'?'断桥 · 南段':'三门庭'),'步行落点错误 '+id);
+  api.invoke('space:walk');
+  check(api.inspect().active===id&&api.inspect().mode==='orbit','退出步行偏离机位');
+ }
+ api.setCamera('court');
  const loading=api.setCamera('cAtlas');
  api.setCamera('court');
  check(await loading===false&&api.inspect().active==='court','被取消的俯视请求覆盖了新机位');
@@ -161,7 +179,7 @@ try {
  api.setCamera('court');
  check(!api.inspect().wading.live,'切机位后仍有脚印');
  check(api.capture().startsWith('data:image/png;base64,'),'无法截取 PNG');
- el.textContent=['通过 · 35 个机位编号、三域俯视与步行切换、34 秒长镜头定位及倒放、42 组地面采样、六人排演 '+block.samples+' 个脚点（四种画幅，吊索视线检查，最近中心距 '+block.spacing+' 米）、两门连走四次过门、启动分段计时、回望走廊前后碰撞一致、画质切换与门雕恢复、折返、接手、实际涉水、停步消散、跳转清除与 PNG 输出。','',
+ el.textContent=['通过 · 37 个机位编号、三域俯视与步行切换、34 秒长镜头定位及倒放、42 组地面采样、六人排演 '+block.samples+' 个脚点（四种画幅，吊索视线检查，最近中心距 '+block.spacing+' 米）、两门连走四次过门、启动分段计时、回望走廊前后碰撞一致、画质切换与门雕恢复、折返、接手、实际涉水、停步消散、跳转清除与 PNG 输出。','',
  '圆墙半径 '+circle.radius+' 米，弧段采样 '+circle.vertices+' 点，最大弦高 '+(circle.sag*1000).toFixed(2)+' 毫米。正反环行共 '+circle.steps+' 步，检查两侧闭门、前厅止步与走廊双向通行。','',
  '七条路线正反向每 4 厘米测一次，共 '+view.samples+' 段。最大视线变化 '+view.peak+'°，最大视高变化 '+(view.lift*100).toFixed(2)+' 厘米。模拟长帧快进，最大转角 '+view.maxFrame+'°。涉水低头、抬头均保持原脚点。','',
  ...rows.filter(r=>r.dir===1&&!r.pull).map(r=>routes[r.id].label+'   /   '+r.samples+' 点   /   最大台阶 '+r.maxStep+' 米')].join('\n');

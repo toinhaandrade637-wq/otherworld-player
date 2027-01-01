@@ -62,6 +62,9 @@ export function vault(K,root){
   const r=Math.hypot(x,z),a=Math.atan2(-z,-x);
   const level=Math.abs(feetY)<.245;
   if(level){
+   // Keep a margin for feet at the rubble and around the four parapet piers.
+   if(Math.abs(z)>6.46&&Math.abs(z)<7.94&&Math.abs(Math.abs(x-axis)-1.30)<.34)return null;
+   if(onSpan(x,z))return 0;
    if(x> -8.66&&x< -7.17&&Math.abs(Math.abs(z)-1.41)<.32)return null;
    // The jambs of the clock arcade narrow the deck before the gallery opens.
    if(x>=-13.51&&x<=-7.79&&Math.abs(z)<=(x<-12.32?1.38:1.04))return 0;
@@ -80,7 +83,8 @@ export function vault(K,root){
  }
 
  // Upper ambulatory with individually jointed courses.
- arc(joint,7.39,12.48,-.035,.84,0,tau,120);
+ // Mortar is recessed 12 mm under the flags, including at the bridge mouths.
+ arc(joint,7.39,12.48,-.012,.863,0,tau,120);
  for(let j=0;j<100;j++){
   const a=j*tau/100;
   for(let k=0;k<5;k++){
@@ -142,8 +146,89 @@ export function vault(K,root){
  }
  const sequence=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n,i));
  const gate=Math.asin(1.41/7.45);
- fence(sequence(72,t=>pt(gate+t*(tau-2*gate),7.45,0)));
- arc(stone,7.36,7.59,.096,.18,gate,tau-2*gate,96);
+ // Two separate remains of a north–south crossing. They sit above the spiral,
+ // east of its axis, so the shallowest descending treads still have headroom.
+ const axis=1.12,half=1.34,lip=2.68,stop=3.15;
+ // Absolute z coordinates along each broken edge, from west to east.
+ const cuts=[
+  [2.52,2.3,2.42,1.98,2.21,1.76,2.08,1.97,2.37,2.55,2.26,2.63,2.57],
+  [2.29,2.58,2.28,2.45,2.06,2.29,1.99,2.19,1.84,2.02,2.33,2.27,2.55]
+ ];
+ const onSpan=(x,z)=>Math.abs(x-axis)<=half-.33&&Math.abs(z)>=lip&&Math.abs(z)<=8.01;
+ function ruin(){
+  const lo=Math.acos(-(axis-half+.04)/7.45),hi=Math.acos(-(axis+half-.04)/7.45);
+  for(const [a,b] of [[gate,lo],[hi,tau-hi],[tau-lo,tau-gate]]){
+   fence(sequence(Math.ceil((b-a)*12),t=>pt(a+t*(b-a),7.45,0)));
+   arc(stone,7.36,7.59,.096,.18,a,b-a,Math.ceil((b-a)*16));
+  }
+  const chalk=mat('split limestone',0xb3ad99,.81,.04,'stone',1.65);
+  const face=mat('fresh break',0x918979,.86,0,'stone',1.03);
+  const cap=mat('parapet',0x8c9693,.68,.15,'stone',.66);
+  const deck=[cap,slab,edge,stone,cap];
+  let k=421;
+  const rand=()=>((k=Math.imul(k,1664525)+1013904223>>>0)/4294967296);
+  const xs=i=>axis-half+i*half/6;
+  for(const s of [-1,1]){
+   const z=i=>s*cuts[+(s>0)][i];
+   // A thick masonry core with a stepped, irregular underside. Its top skin
+   // follows the same polyline, so neither face spans the void.
+   function block(points,y,d,m){
+    const outline=new T.Shape(points.map(([x,z])=>new T.Vector2(x,-z)));
+    const g=new T.ExtrudeGeometry(outline,{depth:d,bevelEnabled:false});
+    g.rotateX(-pi/2);
+    mesh(root,g,m,0,y-d,0);
+   }
+   for(let j=0;j<4;j++){
+    const a=j*3,b=a+3;
+    const path=Array.from({length:4},(_,i)=>[xs(a+i),z(a+i)]);
+    const row=path.map(([x,w])=>[x,w+s*(.05+.17*rand())]);
+    // Fill the joints to the same level as the gallery bed. Keep the soffit
+    // fixed for the stair below, and stop at each individual fracture.
+    block([...row,[xs(b),s*7.65],[xs(a),s*7.65]],-.012,.362+.1*rand(),j%2?face:base);
+    block([...path,[xs(b),s*2.92],[xs(a),s*2.92]],.014,.091,j%2?chalk:edge);
+   }
+   for(let i=0;i<12;i++){
+    const x=(xs(i)+xs(i+1))*.5,t=(z(i)+z(i+1))*.5;
+    const piece=mesh(root,new T.DodecahedronGeometry(.144),i%3?face:chalk,x,-.13-rand()*.125,t+.055*s);
+    piece.scale.set(1.18,.67+rand()*.9,1.02);piece.rotation.z=rand();
+    if(i%3!==2)rod(root,joint,[xs(i),.017,z(i)],[xs(i)+rand()*.25-.13,.017,z(i)+s*(.18+rand()*.38)],.009,.005,4);
+   }
+   for(let row=0;row<8;row++){
+    const baseZ=2.92+row*.58;
+    const cols=row%2?4:3;
+    for(let j=0;j<cols;j++){
+     const w=2*half/cols;
+     box(root,deck[Math.floor(rand()*deck.length)],axis-half+(j+.5)*w,-.033,s*(baseZ+.29),w-.012,.09,.57);
+    }
+   }
+   for(const sign of [-1,1]){
+    const x=axis+sign*(half-.04),rootZ=Math.sqrt(7.45**2-x*x);
+    box(root,cap,x,.054,s*5.14,.184,.117,4.54);
+    box(root,copper,x-sign*.153,.017,s*5.17,.041,.009,4.46);
+    const last=sign===s?3.20:3.63;
+    const pts=sequence(8,t=>[x,0,s*(rootZ+(last-rootZ)*t)]);
+    fence(pts);
+    const tip=[x+sign*.12,sign===s?.62:.31,s*(last-.71)];
+    rod(root,copper,[x,1.01,s*last],tip,.049,.031,7);
+    rod(root,black,[x,.38,s*last],[x+.055*sign,.23,s*(last-.43)],.025,.014,6);
+    const p=group(root,x,0,s*rootZ);
+    box(p,slab,0,.49,0,.32,.97,.32);
+    box(p,edge,0,1,0,.415,.106,.415);
+    box(p,black,0,1.1,0,.29,.11,.29);
+    cyl(p,lamp,0,1.31,0,.116,.087,.32,6);
+    cyl(p,copper,0,1.52,0,.034,.18,.13,6);
+    glow(p,0,1.31,0,0xffb165,1.27,.42);
+    rod(root,black,[x,-1.64,s*7.48],[x,-.4,s*6.5],.101,.085,7);
+    for(let j=0;j<12;j++){
+     const r=.042+rand()*.089;
+     const rock=mesh(root,new T.DodecahedronGeometry(r),j%3?chalk:face,
+       axis+sign*(.85+rand()*.38),.02+r*.41,s*(2.69+rand()*.66));
+     rock.scale.set(1.13,.62,1.37);rock.rotation.y=rand()*pi;
+    }
+   }
+  }
+ }
+ ruin();
  for(let s of [-1,1]){
   fence(sequence(3,t=>[-13.48+1.9*t,0,s*1.72]));
   fence(sequence(5,t=>[-8.33+2.51*t,0,s*1.41]));
@@ -379,5 +464,5 @@ export function vault(K,root){
  }
  arc(copper,.69,.835,11.29,.126,0,tau,36,roof);
  cyl(roof,enamel,0,11.264,0,.686,.686,.047,40);
- return {ground,roof};
+ return {ground,roof,ruin:{axis,stop,onSpan}};
 }

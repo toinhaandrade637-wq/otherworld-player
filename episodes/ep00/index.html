@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#16110f"><title>万界骰庭 · 人间乐园</title><link rel="icon" href="data:,">
-<script type="importmap">{"imports":{"./props.js":"./props.js?v=r11","./draft.js":"./draft.js?v=r8","three":"../../assets/props/vendor/three-r170/three.module.min.js","./blocking.js":"./blocking.js?v=r11","./court.js":"./court.js?v=r11","./finish.js":"./finish.js?v=r11","./garden.js":"./garden.js?v=r8","./kit.js":"./kit.js?v=r4","./light.js":"./light.js?v=r8","./museum.js":"./museum.js?v=r8","./main.js":"./main.js?v=r20","./walk.js":"./walk.js?v=r8","./doors.js":"./doors.js?v=r7","./passage.js":"./passage.js?v=r8","./plan.js":"./plan.js?v=r8"}}</script>
+<meta name="theme-color" content="#16110f"><title>万界骰庭 · 人间乐园 · THE HUMAN GAME</title><link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"./props.js":"./props.js?v=r11","./draft.js":"./draft.js?v=r8","three":"../../assets/props/vendor/three-r170/three.module.min.js","./blocking.js":"./blocking.js?v=r11","./court.js":"./court.js?v=r11","./finish.js":"./finish.js?v=r11","./garden.js":"./garden.js?v=r8","./kit.js":"./kit.js?v=r4","./light.js":"./light.js?v=r8","./museum.js":"./museum.js?v=r8","./main.js":"./main.js?v=r21","./walk.js":"./walk.js?v=r8","./doors.js":"./doors.js?v=r7","./passage.js":"./passage.js?v=r8","./plan.js":"./plan.js?v=r8"}}</script>
 <link rel="modulepreload" href="../../assets/props/vendor/three-r170/three.module.min.js">
-<link rel="modulepreload" href="./main.js?v=r20">
+<link rel="modulepreload" href="./main.js?v=r21">
 <link rel="preload" as="image" href="./art/garden.webp" crossorigin>
 <link rel="preload" as="image" href="./art/museum.webp" crossorigin>
 <link rel="preload" as="image" href="./art/seal.webp" crossorigin>
@@ -15,7 +15,7 @@
 {
  const shot=new URLSearchParams(location.search).get('shot');
  const overhead=shot==='cAtlas'||shot==='cZenith';
- if(overhead&&top===self){
+ if(overhead&&!window.frameElement?.hasAttribute('data-portal-frame')){
   const image=document.createElement('link');
   image.rel='preload';image.as='image';image.href='stills/'+shot+'.webp?v=r11';
   document.head.append(image);
@@ -25,6 +25,7 @@
  const extra=['controls/OrbitControls.js','utils/BufferGeometryUtils.js','environments/RoomEnvironment.js'];
  const urls=Object.keys(imports).filter(k=>k!=='three'&&k!=='./main.js').map(k=>imports[k]);
  if(overhead)urls.unshift('./atlas.js?v=r20');
+ if(shot==='cSky'||shot==='mRift')urls.unshift('./showcase-world.js?v=r21','./showcase-court.js?v=r20','./showcase-garden.js?v=r13','./showcase-vault.js?v=r21','./lens/roles.js?v=r20','./lens/cast.js?v=r20');
  for(const href of [...extra.map(k=>new URL(k,lib)),...urls]){
   const link=document.createElement('link');link.rel='modulepreload';link.href=href;document.head.append(link)
  }
@@ -40,18 +41,40 @@ button,select,.panel{background:#180f0de8;border:1px solid #ffe3b04a;border-radi
 #load.survey.zenith img{height:min(100vh,129.0323vw);width:auto;max-width:none}
 #introStatus{position:absolute;bottom:8vh;width:max-content;max-width:95vw;background:#130d0aed;border:1px solid #dfbd8352;border-radius:12px;padding:12px 18px;font-size:14px;letter-spacing:1px}
 #note{top:23%;pointer-events:none;font-size:13px}
-header{display:flex;position:fixed;top:14px;left:16px;right:16px;align-items:center;gap:8px;flex-wrap:wrap}
-.game-mark{width:clamp(90px,11vw,132px);height:auto;filter:drop-shadow(0 2px 4px #0009)}
+:root{--edge:clamp(7px,1.6vw,32px)}
+header{
+ display:grid;align-items:center;position:fixed;gap:clamp(5px,.55vw,10px);
+ top:max(12px,env(safe-area-inset-top));left:max(var(--edge),env(safe-area-inset-left));right:max(var(--edge),env(safe-area-inset-right));
+ grid-template-columns:auto minmax(0,1.16fr) minmax(0,.9fr) minmax(0,1fr) 82px 58px 114px 114px 58px 41px;
+ grid-template-areas:"brand shot route action walk white light quality capture full";
+}
+.brand{grid-area:brand;display:flex;align-items:center;gap:15px;color:inherit;text-decoration:none}
+.game-mark{width:clamp(92px,9vw,132px);height:auto;filter:drop-shadow(0 2px 4px #0009)}
+.brand b{font:600 19px serif;letter-spacing:.1em;text-shadow:1px 2px 8px #000;margin-right:12px;white-space:nowrap}
+#shot{grid-area:shot}#route{grid-area:route}#action{grid-area:action}#walk{grid-area:walk}#white{grid-area:white}
+#lighting{grid-area:light}#quality{grid-area:quality}#png{grid-area:capture}#full{grid-area:full}
+header button,header select{width:100%;min-width:0;min-height:39px;white-space:nowrap}
+header button{padding-inline:4px}
+#full{display:grid;place-items:center}
+#full svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 header select{
- min-width:0;max-width:20vw;min-height:38px;color-scheme:dark;appearance:none;-webkit-appearance:none;
- padding-right:28px!important;background-color:#211310f2;color:#fff1d9;
+ color-scheme:dark;appearance:none;-webkit-appearance:none;text-overflow:ellipsis;
+ padding-inline:10px 24px;background-color:#211310f2;color:#fff1d9;
  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
  background-position:right 14px center,right 9px center;background-size:5px 5px;background-repeat:no-repeat
 }
-header select:focus-visible{outline:2px solid #f0c88f;outline-offset:2px}
+:is(a,button,select):focus-visible{outline:2px solid #f0c88f;outline-offset:2px}
 header option{background:#211310;color:#fff1d9}
 @media(forced-colors:active){header select{appearance:auto;background-image:none}}
-header b{font:600 19px serif;letter-spacing:.1em;text-shadow:1px 2px 8px #000;margin-right:auto}
+#quickShots{
+ display:flex;position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+ width:max-content;max-width:calc(100vw - 2 * var(--edge));padding:4px;gap:3px;
+ background:#150f0de6;border:1px solid #edca9050;box-shadow:0 4px 22px #0006;border-radius:12px;
+}
+#quickShots button{border:0;border-radius:7px;min-height:38px;padding:0 clamp(9px,1.1vw,21px);white-space:nowrap}
+#quickShots button[aria-pressed=false]:not(:hover,:focus-visible){background:transparent}
+#quickShots button[aria-pressed=true]{background:#efc88e;color:#29160e}
+body.clean #quickShots,body.embed #quickShots{display:none}
 #tray{position:fixed;left:50%;bottom:23px;transform:translateX(-50%);max-width:96vw;width:max-content;display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;box-shadow:0 4px 22px #0006}
 #tray label{font-size:12px;color:#c7ad8c}#tray button{padding:5px 10px;background:#fff1dd15;white-space:nowrap}#tray button:hover{background:#634325}
 #seek{width:min(23vw,330px)}#meter{font:12px monospace}#where{font-weight:600;letter-spacing:1px;padding:0 5px}
@@ -59,37 +82,61 @@ header b{font:600 19px serif;letter-spacing:.1em;text-shadow:1px 2px 8px #000;ma
 #pad button:first-child{grid-column:2/3}#pad button:nth-child(2){grid-column:1/2}
 body.clean header,body.clean #tray,body.clean #pad,body.embed header{display:none}
 #plan{position:fixed;bottom:100px;left:18px;width:min(426px,86vw,70vh);height:auto;border:1px solid #caa67d70;box-shadow:0 6px 26px #0006;cursor:pointer;border-radius:12px}body.clean #plan{display:none}@media(max-width:760px){#plan{top:62px;bottom:auto;width:min(76vw,63vh);left:10px}}@media(max-height:480px){#plan{top:45px;width:54vh;bottom:auto}}
-header #shot{width:clamp(135px,14vw,220px)}
-header #route{width:clamp(104px,11vw,186px)}
-#lighting,#quality{width:115px}
-header button{white-space:nowrap}
-@media(min-width:1101px){#action{width:clamp(140px,14vw,220px)}}
-@media(max-width:1310px){header b{display:none}.game-mark{margin-right:auto;max-width:100%}}
-@media(max-width:1100px){
- header{display:grid;grid-template-columns:88px minmax(110px,1fr) 112px 112px 62px 60px;gap:5px}
- header select,header #shot,header #route,#lighting,#quality{width:100%;max-width:none}
- #lighting,#quality{grid-row:1}
- #lighting{grid-column:3}#quality{grid-column:4}
- .game-mark{width:88px}#white{grid-area:1/5}#walk{grid-area:1/6}#png{grid-area:2/6}
- #route{grid-area:2/2}#action{grid-area:2/3/3/6}
+@media(max-width:1199px){.brand b{display:none}}
+@media(max-width:1050px){
+ header{font-size:13px;grid-template-columns:88px minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1fr) 69px 48px 102px 102px 48px 38px}
+ .game-mark{width:88px}
+ header select{padding-inline:7px 19px;background-position:right 10px center,right 5px center}
 }
-@media(max-width:630px){
- header{grid-template-columns:1fr 1fr minmax(61px,auto);font-size:12px}
+@media(max-width:910px){
+ header{grid-template-columns:88px minmax(0,1fr) 105px 105px 70px 48px;
+  grid-template-areas:"brand shot light quality capture full" "brand route action action walk white"}
+ header button,header select{min-height:36px}
+}
+@media(max-width:760px){
+ header{top:max(7px,env(safe-area-inset-top));gap:4px}
+ #quickShots{bottom:max(9px,env(safe-area-inset-bottom));font-size:13px}
+ #tray{font-size:12px;bottom:max(9px,env(safe-area-inset-bottom));max-width:94vw;padding:7px}
+ #help{display:none}#seek{width:39vw}
+}
+@media(max-width:600px){
+ header{grid-template-columns:1fr 1fr .56fr .44fr;font-size:12px;
+  grid-template-areas:"brand light quality quality" "shot route walk walk" "action white capture full"}
  .game-mark{width:min(90px,26vw)}
- header select{min-height:33px;padding-left:6px!important;padding-right:19px!important;background-position:right 10px center,right 5px center}
- #shot{grid-area:1/2}#walk{grid-area:1/3}
- #route{grid-area:2/1}#action{grid-area:2/2}#png{grid-area:2/3}
- #lighting{grid-area:3/1}#quality{grid-area:3/2}#white{grid-area:3/3}
+ header select,header button{min-height:34px;padding-block:5px}
+ header select{padding-inline:5px 17px}
+ #quickShots{display:grid;width:min(410px,96vw);grid-template-columns:repeat(12,1fr);font-size:12px;gap:2px}
+ #quickShots button{grid-column:span 3;min-height:34px;padding:0}
+ #quickShots button:nth-child(n+5){grid-column:span 4}
 }
-@media(max-width:760px){header{top:7px;left:7px;right:7px;gap:4px}header b{display:none}button,select{padding:6px 9px}#tray{font-size:12px;bottom:9px;max-width:94vw;padding:7px}#help{display:none}#seek{width:39vw}}
+@media(max-height:470px){
+ header{top:max(4px,env(safe-area-inset-top))}
+ header select,header button,#quickShots button{min-height:30px;padding-block:3px}
+ #quickShots{bottom:max(5px,env(safe-area-inset-bottom))}
+}
 #pushDoor{background:#f0d29d;color:#321e13;border:0;font-weight:bold;padding-inline:16px}
 #pushDoor:disabled{background:#d2ad7735;color:#ffeec9;font-weight:normal}
 </style></head>
 <body>
 <canvas id="view" tabindex="0" aria-label="万界三维场景，拖动环视，滚轮缩放，WASD 步行"></canvas>
-<header hidden id="menu"><b>万界骰庭</b><select id="shot" aria-label="机位"></select><select id="route" aria-label="路线"><option value="">选择路线</option></select><button id="walk">步行</button><select id="action" aria-label="空间操作"></select><select id="lighting" aria-label="光照"></select><select id="quality" aria-label="画质">
+<header hidden id="menu">
+<select id="shot" aria-label="机位"></select><select id="route" aria-label="路线"><option value="">选择路线</option></select>
+<select id="action" aria-label="空间操作"></select><button id="walk">步行</button>
+<button id="white" aria-pressed="false" aria-keyshortcuts="B" title="切换全场白模与原材质（B）">白模</button>
+<select id="lighting" aria-label="光照"></select><select id="quality" aria-label="画质">
 <option value="auto">画质 · 自动</option><option value="high">画质 · 精细</option><option value="eco">画质 · 兼容</option><option value="fast">画质 · 流畅</option>
-</select><button id="white" aria-pressed="false" aria-keyshortcuts="B" title="切换全场白模与原材质（B）">白模</button><button id="png">截帧</button></header>
+</select><button id="png">截帧</button>
+<button id="full" aria-label="全屏" title="全屏" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+</header>
+<nav id="quickShots" aria-label="常用机位" hidden>
+ <button data-shot="court">三门庭</button>
+ <button data-shot="cSky">三域俯视</button>
+ <button data-shot="gTree">万象花园</button>
+ <button data-shot="mClock">钟表大厅</button>
+ <button data-shot="mRift">断桥</button>
+ <button data-shot="mShaft">螺旋石阶</button>
+ <button data-shot="cAtlas">原比例俯瞰</button>
+</nav>
 <div id="pad" hidden><button data-k="KeyW">↑</button><button data-k="KeyA">←</button><button data-k="KeyS">↓</button><button data-k="KeyD">→</button></div>
 <div class="panel" id="tray" hidden>
 <span id="where"></span><span id="help">WASD 移动 · 拖动转向 · 靠近侧门按 E</span><button id="pushDoor" hidden></button><button id="waterView" hidden>看脚下</button>
@@ -98,9 +145,29 @@ header button{white-space:nowrap}
 <canvas id="plan" hidden aria-label="步行位置、路线与相对标高，点击关闭"></canvas>
 <div class="panel" id="note" role="status" hidden></div><div class="panel" id="load">万界骰庭 · 正在准备三维场景</div>
 <script>
-if(self!==top)document.body.classList.add('embed');
+const inStudio=!!window.frameElement?.hasAttribute('data-portal-frame');
+if(inStudio)document.body.classList.add('embed');
 else {
- document.getElementById('menu').insertAdjacentHTML('afterbegin','<img class="game-mark" src="../../assets/brand/the-human-game.svg" width="132" height="59" alt="人间乐园 · THE HUMAN GAME">');
+ document.getElementById('menu').insertAdjacentHTML('afterbegin','<a class="brand" href="../../index.html#ep00" title="返回制作台"><img class="game-mark" src="../../assets/brand/the-human-game.svg" width="132" height="59" alt="人间乐园 · THE HUMAN GAME"><b>万界骰庭</b></a>');
+ const full=document.getElementById('full');
+ if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){
+  full.hidden=false;
+  document.addEventListener('fullscreenchange',()=>{
+   full.title=document.fullscreenElement?'退出全屏':'全屏';
+   full.setAttribute('aria-label',full.title);
+   full.setAttribute('aria-pressed',String(!!document.fullscreenElement));
+  });
+  full.onclick=async()=>{
+   try{
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+   }catch{
+    const note=document.getElementById('note');
+    note.textContent='当前浏览器未允许全屏';note.hidden=false;
+    setTimeout(()=>{if(note.textContent==='当前浏览器未允许全屏')note.hidden=true},2500);
+   }
+  };
+ }
  const shot=new URLSearchParams(location.search).get('shot');
  if(shot==='cAtlas'||shot==='cZenith'){
   const overlay=document.getElementById('load'),poster=new Image(),label=document.createElement('span');
@@ -109,20 +176,20 @@ else {
   poster.alt=shot==='cZenith'?'圆庭俯视预览':'三域全景预览';
   label.id='introStatus';label.setAttribute('role','status');label.textContent='静态预览 · 正在准备三门庭';
   overlay.replaceChildren(poster,label);
- }else document.getElementById('view').style.background='center / cover url(stills/hero.webp?v=r11)';
+ }else if(shot!=='cSky'&&shot!=='mRift')document.getElementById('view').style.background='center / cover url(stills/hero.webp?v=r11)';
 }
-const fail=message=>{let n=document.getElementById('load');n.hidden=false;if(top!==self)parent.postMessage({type:'ep00-fail',reason:message},location.origin);n.textContent='场景未能载入 · '+message};
+const fail=message=>{let n=document.getElementById('load');n.hidden=false;if(inStudio)parent.postMessage({type:'ep00-fail',reason:message},location.origin);n.textContent='场景未能载入 · '+message};
 // Presentation controls use only the published scene's public toolbar interface.
 function connectShowcase(){
  const api=window.EP00;
  const choices=[
   ['lens','桌面取景 · 机位与焦段'],
-  ['showcase','三域同框 · 实时三维']
+  ['showcase','三域俯视']
  ];
  const open=name=>{
-  const dest=new URL('./'+name+'.html?v=20270101-r20',location.href);
+  const dest=new URL('./'+name+'.html?v=20270101-r21',location.href);
   if(api.inspect().white)dest.searchParams.set('white','1');
-  const host=window.frameElement?.hasAttribute('data-portal-frame')?parent:window;
+  const host=inStudio?parent:window;
   host.location.assign(dest.href);
   return true
  };
@@ -136,21 +203,29 @@ function connectShowcase(){
   return view
  };
  api.invoke=(id,value)=>{
-   const sel=choices.find(([k])=>id==='space:'+k);
-   return sel?open(sel[0]):invoke(id,value);
+   if(id==='space:showcase')return api.setCamera('cSky');
+   if(id==='space:lens')return open('lens');
+   return invoke(id,value);
  };
- if(self===top){
-  for(const id of ['shot','action']){
-   const menu=document.getElementById(id);
-   menu.options[0].after(...choices.map(([v,label])=>new Option(label,v)));
-   menu.addEventListener('change',event=>{
-    const name=menu.value;
-    if(!choices.some(([k])=>k===name))return;
-    event.stopImmediatePropagation();
-    menu.value=id==='shot'?state().activeCamera:'';
-    open(name)
-   },true);
-  }
+ if(!inStudio){
+  const menu=document.getElementById('action');
+  menu.options[0].after(new Option(choices[0][1],'lens'),new Option('多焦段勘景','showcase'));
+  menu.addEventListener('change',event=>{
+   const name=menu.value;
+   if(name!=='lens'&&name!=='showcase')return;
+   event.stopImmediatePropagation();
+   menu.value='';
+   open(name)
+  },true);
+  const strip=document.getElementById('quickShots');
+  const buttons=strip.querySelectorAll('button[data-shot]');
+  for(const button of buttons)button.onclick=()=>api.setCamera(button.dataset.shot);
+  window.syncEp00Shots=(active,mode)=>{
+   strip.hidden=mode!=='orbit';
+   for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.shot===active));
+  };
+  const initial=state();
+  window.syncEp00Shots(initial.activeCamera,initial.readout.walking?'walk':'orbit');
  }
  const query=new URLSearchParams(location.search);
  if(query.get('shot')==='cAtlas'&&query.has('crane'))return;
@@ -158,5 +233,5 @@ function connectShowcase(){
  if(tour&&state().groups.some(g=>g.id==='route'&&g.items.some(o=>o.id==='tour:'+tour)))invoke('tour:'+tour);
  else if(query.get('walk')==='1')invoke('space:walk')
 }
-import('./main.js?v=r20').then(connectShowcase).catch(e=>{if(e.name==='AbortError'&&e.message==='场景已经关闭')return;fail(e.message+'。请使用支持 WebGL 2 的浏览器通过 HTTP 打开。');console.error(e)});
+import('./main.js?v=r21').then(connectShowcase).catch(e=>{if(e.name==='AbortError'&&e.message==='场景已经关闭')return;fail(e.message+'。请使用支持 WebGL 2 的浏览器通过 HTTP 打开。');console.error(e)});
 </script></body></html>

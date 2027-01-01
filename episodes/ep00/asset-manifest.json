@@ -1,7 +1,7 @@
 {
   "episode": "EP00",
   "title": "万界骰庭",
-  "status": "R20 · 纪衡伏臂看骰与七人取景 · 在制",
+  "status": "R21 · 三域俯视、断桥与七人取景 · 在制",
   "date": "2027-01-01",
   "unit": "m",
   "up": "Y",
@@ -34,8 +34,18 @@
       "file": "stills/court.webp"
     },
     {
+      "id": "cSky",
+      "label": "三域俯视",
+      "file": "stills/cSky.webp"
+    },
+    {
+      "id": "mRift",
+      "label": "断桥",
+      "file": "stills/mRift.webp"
+    },
+    {
       "id": "cAtlas",
-      "label": "三域俯瞰",
+      "label": "原比例俯瞰",
       "file": "stills/cAtlas.webp"
     },
     {
@@ -214,9 +224,15 @@
   },
   "files": [
     {
+      "path": "CHANGELOG.md",
+      "kind": "版本记录",
+      "bytes": 6866,
+      "sha256": "5b8847b3d8afddb7b02a117097ee97ec31b5a4ee9f49d3f0e4e71df8bd3fb592"
+    },
+    {
       "path": "README.md",
-      "bytes": 31847,
-      "sha256": "ce30a85976a02a43a17f55ccb620cffbdb84d23cdd084bb43a29cbc11fb027a1",
+      "bytes": 34161,
+      "sha256": "55ef1f562b772a654e06c703b01a3d5ad70423e34fc7e1c6d3dfdeef0ffe4813",
       "kind": "使用与空间说明"
     },
     {
@@ -244,9 +260,15 @@
       "kind": "授权图像局部 · 出发门铜盘"
     },
     {
+      "path": "atlas.js",
+      "bytes": 21192,
+      "sha256": "4788ca36164f37683a5723fbebdf385c91e41c597be383abf4875a13b9dace25",
+      "kind": "场景源码"
+    },
+    {
       "path": "audit.html",
-      "bytes": 10822,
-      "sha256": "c06485c83506bb4c5488a6731923f1382dc24a57ae943d80559046acae132047",
+      "bytes": 11892,
+      "sha256": "4d09e77feaeba2d48192eb441992c617af9a3805b731fde59895b04b97244e2a",
       "kind": "路线复测"
     },
     {
@@ -287,8 +309,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 12181,
-      "sha256": "3e75e89afb87d6d6f4740954c0146757aa7d307cc2a097e522765a83a0378679",
+      "bytes": 16226,
+      "sha256": "ff48e12bbdf2944fb3963f1311af173cb99037d2e7dbca31c8711cf2419d1297",
       "kind": "运行入口"
     },
     {
@@ -298,6 +320,72 @@
       "kind": "场景源码"
     },
     {
+      "path": "lens.html",
+      "kind": "运行入口",
+      "bytes": 14366,
+      "sha256": "fa01631155c8afaff4aae366b81ff1626245bb1b997ab1ee980f95dce0327bd3"
+    },
+    {
+      "path": "lens/cast.js",
+      "kind": "场景源码",
+      "bytes": 4466166,
+      "sha256": "3383c6f5ef8198869f97b8795a039cf122d3c33138a46d4d638bf21a611e345b"
+    },
+    {
+      "path": "lens/chairs.js",
+      "kind": "场景源码",
+      "bytes": 8666,
+      "sha256": "5840f5098cef226ea5f59931364a0aa2bfb96d867cd5f29b0b556a6db6e0f50c"
+    },
+    {
+      "path": "lens/check-cast.mjs",
+      "kind": "场景源码",
+      "bytes": 7226,
+      "sha256": "10c11c0ea5f733f19b623152184f591d5a8fe60b80c985f8cca76e5ae168a648"
+    },
+    {
+      "path": "lens/die.js",
+      "kind": "场景源码",
+      "bytes": 2746,
+      "sha256": "5e26c8a78c52b6ed9d57f8e192920898526c802fb7c7f3f44fd9c822c434dfe7"
+    },
+    {
+      "path": "lens/film.js",
+      "kind": "场景源码",
+      "bytes": 3963,
+      "sha256": "6eddbaa13dcf5dfb98ce7f12e86c12fd30368d7ada99d5fe2a9e681258a7617d"
+    },
+    {
+      "path": "lens/ledger.js",
+      "kind": "场景源码",
+      "bytes": 10294,
+      "sha256": "98000b7eda56cc8ffa8ed33b079d10b70d631a71bf887dc88df9bef9d81bd1ff"
+    },
+    {
+      "path": "lens/roles.js",
+      "kind": "场景源码",
+      "bytes": 1232,
+      "sha256": "90ded83e0d3bb143850eab6ec75f798426db4d6a14e64c3c425403f028014faf"
+    },
+    {
+      "path": "lens/smoke.py",
+      "kind": "浏览器复测",
+      "bytes": 10382,
+      "sha256": "f1ceb99d082efccffb7908223073c7431b1bdc07b9c2deb5304360cbc9418b08"
+    },
+    {
+      "path": "lens/stage.js",
+      "kind": "场景源码",
+      "bytes": 9631,
+      "sha256": "433e3c8a4d1272c10f25dc0cda83d79878a3ff6796d064db1362371b2019dc2a"
+    },
+    {
+      "path": "lens/view.js",
+      "kind": "场景源码",
+      "bytes": 17553,
+      "sha256": "435f1df19484ada90a54179ac972046cca28824e9f055c77c965756edc17b586"
+    },
+    {
       "path": "light.js",
       "bytes": 7200,
       "sha256": "921638d32820f467db7a0aeb1859812322ffedde7ea245c8c5fd02f2348e4dcb",
@@ -305,8 +393,8 @@
     },
     {
       "path": "main.js",
-      "bytes": 39738,
-      "sha256": "3863543c2f1aba9b311089c1ab65b52ea637f41bf32c7bcf5985880448c90493",
+      "bytes": 43323,
+      "sha256": "2f113ef89150f1b8cb30a25ed673b37312095e980e0dc6e42d2292170b811861",
       "kind": "场景源码"
     },
     {
@@ -340,9 +428,63 @@
       "kind": "场景源码"
     },
     {
+      "path": "showcase-court.js",
+      "kind": "场景源码",
+      "bytes": 24301,
+      "sha256": "2d923227d2d44d1728ee3b56dddc9e1503fe15693aa63f77aec07a599d57dd1e"
+    },
+    {
+      "path": "showcase-garden.js",
+      "kind": "场景源码",
+      "bytes": 17116,
+      "sha256": "dc5141d6954614375e3bfd20cfa0c43025f0220b470f9dca0e2adb9c61ece068"
+    },
+    {
+      "path": "showcase-vault.js",
+      "kind": "场景源码",
+      "bytes": 20280,
+      "sha256": "0eb66d2d18a4e94bfe78f366ac72388f455f6692535b9a9dc5df11a43dc38bd9"
+    },
+    {
+      "path": "showcase-view.js",
+      "kind": "场景源码",
+      "bytes": 24604,
+      "sha256": "96d38f2196e455f9bc9212c24c1a3957ecfd05c26ff72c443b62f9db9c950c82"
+    },
+    {
+      "path": "showcase-world.js",
+      "kind": "三域共用几何、光照与地面碰撞",
+      "bytes": 16179,
+      "sha256": "baa56382da39ff75b811013ab36afc23d4ccdfc4103b45df6eb6c486d0ba9f89"
+    },
+    {
+      "path": "showcase.html",
+      "kind": "运行入口",
+      "bytes": 20725,
+      "sha256": "811c6362ce67c000ca8e296f34e13383d20161c3505b43d91aa23edcd8400241"
+    },
+    {
+      "path": "stills/atlas-r10.webp",
+      "bytes": 269328,
+      "sha256": "3b0d231c094dc28a5258a589f4620f438dba5982e9b75476574dc4ebb7f79758",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/atlas-r11.webp",
+      "bytes": 275330,
+      "sha256": "f141c3633fde312b63c9428326b69ece401a909455bcf0fae7ddf944978eb615",
+      "kind": "WebGL 圆庭实景截帧，仅文档使用"
+    },
+    {
       "path": "stills/blocking.webp",
       "bytes": 151708,
       "sha256": "dfe91b5c6a069a288cfe679ee24f1a7f7b7e0e68784b789922beb77af3563428",
+      "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/cAtlas.webp",
+      "bytes": 24164,
+      "sha256": "c4b4b32d013a188a2ab4b4b79dd0f72369ecc5f39e105b39be206414e240c649",
       "kind": "WebGL 实景截帧"
     },
     {
@@ -418,6 +560,12 @@
       "kind": "WebGL 实景截帧"
     },
     {
+      "path": "stills/cSky.webp",
+      "kind": "实时三维机位缩略图",
+      "bytes": 20088,
+      "sha256": "2ba8d990f6d76b65ee61b93a7b0bc2fa0e3370b574bcdefd86b7e81800368d0b"
+    },
+    {
       "path": "stills/cSnake.webp",
       "bytes": 13102,
       "sha256": "4a2e6d802e2e73faccdf34c04b5e2d5bc4bd952504cab46fdd205ea892740d0c",
@@ -436,10 +584,22 @@
       "kind": "WebGL 实景截帧"
     },
     {
+      "path": "stills/cZenith.webp",
+      "bytes": 30780,
+      "sha256": "18172c7a6ae64e5b783ce40ddfb5f66c50f057f196b3ffae19ba683ae546f0c3",
+      "kind": "WebGL 实景截帧"
+    },
+    {
       "path": "stills/court.webp",
       "bytes": 10626,
       "sha256": "3030b29152dc144968ad8f1fe2ec660b9b9d4595fdc4de20a8284cb71a71809d",
       "kind": "WebGL 实景截帧"
+    },
+    {
+      "path": "stills/exit-r8.webp",
+      "kind": "WebGL 勘景复核截帧，仅文档使用",
+      "bytes": 26614,
+      "sha256": "c04e2cbc20fe3ebfda5326b1a4a988904e0818cc4d86270adb6f1667d717a5e2"
     },
     {
       "path": "stills/gDeer.webp",
@@ -508,6 +668,18 @@
       "kind": "WebGL 实景截帧"
     },
     {
+      "path": "stills/horn-r7-fast.webp",
+      "kind": "WebGL 勘景复核截帧，仅文档使用",
+      "bytes": 60026,
+      "sha256": "479d04466fc5c155f459524ea30d258476240677b2f68c9012d29771eb3eda7b"
+    },
+    {
+      "path": "stills/horn-r8-fast.webp",
+      "kind": "WebGL 勘景复核截帧，仅文档使用",
+      "bytes": 54382,
+      "sha256": "2d0a38af27b4484c5bba248ca9ea2412171c079db738ad823fa86e930195d6ee"
+    },
+    {
       "path": "stills/left-open.webp",
       "bytes": 116756,
       "sha256": "d4b67f74fd966a81f9efe5eb70ce9c9c1e8d3c84d8d2fe225145f28177fd9138",
@@ -556,6 +728,12 @@
       "kind": "WebGL 实景截帧"
     },
     {
+      "path": "stills/mRift.webp",
+      "kind": "实时三维机位缩略图",
+      "bytes": 17290,
+      "sha256": "9986fc23a45f90a4395fe43d600f8df6d9f1511d4d386562587dbaa02ed53df4"
+    },
+    {
       "path": "stills/mShaft.webp",
       "bytes": 11000,
       "sha256": "2762db587bc0cb854ee5cea7304fcb600ff3dfc29b2dfedcdcd698926f676e05",
@@ -568,184 +746,16 @@
       "kind": "WebGL 实景截帧"
     },
     {
-      "path": "stills/right-open.webp",
-      "bytes": 117982,
-      "sha256": "27fe372bf0740719f12ed1aef03690dbf417454cabff1156836c4ce41aadccce",
-      "kind": "WebGL 实景截帧"
-    },
-    {
-      "path": "walk.js",
-      "bytes": 8051,
-      "sha256": "a2651cd8ee54f9d5b636de6fe6b2cb803c7b080e91f656be0015e178e3710378",
-      "kind": "场景源码"
-    },
-    {
-      "path": "stills/horn-r7-fast.webp",
-      "kind": "WebGL 勘景复核截帧，仅文档使用",
-      "bytes": 60026,
-      "sha256": "479d04466fc5c155f459524ea30d258476240677b2f68c9012d29771eb3eda7b"
-    },
-    {
-      "path": "stills/horn-r8-fast.webp",
-      "kind": "WebGL 勘景复核截帧，仅文档使用",
-      "bytes": 54382,
-      "sha256": "2d0a38af27b4484c5bba248ca9ea2412171c079db738ad823fa86e930195d6ee"
-    },
-    {
-      "path": "stills/exit-r8.webp",
-      "kind": "WebGL 勘景复核截帧，仅文档使用",
-      "bytes": 26614,
-      "sha256": "c04e2cbc20fe3ebfda5326b1a4a988904e0818cc4d86270adb6f1667d717a5e2"
-    },
-    {
-      "path": "stills/steps-r8.webp",
-      "kind": "WebGL 勘景复核截帧，仅文档使用",
-      "bytes": 73386,
-      "sha256": "a9665ee74d7fa69593f10ec28b891c982a9fc810693af03b298f5a58bbb3979c"
-    },
-    {
-      "path": "atlas.js",
-      "bytes": 21192,
-      "sha256": "4788ca36164f37683a5723fbebdf385c91e41c597be383abf4875a13b9dace25",
-      "kind": "场景源码"
-    },
-    {
-      "path": "stills/cAtlas.webp",
-      "bytes": 24164,
-      "sha256": "c4b4b32d013a188a2ab4b4b79dd0f72369ecc5f39e105b39be206414e240c649",
-      "kind": "WebGL 实景截帧"
-    },
-    {
-      "path": "stills/cZenith.webp",
-      "bytes": 30780,
-      "sha256": "18172c7a6ae64e5b783ce40ddfb5f66c50f057f196b3ffae19ba683ae546f0c3",
-      "kind": "WebGL 实景截帧"
-    },
-    {
-      "path": "stills/atlas-r10.webp",
-      "bytes": 269328,
-      "sha256": "3b0d231c094dc28a5258a589f4620f438dba5982e9b75476574dc4ebb7f79758",
-      "kind": "WebGL 实景截帧"
-    },
-    {
-      "path": "stills/zenith-r11.webp",
-      "bytes": 390394,
-      "sha256": "162e7542ab3a47e1be0b60c316fb6d59674896d60b8907024d932b1270ba7069",
-      "kind": "WebGL 圆庭实景截帧，仅文档使用"
-    },
-    {
       "path": "stills/portrait-r11.webp",
       "bytes": 342980,
       "sha256": "40cfcd8efa1f71d592aef8cba3be51a8a11cfbd359cee132333be393385b29a1",
       "kind": "WebGL 圆庭实景截帧，仅文档使用"
     },
     {
-      "path": "stills/atlas-r11.webp",
-      "bytes": 275330,
-      "sha256": "f141c3633fde312b63c9428326b69ece401a909455bcf0fae7ddf944978eb615",
-      "kind": "WebGL 圆庭实景截帧，仅文档使用"
-    },
-    {
-      "path": "CHANGELOG.md",
-      "kind": "版本记录",
-      "bytes": 6141,
-      "sha256": "ac5ea09e2821c6bfc7499d533b102577d00c58e48ab5552b1839b23e873465e1"
-    },
-    {
-      "path": "lens/cast.js",
-      "kind": "场景源码",
-      "bytes": 4466166,
-      "sha256": "3383c6f5ef8198869f97b8795a039cf122d3c33138a46d4d638bf21a611e345b"
-    },
-    {
-      "path": "lens/chairs.js",
-      "kind": "场景源码",
-      "bytes": 8666,
-      "sha256": "5840f5098cef226ea5f59931364a0aa2bfb96d867cd5f29b0b556a6db6e0f50c"
-    },
-    {
-      "path": "lens/check-cast.mjs",
-      "kind": "场景源码",
-      "bytes": 7226,
-      "sha256": "10c11c0ea5f733f19b623152184f591d5a8fe60b80c985f8cca76e5ae168a648"
-    },
-    {
-      "path": "lens/die.js",
-      "kind": "场景源码",
-      "bytes": 2746,
-      "sha256": "5e26c8a78c52b6ed9d57f8e192920898526c802fb7c7f3f44fd9c822c434dfe7"
-    },
-    {
-      "path": "lens/film.js",
-      "kind": "场景源码",
-      "bytes": 3963,
-      "sha256": "6eddbaa13dcf5dfb98ce7f12e86c12fd30368d7ada99d5fe2a9e681258a7617d"
-    },
-    {
-      "path": "lens/ledger.js",
-      "kind": "场景源码",
-      "bytes": 10294,
-      "sha256": "98000b7eda56cc8ffa8ed33b079d10b70d631a71bf887dc88df9bef9d81bd1ff"
-    },
-    {
-      "path": "lens/roles.js",
-      "kind": "场景源码",
-      "bytes": 1232,
-      "sha256": "90ded83e0d3bb143850eab6ec75f798426db4d6a14e64c3c425403f028014faf"
-    },
-    {
-      "path": "lens/smoke.py",
-      "kind": "浏览器复测",
-      "bytes": 10382,
-      "sha256": "f1ceb99d082efccffb7908223073c7431b1bdc07b9c2deb5304360cbc9418b08"
-    },
-    {
-      "path": "lens/stage.js",
-      "kind": "场景源码",
-      "bytes": 9631,
-      "sha256": "433e3c8a4d1272c10f25dc0cda83d79878a3ff6796d064db1362371b2019dc2a"
-    },
-    {
-      "path": "lens/view.js",
-      "kind": "场景源码",
-      "bytes": 17553,
-      "sha256": "435f1df19484ada90a54179ac972046cca28824e9f055c77c965756edc17b586"
-    },
-    {
-      "path": "lens.html",
-      "kind": "运行入口",
-      "bytes": 14366,
-      "sha256": "fa01631155c8afaff4aae366b81ff1626245bb1b997ab1ee980f95dce0327bd3"
-    },
-    {
-      "path": "showcase-court.js",
-      "kind": "场景源码",
-      "bytes": 24301,
-      "sha256": "2d923227d2d44d1728ee3b56dddc9e1503fe15693aa63f77aec07a599d57dd1e"
-    },
-    {
-      "path": "showcase-garden.js",
-      "kind": "场景源码",
-      "bytes": 17116,
-      "sha256": "dc5141d6954614375e3bfd20cfa0c43025f0220b470f9dca0e2adb9c61ece068"
-    },
-    {
-      "path": "showcase-vault.js",
-      "kind": "场景源码",
-      "bytes": 16250,
-      "sha256": "e54757cd7ce5c3a9535905f24bb5b1097c515c7a5f5ee6ba2695aa5b322f6dde"
-    },
-    {
-      "path": "showcase-view.js",
-      "kind": "场景源码",
-      "bytes": 37859,
-      "sha256": "82467097b5db60c1a3871723edc30b33d6aa6fcdba5b144698d4f22c1baa17fa"
-    },
-    {
-      "path": "showcase.html",
-      "kind": "运行入口",
-      "bytes": 23014,
-      "sha256": "486996934d8b9c378555c1c64b08520e4782f56a62bef5727125ae3aa8b40148"
+      "path": "stills/right-open.webp",
+      "bytes": 117982,
+      "sha256": "27fe372bf0740719f12ed1aef03690dbf417454cabff1156836c4ce41aadccce",
+      "kind": "WebGL 实景截帧"
     },
     {
       "path": "stills/showcase-hd-r12.webp",
@@ -758,6 +768,24 @@
       "kind": "场景源码",
       "bytes": 406776,
       "sha256": "93d9569262af9e992537f2a0d8a70927f0e180ed45a44d08e416b570cdcd375d"
+    },
+    {
+      "path": "stills/steps-r8.webp",
+      "kind": "WebGL 勘景复核截帧，仅文档使用",
+      "bytes": 73386,
+      "sha256": "a9665ee74d7fa69593f10ec28b891c982a9fc810693af03b298f5a58bbb3979c"
+    },
+    {
+      "path": "stills/zenith-r11.webp",
+      "bytes": 390394,
+      "sha256": "162e7542ab3a47e1be0b60c316fb6d59674896d60b8907024d932b1270ba7069",
+      "kind": "WebGL 圆庭实景截帧，仅文档使用"
+    },
+    {
+      "path": "walk.js",
+      "bytes": 8051,
+      "sha256": "a2651cd8ee54f9d5b636de6fe6b2cb803c7b080e91f656be0015e178e3710378",
+      "kind": "场景源码"
     }
   ],
   "tabletop": {
