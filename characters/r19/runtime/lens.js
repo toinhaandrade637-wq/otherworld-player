@@ -40,12 +40,40 @@ export function autofocus() {
   };
 }
 
-export function optics(frame, distance, aperture, zoom) {
+// Digital magnification changes the number of pixels per millimetre,
+// not the physical lens. Near a wrist the eyes may be over 300 mm
+// behind the visible hand in profile. Use the posed finger surfaces.
+export function inspectionFocus(m, vertices, face, crop, zoom) {
+  if (!vertices || crop<=1 || zoom>.5) return face;
+  const aspect = m[44]/m[45];
+  let best = Infinity, plane = face, radius = Infinity;
+  // The two R19 arms are outside the trousers at these heights. The
+  // thin sample avoids a depth readback. Bias toward the nearer hand
+  // when the hands overlap in profile. Work in units of screen height.
+  for (let k=0;k+5<vertices.length;k+=6*31) {
+    const y=vertices[k+1];
+    if(y> -681 || y< -903) continue;
+    const x=vertices[k], z=vertices[k+2];
+    if (Math.abs(x)<178) continue;
+    const w=m[3]*x+m[7]*y+m[11]*z+m[15];
+    if (w<=0) continue;
+    const sx=aspect*(m[0]*x+m[4]*y+m[8]*z+m[12])/(2*w);
+    const sy=(m[1]*x+m[5]*y+m[9]*z+m[13])/(2*w);
+    if (Math.abs(sx)>.49*aspect || Math.abs(sy)>.48) continue;
+    const r2=sx*sx+sy*sy;
+    const score=r2+.00015*(w-face);
+    if (score<best) {best=score;plane=w;radius=r2;}
+  }
+  const blend=Math.min(1,Math.max(0,(crop-1)/.82),Math.max(0,(.121-radius)/.096));
+  return face+(plane-face)*blend*blend*(3-2*blend);
+}
+
+export function optics(frame, distance, aperture, zoom, crop=1) {
   // Remove the off-axis principal point shift from the projection row.
   const shift = frame[1]*frame[3] + frame[5]*frame[7] + frame[9]*frame[11];
   const sy = Math.hypot(frame[1]-shift*frame[3],frame[5]-shift*frame[7],frame[9]-shift*frame[11]);
   // Use a 24 mm vertical sensor. Orbit zoom crops the existing image.
-  const focal = 12*sy/Math.max(zoom,Math.min(.75,zoom+Math.max(0, .91-zoom)));
+  const focal = 12*sy/crop/Math.max(zoom,Math.min(.75,zoom+Math.max(0, .91-zoom)));
   const pixels = .5*sy*frame[45];
   frame[113] = distance;
   frame[114] = .5*pixels*focal/(aperture*Math.max(1,distance-focal));
@@ -154,14 +182,16 @@ export async function createLens({device,pipeline,bind,screen,motion,canvasForma
       field = skin;
       bodyDepth = bind(depth,z);
     },
-    prepare(aperture,now) {
+    prepare(aperture,now,crop=1,vertices=null) {
       if (!aperture) {
         if (chain) release();
         follow = null;
         return;
       }
       follow ??= autofocus();
-      optics(uniforms,focusTarget(uniforms,cutPose),aperture,input[4]);
+      const face=focusTarget(uniforms,cutPose);
+      const distance=inspectionFocus(uniforms,vertices,face,crop,input[4]);
+      optics(uniforms,distance,aperture,input[4],crop);
     },
     body(encoder,drawScreen,postInputs,hasMotion) {
       chain ??= makeChain();

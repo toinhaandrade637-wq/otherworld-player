@@ -125,7 +125,7 @@ async function load(name) {
     downloaded(bytes.length)
     return new Blob([bytes],{type:name.endsWith('.avif')?'image/avif':'application/octet-stream'})
   }
-  const response = await fetch(name + '?v=19.3');
+  const response = await fetch(name + '?v=19.4');
   if (!response.ok) throw Error(`${name}: HTTP ${response.status}`);
   if (loading && bytes < total && response.body && typeof TransformStream !== 'undefined') {
     const progress = new TransformStream({
@@ -435,7 +435,7 @@ async function createRenderer(device, readback) {
     }
     document.documentElement.toggleAttribute('data-motion',!!motion);
     try {
-      const { createLens, depthSource } = await import('./lens.js');
+      const { createLens, depthSource } = await import('./lens.js?v=19.4');
       sources.lens = depthSource(SAMPLES) + sources.lens;
       lens = await createLens({device,pipeline,bind,screen,motion,canvasFormat,uniforms,cutPose,input,samples:SAMPLES});
     } catch (error) {
@@ -450,7 +450,7 @@ async function createRenderer(device, readback) {
     const refresh = !hold || !posed;
     if (!plate && (canvas.width !== width || canvas.height !== height)) resize();
     const focus = !!lens && !plate && lensSettings.mode !== 'off' && Math.max(width,height) > 1;
-    lens?.prepare(focus ? lensSettings.aperture : 0,now);
+    lens?.prepare(focus ? lensSettings.aperture : 0,now,viewportCrop.scale,skinPose);
     if (groom) uniforms[99] = 1;
     // Keep the original WASM lights intact for playback and stills.
     if (opening && !plate) {

@@ -1,5 +1,5 @@
 {
-  "version": "R19.3-r7",
+  "version": "R19.4-r7",
   "status": "in-progress",
   "active": [
     "林序"
@@ -10,7 +10,7 @@
   "files": {
     "index.html": {
       "bytes": 8111,
-      "sha256": "cfd9f50aea650298dd7bdd183b3ef276e545015ca702edcb436c2be0425c2161"
+      "sha256": "4927b30af0877e1f43e503d757457107fe8b957dec4757cae67cdb15b58afc91"
     },
     "cover.webp": {
       "bytes": 48204,
@@ -101,56 +101,56 @@
       "sha256": "db126c88d93f9b912424f045990cac650d6dbf08699d71cb0277448afbad6db6"
     },
     "r19/renders/full.png": {
-      "bytes": 435272,
-      "sha256": "83ba8cecb48cdb7b128f43d6e9dc93e22911644a9053d96b51833a21b70025c9"
+      "bytes": 435821,
+      "sha256": "b8c6f41e24b77c3ac8d2de85de1c3896d22d4b0204b9d687bed0cacb414af7ee"
     },
     "r19/renders/full_back.png": {
-      "bytes": 402180,
-      "sha256": "3328282aedc2ba0dfeca08e0c7d55817810281afc7aa3d0dd5abe0a486e6c6a7"
+      "bytes": 403067,
+      "sha256": "0a6c08ac4b4848948d353fd70f2f848dffb60ef9504f2c8560fc5e506701e9de"
     },
     "r19/renders/full_oblique.png": {
-      "bytes": 393275,
-      "sha256": "b53362534d1a70583efdb84cc0a073a145e1b69c8e76db3776b36e8d8bf9a1d0"
+      "bytes": 393612,
+      "sha256": "c11677a5eee634f5d52be12fc5cc6f9d7f6b1999965b60933f11abfac4979597"
     },
     "r19/renders/full_reverse.png": {
-      "bytes": 303103,
-      "sha256": "71eccdb253637136d409483c592c2c17cb5a4ea9464df710b91461dccf04c7fc"
+      "bytes": 303283,
+      "sha256": "7bbcdda5eeb975cc888d951455f0ac2b8c71593e054ff729ce9cba97e1c31c6e"
     },
     "r19/renders/full_side.png": {
-      "bytes": 285018,
-      "sha256": "c23b0d9948c325d98db74c0d22844566596c3e8c92e67bc62004f718fa17d7d4"
+      "bytes": 285404,
+      "sha256": "68444634f295a9afc06a451a1955be3aee7acb4adde2fa71127bd0a90baa4351"
     },
     "r19/renders/half.png": {
-      "bytes": 772256,
-      "sha256": "59a60198a8613b6b04a4b2009ac798e9224ebb25a857a556eb15090180853252"
+      "bytes": 776063,
+      "sha256": "c7d744d4b3f8c2cf549384b20f6672e4b6c1f3b48098af7162dbb059cb7345bd"
     },
     "r19/renders/half_back.png": {
-      "bytes": 713105,
-      "sha256": "4dc830f37d8024e371e4daaaa377d010c584c6c96cbea800c629f07ad54cddcc"
+      "bytes": 715879,
+      "sha256": "2d9cf2fd944b6dfd8c12b41c540bd24bde4d5e81fbe4ceed2ba3e1db5e92fc12"
     },
     "r19/renders/half_oblique.png": {
-      "bytes": 698116,
-      "sha256": "b37f0b9dc64d0a7de0f8406f8761576ac9c68575793c9a2ce299f2da1b06e7ed"
+      "bytes": 701472,
+      "sha256": "b6b74aa440264a9a5b22c2b1ef2101123c2dddffd55e53f92756382aff773d95"
     },
     "r19/renders/half_reverse.png": {
-      "bytes": 499997,
-      "sha256": "2da71207f1df9eef9ef6555296d963a269bc3b3f1a411681a2122bbf86777a2b"
+      "bytes": 501675,
+      "sha256": "33828f31a743f7aa51aa775567bf0b591434db1fa48932c6678dad89139441d1"
     },
     "r19/renders/half_side.png": {
-      "bytes": 475143,
-      "sha256": "a527106a0d277106f615ab3af0f1d73d2e8f11c89143231839c54742094317f1"
+      "bytes": 477636,
+      "sha256": "e6e812ecdf03497dfa083d5ea137f9323c27c887d7820aa0c653db95015106eb"
     },
     "r19/renders/oblique.png": {
       "bytes": 883497,
       "sha256": "8c1448c62ce54bb82db4da08ddde38b367fb52526e929bb1c181c2e436a11dad"
     },
     "r19/renders/reverse.png": {
-      "bytes": 817123,
-      "sha256": "d3340108f6afd4725cf698a8563d96fba31852d66306f355579ca80b14fa2581"
+      "bytes": 817180,
+      "sha256": "33bccdd5b4e6531b52bcdd00f39c40c0c120c46374a67eb1856c812169bb3580"
     },
     "r19/renders/side.png": {
-      "bytes": 781079,
-      "sha256": "a5de65fe33f7529ab9eac013575b8bfa0dd478eeb2f535f253b0b73a33a8c17f"
+      "bytes": 781394,
+      "sha256": "413ad7cc4a0c312efb7ea036080240b35ed5e076ff98e8ad511b03727eb6c96f"
     },
     "r19/retouch.js": {
       "bytes": 7878,
@@ -165,12 +165,12 @@
       "sha256": "ce85a5abbefd2e0a8831ad4306a85839546d31f9d6d1a2138ea8479f0f5ed468"
     },
     "r19/runtime/avatar.js": {
-      "bytes": 43006,
-      "sha256": "6814f485b2a7a8505953ad45ed3bdd56796fa026e54468a8aaf45542e52d5b73"
+      "bytes": 43041,
+      "sha256": "044c75fb34603f358cc0e7187496ce31abdf2ec59a133fe75e059ed0c0befc7b"
     },
     "r19/runtime/avatar.wasm": {
-      "bytes": 18622347,
-      "sha256": "e6508f355ba67a91f5ebc35a6e84d40e48dec7bd96bdb671e666baad09ef6c0f"
+      "bytes": 18622589,
+      "sha256": "5853dad466b574c804ed879484a8ab0d3eec25ddfbffcb9ed5270da78fef8c3f"
     },
     "r19/runtime/compile.js": {
       "bytes": 701,
@@ -202,11 +202,11 @@
     },
     "r19/runtime/index.html": {
       "bytes": 3098,
-      "sha256": "47a7dc052a1ce2831684347cb6ff2062bab93ef0d2976c1a21b43913d13a6303"
+      "sha256": "d312a8599bdf29476f2153058aab91b4b52ccf5c9186a095ec1a930860489617"
     },
     "r19/runtime/lens.js": {
-      "bytes": 7920,
-      "sha256": "c556389cbad27935b870f0b460677986f385aa74f20162bc3599793526b1146a"
+      "bytes": 9359,
+      "sha256": "a3e12b18ffd662ebead1e9f3e9faec4480d5698eed0dce067d95ddf07baeff3e"
     },
     "r19/runtime/motion.js": {
       "bytes": 4179,
@@ -229,8 +229,8 @@
       "sha256": "dc72e62f3d82298638251510f3151d023a1381401cc1d4c5e707eb83a288ecbc"
     },
     "r19/runtime/shaders/clothes.wgsl": {
-      "bytes": 37742,
-      "sha256": "1c2f947a8e3e83dd83e6c1e81f0c231bc8cd12ad695db382dc487887fb17695a"
+      "bytes": 44237,
+      "sha256": "3e4fb689c1ecf9cc246ee6f581c412956802fe236c612faf9bedf5004ebca207"
     },
     "r19/runtime/shaders/common.wgsl": {
       "bytes": 3458,
@@ -357,12 +357,12 @@
       "sha256": "77d69467af9d9d845a07883d10c5d93d414ed81efa49b369808421f57fe8826b"
     },
     "r19/source/index.html": {
-      "bytes": 58598,
-      "sha256": "8800b6af6a629685dcd15c3e0e1023b27781bf5b7fda02c6cd9da7e021254b3e"
+      "bytes": 58667,
+      "sha256": "8e32ef6c15a26c48a373924ad0962a859043cde694de20c316d8ca1d3ff2a900"
     },
     "r19/source/source.zip": {
-      "bytes": 8237179,
-      "sha256": "bb605571f11ddae74a039fd3e50c253b2a143b013a98f0c685cbc47988698777"
+      "bytes": 8244142,
+      "sha256": "7515b0311bf7df97b8309f8d092210db5d060fe3c8cee4255174dc45dff58cb5"
     },
     "r19/studio.css": {
       "bytes": 24866,
@@ -370,7 +370,7 @@
     },
     "r19/studio.js": {
       "bytes": 21275,
-      "sha256": "35b6d588e6b0b26ab299e9c3a1eafb41b57054ad46d40afe3b2f65406f00919c"
+      "sha256": "f765c94154e5b977e945d9666f6953651f0393e76858d679e819408ba632c0c3"
     }
   }
 }

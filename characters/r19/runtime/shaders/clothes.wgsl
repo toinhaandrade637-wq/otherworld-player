@@ -109,11 +109,11 @@ fn forearm(sceneIn:Cloth,v:vec3f,sceneNormal:vec3f,px:f32,py:f32) -> SceneOut {
   let fine=dye_field(mark*.87)+.42*dye_field(mark2*2.24);
   // Blend across the wrist's two tangent charts so the side of the
   // thumb and front flexors do not sample the pole as long streaks.
-  let level=max(0.,log2(pixel*30.));
+  let level=max(0.,log2(pixel*28.5));
   let frontFacing=smoothstep(.21,.89,abs(dot(ng,forward)));
   let follicle=mix(textureSampleLevel(clothes_detail,samp,mark/23.7,level),
                    textureSampleLevel(clothes_detail,samp,mark2/24.9,level),frontFacing);
-  let scale=1.-smoothstep(.36,1.24,pixel);
+  let scale=1.-smoothstep(.44,1.43,pixel);
   let pore=scale*(follicle.z-.17);
   let fleck=scale*(follicle.w-.14);
   // Pigmentation tracks the exposed back of the forearm. Blending
@@ -161,6 +161,11 @@ fn forearm(sceneIn:Cloth,v:vec3f,sceneNormal:vec3f,px:f32,py:f32) -> SceneOut {
   // wrist sits 1.65 mm lower. Use the posed z only to separate digits,
   // leaving room for the small lateral drift at the knuckles.
   let depth=-in.pos.y-select(1.65,0.,left);
+  let handAmount=smoothstep(673.,729.,depth);
+  var plateGlint=0.;
+  var nailFold=0.;
+  var furrows=0.;
+  var digitBack=0.;
   var handSlope=vec3f(0.);
   var keratin=0.;
   var roughShift=0.;
@@ -176,9 +181,9 @@ fn forearm(sceneIn:Cloth,v:vec3f,sceneNormal:vec3f,px:f32,py:f32) -> SceneOut {
     let thumbWeight=smoothstep(-12.,-5.,z)*(1.-smoothstep(768.,784.,depth))
                       *(1.-smoothstep(130.,141.,x));
     let thumb=(thumbWeight>.5 || (depth<784. && nail));
-    let index=z>3.8+.144*(depth-819.);
-    let pinky=z< -40.;
-    let ring=z< -18.7+.046*(depth-814.);
+    let index=z>3.61+.024*(depth-808.);
+    let pinky=z< -37.82;
+    let ring=z< -18.91;
     // Interphalangeal creases on the dorsal UV chart, followed by
     // the measured start and end of the nail island. The palmar UV
     // travels farther around each digit, accounted for below.
@@ -186,30 +191,30 @@ fn forearm(sceneIn:Cloth,v:vec3f,sceneNormal:vec3f,px:f32,py:f32) -> SceneOut {
     // Arc centres sampled on each dorsal phalanx in the relaxed pose.
     // The joint lines are in the original longitudinal UV. Interpolate
     // across the bend, and turn the nail axis with the fingertip.
-    var lateral=z+2.35-1.15*smoothstep(116.,145.,distal)+5.42*smoothstep(145.,171.,distal);
+    var lateral=z+2.63-.51*smoothstep(116.,145.,distal)+5.59*smoothstep(145.,171.,distal);
     var halfWidth=9.9;
     var skew= -.42;
     if(index){
       row=vec4f(114.8,141.1,154.23,168.31);
-      lateral=z-16.24-3.64*smoothstep(114.,141.,distal)+1.53*smoothstep(141.,161.,distal);
+      lateral=z-14.94-.46*smoothstep(114.,141.,distal)+4.05*smoothstep(141.,161.,distal);
       halfWidth=9.3;
       skew=.64;
     }
     if(ring){
       row=vec4f(112.8,138.8,154.74,168.50);
-      lateral=z+26.94+2.35*smoothstep(113.,139.,distal)+4.24*smoothstep(139.,162.,distal);
+      lateral=z+24.78+.29*smoothstep(113.,139.,distal)+2.37*smoothstep(139.,162.,distal);
       halfWidth=9.1;
       skew= -.73;
     }
     if(pinky){
       row=vec4f(102.4,123.1,133.85,145.37);
-      lateral=z+48.08+3.43*smoothstep(102.,123.,distal)+3.55*smoothstep(123.,140.,distal);
+      lateral=z+43.4-1.24*smoothstep(102.,123.,distal)+1.83*smoothstep(123.,140.,distal);
       halfWidth=7.0;
       skew=1.05;
     }
     if(thumb){
       row=vec4f(0.,64.1,71.83,90.14);
-      lateral=x-126.1+.343*(depth-750.);
+      lateral=x-120.8+.278*(depth-748.);
       halfWidth=10.1;
       skew= -.89;
     }
@@ -222,43 +227,55 @@ fn forearm(sceneIn:Cloth,v:vec3f,sceneNormal:vec3f,px:f32,py:f32) -> SceneOut {
     let palmar=smoothstep(.11,.82,-facing);
     let dorsal=smoothstep(.14,.82,facing);
     let broadGate=palmar+dorsal;
+    digitBack=dorsal*handFade;
     let across=lateral/halfWidth;
     let pad=1.-smoothstep(.38,1.10,abs(across));
     // Vary the fan and split of each fold. The incomplete secondary
     // branch is shallower at the fingertip than at the first joint.
     let curl=distal-palmar*select(5.85,2.3,thumb);
-    let arc=1.31*across*across+.52*deep+.32*flush+.16*s+.14*fine*scale;
+    // Partially open skin folds run in a fan around the convex head.
+    // Use the digit-length chart, so the hinge can turn without a
+    // screen-space wrinkle remaining in the same position.
+    let grain=dye_field(vec2f(.38*lateral,.32*distal)+vec2f(.51*deep,0.));
+    let arc=(1.9+.8*skew)*across*across+.64*deep+.49*flush+.21*s+.32*grain+.18*fine*scale;
     let proximal=curl-row.x+arc+skew*across;
     let terminal=curl-row.y+.64*arc-.68*skew*across;
     let useBase=abs(proximal)<abs(terminal);
     let d=select(terminal,proximal,useBase);
-    let split=1.92+.86*skew*across+.46*flush;
-    let twig=smoothstep(-.62,.46,skew*across+.42*flush);
-    let offshoot=hand_fold(d-3.42-1.35*across+.32*fine,.32,pixel);
-    let bands=hand_fold(d,.43,pixel)+.36*twig*offshoot
-          +(.13+.56*twig)*hand_fold(d-split,.29,pixel)
-          +(.46-.36*twig)*hand_fold(d+2.17-.74*across,.31,pixel);
-    // hand_fold already filters the furrow. Keep the integrated
-    // shadow while its specular slope disappears at portrait distance.
-    let jointGate=pad*broadGate*(.36+.64*scale)*(.89+.23*flush+.16*deep)
-                  *select(.76,1.,useBase)*select(1.,.73,thumb);
-    let fingerLine=bands.x*jointGate*(.85+.39*palmar);
+    let split=1.39+1.34*skew*across+.36*flush+.61*grain;
+    let twig=smoothstep(-.35,.53,skew*across+.31*flush+.47*grain);
+    let offshoot=hand_fold(d-3.02-2.14*across+.22*fine,.22,pixel);
+    let bands=hand_fold(d,.33,pixel)+.47*twig*offshoot
+             +(.16+.51*twig)*hand_fold(d-split,.27,pixel)
+             +(.54-.37*twig)*hand_fold(d+1.84-1.36*across,.256,pixel)
+             +.30*(1.-twig)*hand_fold(d+3.46+1.07*across+.38*grain,.19,pixel);
+    let jointGate=pad*broadGate*(.47+.53*scale)*(.86+.34*flush+.26*deep+.61*grain)
+                  *select(.77,1.,useBase)*select(1.,.73,thumb);
+    let fingerLine=bands.x*jointGate*(.89+.39*palmar);
     let jointHeat=(.16+.84*pad)*(.51+.49*broadGate)*(sqbell(proximal/6.4)+.73*sqbell(terminal/4.8));
     let tipHeat=sqbell((distal-row.w+6.)/8.7)*(.45+.55*palmar);
     // These creases cross the palm at different angles. Fade the
     // short branches before the thumb web and the interdigital folds.
     let k=z+25.;
-    let palmMask=palmar*handFade*(1.-smoothstep(776.,793.,depth))*smoothstep(127.,141.,x);
-    let h1=depth-772.+.25*k+.006*k*k+.79*deep+.33*flush+.43*s;
-    let h2=depth-759.-.35*k+.008*k*k+.63*deep+.29*flush;
-    let h3=z+14.-.012*(depth-738.)*(depth-738.)+.53*deep+.26*flush;
-    let firstFold=hand_fold(h1,.45,pixel)*sqbell((k+10.)/19.);
-    let middleFold=hand_fold(h2,.41,pixel)*sqbell((k-1.)/17.);
-    let thenarFold=hand_fold(h3,.49,pixel)*sqbell((depth-744.)/23.);
-    let shortFold=hand_fold(h2+2.6+.33*k,.30,pixel)*sqbell((k+7.)/9.);
-    let palmGate=scale*palmMask*(.81+.29*flush+.26*mottling);
-    let palmFolds=(firstFold+.87*middleFold+.71*thenarFold+.53*shortFold)*palmGate;
-    let valley=fingerLine*(.69+.46*palmar)+palmFolds.x;
+    // In a rear view the heel of the thumb can turn well inside
+    // the wrist. Track the inner surface with its palmar normal.
+    let palmMask=palmar*handFade*(1.-smoothstep(777.,790.,depth))*
+                 smoothstep(110.,130.,x)*(1.-.88*thumbWeight);
+    let h1=depth-773.+.158*k+.005*k*k+1.21*deep+.69*flush+.83*s+.36*grain;
+    let h2=depth-757.-.175*k+.007*k*k+.92*deep+.58*flush-.65*s+.25*grain;
+    let h3=z+19.4-.0116*(depth-727.)*(depth-727.)-.072*(depth-731.)+.76*deep+.44*flush+.37*grain;
+    let firstFold=hand_fold(h1,.48,pixel)*sqbell((k+9.)/23.);
+    let middleFold=hand_fold(h2,.46,pixel)*sqbell((k-5.)/21.);
+    let thenarFold=hand_fold(h3,.59,pixel)*sqbell((depth-742.)/27.);
+    let shortFold=hand_fold(h2+3.6+.29*k+.55*grain,.31,pixel)*sqbell((k+8.)/12.);
+    let branch=hand_fold(h3-3.15-.18*(depth-741.),.35,pixel)*sqbell((depth-734.)/14.);
+    let heel=hand_fold(h3+3.5+.37*(depth-720.),.30,pixel)*sqbell((depth-719.)/11.);
+    let fanFold=hand_fold(h1+4.16-.36*k+.41*grain,.28,pixel)*sqbell((k-3.)/11.);
+    let palmGate=scale*palmMask*(.87+.46*flush+.33*mottling+.34*grain);
+    let palmFolds=(firstFold+middleFold+1.18*thenarFold+.72*shortFold
+                  +.68*branch+.52*heel+.61*fanFold)*palmGate;
+    let valley=fingerLine*(.72+.46*palmar)+palmFolds.x;
+    furrows=saturate(valley)*handFade;
     // Soft thenar and hypothenar cushions, and cooler hollows between
     // the four metacarpals. Colour is distinct from the crease relief.
     let thenar=sqbell((z+5.+.12*(depth-741.))/14.)*sqbell((depth-738.)/26.);
@@ -276,66 +293,144 @@ fn forearm(sceneIn:Cloth,v:vec3f,sceneNormal:vec3f,px:f32,py:f32) -> SceneOut {
     let trace=(.74*sqbell((fan-6.)/2.87)+.97*sqbell((fan+12.)/3.13)+
                 .72*sqbell((fan+29.)/2.63))*backTension;
     let pinch=jointGate*sqbell((d+1.1)/1.33);
-    let mottled=handFade*(.068*cloud+.041*fine*scale+.023*flush);
+    // Mottling in the capillary bed is broader than the outer ridges.
+    let mottled=handFade*(.107*cloud+.063*fine*scale+.039*flush);
+    let scatter=dye_field(mark*.28+vec2f(.44*cloud,.7*deep));
+    let speck=smoothstep(.22,.44,scatter)*smoothstep(.01,.32,fine)*scale;
+    let macule=dye_field(mark2*.37+vec2f(fine*.62,.14*flush));
+    let isDigit=max(thumbWeight,smoothstep(775.,802.,depth));
+    base*=1.+handFade*(vec3f(.072,.014,-.026)*scatter-.088*speck+
+                  vec3f(.031,.066,.085)*macule+vec3f(.038,-.006,-.013)*grain*isDigit);
     base*=1.+vec3f(.094,.88,.97)*mottled+vec3f(.031,.052,.065)*trace;
-    base*=1.+vec3f(.088,.024,-.015)*tipHeat*handFade;
+    base*=1.+vec3f(.14,.021,-.026)*tipHeat*isDigit*handFade;
     base*=1.+handFade*(vec3f(.092,-.060,-.062)*blood
            +vec3f(.043,.069,.053)*palmar+vec3f(.008,.039,.052)*hollow
            +vec3f(.046,-.020,-.027)*cloud+vec3f(.031,.013,.009)*deep
-           -vec3f(.075,.104,.114)*web-vec3f(.132,.201,.211)*valley);
+           -vec3f(.075,.104,.114)*web-vec3f(.069,.096,.103)*valley);
     // Preserve submillimetre contact above the dermal blur. A few
     // smaller oblique furrows intersect the main flexion lines.
     let sideFold=hand_fold(d+.39*across+3.34+.22*fine,.30,pixel).x*jointGate*twig;
     let palmCross=hand_fold(h1-3.8+.43*k+.19*fine,.31,pixel).x*palmGate*sqbell((k+11.)/13.);
-    let tendonLine=z+19.-.14*(depth-756.)+2.2*sin(depth*.101+1.3*s)+.38*cloud;
-    let veinFoot=sqbell((depth-748.)/27.)*dorsal*handFade;
-    let vesselD=(sqbell(tendonLine/1.47)+.75*sqbell((tendonLine+.41*(depth-770.))/1.23))*veinFoot;
+    // Trace the dorsal network from the two spaces between the
+    // metacarpals into the wrist. The branches pass under the skin.
+    let course=z+20.-.14*(depth-754.)+2.38*sin(depth*.114+1.73*s)+.54*cloud;
+    let bridge=course+13.-.48*(depth-742.)-.8*sin(.182*depth+.53*s);
+    let fork=course-.43*(depth-767.)+.027*(depth-758.)*(depth-758.)+.47*scatter;
+    let branch2=z-1.7-.148*(depth-773.)-2.72*sin(.057*depth+.76*s)+.73*cloud;
+    let veinFoot=sqbell((depth-741.)/34.)*dorsal*handFade;
+    let trunk=sqbell(course/1.95)*sqbell((depth-743.)/31.);
+    let smaller=.69*sqbell(bridge/1.47)*sqbell((depth-742.)/21.)+
+                .63*sqbell(fork/1.24)*sqbell((depth-760.)/19.)+
+                .76*sqbell(branch2/2.18)*sqbell((depth-741.)/22.);
+    let vesselD=min(1.,trunk+smaller)*veinFoot;
+    let veinSlope=veinFoot*(clamp(course,-2.,2.)*trunk*.075+bridge*.036*sqbell(bridge/1.74));
     let between=sqbell((fan+4.)/4.1)+sqbell((fan+22.)/4.)+sqbell((fan+39.)/4.5);
     let channel=between*sqbell((depth-772.)/16.)*dorsal;
     base*=1.+handFade*(vec3f(.052,-.063,-.067)*blood+vec3f(.019,.044,.034)*palmar
-          -vec3f(.161,.056,.023)*vesselD-vec3f(.139,.207,.233)*valley-.102*channel);
+          -vec3f(.164,.043,-.004)*vesselD-.088*channel);
     returnLight=vec3f(.040,.033,.030)*handFade*(.38+.62*palmar)*(.71+.29*dot(ng,normalize(vec3f(-.72*s,.09,-.42))));
     handContrast=handFade*(.023*palmMask+.047*mcp-.079*channel-.166*valley
                   -.092*sideFold-.118*palmCross-.056*vesselD-.106*web);
-    handContrast+=.038*trace+.049*pinch-.021*backTension;
+    handContrast+=.034*trace+.057*pinch-.024*backTension+.048*grain*scale;
+    // Soft warm pads, drier and slightly darker dorsal heads. Keep
+    // warm thin skin on either side of the short distal crease.
+    let nailBed=distal-row.z;
+    let ruddy=sqbell((nailBed-.6)/4.7)*isDigit*dorsal;
+    let padEdge=(.56+.44*palmar)*tipHeat*isDigit;
+    base*=1.+handFade*(vec3f(.041,-.073,-.088)*ruddy+vec3f(.012,-.043,-.035)*padEdge
+                        -vec3f(.058,.061,.059)*mcp+.038*palmar*mottling);
+    handContrast-=.054*mcp+.038*jointHeat*isDigit;
+    handContrast+=.047*scale*scatter-.02*speck;
+    // Break up broad lambertian patches. Low frequency changes in
+    // capillary tint follow the pads, cooler in the central hollow.
+    let roots=sqbell((depth-780.+.1*k)/8.4)*(.63+.37*cos(.31*(z-9.)));
+    let cushions=palmMask*(.94*thenar+.84*outerPad+.72*roots);
+    let coolCentre=hollow*sqbell((depth-749.)/22.);
+    let furrow=sqbell(h3/2.7)+.56*sqbell(h1/2.4)+.38*sqbell(h2/2.);
+    let heelGlow=sqbell((depth-723.)/17.)*sqbell((z+14.)/28.)*palmMask;
+    base*=1.+vec3f(.155,-.012,-.038)*cushions+vec3f(.043,.097,.095)*coolCentre
+            +vec3f(.079,.061,.057)*heelGlow-vec3f(.043,.065,.061)*furrow*palmMask
+            +palmMask*(vec3f(.061,-.044,-.066)*cloud+vec3f(.074,.038,.032)*scatter);
+    handContrast+=.11*cushions-.058*coolCentre-.036*furrow*palmMask-.029*palmFolds.x;
     let down=vec3f(0.,-1.,0.);
-    let palmSlope=(firstFold.y*(down+.26*transverse)+.87*middleFold.y*(down-.35*transverse)
-                  +.71*thenarFold.y*(transverse-.024*(depth-738.)*down))*palmGate;
-    handSlope=handFade*(.238*down*jointGate*bands.y+.211*palmSlope);
+    let palmSlope=(firstFold.y*(down+.21*transverse)+middleFold.y*(down-.19*transverse)
+                  +1.07*thenarFold.y*(transverse-(.0232*(depth-727.)+.072)*down))*palmGate;
+    handSlope=handFade*(.25*(down+.18*skew*transverse)*jointGate*bands.y+.245*palmSlope+
+                   transverse*veinSlope+.029*grain*transverse+.044*isDigit*down*scatter);
     handDetail=1.-.30*handFade*palmar;
-    roughShift=handFade*(.035*jointHeat-.012*tipHeat+.034*cloud+.04*palmar);
-    // Keep the original nail island. Its U coordinate is a coverage
-    // mask, not a physical distance. V follows the plate through flexion.
-    if(nail){
-      let along=(distal-row.z)/(row.w-row.z);
-      let plate=smoothstep(190.,210.,in.weave.x);
-      let edgeBand=sqbell((in.weave.x-199.)/10.);
-      let arch=across*across;
-      let moon=1.-smoothstep(.09,.24,along+.26*arch+.024*flush);
-      let margin=smoothstep(.85,.966,along+.102*arch+.015*deep);
-      let root=sqbell((along-.035-.17*arch)/.058);
-      let stria=dye_field(vec2f(2.38*lateral+.22*deep,.093*distal))*scale;
-      let rose=sqbell((along-.53)/.34);
-      let bed=vec3f(.454,.244,.211)+vec3f(.031,-.005,-.004)*rose
-          +vec3f(.041,.069,.072)*moon+vec3f(.032,.024,.018)*deep+.013*stria;
-      let plateTint=mix(bed,vec3f(.601,.455,.385)+.014*cloud,margin);
-      base=mix(base,plateTint,.91*plate)*(1.-.069*edgeBand-.088*root*plate);
-      handContrast=mix(handContrast,.037*rose-.16*root+.079*margin+.047*moon+.018*stria,plate)-.093*edgeBand;
+    roughShift=handFade*(.058*jointHeat-.034*tipHeat+.057*cloud+.057*palmar+.04*valley);
+    // The original U mask is piecewise linear on sparse tip triangles.
+    // Fit the lateral folds and cuticle in mm on each bent phalanx,
+    // using the 202 isoline of its existing UV island. Each axis is
+    // in the mirrored (x, depth, z) resting hand frame.
+    if(in.weave.x>124. && (depth>803. || thumb)){
+      var centre=select(vec3f(115.11,843.45,-7.64),vec3f(116.85,843.81,-7.30),left);
+      var longitudinal=select(vec3f(-.861,.506,-.056),vec3f(-.839,.541,-.056),left);
+      var lateralAxis=select(vec3f(-.082,-.029,.996),vec3f(-.102,-.056,.993),left);
+      var size=vec2f(7.78,5.11);
+      if(index){
+        centre=select(vec3f(116.67,829.88,11.71),vec3f(116.13,829.47,11.44),left);
+        longitudinal=vec3f(-.751,.623,-.221);
+        lateralAxis=vec3f(-.362,-.110,.925);
+        size=vec2f(7.27,4.40);
+      }
+      if(ring){
+        centre=select(vec3f(125.17,835.68,-27.58),vec3f(126.74,836.99,-27.27),left);
+        longitudinal=select(vec3f(-.889,.451,-.078),vec3f(-.871,.485,-.080),left);
+        lateralAxis=select(vec3f(-.114,-.053,.992),vec3f(-.132,-.075,.988),left);
+        size=vec2f(7.24,4.38);
+      }
+      if(pinky){
+        centre=select(vec3f(138.35,820.39,-44.01),vec3f(139.23,821.10,-43.85),left);
+        longitudinal=vec3f(-.88,.474,-.032);
+        lateralAxis=vec3f(-.080,-.082,.993);
+        size=vec2f(6.26,3.24);
+      }
+      if(thumb){
+        centre=select(vec3f(116.98,761.96,14.92),vec3f(116.55,761.87,14.49),left);
+        longitudinal=select(vec3f(-.150,.975,.166),vec3f(-.139,.971,.196),left);
+        lateralAxis=select(vec3f(-.948,-.094,-.303),vec3f(-.941,-.068,-.332),left);
+        size=vec2f(7.15,6.36);
+      }
+      let offsetNail=vec3f(x,depth,z)-centre;
+      let xy=vec2f(dot(longitudinal,offsetNail),dot(lateralAxis,offsetNail))/size;
+      let arch=xy.y*xy.y;
+      let along=.5+.5*xy.x;
+      let shape=abs(xy)*vec2f(1.,1.-.032*xy.x);
+      let dist=(pow(dot(shape*shape,shape),1./3.)-1.)*size.y;
+      let gate=smoothstep(124.,175.,in.weave.x);
+      let aa=clamp(.12+.56*pixel,.18,1.45);
+      let plate=(1.-smoothstep(-aa,aa,dist))*gate;
+      let edgeBand=sqbell((dist-.06)/(.17+.61*aa))*gate;
+      let moon=1.-smoothstep(.08,.265,along+.27*arch+.022*flush);
+      let margin=smoothstep(.872,.944,along+.119*arch+.008*deep);
+      let rim=along-.038-.175*arch-.012*cloud;
+      let root=sqbell(rim/.042);
+      let fold=sqbell((rim-.055)/.035);
+      let stria=dye_field(vec2f(2.18*lateral+.22*deep,.093*distal))*scale;
+      let rose=sqbell((along-.56)/.34);
+      let bed=vec3f(.421,.208,.183)+vec3f(.054,.011,.012)*rose
+          +vec3f(.065,.094,.096)*moon+vec3f(.032,.024,.018)*deep+.022*stria;
+      let plateTint=mix(bed,vec3f(.635,.525,.448)+.016*cloud,margin*select(.9,.59,thumb));
+      base=mix(base,plateTint,.96*plate)*(1.-.073*edgeBand-.079*root*plate);
+      handContrast=mix(handContrast,.026*rose-.105*root+.091*margin+.068*moon+.025*stria+.061*fold,plate)-.053*edgeBand;
       keratin=plate;
-      nailRough=.367+.063*margin+.029*stria+.031*deep;
-      handSlope+=transverse*plate*(.032*across+.017*stria)
-          +.057*down*root*plate*clamp(20.*(along-.035-.17*arch),-1.,1.);
+      nailRough=.393+.063*margin+.042*stria+.037*deep;
+      plateGlint=plate*sqbell((along-.59)/.38);
+      nailFold=plate*root+.76*edgeBand;
+      handSlope=mix(handSlope,transverse*(.068*xy.y+.017*stria),plate)
+          +.081*down*root*plate*clamp(23.*rim,-1.,1.);
     }
   }
   let skinWeight=handDetail*(1.-.93*keratin);
-  let grit=(follicle.xy-128./255.)*1.24*scale*skinWeight;
+  let grit=(follicle.xy-128./255.)*(1.24+.12*handAmount)*scale*skinWeight;
   let tangent=normalize(cross(ng,axis)+vec3f(0.,0.,.0001));
   let bitangent=cross(tangent,ng);
   let relief=back*cephalic*vessel*.041-.058*crease*clamp(joint-2.,-1.,1.)
              +.051*cord*clamp(tendon*.44,-1.,1.);
   let localN=normalize(ng+tangent*(grit.x+.036*fine*skinWeight+relief)
                   +bitangent*(grit.y+.031*flush*skinWeight)+handSlope-ng*dot(ng,handSlope));
-  let skinRough=clamp(.666+.05*elbow+.092*flush+.013*wrist+.1*pore+.056*deep+roughShift,.51,.82);
+  let skinRough=clamp(.666-.086*handAmount-.024*digitBack+.05*elbow+.092*flush+.013*wrist+.13*pore+.056*deep+roughShift,.464,.82);
   let rough=mix(skinRough,nailRough,keratin);
   let n=normalize(transpose(undo)*localN);
   let armAxis=normalize(transpose(undo)*axis);
@@ -355,8 +450,16 @@ fn forearm(sceneIn:Cloth,v:vec3f,sceneNormal:vec3f,px:f32,py:f32) -> SceneOut {
   let specOc=oc*oc*smoothstep(.012,.35,nv);
   let f0=vec3f(mix(.026,.039,keratin));
   let fresnel=env_brdf(max(.22,nv),rough,f0);
-  let highlights=direct*(ggx(n,v,l,rough,f0)*.63+.062*ggx(n,v,l,rough*.82,f0))
-                  +.77*ambient_specular(reflect(-v,n),rough)*fresnel;
+  // Share the two-lobe response of the portrait material. A narrow
+  // first-surface return follows the pores and the keratin plate.
+  let glintDir=select(l,catch_at(sceneIn.pos).direction,frame.sh[6].w>0.);
+  let wide=ggx(normalize(mix(sceneNormal,n,.28+.51*keratin)),v,l,min(.91,rough*1.14),f0);
+  let tight=ggx(n,v,glintDir,max(.347,rough*.86),f0);
+  let oil=.155+.038*digitBack+.133*plateGlint;
+  let sheltering=clamp(1.-.53*pit-.42*furrows-.61*nailFold,.24,1.);
+  let highlights=mix(direct*(ggx(n,v,l,rough,f0)*.63+.062*ggx(n,v,l,rough*.82,f0)),
+                     direct*((1.24-.32*keratin)*wide+oil*tight),handAmount)*sheltering
+                  +(.77+.19*handAmount)*ambient_specular(reflect(-v,n),rough)*fresnel*sheltering;
   // Translucency at grazing incidence and the thin edge by the cuff.
   let through=(1.-smoothstep(.0,.5,cosLight))*(.48+.52*vis)*vec3f(.058,.017,.009);
   let bounce=vec3f(.92,.94,1.0)*saturate(dot(sceneNormal,normalize(vec3f(-1.,.27,.37))));
@@ -370,13 +473,17 @@ fn forearm(sceneIn:Cloth,v:vec3f,sceneNormal:vec3f,px:f32,py:f32) -> SceneOut {
   let broad=base*irradiance*(1.-fresnel.x*specOc);
   // The translucent bed sits behind a hard keratin plate. Retain its
   // tangent highlights and fine cuticle above the dermal diffusion.
-  let hardFraction=.46*keratin;
+  let hardFraction=.68*keratin;
   let softFraction=1.-hardFraction;
   let raking=clamp(dot(n-sceneNormal,l),-.18,.18)*vis;
   let hairLight=filament*vis*(.027+.12*sqbell((dot(armAxis,v)+dot(armAxis,l))/.39));
-  let sharp=clamp(1.+handContrast+skinWeight*(-.224*pore+.114*fleck-.142*pit+.048*scale*fine)
-                    -.125*crease-1.09*filament+.63*raking,.47,1.26);
-  return SceneOut(vec4f(highlights*specOc+hairLight*light*oc+hardFraction*broad*sharp,sharp),vec4f(broad*softFraction,1./sceneIn.clip.w));
+  let sharp=clamp(1.+handContrast+skinWeight*(1.+.09*handAmount)*(-.224*pore+.114*fleck-.142*pit+.054*scale*fine)
+                    -.125*crease-1.09*filament+.49*raking,.47,1.26);
+  // Restore a fraction of the epidermis contrast after the two
+  // diffusion passes as in the upstream skin material.
+  let crisp=pow(max(.04,dot(base,vec3f(.2126,.7152,.0722))*4.+.01),.45*handAmount);
+  return SceneOut(vec4f(highlights*specOc+hairLight*light*oc+hardFraction*broad*sharp,crisp*sharp),
+                  vec4f(broad*softFraction/crisp,1./sceneIn.clip.w));
 }
 
 // Use the upstream cotton fibre footprint and wrapped diffuse response.

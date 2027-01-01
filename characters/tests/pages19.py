@@ -231,14 +231,14 @@ def check(browser, url, width, height):
         # Both public 3D links must open the matching full-width preset
         # without passing through the photo tab or a separate hands tool.
         for shot in ("half", "full"):
-            query = f"mode=3d&cast=0&view={shot}&v=19.3.r7"
+            query = f"mode=3d&cast=0&view={shot}&v=19.4.r7"
             page.goto(urlsplit(url)._replace(query=query).geturl(), wait_until="domcontentloaded")
             plate(f"r19/renders/{shot}.png")
             expect(page.locator('#modes button[data-mode="model"]')).to_have_attribute("aria-pressed", "true")
             expect(page.locator(f'#views [data-view="{shot}"]')).to_have_attribute("aria-pressed", "true")
             assert page.evaluate("""() => {
                 const img = document.querySelector('#plate')
-                return new URL(img.currentSrc).searchParams.get('v') === '19.3'
+                return new URL(img.currentSrc).searchParams.get('v') === '19.4'
                     && img.naturalWidth === 891 && img.naturalHeight === 1188
                     && !document.querySelector('#interactive iframe, [data-view="hands"]')
             }"""), "wrong R19 body preset"
@@ -247,7 +247,7 @@ def check(browser, url, width, height):
             plate("r19/renders/half.png")
             page.locator("#pure").tap()
             expect(page.locator("#restore")).to_be_visible()
-            # R19.3 half front and back have their outermost cuff tips
+            # R19.4 half front and back have their outermost cuff tips
             # 122..770 pixels from the left on the 891 by 1188 plate.
             crop = page.locator('#plate').bounding_box()
             assert crop['x'] + crop['width']*122/891 > 1

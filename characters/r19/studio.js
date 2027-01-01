@@ -1,5 +1,5 @@
-import {photoRoom} from './photos.js?v=19.3.r7'
-import {expressionRig} from './expression.js?v=19.3.r7'
+import {photoRoom} from './photos.js?v=19.4.r7'
+import {expressionRig} from './expression.js?v=19.4.r7'
 // 人间乐园 · 林序 R19. Use a still from the same camera until the first GPU frame.
 const $ = id => document.getElementById(id)
 const query = new URLSearchParams(location.search)
@@ -24,7 +24,7 @@ let angle = query.get('angle') || 'front'
 let empty = /^[1-7]$/.test(query.get('cast')||''), clean = !empty && query.get('pureScene')==='1'
 let gpu = null, host = null, loading = false, tried = false, blinking = false
 let timer, observer, currentShot=0, painted={scale:1,x:0,y:0}
-// In a tall phone viewport the R19.3 turnbacks span about .545 of
+// In a tall phone viewport the R19.4 turnbacks span about .545 of
 // the half-length plate height. Fit both cuffs with a little clearance.
 // Anchor the open bottom of the plate so a cut trouser leg never floats.
 let fittedScale=1, fittedY=0
@@ -238,7 +238,7 @@ async function boot(){
   }
   sub.onerror=fail
   const opening = view==='eyes'&&angle==='oblique' ? .69:yaw[angle]
-  sub.src='./r19/runtime/?v=19.3.r7&zoom='+zoom[view]+'&yaw='+opening+'&pitch='+tiltForView()
+  sub.src='./r19/runtime/?v=19.4.r7&zoom='+zoom[view]+'&yaw='+opening+'&pitch='+tiltForView()
   host=sub
   $('interactive').append(sub)
  }catch{fail()}
@@ -248,7 +248,7 @@ function showThree(){
  for(const k of ['front','side','back']){
   const button=document.createElement('button')
   const img=new Image()
-  img.src='./r19/renders/full'+(k==='front'?'':'_'+k)+'.png?v=19.3'
+  img.src='./r19/renders/full'+(k==='front'?'':'_'+k)+'.png?v=19.4'
   img.alt=''
   button.append(img,document.createTextNode(angles[k]))
   button.onclick=()=>{view='full';angle=k;render()}
@@ -299,7 +299,7 @@ function render(keepCrop=false){
  }
  if(three)showThree()
  else{
-  const path='./r19/'+file()+'?v=19.3'
+  const path='./r19/'+file()+'?v=19.4'
   plate.alt='林序 · '+label+(mode==='photo'?'定妆图':'实渲')
   if(plate.getAttribute('src')!==path)plate.src=path
   $('save').href=path
