@@ -53,7 +53,12 @@ def main():
             )
             page = browser.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=1)
             page.on("pageerror", lambda error: page_errors.append(str(error)))
-            page.on("console", lambda message: console_errors.append(message.text) if message.type == "error" else None)
+            page.on("console", lambda message: console_errors.append({
+                "text": message.text,
+                "url": message.location.get("url"),
+                "line": message.location.get("lineNumber"),
+                "column": message.location.get("columnNumber"),
+            }) if message.type == "error" else None)
             page.on("response", lambda response: http_errors.append({"status": response.status, "url": response.url}) if response.status >= 400 else None)
             page.goto(url, wait_until="domcontentloaded", timeout=120000)
             report["runtime"]["page_url"] = page.url
