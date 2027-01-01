@@ -125,7 +125,7 @@ async function load(name) {
     downloaded(bytes.length)
     return new Blob([bytes],{type:name.endsWith('.avif')?'image/avif':'application/octet-stream'})
   }
-  const response = await fetch(name + '?v=19.2');
+  const response = await fetch(name + '?v=19.3');
   if (!response.ok) throw Error(`${name}: HTTP ${response.status}`);
   if (loading && bytes < total && response.body && typeof TransformStream !== 'undefined') {
     const progress = new TransformStream({

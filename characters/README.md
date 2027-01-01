@@ -1,16 +1,20 @@
-# 人间乐园 · 林序 R19.2 人物造型室 · R7 界面
+# 人间乐园 · 林序 R19.3 人物造型室 · R7 界面
 
-[定妆图](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?v=19.2.r7) · [三维面部](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?v=19.2.r7&mode=3d&view=face) · [三维全身](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?v=19.2.r7&mode=3d&view=full) · [许可与源码](r19/source/) · [展示资产清单](r19/manifest.json)
+[定妆图](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?v=19.3.r7) · [三维面部](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?v=19.3.r7&mode=3d&view=face) · [三维半身](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?v=19.3.r7&mode=3d&view=half) · [三维全身](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?v=19.3.r7&mode=3d&view=full) · [许可与源码](r19/source/) · [展示资产清单](r19/manifest.json)
 
 按 R7 人物页录屏的操作顺序，入口先显示林序的面部定妆图。左边选择工具，右边设置，人物下方切换景别，底部保留林序和七个空位。右上角 × 和左上角「万界骰庭」均可返回首页。手机竖屏把工具区移到下方。
 
 - 定妆图支持脸型、眉眼、口鼻和身体共 23 项调节。拖动后可按住对比、撤销、重做、还原和保存图片。所有调整仅用于当次定妆图预览，刷新会清空，不修改三维模型。侧向、背面显示原图。
 - 「服装造型」可选万界骰庭、巨人住宅、重力倒置城市三套定妆。点击「造型对照」并排看三套原图，点图选回。服装、发型和细节沿用本仓库已有林序素材。
-- 顶部「三维模型」使用林序 R19.2 的万界骰庭造型，双手离开裤袋自然垂下。定妆图保留原始姿势。实时面部支持目光跟随、眨眼、轻拖提颊后回弹、柔光补光和背景切换。点右下「机位」展开角度、平移、缩放及按住对照。三维页点服装造型进入定妆图，三套服装未做三维切换。音色、身体动作和 GLB 导出未接入。
+- 顶部「三维模型」使用林序 R19.3 的万界骰庭造型，双手离开裤袋自然垂下。定妆图保留原始姿势。实时面部支持目光跟随、眨眼、轻拖提颊后回弹、柔光补光和背景切换。点右下「机位」展开角度、平移、缩放及按住对照。三维页点服装造型进入定妆图，三套服装未做三维切换。音色、身体动作和 GLB 导出未接入。
 - WebGPU 不可用、加载出错或开启节省流量时使用同机位实渲静帧。可查看各角度、三视图和定妆图。保存实渲下载预设机位的原图，不含实时表情和光线调整。无需单独的手部视图。
 - 定妆图滚轮切换景别，双击进入纯场景放大检查。三维可滚轮或双指缩放、双击放大、拖动旋转，按 Shift 拖动平移。H 切换纯场景，Esc 退出或还原缩放。手机可双指缩放，静帧放大后直接拖动。
 
 ## 更新与检查
+
+- R19.3 保留垂手站姿。四指按指节分别收拢，拇指与掌弓联动，指背褶纹和甲面随末节方向更新。重做肩袖、翻边、门襟及腰口，裤袋改为窄斜边。窄屏「纯场景」半身按双袖外缘等比取景，实时三维与同机位静帧共用相同的缩放和下边缘位置。布面弯曲对受光的影响改为随顶点平滑插值。
+- 运行 `node characters/tests/sleeves19.mjs` 检查最终模型两边袖身、翻边及回折边。接缝间隙达到 0.01 毫米或模型缺件时检查失败。保持半身和全身机位，分别从正面、斜面、两侧及背面复核手指轮廓、褶皱阴影和接缝。此项只检查静态站姿，未覆盖动态抓握。
+- [取回 R19.2 的 R7 界面和原模型](https://github.com/toinhaandrade637-wq/otherworld-player/tree/dc2e961ff5943d7b82ea3a5dcbac565dd100343f/characters)。
 
 - 对照 1600 × 900 桌面录屏检查上下栏及人物同轴、右侧滑杆、造型对照和主页往返。横屏 568 × 320 不可让上下栏重叠，竖屏 320 × 568 不可让姓名、景别挡住三视图。三维未启动时不加载渲染器。只允许请求林序的定妆图。已测 Chromium 与模拟触屏，仍需手机真机和不同显卡复核。
 - [取回 R19.2 的上一套界面](https://github.com/toinhaandrade637-wq/otherworld-player/tree/3469068782018c0af44a9e650abd878f6954ab11/characters)。

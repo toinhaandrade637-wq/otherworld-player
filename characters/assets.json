@@ -20,7 +20,7 @@
     },
     "index.html": {
       "bytes": 8111,
-      "sha256": "f89acfe0889b9dcceb8e8e5489efd54f13cc1e33b0a94e4812736251a14d6ccf"
+      "sha256": "cfd9f50aea650298dd7bdd183b3ef276e545015ca702edcb436c2be0425c2161"
     },
     "photos-295c4d34f4c9.js": {
       "bytes": 654052,
@@ -480,7 +480,7 @@
     }
   },
   "display": {
-    "version": "R19.2-r7",
+    "version": "R19.3-r7",
     "visible": [
       "林序"
     ],

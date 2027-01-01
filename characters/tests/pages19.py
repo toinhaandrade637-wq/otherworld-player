@@ -228,6 +228,33 @@ def check(browser, url, width, height):
             plate("half_"+a+".png")
         page.locator("#reset").click()
         plate("r19/renders/half.png")
+        # Both public 3D links must open the matching full-width preset
+        # without passing through the photo tab or a separate hands tool.
+        for shot in ("half", "full"):
+            query = f"mode=3d&cast=0&view={shot}&v=19.3.r7"
+            page.goto(urlsplit(url)._replace(query=query).geturl(), wait_until="domcontentloaded")
+            plate(f"r19/renders/{shot}.png")
+            expect(page.locator('#modes button[data-mode="model"]')).to_have_attribute("aria-pressed", "true")
+            expect(page.locator(f'#views [data-view="{shot}"]')).to_have_attribute("aria-pressed", "true")
+            assert page.evaluate("""() => {
+                const img = document.querySelector('#plate')
+                return new URL(img.currentSrc).searchParams.get('v') === '19.3'
+                    && img.naturalWidth === 891 && img.naturalHeight === 1188
+                    && !document.querySelector('#interactive iframe, [data-view="hands"]')
+            }"""), "wrong R19 body preset"
+        if mobile:
+            page.locator('#views [data-view="half"]').tap()
+            plate("r19/renders/half.png")
+            page.locator("#pure").tap()
+            expect(page.locator("#restore")).to_be_visible()
+            # R19.3 half front and back have their outermost cuff tips
+            # 122..770 pixels from the left on the 891 by 1188 plate.
+            crop = page.locator('#plate').bounding_box()
+            assert crop['x'] + crop['width']*122/891 > 1
+            assert crop['x'] + crop['width']*771/891 < width-1
+            assert abs(crop['y'] + crop['height']-height) < 1
+            page.locator("#restore").tap()
+            expect(page.locator("#scale")).to_have_text("100%")
         page.goto(urlsplit(url)._replace(query="mode=hands&cast=0&v=19.2").geturl(),wait_until="domcontentloaded")
         plate("r19/renders/half.png")
         assert "mode=3d" in page.url

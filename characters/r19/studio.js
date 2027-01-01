@@ -1,5 +1,5 @@
-import {photoRoom} from './photos.js?v=19.2.r7'
-import {expressionRig} from './expression.js?v=19.2.r7'
+import {photoRoom} from './photos.js?v=19.3.r7'
+import {expressionRig} from './expression.js?v=19.3.r7'
 // 人间乐园 · 林序 R19. Use a still from the same camera until the first GPU frame.
 const $ = id => document.getElementById(id)
 const query = new URLSearchParams(location.search)
@@ -24,11 +24,15 @@ let angle = query.get('angle') || 'front'
 let empty = /^[1-7]$/.test(query.get('cast')||''), clean = !empty && query.get('pureScene')==='1'
 let gpu = null, host = null, loading = false, tried = false, blinking = false
 let timer, observer, currentShot=0, painted={scale:1,x:0,y:0}
+// In a tall phone viewport the R19.3 turnbacks span about .545 of
+// the half-length plate height. Fit both cuffs with a little clearance.
+// Anchor the open bottom of the plate so a cut trouser leg never floats.
+let fittedScale=1, fittedY=0
 function followCrop(){
  if(!gpu||!host)return
- const ratio=mag/painted.scale
+ const ratio=fittedScale/painted.scale
  const x=(axis-.5+panX-painted.x*ratio)*frame.clientWidth
- const y=(panY-painted.y*ratio)*frame.clientHeight
+ const y=(fittedY-painted.y*ratio)*frame.clientHeight
  // Avoid introducing side seams. Use an interim transform only while
  // the previous frame covers this viewport. The GPU resolves all details.
  host.style.transform=ratio>1&&Math.abs(x)<=frame.clientWidth*(ratio-1)/2&&Math.abs(y)<=frame.clientHeight*(ratio-1)/2
@@ -116,8 +120,8 @@ function referenceCrop(){
 function alignReference(){
  const photo=$('reference')
  const [height,top,anchor]=referenceCrop()
- photo.style.height=100*height*mag+'%'
- photo.style.top=(.5+(top-.5)*mag+panY)*100+'%'
+ photo.style.height=100*height*fittedScale+'%'
+ photo.style.top=(.5+(top-.5)*fittedScale+fittedY)*100+'%'
  photo.style.left=(axis+panX)*100+'%'
  photo.style.transform='translateX('+(-100*anchor)+'%)'
 }
@@ -234,7 +238,7 @@ async function boot(){
   }
   sub.onerror=fail
   const opening = view==='eyes'&&angle==='oblique' ? .69:yaw[angle]
-  sub.src='./r19/runtime/?v=19.2.r7&zoom='+zoom[view]+'&yaw='+opening+'&pitch='+tiltForView()
+  sub.src='./r19/runtime/?v=19.3.r7&zoom='+zoom[view]+'&yaw='+opening+'&pitch='+tiltForView()
   host=sub
   $('interactive').append(sub)
  }catch{fail()}
@@ -244,7 +248,7 @@ function showThree(){
  for(const k of ['front','side','back']){
   const button=document.createElement('button')
   const img=new Image()
-  img.src='./r19/renders/full'+(k==='front'?'':'_'+k)+'.png?v=19.2'
+  img.src='./r19/renders/full'+(k==='front'?'':'_'+k)+'.png?v=19.3'
   img.alt=''
   button.append(img,document.createTextNode(angles[k]))
   button.onclick=()=>{view='full';angle=k;render()}
@@ -295,7 +299,7 @@ function render(keepCrop=false){
  }
  if(three)showThree()
  else{
-  const path='./r19/'+file()+'?v=19.2'
+  const path='./r19/'+file()+'?v=19.3'
   plate.alt='林序 · '+label+(mode==='photo'?'定妆图':'实渲')
   if(plate.getAttribute('src')!==path)plate.src=path
   $('save').href=path
@@ -388,22 +392,25 @@ function positionImage(){
  axis=clean ? .5:(lens.left+lens.width/2)/w
  document.body.classList.toggle('zoomed',mag>1)
  frame.style.setProperty('--mag',mag)
+ const fit = clean && mode==='model' && view==='half' ? Math.min(1,w/(.57*h)) : 1
+ fittedScale=fit*mag
  const extent = (mag-1)*.5
  const subjectWidth = mode==='photo'? Math.min(w,h) : h*({face:.61,full:.34,half:.61,eyes:1.18}[view]||1)
  const reachX=Math.min(.42+subjectWidth*mag*.26/w,Math.max(.0,(mag*subjectWidth/w-1)*.5+.44))
  panX=limit(panX,-reachX,reachX)
  panY=limit(panY,-extent,extent)
+ fittedY=panY+.5*(mag-fittedScale)
  frame.style.setProperty('--center',(axis+panX)*100+'%')
  frame.style.setProperty('--floor',(.5+.458*mag+panY)*100+'%')
  if(mode==='photo')frame.style.setProperty('--base',(plate.offsetTop+plate.offsetHeight*.46+panY*h)+'px')
  if(!$('reference').hidden)alignReference()
- const scale = mag.toFixed(5)
+ const scale = fittedScale.toFixed(7)
  // Keep a still ready at the same crop if the GPU device is lost.
- plate.style.transform='translate(-50%,-50%) translate('+panX*w+'px,'+panY*h+'px) scale('+scale+')'
+ plate.style.transform='translate(-50%,-50%) translate('+panX*w+'px,'+fittedY*h+'px) scale('+scale+')'
  $('retouched').style.transform=plate.style.transform
  if(gpu&&mode==='model'&&view!=='three'){
   followCrop()
-  gpu.crop(mag,panX+axis-.5,panY)
+  gpu.crop(fittedScale,panX+axis-.5,fittedY)
  }
  $('scale').textContent=Math.round(mag*100)+'%'
  $('smaller').disabled=mag<=1
