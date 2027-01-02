@@ -1,4 +1,4 @@
-import {makeSerpent,stands,standFov} from './serpent.js?v=r25';
+import {makeSerpent,stands,standFov} from './serpent.js?v=r26';
 import {batch} from './kit.js';
 
 // A13 / A39 / A14. Local origin at table centre. Y is up, -Z points at the departure gate.

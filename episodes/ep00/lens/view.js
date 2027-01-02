@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {buildStage,dieZ} from './stage.js?v=r25';
+import {buildStage,dieZ} from './stage.js?v=r26';
 import {names,seatCenters,seatDepths,eyesAt} from './roles.js?v=r20';
 import {film} from './film.js';
 const $=id=>document.getElementById(id),deg=Math.PI/180,V=(...v)=>new T.Vector3(...v);
@@ -73,7 +73,7 @@ function sync(){
  $('white').setAttribute('aria-pressed',state.white);
  const sig=String(state.white)+'_'+state.mode;
  if(complete&&!resting&&sig!==lastSync){lastSync=sig;notifyParent('change')}
- $('back').href='./showcase.html?v=r25'+(state.white?'&white=1':'')+(state.mode===0?'&pureScene=1':'');
+ $('back').href='./showcase.html?v=r26'+(state.white?'&white=1':'')+(state.mode===0?'&pureScene=1':'');
 }
 function fit(){
  const w=$('frame').clientWidth,h=$('frame').clientHeight,a=state.aspect;

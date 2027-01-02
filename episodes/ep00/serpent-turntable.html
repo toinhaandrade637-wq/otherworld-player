@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>人间乐园 · THE HUMAN GAME　万界骰庭 · 衔尾蛇三视角转台</title>
+<link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"../../assets/props/vendor/three-r170/three.module.min.js"}}</script>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#ffffff21;--gold:#efcb8c;--muted:#b1a99f;--pad:clamp(12px,2.6vw,46px)}
+body{margin:0;background:#121314;color:#ede7dd;font:14px/1.45 system-ui,"PingFang SC",sans-serif;display:grid;height:100vh;height:100dvh;overflow:hidden;grid-template-rows:auto 1fr auto}
+header,footer,.switch,button,.transport,.track{display:flex;align-items:center;gap:12px}
+header,footer{padding:16px var(--pad);justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-top:max(16px,env(safe-area-inset-top))}
+footer{border-top:1px solid var(--line);padding-bottom:max(16px,env(safe-area-inset-bottom));gap:23px}
+h1{font:500 22px "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.11em;margin:0}
+small{color:#c7aa7c;font-size:11px;letter-spacing:.18em;display:block;margin-bottom:4px}
+.switch{border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+button{font:inherit;cursor:pointer;color:#cdc6ba;border:1px solid transparent;background:none;padding:0 14px;border-radius:7px;min-height:38px;gap:8px;justify-content:center;touch-action:manipulation;white-space:nowrap}
+button:hover{color:white;background:#ffffff12}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold)}
+.switch button:before{content:"";width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#94551b,#ffedbc 34%,#b87422 56%,#edc278)}
+#white:before{background:radial-gradient(circle at 35% 23%,#fff,#bcbdbd 49%,#6a6a6a 93%)}
+button[aria-pressed=true]{background:#f4ce9224;color:#ffda9e;border-color:#e7bd7940}
+#white[aria-pressed=true]{background:#ffffff1b;color:white;border-color:var(--line)}
+.guide{color:var(--muted);font-size:12px;margin-left:auto;margin-right:14px}
+main{position:relative;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);background:#121212;touch-action:none;user-select:none;cursor:grab}
+main:active{cursor:grabbing}
+section{position:relative;min-height:0;background:radial-gradient(ellipse 75% 54% at 46% 48%,#322e28,#231f1c 59%,#171718 100%);padding:clamp(12px,2vw,34px);font-weight:500;letter-spacing:.09em;display:flex;gap:10px;align-items:baseline}
+section+section{border-left:1px solid var(--line)}
+.matte section{background:radial-gradient(ellipse at 48% 48%,#303337,#191b1d 89%)}
+section span{color:var(--gold);font-size:12px;font-weight:400;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+section:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(#ffffff0a .6px,transparent .9px) 0 0 / 4px 4px}
+canvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+#loading{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;color:var(--gold)}
+.transport{gap:5px}
+.transport button{border-color:var(--line);padding:0;width:38px}
+#play{background:var(--gold);color:#241d14;min-width:92px}
+svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+.track{position:relative;flex:1;min-width:0;padding:0 0 15px}
+input{width:100%;margin:0;height:27px;min-width:0;accent-color:var(--gold);cursor:pointer}
+.marks{display:flex;justify-content:space-between;position:absolute;bottom:0;width:100%;color:#b4aaa0;font-size:11px;font-variant-numeric:tabular-nums;pointer-events:none}
+output{color:var(--gold);font-size:20px;font-variant-numeric:tabular-nums;min-width:4em;text-align:right}
+@media (max-aspect-ratio:1/1){
+ main{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr)}
+ section+section{border:0;border-top:1px solid var(--line)}
+ section{padding:9px 15px;font-size:13px;background:radial-gradient(ellipse 71% 100% at 48% 48%,#322e28,#231f1c 59%,#171718 100%)}
+}
+@media (max-width:790px),(max-height:500px){
+ .guide{display:none}h1{font-size:17px;letter-spacing:.045em}small{font-size:10px;margin-bottom:1px}
+ body{font-size:12px}header,footer{padding:10px var(--pad);gap:9px}
+ button{padding:0 8px;min-height:33px;gap:5px}
+ .switch button:before{width:11px;height:11px}
+ .transport button{width:31px}#play{min-width:35px}#play span{display:none}
+ output{font-size:15px;min-width:3.6em}.marks{font-size:9px}
+}
+@media (max-width:370px){h1{font-size:14px}.switch button{padding:0 5px}}
+.identity{display:flex;gap:14px;align-items:center}
+.brand img{width:72px;display:block}
+@media(max-width:870px){.guide{display:none}.brand img{width:54px}.identity{gap:9px}}
+@media(max-width:480px){.brand img{width:40px}h1{font-size:14px}small{font-size:9px;letter-spacing:.08em}}
+@media(max-width:360px){.brand img{width:31px}.identity{gap:5px}.switch button{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="identity"><a class="brand" href="../../index.html?v=ui26#ep00" title="返回制作台"><img src="../../assets/brand/the-human-game.svg" alt="人间乐园 · THE HUMAN GAME"></a><div><small>万界骰庭 · 360°</small><h1>衔尾蛇三视角转台</h1></div></div>
+<div class="guide">拖动画面旋转　·　方向键微调　·　空格播放或暂停</div>
+<div class="switch"><button id="gold" aria-pressed="true">暖金</button><button id="white" aria-pressed="false">白模</button></div></header>
+<main>
+<section>仰视<span>−32°</span></section><section>平视<span>0°</span></section><section>俯视<span>+65°</span></section>
+<canvas aria-label="单首衔尾蛇的三个同步正交视角"></canvas>
+<div id="loading" role="status">正在准备三维模型…</div>
+</main>
+<footer>
+<div class="transport">
+<button id="prev" title="后退 1°" aria-label="后退 1°"><svg viewBox="0 0 20 20"><path d="M13 4 7 10l6 6"/></svg></button>
+<button id="play" title="暂停"><svg viewBox="0 0 20 20"><path stroke-width="3" d="M7 4v12M13 4v12"/></svg><span>暂停</span></button>
+<button id="next" title="前进 1°" aria-label="前进 1°"><svg viewBox="0 0 20 20"><path d="m7 4 6 6-6 6"/></svg></button></div>
+<div class="track"><input id="slider" aria-label="相机方位角" type="range" min="0" max="360" step=".1" value="0">
+<div class="marks"><span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>360°</span></div></div>
+<output for="slider">0.0°</output>
+</footer>
+<script type="module">
+import * as T from 'three';
+import {RoomEnvironment} from '../../assets/props/vendor/three-r170/environments/RoomEnvironment.js';
+import {makeSerpent} from './serpent.js?v=r26';
+function createTurntable(){
+ const canvas=document.querySelector('canvas');
+ const gl=new T.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:false});
+ gl.setPixelRatio(1);
+ gl.toneMapping=T.ACESFilmicToneMapping;
+ gl.toneMappingExposure=.86;
+ gl.autoClear=false;
+ gl.shadowMap.enabled=true;
+ gl.shadowMap.type=T.PCFSoftShadowMap;
+ gl.shadowMap.autoUpdate=false;
+ const scene=new T.Scene(),ortho=new T.OrthographicCamera(-1,1,1,-1,.01,25);
+ const env=new RoomEnvironment(),pm=new T.PMREMGenerator(gl);
+ scene.environment=pm.fromScene(env,.038).texture;
+ scene.environmentRotation.y=Math.PI/2;scene.environmentIntensity=.45;env.dispose();pm.dispose();
+ const pendant=makeSerpent(),rig=pendant.getObjectByName('两侧悬挂');
+ scene.add(pendant,new T.HemisphereLight(0xfff6e9,0xe4eafa,.30));
+ // A soft key above the shields and a cool return below the belly.
+ // Both materials use the same geometry, lights and projection.
+ function light(x,y,z,color,power){
+  const lamp=new T.DirectionalLight(color,power);
+  lamp.position.set(z,y,-x);scene.add(lamp);return lamp;
+ }
+ const key=light(-3.1,4.7,2.3,0xfff0de,1.92);
+ key.castShadow=true;
+ Object.assign(key.shadow.camera,{left:-1.65,right:1.65,top:1.65,bottom:-1.65,near:.1,far:10});
+ key.shadow.camera.updateProjectionMatrix();
+ key.shadow.mapSize.set(2048,2048);key.shadow.normalBias=.0013;key.shadow.bias=-.00014;
+ light(1.4,1.2,-3,0xffe7c3,1.39);
+ light(4,1.5,2,0xe0edff,.53);
+ light(1,-3.6,-1.8,0xe6efff,1.27);
+ const clay=new T.MeshStandardMaterial({color:0xc6c6c6,roughness:.84});
+
+ rig.visible=false;
+ return [gl,scene,ortho,pendant,clay];
+}
+
+(async()=>{
+const $=q=>document.querySelector(q),message=$('#loading'),main=$('main'),canvas=$('canvas'),read=$('output'),slider=$('#slider'),play=$('#play')
+try{
+ const [renderer,scene,camera,object,clay]=createTurntable()
+ const params=new URLSearchParams(location.search),rad=Math.PI/180
+ let angle=Number(params.get('angle'))||0,playing=false,raf=0,last=0,bounds=[],drag
+ const fps=Math.max(1,Math.min(Number(params.get('fps'))||40,60))
+ const pitch=[-32,0,65].map(x=>x*rad)
+ const points=camera.position.clone(),center=points.clone().set(0,0,0)
+ // Exact, yaw-independent bounds of every transformed vertex. No zoom changes across the orbit.
+ let width=0,height=0
+ object.updateMatrixWorld(true)
+ object.traverseVisible(o=>{
+   if(!o.isMesh)return
+   const attr=o.geometry.attributes.position
+   for(let j=0;j<attr.count;j++){
+     points.fromBufferAttribute(attr,j).applyMatrix4(o.matrixWorld).sub(center)
+     const r=Math.hypot(points.x,points.z),y=Math.abs(points.y)
+     width=Math.max(width,r);height=Math.max(height,y,r*Math.sin(pitch[2])+y*Math.cos(pitch[2]),-r*Math.sin(pitch[0])+y*Math.cos(pitch[0]))
+   }
+ })
+ function resize(){
+   const box=main.getBoundingClientRect()
+   const ratio=Math.min(devicePixelRatio,2,Math.sqrt(3200000/(box.width*box.height)))
+   const w=Math.round(box.width*ratio),h=Math.round(box.height*ratio)
+   renderer.setSize(w,h,false)
+   let fit=Infinity
+   bounds=[...main.querySelectorAll('section')].map(s=>{
+     const b=s.getBoundingClientRect(),top=Math.max(0,Math.min(60,b.height*.18))
+     const x=Math.round((b.x-box.x)*ratio),y=Math.round((box.bottom-b.bottom)*ratio)
+     const ww=Math.round(b.width*ratio),hh=Math.max(1,Math.round((b.height-top)*ratio))
+     fit=Math.min(fit,ww/width,hh/height)
+     return [x,y,ww,hh]
+   })
+   const scale=fit/2.17
+   for(const b of bounds)b.push(b[2]/(2*scale),b[3]/(2*scale))
+   draw()
+ }
+ function draw(){
+   renderer.clear()
+   const a=angle*rad
+   bounds.forEach(([x,y,w,h,l,t],j)=>{
+     const e=pitch[j],r=9*Math.cos(e)
+     Object.assign(camera,{left:-l,right:l,top:t,bottom:-t})
+     camera.position.set(r*Math.sin(a),9*Math.sin(e),r*Math.cos(a)).add(center)
+     camera.lookAt(center);camera.updateProjectionMatrix()
+     renderer.setViewport(x,y,w,h)
+     renderer.render(scene,camera)
+   })
+   slider.value=angle;read.value=angle.toFixed(1)+'°'
+ }
+ function tick(now){
+   if(!playing||document.hidden)return
+   if(!last)last=now
+   if(now-last>=1000/fps-.6){
+     angle=(angle+Math.min(125,now-last)*.012)%360
+     last=now;draw()
+   }
+   raf=requestAnimationFrame(tick)
+ }
+ function setPlaying(v){
+   playing=v;cancelAnimationFrame(raf);last=0
+   const label=v?'暂停':'播放'
+   play.title=label;play.setAttribute('aria-label',label);play.querySelector('span').textContent=label
+   play.querySelector('path').setAttribute('d',v?'M7 4v12M13 4v12':'M6 4 15 10 6 16Z')
+   if(v&&!document.hidden)raf=requestAnimationFrame(tick)
+ }
+ function move(a,absolute=false){setPlaying(false);angle=absolute?a:(a%360+360)%360;draw()}
+ function material(white){
+   scene.overrideMaterial=white?clay:null;main.classList.toggle('matte',white)
+   $('#white').setAttribute('aria-pressed',String(white));$('#gold').setAttribute('aria-pressed',String(!white))
+   draw()
+ }
+ play.onclick=()=>setPlaying(!playing)
+ $('#white').onclick=()=>material(true);$('#gold').onclick=()=>material(false)
+ $('#prev').onclick=()=>move(angle-1);$('#next').onclick=()=>move(angle+1)
+ slider.oninput=()=>move(+slider.value,true)
+ main.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;setPlaying(false);drag=[e.clientX,angle];main.setPointerCapture(e.pointerId)}
+ main.onpointermove=e=>{if(e.isPrimary&&drag)move(drag[1]+(e.clientX-drag[0])*240/main.clientWidth)}
+ main.onlostpointercapture=()=>drag=null
+ document.addEventListener('keydown',e=>{
+   if(e.altKey||e.metaKey||e.ctrlKey)return
+   if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();setPlaying(!playing)}
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(angle+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?10:1))}
+ })
+ document.addEventListener('visibilitychange',()=>setPlaying(playing))
+ renderer.shadowMap.needsUpdate=true
+ new ResizeObserver(resize).observe(main)
+ resize()
+ if(params.has('white'))material(true)
+ setPlaying(!params.has('paused')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+ message.hidden=true
+ canvas.onwebglcontextlost=e=>{e.preventDefault();setPlaying(false);message.textContent='图形上下文中断，请重新载入页面。';message.hidden=false}
+}catch(e){message.textContent='无法显示模型，请使用支持 WebGL 2 的浏览器。';console.error(e)}
+})()
+</script>
+</body>
+</html>

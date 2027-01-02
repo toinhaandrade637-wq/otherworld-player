@@ -1,5 +1,10 @@
 # 版本记录
 
+## 2027-01-02 · 万界骰庭 R26 · 衔尾蛇的长弧与转面
+
+- 调整交叉长弧、主干粗细和转面节奏。咬合点沿右圈外移，吊点高差约 39.3 厘米。
+- [三视角转台](episodes/ep00/serpent-turntable.html?v=20270102-r26)　·　[桌边仰视](episodes/ep00/index.html?v=20270102-r26&shot=cSnake)　·　[斜视](episodes/ep00/serpent.html?v=20270102-r26&view=oblique)　·　[六视图与检查记录](episodes/ep00/README.md)
+
 ## 2027-01-02 · 万界骰庭 R25 · 横跨桌宽的衔尾蛇
 
 - 从入口看向圆门，衔尾蛇左低右高。调整[桌边仰视](episodes/ep00/index.html?v=20270102-r25&shot=cSnake)与[正面远望](episodes/ep00/index.html?v=20270102-r25&shot=cSnake&stand=far)的站位。

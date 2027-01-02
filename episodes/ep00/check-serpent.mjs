@@ -149,6 +149,42 @@ function checkMesh(mesh){
   assert(tri.getArea()>1e-16&&tri.getNormal(tmp).dot(sum)>=0,mesh.name+' 三角面退化或翻转');
  }
 }
+// Fixed framing throughout a revolution. Test the actual vertices, including
+// both jaws and tail. A side view may hide the openings by foreshortening.
+function turntable(snake){
+ const points=[],rad=Math.PI/180,p=V();
+ snake.traverse(mesh=>{
+  if(!mesh.isMesh)return;
+  const a=mesh.geometry.attributes.position;
+  for(let i=0;i<a.count;i++){
+   p.fromBufferAttribute(a,i).applyMatrix4(mesh.matrixWorld);
+   points.push(p.x,p.y,p.z);
+  }
+ });
+ const v=Float64Array.from(points);
+ for(const pitch of [-32,0,65]){
+  const s=Math.sin(pitch*rad),c=Math.cos(pitch*rad);
+  let previous,first,minHeight=Infinity,minWidth=Infinity;
+  for(let az=0;az<=360;az++){
+   const C=Math.cos(rad*az),S=Math.sin(rad*az);
+   let x1=Infinity,y1=Infinity,x2=-Infinity,y2=-Infinity;
+   for(let k=0;k<v.length;k+=3){
+    const x=C*v[k]-S*v[k+2],y=c*v[k+1]-s*(S*v[k]+C*v[k+2]);
+    x1=Math.min(x1,x);x2=Math.max(x2,x);y1=Math.min(y1,y);y2=Math.max(y2,y);
+   }
+   const bounds=[x1,x2,y1,y2];
+   minHeight=Math.min(minHeight,y2-y1);minWidth=Math.min(minWidth,x2-x1);
+   // Even seen edge-on the projected span must exceed the trunk diameter.
+   assert(bounds.every(x=>Math.abs(x)<1.52)&&Math.min(minWidth,minHeight)>2*frames[N/2].width,'转台投影超出画幅或退化');
+   if(az===0)first=bounds;
+   else assert(bounds.every((x,i)=>Math.abs(x-previous[i])<.026),'相邻方位的外轮廓跳动');
+   if(az===360)assert(bounds.every((x,i)=>Math.abs(x-first[i])<1e-10),'整周没有回到初始轮廓');
+   previous=bounds;
+   if(az===360)console.log('%s° 投影最小宽度 %s m，最小高度 %s m',pitch,minWidth.toFixed(3),minHeight.toFixed(3));
+  }
+ }
+ console.log('仰视、平视、俯视各 360 个方位的外轮廓与整周闭合通过');
+}
 for(const compact of [false,true]){
  const root=makeSerpent({compact});
  root.updateMatrixWorld(true);
@@ -162,6 +198,7 @@ for(const compact of [false,true]){
  }
  root.traverse(o=>{if(o.isMesh)checkMesh(o)});
  checkBite(root);
+ turntable(root.getObjectByName('衔尾蛇'));
  // Equal reach alone doesn't guarantee equally sized visible openings.
  // Measure the two apertures from both sides, in plan and in elevation.
  const ortho={顶:[0,10,0],正:[0,0,10],后:[0,0,-10],底:[0,-10,0],

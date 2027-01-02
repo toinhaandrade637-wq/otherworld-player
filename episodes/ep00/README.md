@@ -1,5 +1,19 @@
 # EP00　万界骰庭
 
+## R26　衔尾蛇的长弧与转面
+
+[联动转台](serpent-turntable.html?v=20270102-r26)　·　[旋转模型](serpent.html?v=20270102-r26)　·　[斜视](serpent.html?v=20270102-r26&view=oblique)　·　[暖金六视图](serpent.html?v=20270102-r26&view=six)　·　[白模六视图](serpent.html?v=20270102-r26&view=six&white=1)　·　[桌边仰视](index.html?v=20270102-r26&shot=cSnake)　·　[远望](index.html?v=20270102-r26&shot=cSnake&stand=far)
+
+从入口沿桌长看向圆门，左圈低、右圈高。两根垂绳的吊点离地约 3.822 米和 4.215 米。两圈中心线各跨 1.331 米，进深均为 0.950 米。交叉前后沿长弧逐渐转向，背鳞向腹甲的翻转连续过渡。主干有两处较饱满的弧段，最粗约 16.3 × 16.0 厘米。颈部和尾端逐渐收束，蛇头沿右圈外弧向下衔住尾端。
+
+- 在单体页拖动旋转，滚轮或双指缩放，双击复位。0 显示六视图，1 至 6 依次查看顶、正、后、底、左、右。B 切换材质，R 显示或隐藏吊绳。打开吊绳后可点「全长」。
+- 正视图从入口侧沿 −Z 水平观察。远望从同一侧离桌心 6.32 米处仰视，眼高 1.63 米。俯视和仰视保持 +X 在画面右侧。走到圆门侧回看，左右自然反转。视线顺着蛇身平面时两圈会互相遮挡。
+- [暖金](stills/serpent-r26.webp)　·　[白模](stills/serpent-white-r26.webp)　·　[斜视前后对照](stills/serpent-oblique-r26.webp)　·　[正交与透视](stills/serpent-front-r26.webp)　·　[庭内六组实景](stills/standing-r26.webp)
+
+### R26 复测
+
+在本目录运行 `node check-serpent.mjs`，使用 Node 22.15 或更新版本。检查 2400 个截面的曲率、转面、吊点、首尾接缝与交叉间隙，再检查实际网格、主牙与尾部接触，以及各机位的开口面积。精细和轻量模型各从 −32°、0°、+65° 三个仰角逐度绕行 360°，检查固定倍率下投影范围、相邻角度的外轮廓变化与整周闭合。另用 `sha256sum -c SHOWCASE-R26.sha256` 和 `sha256sum -c SHA256SUMS` 核对文件。
+
 ## R25　横跨桌宽的衔尾蛇
 
 [旋转模型](serpent.html?v=20270102-r25)　·　[斜视](serpent.html?v=20270102-r25&view=oblique)　·　[暖金六视图](serpent.html?v=20270102-r25&view=six)　·　[白模六视图](serpent.html?v=20270102-r25&view=six&white=1)　·　[桌边仰视](index.html?v=20270102-r25&shot=cSnake)　·　[正面远望](index.html?v=20270102-r25&shot=cSnake&stand=far)

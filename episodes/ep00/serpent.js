@@ -1,7 +1,7 @@
 // EP00 • one suspended ouroboros. Coordinates are metres about the centre of the ring.
 import * as T from 'three';
 import {mergeGeometries} from '../../assets/props/vendor/three-r170/utils/BufferGeometryUtils.js';
-import {scaleMaterial} from './serpent-skin.js?v=r25';
+import {scaleMaterial} from './serpent-skin.js?v=r26';
 
 const {PI,sin,cos,abs,max,min,pow,sign}=Math,tau=2*PI;
 const V=(...a)=>new T.Vector3(...a);
@@ -11,7 +11,7 @@ const rows=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n,i));
 
 // From the entrance (+Z), +X is the right side of the short end.
 // The span, both drops and the bite share this frame in both halls.
-const bite=.901;
+const bite=1.071;
 export const along=V(1,0,0);
 
 // Pairs of half-frame slopes keep the same standing mark and sightline on
@@ -20,12 +20,12 @@ const mark=(label,x,z,y,wide,tall,dx=0,dz=0)=>({
  label,pos:[x,1.63,z],look:[dx,y,dz],wide,tall
 });
 export const stands={
- table:mark('桌边仰视',.204,3.45,3.98,.436,.279),
- below:mark('近仰',.22,3.119,3.975,.456,.292),
- back:mark('对侧',-1.16,-10.65,3.96,.174,.10),
+ table:mark('桌边仰视',.112,3.45,3.98,.436,.279),
+ below:mark('近仰',.131,3.119,3.975,.456,.292),
+ back:mark('对侧',-1.28,-10.65,3.96,.174,.10),
  far:mark('远望',0,6.32,3.96,.296,.177),
  hall:mark('厅内全景',0,9.85,2.75,.464,.358),
- bite:mark('咬合特写',.93,3.15,4.45,.122,.081,.86,.494)
+ bite:mark('咬合特写',1.115,3.15,4.405,.122,.081,1.035,.452)
 };
 export function standFov(stand,aspect,clearWidth=1,clearHeight=1){
  return Math.atan(max(stand.tall/clearHeight,stand.wide/(aspect*clearWidth)))*360/PI;
@@ -38,14 +38,14 @@ class Spine extends T.Curve {
   // clear overpass, and smooth turns in space and in oblique views.
   const a=bite-t*tau,s=sin(a),c=cos(a),sweep=sin(2*a);
   const q3=cos(3*a),q5=cos(5*a),q7=cos(7*a),q9=cos(9*a),v4=sin(4*a),v6=sin(6*a);
-  const x=1.331*s*(1-.256826*c*c-.096423*c**4)
-    -c**3*(.051968+.030731*s+.145763*s*s+.100106*s**3);
-  const y=s*(.245161+.135382*c*c-.231926*c**4-.164562*c**6)
-    +.298831*sweep+.002142*v4+.003581*v6
-    -.029288*c-.036557*q3-.018807*q5-.010707*q7-.001437*q9;
-  const z=s*(.093218+.024119*c*c+.090461*c**4-.045993*c**6)
-    +.469606*sweep+.016294*v4-.003902*v6
-    -.002427*c+.014998*q3-.001069*q5+.012486*q7+.004498*q9;
+  const x=1.331*s*(1-.254269*c*c-.002248*c**4)
+    +c**3*(-.073370-.043676*s-.137650*s*s-.090738*s**3);
+  const y=s*(.195294+.238819*c*c-.164387*c**4-.264243*c**6)
+    +.292819*sweep-.011462*v4+.000428*v6
+    -.032920*c-.041120*q3-.019606*q5-.009481*q7-.001747*q9;
+  const z=s*(.082290+.076539*c*c+.093869*c**4+.003268*c**6)
+    +.473721*sweep+.025988*v4+.001937*v6
+    -.008201*c+.005551*q3-.002855*q5+.008817*q7+.003638*q9;
   return out.set(x,y,z);
  }
 }
@@ -73,16 +73,21 @@ export function section(s){
  const p=path.getPoint(t),tangent=direction(t);
  const j=Math.min(divisions,Math.round(t*divisions));
  // Roll in one direction. The tips remain quiet where the teeth meet.
- const progress=.43*ease(u,.022,.2)+.32*ease(u,.215,.523)+.25*ease(u,.418,.841);
+ const progress=.37*ease(u,.015,.231)+.43*ease(u,.09,.648)+.2*ease(u,.404,.891);
  const w=axes[j].clone().applyQuaternion(step.setFromUnitVectors(tangents[j],tangent))
   .applyAxisAngle(tangent,u<0?halfTurn-PI:halfTurn*progress);
  const n=V().crossVectors(tangent,w);
  const point=(x,y)=>p.clone().addScaledVector(w,x).addScaledVector(n,y);
- const shoulder=ease(u,.014,.044),broad=ease(u,.024,.058),tail=ease(u,.95,.989);
+ // The neck fills gradually behind the cheek. Preserve a round trunk
+ // through the crossover, then draw the last bend into the bite.
+ const shoulder=ease(u,.014,.045),broad=ease(u,.024,.083);
+ const swell=ease(u,.058,.155)*(1-ease(u,.762,.938));
+ const muscle=swell*(.004+.0035*cos(2*tau*(u-.184)));
+ const taper=ease(u,.821,.97),tail=ease(u,.935,.989);
  // Keep the trunk nearly circular. Only the short section by the jaws
  // narrows to fit the bite. The dorsal and ventral rows carry the twist.
- const width=.0445+.0185*shoulder+.017*broad-.0355*tail;
- const depth=.031+.025*shoulder+.022*broad-.047*tail;
+ const width=.0445+.0185*shoulder+.011*broad+muscle-.005*taper-.0245*tail;
+ const depth=.031+.025*shoulder+.0165*broad+muscle-.005*taper-.0365*tail;
  return {p,tangent,w,n,point,width,depth};
 }
 
@@ -412,7 +417,7 @@ function head(parts,m,compact){
 
 // Two independent vertical drops flank the sculpture. Keep the swept
 // throat and crossover free of strings, including in the overhead shot.
-export const suspension=[-1.61,1.61].map(angle=>{
+export const suspension=[-1.561,1.561].map(angle=>{
  const u=path.getLengths()[Math.round(((bite-angle)/tau+1)%1*path.arcLengthDivisions)]/length;
  const f=section(u*length);
  const bearing=V(Math.sign(angle)*.16,1,0);

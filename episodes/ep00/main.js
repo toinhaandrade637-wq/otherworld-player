@@ -9,7 +9,7 @@ import {readyArt,prepareRelief,reliefCount} from './doors.js';
 import {side,world,local,sector,support,travel,tours,audit,framing,guidedStep,verifyView} from './walk.js';
 import {approaches,originalDie} from './props.js';
 import {OrbitControls} from '../../assets/props/vendor/three-r170/controls/OrbitControls.js';
-import {stands,standFov} from './serpent.js?v=r25';
+import {stands,standFov} from './serpent.js?v=r26';
 import {build as court} from './court.js';
 import {build as garden,layout as gardenLayout} from './garden.js';
 import {build as museum,layout as museumLayout} from './museum.js';
@@ -136,7 +136,7 @@ async function loadModel(id,seq){
  const live=()=>!disposed&&request===seq;
  notify('正在准备三域机位…',15000);
  try{
-  const {makeWorld}=await import('./showcase-world.js?v=r25');
+  const {makeWorld}=await import('./showcase-world.js?v=r26');
   if(!live())return false;
   loadingModel??=makeWorld(renderer,camera,async()=>{
    await new Promise(r=>requestAnimationFrame(r));checkOpen();
@@ -727,7 +727,7 @@ function verifyCircle(){
 }
 function snapshot(){
  const button=(id,label,active=false,disabled=false)=>({id,label,active,disabled,type:'button'});
- const cameras=shots.map(s=>({id:s.key,label:s.label,active:s.key===active,group:labels[s.id],thumb:'episodes/ep00/stills/'+s.key+'.webp?v='+(['court','cHigh','cBack','cSnake'].includes(s.key)?'r25':s.cut?'r21':'r11')}));
+ const cameras=shots.map(s=>({id:s.key,label:s.label,active:s.key===active,group:labels[s.id],thumb:'episodes/ep00/stills/'+s.key+'.webp?v='+(['court','cHigh','cBack','cSnake'].includes(s.key)?'r26':s.cut?'r21':'r11')}));
  return {cameras,activeCamera:active,cameraModified:modified,nativePanel:{available:false,open:false},
   readout:{canFreeWalk:mode!=='blocking'&&mode!=='crane',walking:mode!=='orbit',freeWalking:mode==='walk',walkLocation:mode==='walk'?stateZone():'',touring:mode==='tour'},
   groups:[
