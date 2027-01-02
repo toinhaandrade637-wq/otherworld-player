@@ -1,5 +1,7 @@
 # 人间乐园 · 林序 R19.4 人物造型室 · R7 界面
 
+[周之之 11 版 · 独立三维审看与眼角对照](r19/zhou-zhizhi/11/)。保留以下林序公开入口。
+
 [定妆图](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?v=19.4.r7) · [三维面部](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?v=19.4.r7&mode=3d&view=face) · [三维半身](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?v=19.4.r7&mode=3d&view=half) · [三维全身](https://toinhaandrade637-wq.github.io/otherworld-player/characters/?v=19.4.r7&mode=3d&view=full) · [许可与源码](r19/source/) · [展示资产清单](r19/manifest.json)
 
 按 R7 人物页录屏的操作顺序，入口先显示林序的面部定妆图。左边选择工具，右边设置，人物下方切换景别，底部保留林序和七个空位。右上角 × 和左上角「万界骰庭」均可返回首页。手机竖屏把工具区移到下方。

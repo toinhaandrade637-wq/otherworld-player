@@ -1,0 +1,36 @@
+super-real
+Copyright (C) 2026 David Dalcu
+
+super-real is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License,
+version 3, as published by the Free Software Foundation (see LICENSE), with the additional terms below. It comes WITHOUT ANY WARRANTY,
+without even the implied warranty of merchantability or fitness for a particular purpose.
+
+Additional terms under section 7 of that license
+
+1. Credit (section 7 b). Every copy and every work based on super-real, in source or any other form, must keep this notice. If it has a
+   user interface, the interface must show the following credit where users can easily see it, without having to search for it:
+
+       Based on super-real by David Dalcu
+
+   In a web page the name super-real links to the original project.
+
+2. Origin (section 7 c). You must not claim or suggest that super-real is your own original work. Changed versions must say that they were
+   changed.
+
+These terms cover every file in this repository, code, shapes and textures alike, except the parts listed below.
+
+Work by others, under its own license
+
+- core/voice.bin was trained on the CMU ARCTIC speech databases, Copyright (c) 2003 to 2005 Carnegie Mellon University. The terms are in
+  core/voice.bin.license.
+- core/gnm.bin comes from GNM Head 4 by Google (https://github.com/google/GNM), under the Apache License 2.0, and was changed: only the
+  quads that show, sorted, with v flipped. The terms are in core/gnm.bin.license.
+- web/face/face.bin and web/face/patch.bin are made from GNM Head 4 and its landmark model, also by Google and under the Apache License 2.0
+  (terms in core/gnm.bin.license), and face.bin from his own shapes too.
+  The page downloads that model from Hugging Face and LiteRT.js, by Google under the same license, from jsDelivr on request.
+- web/mote is Mote, Copyright (c) 2026 David Dalcu, under the MIT License. Its LICENSE and NOTICE are in that folder.
+- The language model is not part of super-real. The page downloads it from Hugging Face on request, under the LFM Open License.
+- web/lipsync.bin is made from his own shapes, from GNM Head 4 (terms in core/gnm.bin.license) and from a table of callable-lipsync, Copyright 2026
+  Callable, Apache License 2.0, which was fitted to GNM Head and to FLAME 2023 Open (https://flame.is.tue.mpg.de/, CC BY 4.0).
+- callable-lipsync is not part of super-real. The page downloads it from jsDelivr on request, under the Apache License 2.0,
+  with ONNX Runtime by Microsoft, under the MIT License.

@@ -1,5 +1,9 @@
 # 版本记录
 
+## 人物 R19 · 周之之 11 版
+
+- 新增[周之之独立审看工程、三维人物页、眼角对照和检查记录](characters/r19/zhou-zhizhi/11/)，保留原人物页。
+
 ## 2027-01-02 · 万界骰庭 R25 · 横跨桌宽的衔尾蛇
 
 - 从入口看向圆门，衔尾蛇左低右高。调整[桌边仰视](episodes/ep00/index.html?v=20270102-r25&shot=cSnake)与[正面远望](episodes/ep00/index.html?v=20270102-r25&shot=cSnake&stand=far)的站位。

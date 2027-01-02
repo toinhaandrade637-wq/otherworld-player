@@ -1,0 +1,5455 @@
+{
+  "units": "model mm",
+  "spanOffsets": [
+    0.25,
+    0.5,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "span": "Upper Y minus lower Y at equal lateral distance from nasal point. Negative denotes overlap.",
+  "visibility": "CPU occlusion samples of the eye globe and wet sheet, not pixels. Wet visibility is possible contribution before specular masking.",
+  "reports": [
+    {
+      "dir": "Zhou 10",
+      "avatarSHA256": "c16c24c2b40933c1a7ebafef356a7369d8f0cc21432f4805d06176167ad9d0a4",
+      "eyeShaderSHA256": "4ad467851a940ae50cd0289a577c87a39a7e55a16239a5ed6d6101d5c1997c45",
+      "wetAdvance": 0.24,
+      "eyes": {
+        "screenLeft": {
+          "id": 6683,
+          "sign": -1,
+          "innerSamples": 14,
+          "sheets": {
+            "shade": [
+              65,
+              9
+            ],
+            "wet": [
+              65,
+              7
+            ]
+          },
+          "rest": {
+            "shaderOrigin": [
+              -19.95,
+              -3.1
+            ],
+            "stripAtOriginY": [
+              -5.23229,
+              -4.25551
+            ],
+            "signedOffsetFromMidline": 1.6439,
+            "outsideStripBy": 1.15551
+          },
+          "anchors": [
+            [
+              6683,
+              -18.24753,
+              -4.97425,
+              -3.99864
+            ],
+            [
+              6686,
+              -18.40229,
+              -4.53943,
+              -3.64835
+            ],
+            [
+              6689,
+              -18.78315,
+              -4.00425,
+              -3.08892
+            ],
+            [
+              6690,
+              -19.60423,
+              -3.18014,
+              -2.11889
+            ],
+            [
+              6737,
+              -20.69865,
+              -1.91167,
+              -1.07488
+            ],
+            [
+              6748,
+              -19.50854,
+              -5.15283,
+              -3.18002
+            ],
+            [
+              6673,
+              -19.05651,
+              -5.25729,
+              -3.618
+            ],
+            [
+              6674,
+              -18.7472,
+              -5.30926,
+              -3.87381
+            ],
+            [
+              6677,
+              -18.48546,
+              -5.30737,
+              -4.02473
+            ],
+            [
+              6680,
+              -18.3427,
+              -5.21321,
+              -4.04253
+            ]
+          ]
+        },
+        "screenRight": {
+          "id": 555,
+          "sign": 1,
+          "innerSamples": 13,
+          "sheets": {
+            "shade": [
+              65,
+              9
+            ],
+            "wet": [
+              65,
+              7
+            ]
+          },
+          "rest": {
+            "shaderOrigin": [
+              20.38,
+              -3.3
+            ],
+            "stripAtOriginY": [
+              -4.95786,
+              -4.21489
+            ],
+            "signedOffsetFromMidline": 1.28637,
+            "outsideStripBy": 0.91489
+          },
+          "anchors": [
+            [
+              555,
+              18.6556,
+              -4.95616,
+              -3.79447
+            ],
+            [
+              558,
+              18.84595,
+              -4.645,
+              -3.45107
+            ],
+            [
+              561,
+              19.23853,
+              -4.16221,
+              -2.91368
+            ],
+            [
+              562,
+              20.08312,
+              -3.37444,
+              -1.99343
+            ],
+            [
+              609,
+              21.164,
+              -2.13078,
+              -1.07494
+            ],
+            [
+              620,
+              19.8805,
+              -4.92365,
+              -3.11859
+            ],
+            [
+              545,
+              19.42862,
+              -5.01981,
+              -3.51566
+            ],
+            [
+              546,
+              19.13131,
+              -5.07553,
+              -3.74121
+            ],
+            [
+              549,
+              18.88157,
+              -5.11207,
+              -3.86113
+            ],
+            [
+              552,
+              18.75075,
+              -5.09021,
+              -3.85704
+            ]
+          ]
+        }
+      },
+      "poses": [
+        {
+          "blink": 0,
+          "smile": 0,
+          "screenLeft": {
+            "tip": [
+              -18.24753,
+              -4.97425,
+              -3.99864
+            ],
+            "span": [
+              0.95916,
+              1.26641,
+              1.75389,
+              2.61156,
+              3.52761,
+              4.39555,
+              5.25166,
+              5.92894
+            ],
+            "filmGain": 1,
+            "shadeBindMax": 0,
+            "wetXYMax": 0,
+            "wetLiftErrorMax": 0,
+            "topSkinResidual": 0.12872,
+            "bottomSkinResidual": 0.02763,
+            "minWetWidth": 0.438,
+            "maxWetWidth": 1.50423,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              18.6556,
+              -4.95616,
+              -3.79447
+            ],
+            "span": [
+              0.56183,
+              0.8262,
+              1.27116,
+              2.12323,
+              3.0198,
+              3.88364,
+              4.732,
+              5.35065
+            ],
+            "filmGain": 1,
+            "shadeBindMax": 0,
+            "wetXYMax": 0,
+            "wetLiftErrorMax": 0,
+            "topSkinResidual": 0.11393,
+            "bottomSkinResidual": 0.03301,
+            "minWetWidth": 0.27909,
+            "maxWetWidth": 1.39792,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.25,
+          "smile": 0,
+          "screenLeft": {
+            "tip": [
+              -18.24753,
+              -4.95618,
+              -4.01622
+            ],
+            "span": [
+              0.64276,
+              0.86983,
+              1.23853,
+              1.87423,
+              2.55019,
+              3.1858,
+              3.811,
+              4.30573
+            ],
+            "filmGain": 1,
+            "shadeBindMax": 0.00023,
+            "wetXYMax": 0.00019,
+            "wetLiftErrorMax": 0.00023,
+            "topSkinResidual": 0.10824,
+            "bottomSkinResidual": 0.01304,
+            "minWetWidth": 0.32862,
+            "maxWetWidth": 1.12826,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              18.6556,
+              -4.94786,
+              -3.81937
+            ],
+            "span": [
+              0.40091,
+              0.57366,
+              0.90116,
+              1.53162,
+              2.18965,
+              2.8218,
+              3.44002,
+              3.89076
+            ],
+            "filmGain": 1,
+            "shadeBindMax": 0.00024,
+            "wetXYMax": 0.0002,
+            "wetLiftErrorMax": 0.0002,
+            "topSkinResidual": 0.09287,
+            "bottomSkinResidual": 0.01807,
+            "minWetWidth": 0.20927,
+            "maxWetWidth": 1.0488,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.5,
+          "smile": 0,
+          "screenLeft": {
+            "tip": [
+              -18.24753,
+              -4.93812,
+              -4.0338
+            ],
+            "span": [
+              0.32734,
+              0.47337,
+              0.72344,
+              1.13719,
+              1.57328,
+              1.97598,
+              2.37033,
+              2.68251
+            ],
+            "filmGain": 0.72727,
+            "shadeBindMax": 0.00047,
+            "wetXYMax": 0.00039,
+            "wetLiftErrorMax": 0.00046,
+            "topSkinResidual": 0.08799,
+            "bottomSkinResidual": 0.01469,
+            "minWetWidth": 0.21925,
+            "maxWetWidth": 0.75228,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              18.6556,
+              -4.93956,
+              -3.84427
+            ],
+            "span": [
+              0.24068,
+              0.32139,
+              0.53145,
+              0.94032,
+              1.35993,
+              1.75986,
+              2.14795,
+              2.43083
+            ],
+            "filmGain": 0.72727,
+            "shadeBindMax": 0.00049,
+            "wetXYMax": 0.0004,
+            "wetLiftErrorMax": 0.0004,
+            "topSkinResidual": 0.07207,
+            "bottomSkinResidual": 0.0119,
+            "minWetWidth": 0.13944,
+            "maxWetWidth": 0.69968,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.625,
+          "smile": 0,
+          "screenLeft": {
+            "tip": [
+              -18.24753,
+              -4.92908,
+              -4.04259
+            ],
+            "span": [
+              0.16998,
+              0.27519,
+              0.466,
+              0.76877,
+              1.08502,
+              1.37104,
+              1.65,
+              1.8709
+            ],
+            "filmGain": 0.5,
+            "shadeBindMax": 0.00058,
+            "wetXYMax": 0.00049,
+            "wetLiftErrorMax": 0.00058,
+            "topSkinResidual": 0.07795,
+            "bottomSkinResidual": 0.01812,
+            "minWetWidth": 0.16456,
+            "maxWetWidth": 0.56429,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              18.6556,
+              -4.93541,
+              -3.85673
+            ],
+            "span": [
+              0.16082,
+              0.19536,
+              0.34669,
+              0.6448,
+              0.94523,
+              1.22885,
+              1.50188,
+              1.70085
+            ],
+            "filmGain": 0.5,
+            "shadeBindMax": 0.00061,
+            "wetXYMax": 0.0005,
+            "wetLiftErrorMax": 0.0005,
+            "topSkinResidual": 0.06178,
+            "bottomSkinResidual": 0.01167,
+            "minWetWidth": 0.10453,
+            "maxWetWidth": 0.52512,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.75,
+          "smile": 0,
+          "screenLeft": {
+            "tip": [
+              -18.24753,
+              -4.92005,
+              -4.05137
+            ],
+            "span": [
+              0.01286,
+              0.07704,
+              0.20863,
+              0.40043,
+              0.59689,
+              0.76608,
+              0.92966,
+              1.05929
+            ],
+            "filmGain": 0.27273,
+            "shadeBindMax": 0.0007,
+            "wetXYMax": 0.00058,
+            "wetLiftErrorMax": 0.0007,
+            "topSkinResidual": 0.06796,
+            "bottomSkinResidual": 0.02319,
+            "minWetWidth": 0.10987,
+            "maxWetWidth": 0.3763,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              18.6556,
+              -4.93126,
+              -3.86918
+            ],
+            "span": [
+              0.08111,
+              0.06939,
+              0.16201,
+              0.34935,
+              0.53064,
+              0.69782,
+              0.85578,
+              0.97086
+            ],
+            "filmGain": 0.27273,
+            "shadeBindMax": 0.00073,
+            "wetXYMax": 0.0006,
+            "wetLiftErrorMax": 0.0006,
+            "topSkinResidual": 0.05155,
+            "bottomSkinResidual": 0.01622,
+            "minWetWidth": 0.06962,
+            "maxWetWidth": 0.35055,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.8125,
+          "smile": 0,
+          "screenLeft": {
+            "tip": [
+              -18.24753,
+              -4.91553,
+              -4.05577
+            ],
+            "span": [
+              -0.06562,
+              -0.02203,
+              0.07997,
+              0.21629,
+              0.35287,
+              0.46359,
+              0.5695,
+              0.65349
+            ],
+            "filmGain": 0.15909,
+            "shadeBindMax": 0.00076,
+            "wetXYMax": 0.00063,
+            "wetLiftErrorMax": 0.00075,
+            "topSkinResidual": 0.06299,
+            "bottomSkinResidual": 0.02602,
+            "minWetWidth": 0.08253,
+            "maxWetWidth": 0.28231,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              18.6556,
+              -4.92918,
+              -3.8754
+            ],
+            "span": [
+              0.04132,
+              0.00643,
+              0.0697,
+              0.20166,
+              0.32338,
+              0.43229,
+              0.53273,
+              0.60587
+            ],
+            "filmGain": 0.15909,
+            "shadeBindMax": 0.00079,
+            "wetXYMax": 0.00065,
+            "wetLiftErrorMax": 0.00065,
+            "topSkinResidual": 0.04646,
+            "bottomSkinResidual": 0.01945,
+            "minWetWidth": 0.05216,
+            "maxWetWidth": 0.26327,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.875,
+          "smile": 0,
+          "screenLeft": {
+            "tip": [
+              -18.24753,
+              -4.91102,
+              -4.06016
+            ],
+            "span": [
+              -0.14404,
+              -0.12109,
+              -0.04867,
+              0.03216,
+              0.10888,
+              0.16109,
+              0.20933,
+              0.24768
+            ],
+            "filmGain": 0.04545,
+            "shadeBindMax": 0.00082,
+            "wetXYMax": 0.00068,
+            "wetLiftErrorMax": 0.00081,
+            "topSkinResidual": 0.05803,
+            "bottomSkinResidual": 0.03021,
+            "minWetWidth": 0.05518,
+            "maxWetWidth": 0.18832,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              18.6556,
+              -4.92711,
+              -3.88163
+            ],
+            "span": [
+              0.00157,
+              -0.05651,
+              -0.0226,
+              0.05398,
+              0.11615,
+              0.16676,
+              0.20966,
+              0.24087
+            ],
+            "filmGain": 0.04545,
+            "shadeBindMax": 0.00085,
+            "wetXYMax": 0.0007,
+            "wetLiftErrorMax": 0.0007,
+            "topSkinResidual": 0.04139,
+            "bottomSkinResidual": 0.02269,
+            "minWetWidth": 0.03471,
+            "maxWetWidth": 0.17599,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.9,
+          "smile": 0,
+          "screenLeft": {
+            "tip": [
+              -18.24753,
+              -4.90921,
+              -4.06192
+            ],
+            "span": [
+              -0.17539,
+              -0.16071,
+              -0.10012,
+              -0.04148,
+              0.01129,
+              0.04009,
+              0.06526,
+              0.08536
+            ],
+            "filmGain": 0,
+            "shadeBindMax": 0.00084,
+            "wetXYMax": 0.0007,
+            "wetLiftErrorMax": 0.00083,
+            "topSkinResidual": 0.05605,
+            "bottomSkinResidual": 0.03188,
+            "minWetWidth": 0.04425,
+            "maxWetWidth": 0.15072,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              18.6556,
+              -4.92628,
+              -3.88412
+            ],
+            "span": [
+              -0.01432,
+              -0.08168,
+              -0.05951,
+              -0.00508,
+              0.03326,
+              0.06055,
+              0.08044,
+              0.09487
+            ],
+            "filmGain": 0,
+            "shadeBindMax": 0.00088,
+            "wetXYMax": 0.00072,
+            "wetLiftErrorMax": 0.00072,
+            "topSkinResidual": 0.03937,
+            "bottomSkinResidual": 0.02399,
+            "minWetWidth": 0.02773,
+            "maxWetWidth": 0.14108,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 1,
+          "smile": 0,
+          "screenLeft": {
+            "tip": [
+              -18.24753,
+              -4.90198,
+              -4.06895
+            ],
+            "span": [
+              -0.3007,
+              -0.31918,
+              -0.3059,
+              -0.33604,
+              -0.379,
+              -0.44391,
+              -0.51101,
+              -0.56393
+            ],
+            "filmGain": 0,
+            "shadeBindMax": 0.00093,
+            "wetXYMax": 0.00078,
+            "wetLiftErrorMax": 0.00093,
+            "topSkinResidual": 0.04816,
+            "bottomSkinResidual": 0.03861,
+            "minWetWidth": -0.00168,
+            "maxWetWidth": 0.00073,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              18.6556,
+              -4.92296,
+              -3.89408
+            ],
+            "span": [
+              -0.07781,
+              -0.18234,
+              -0.20714,
+              -0.2413,
+              -0.29824,
+              -0.36432,
+              -0.43648,
+              -0.48913
+            ],
+            "filmGain": 0,
+            "shadeBindMax": 0.00098,
+            "wetXYMax": 0.0008,
+            "wetLiftErrorMax": 0.0008,
+            "topSkinResidual": 0.0313,
+            "bottomSkinResidual": 0.02922,
+            "minWetWidth": -0.00168,
+            "maxWetWidth": 0.00143,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0,
+          "smile": 0.62,
+          "screenLeft": {
+            "tip": [
+              -18.33472,
+              -4.98394,
+              -3.86059
+            ],
+            "span": [
+              0.85368,
+              1.11778,
+              1.55415,
+              2.30968,
+              3.12629,
+              3.91055,
+              4.68351,
+              5.26205
+            ],
+            "filmGain": 1,
+            "shadeBindMax": 0.0006,
+            "wetXYMax": 0.00052,
+            "wetLiftErrorMax": 0.00059,
+            "topSkinResidual": 0.12734,
+            "bottomSkinResidual": 0.02989,
+            "minWetWidth": 0.38714,
+            "maxWetWidth": 1.37723,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              18.72947,
+              -4.99612,
+              -3.69275
+            ],
+            "span": [
+              0.45474,
+              0.68207,
+              1.07025,
+              1.82599,
+              2.61606,
+              3.39265,
+              4.1598,
+              4.6797
+            ],
+            "filmGain": 1,
+            "shadeBindMax": 0.0006,
+            "wetXYMax": 0.00047,
+            "wetLiftErrorMax": 0.00059,
+            "topSkinResidual": 0.11217,
+            "bottomSkinResidual": 0.03296,
+            "minWetWidth": 0.21976,
+            "maxWetWidth": 1.28883,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.25,
+          "smile": 0.62,
+          "screenLeft": {
+            "tip": [
+              -18.33472,
+              -4.96587,
+              -3.87817
+            ],
+            "span": [
+              0.54004,
+              0.72442,
+              1.03986,
+              1.57327,
+              2.15058,
+              2.70156,
+              3.24039,
+              3.63743
+            ],
+            "filmGain": 1,
+            "shadeBindMax": 0.00078,
+            "wetXYMax": 0.00057,
+            "wetLiftErrorMax": 0.00063,
+            "topSkinResidual": 0.10689,
+            "bottomSkinResidual": 0.0135,
+            "minWetWidth": 0.27776,
+            "maxWetWidth": 1.0325,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              18.72947,
+              -4.98782,
+              -3.71765
+            ],
+            "span": [
+              0.29745,
+              0.43147,
+              0.70045,
+              1.23331,
+              1.78558,
+              2.33025,
+              2.86354,
+              3.21658
+            ],
+            "filmGain": 1,
+            "shadeBindMax": 0.00073,
+            "wetXYMax": 0.00052,
+            "wetLiftErrorMax": 0.00073,
+            "topSkinResidual": 0.0911,
+            "bottomSkinResidual": 0.01792,
+            "minWetWidth": 0.14993,
+            "maxWetWidth": 0.9441,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.5,
+          "smile": 0.62,
+          "screenLeft": {
+            "tip": [
+              -18.33472,
+              -4.9478,
+              -3.89575
+            ],
+            "span": [
+              0.2273,
+              0.33122,
+              0.52586,
+              0.83715,
+              1.17537,
+              1.49249,
+              1.79725,
+              2.01281
+            ],
+            "filmGain": 0.72727,
+            "shadeBindMax": 0.00101,
+            "wetXYMax": 0.00077,
+            "wetLiftErrorMax": 0.00081,
+            "topSkinResidual": 0.08666,
+            "bottomSkinResidual": 0.01321,
+            "minWetWidth": 0.16839,
+            "maxWetWidth": 0.68778,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              18.72947,
+              -4.97952,
+              -3.74256
+            ],
+            "span": [
+              0.14078,
+              0.18115,
+              0.33093,
+              0.64095,
+              0.95553,
+              1.26775,
+              1.56715,
+              1.75343
+            ],
+            "filmGain": 0.72727,
+            "shadeBindMax": 0.00095,
+            "wetXYMax": 0.00061,
+            "wetLiftErrorMax": 0.00093,
+            "topSkinResidual": 0.07031,
+            "bottomSkinResidual": 0.01181,
+            "minWetWidth": 0.08011,
+            "maxWetWidth": 0.60061,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.625,
+          "smile": 0.62,
+          "screenLeft": {
+            "tip": [
+              -18.33472,
+              -4.93877,
+              -3.90454
+            ],
+            "span": [
+              0.07125,
+              0.13467,
+              0.26896,
+              0.4692,
+              0.68796,
+              0.88792,
+              1.07567,
+              1.2005
+            ],
+            "filmGain": 0.5,
+            "shadeBindMax": 0.00113,
+            "wetXYMax": 0.00086,
+            "wetLiftErrorMax": 0.0009,
+            "topSkinResidual": 0.07663,
+            "bottomSkinResidual": 0.0169,
+            "minWetWidth": 0.1137,
+            "maxWetWidth": 0.51541,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              18.72947,
+              -4.97537,
+              -3.75501
+            ],
+            "span": [
+              0.06267,
+              0.0561,
+              0.14627,
+              0.34489,
+              0.54066,
+              0.73646,
+              0.91891,
+              1.02184
+            ],
+            "filmGain": 0.5,
+            "shadeBindMax": 0.00107,
+            "wetXYMax": 0.00068,
+            "wetLiftErrorMax": 0.00102,
+            "topSkinResidual": 0.06001,
+            "bottomSkinResidual": 0.0116,
+            "minWetWidth": 0.0452,
+            "maxWetWidth": 0.45046,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.75,
+          "smile": 0.62,
+          "screenLeft": {
+            "tip": [
+              -18.33472,
+              -4.92974,
+              -3.91333
+            ],
+            "span": [
+              -0.08457,
+              -0.06184,
+              0.01213,
+              0.10133,
+              0.20066,
+              0.28334,
+              0.35409,
+              0.38819
+            ],
+            "filmGain": 0.27273,
+            "shadeBindMax": 0.00124,
+            "wetXYMax": 0.00096,
+            "wetLiftErrorMax": 0.00099,
+            "topSkinResidual": 0.06665,
+            "bottomSkinResidual": 0.02196,
+            "minWetWidth": 0.05901,
+            "maxWetWidth": 0.34305,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              18.72947,
+              -4.97122,
+              -3.76746
+            ],
+            "span": [
+              -0.01529,
+              -0.06889,
+              -0.03831,
+              0.04891,
+              0.1259,
+              0.20515,
+              0.27064,
+              0.29026
+            ],
+            "filmGain": 0.27273,
+            "shadeBindMax": 0.00119,
+            "wetXYMax": 0.00075,
+            "wetLiftErrorMax": 0.00112,
+            "topSkinResidual": 0.04979,
+            "bottomSkinResidual": 0.01553,
+            "minWetWidth": 0.01028,
+            "maxWetWidth": 0.30032,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.8125,
+          "smile": 0.62,
+          "screenLeft": {
+            "tip": [
+              -18.33472,
+              -4.92522,
+              -3.91772
+            ],
+            "span": [
+              -0.16241,
+              -0.16008,
+              -0.11626,
+              -0.08258,
+              -0.04294,
+              -0.01896,
+              -0.00671,
+              -0.01796
+            ],
+            "filmGain": 0.15909,
+            "shadeBindMax": 0.0013,
+            "wetXYMax": 0.00101,
+            "wetLiftErrorMax": 0.00104,
+            "topSkinResidual": 0.06169,
+            "bottomSkinResidual": 0.0245,
+            "minWetWidth": 0.03167,
+            "maxWetWidth": 0.25687,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              18.72947,
+              -4.96914,
+              -3.77368
+            ],
+            "span": [
+              -0.05422,
+              -0.13135,
+              -0.13058,
+              -0.09905,
+              -0.08144,
+              -0.06051,
+              -0.05351,
+              -0.07554
+            ],
+            "filmGain": 0.15909,
+            "shadeBindMax": 0.00125,
+            "wetXYMax": 0.00078,
+            "wetLiftErrorMax": 0.00117,
+            "topSkinResidual": 0.0447,
+            "bottomSkinResidual": 0.01877,
+            "minWetWidth": -0.00717,
+            "maxWetWidth": 0.22524,
+            "reversed": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "blink": 0.875,
+          "smile": 0.62,
+          "screenLeft": {
+            "tip": [
+              -18.33472,
+              -4.9207,
+              -3.92212
+            ],
+            "span": [
+              -0.24019,
+              -0.25831,
+              -0.24463,
+              -0.26647,
+              -0.2865,
+              -0.32127,
+              -0.3675,
+              -0.42411
+            ],
+            "filmGain": 0.04545,
+            "shadeBindMax": 0.00136,
+            "wetXYMax": 0.00106,
+            "wetLiftErrorMax": 0.00108,
+            "topSkinResidual": 0.05673,
+            "bottomSkinResidual": 0.02808,
+            "minWetWidth": -0.00596,
+            "maxWetWidth": 0.17069,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              18.72947,
+              -4.96707,
+              -3.77991
+            ],
+            "span": [
+              -0.09311,
+              -0.19379,
+              -0.22282,
+              -0.24699,
+              -0.28876,
+              -0.32618,
+              -0.37767,
+              -0.44134
+            ],
+            "filmGain": 0.04545,
+            "shadeBindMax": 0.00131,
+            "wetXYMax": 0.00082,
+            "wetLiftErrorMax": 0.00122,
+            "topSkinResidual": 0.03963,
+            "bottomSkinResidual": 0.02202,
+            "minWetWidth": -0.0383,
+            "maxWetWidth": 0.15017,
+            "reversed": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        },
+        {
+          "blink": 0.9,
+          "smile": 0.62,
+          "screenLeft": {
+            "tip": [
+              -18.33472,
+              -4.9189,
+              -3.92387
+            ],
+            "span": [
+              -0.27129,
+              -0.2976,
+              -0.29597,
+              -0.34003,
+              -0.38392,
+              -0.44219,
+              -0.51182,
+              -0.58657
+            ],
+            "filmGain": 0,
+            "shadeBindMax": 0.00138,
+            "wetXYMax": 0.00108,
+            "wetLiftErrorMax": 0.0011,
+            "topSkinResidual": 0.05476,
+            "bottomSkinResidual": 0.02976,
+            "minWetWidth": -0.03642,
+            "maxWetWidth": 0.13621,
+            "reversed": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "screenRight": {
+            "tip": [
+              18.72947,
+              -4.96624,
+              -3.7824
+            ],
+            "span": [
+              -0.10866,
+              -0.21877,
+              -0.25972,
+              -0.30616,
+              -0.37168,
+              -0.43245,
+              -0.50733,
+              -0.58766
+            ],
+            "filmGain": 0,
+            "shadeBindMax": 0.00134,
+            "wetXYMax": 0.00083,
+            "wetLiftErrorMax": 0.00124,
+            "topSkinResidual": 0.03761,
+            "bottomSkinResidual": 0.02332,
+            "minWetWidth": -0.06599,
+            "maxWetWidth": 0.12014,
+            "reversed": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        },
+        {
+          "blink": 1,
+          "smile": 0.62,
+          "screenLeft": {
+            "tip": [
+              -18.33472,
+              -4.91167,
+              -3.93091
+            ],
+            "span": [
+              -0.3956,
+              -0.45474,
+              -0.50132,
+              -0.6342,
+              -0.77355,
+              -0.92589,
+              -1.08909,
+              -1.23642
+            ],
+            "filmGain": 0,
+            "shadeBindMax": 0.00148,
+            "wetXYMax": 0.00115,
+            "wetLiftErrorMax": 0.00118,
+            "topSkinResidual": 0.04687,
+            "bottomSkinResidual": 0.0365,
+            "minWetWidth": -0.17333,
+            "maxWetWidth": 3e-05,
+            "reversed": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "screenRight": {
+            "tip": [
+              18.72947,
+              -4.96292,
+              -3.79236
+            ],
+            "span": [
+              -0.17079,
+              -0.31863,
+              -0.40726,
+              -0.5428,
+              -0.70331,
+              -0.85754,
+              -1.026,
+              -1.17294
+            ],
+            "filmGain": 0,
+            "shadeBindMax": 0.00143,
+            "wetXYMax": 0.00088,
+            "wetLiftErrorMax": 0.00131,
+            "topSkinResidual": 0.02954,
+            "bottomSkinResidual": 0.02899,
+            "minWetWidth": -0.20564,
+            "maxWetWidth": 3e-05,
+            "reversed": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "blink": 0,
+          "smile": 1,
+          "screenLeft": {
+            "tip": [
+              -18.38816,
+              -4.98987,
+              -3.77598
+            ],
+            "span": [
+              0.78734,
+              1.0262,
+              1.4309,
+              2.12538,
+              2.87958,
+              3.61215,
+              4.33333,
+              4.8502
+            ],
+            "filmGain": 1,
+            "shadeBindMax": 0.00097,
+            "wetXYMax": 0.00084,
+            "wetLiftErrorMax": 0.00096,
+            "topSkinResidual": 0.12649,
+            "bottomSkinResidual": 0.03132,
+            "minWetWidth": 0.35596,
+            "maxWetWidth": 1.37723,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              18.77474,
+              -5.02061,
+              -3.63041
+            ],
+            "span": [
+              0.38733,
+              0.59236,
+              0.94573,
+              1.64283,
+              2.37,
+              3.09025,
+              3.8066,
+              4.26495
+            ],
+            "filmGain": 1,
+            "shadeBindMax": 0.00096,
+            "wetXYMax": 0.00076,
+            "wetLiftErrorMax": 0.00095,
+            "topSkinResidual": 0.11108,
+            "bottomSkinResidual": 0.03292,
+            "minWetWidth": 0.18339,
+            "maxWetWidth": 1.23465,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.25,
+          "smile": 1,
+          "screenLeft": {
+            "tip": [
+              -18.38816,
+              -4.97181,
+              -3.79356
+            ],
+            "span": [
+              0.47531,
+              0.63483,
+              0.91726,
+              1.38912,
+              1.9049,
+              2.4036,
+              2.88867,
+              3.2247
+            ],
+            "filmGain": 1,
+            "shadeBindMax": 0.00111,
+            "wetXYMax": 0.00084,
+            "wetLiftErrorMax": 0.0009,
+            "topSkinResidual": 0.10605,
+            "bottomSkinResidual": 0.01492,
+            "minWetWidth": 0.24659,
+            "maxWetWidth": 1.0325,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              18.77474,
+              -5.01231,
+              -3.65531
+            ],
+            "span": [
+              0.23228,
+              0.34298,
+              0.57603,
+              1.04948,
+              1.53881,
+              2.02751,
+              2.50763,
+              2.79981
+            ],
+            "filmGain": 1,
+            "shadeBindMax": 0.00106,
+            "wetXYMax": 0.00081,
+            "wetLiftErrorMax": 0.00106,
+            "topSkinResidual": 0.09001,
+            "bottomSkinResidual": 0.0178,
+            "minWetWidth": 0.11357,
+            "maxWetWidth": 0.9009,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.5,
+          "smile": 1,
+          "screenLeft": {
+            "tip": [
+              -18.38816,
+              -4.95374,
+              -3.81114
+            ],
+            "span": [
+              0.16414,
+              0.24361,
+              0.40391,
+              0.65316,
+              0.93071,
+              1.19498,
+              1.44397,
+              1.59921
+            ],
+            "filmGain": 0.72727,
+            "shadeBindMax": 0.00134,
+            "wetXYMax": 0.001,
+            "wetLiftErrorMax": 0.00108,
+            "topSkinResidual": 0.08583,
+            "bottomSkinResidual": 0.01223,
+            "minWetWidth": 0.13721,
+            "maxWetWidth": 0.68778,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              18.77474,
+              -5.00401,
+              -3.68021
+            ],
+            "span": [
+              0.07778,
+              0.09389,
+              0.20661,
+              0.45644,
+              0.70802,
+              0.96467,
+              1.20852,
+              1.33465
+            ],
+            "filmGain": 0.72727,
+            "shadeBindMax": 0.00126,
+            "wetXYMax": 0.00085,
+            "wetLiftErrorMax": 0.00126,
+            "topSkinResidual": 0.06922,
+            "bottomSkinResidual": 0.01177,
+            "minWetWidth": 0.04374,
+            "maxWetWidth": 0.60061,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.625,
+          "smile": 1,
+          "screenLeft": {
+            "tip": [
+              -18.38816,
+              -4.94471,
+              -3.81993
+            ],
+            "span": [
+              0.00887,
+              0.04807,
+              0.14734,
+              0.2853,
+              0.4438,
+              0.59063,
+              0.72161,
+              0.78646
+            ],
+            "filmGain": 0.5,
+            "shadeBindMax": 0.00146,
+            "wetXYMax": 0.00109,
+            "wetLiftErrorMax": 0.00117,
+            "topSkinResidual": 0.07581,
+            "bottomSkinResidual": 0.01608,
+            "minWetWidth": 0.08253,
+            "maxWetWidth": 0.51541,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              18.77474,
+              -4.99986,
+              -3.69266
+            ],
+            "span": [
+              0.00074,
+              -0.03055,
+              0.02201,
+              0.16005,
+              0.29278,
+              0.43321,
+              0.55891,
+              0.60207
+            ],
+            "filmGain": 0.5,
+            "shadeBindMax": 0.00136,
+            "wetXYMax": 0.00089,
+            "wetLiftErrorMax": 0.00135,
+            "topSkinResidual": 0.05892,
+            "bottomSkinResidual": 0.01157,
+            "minWetWidth": 0.00883,
+            "maxWetWidth": 0.45046,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.75,
+          "smile": 1,
+          "screenLeft": {
+            "tip": [
+              -18.38816,
+              -4.93567,
+              -3.82872
+            ],
+            "span": [
+              -0.14619,
+              -0.14743,
+              -0.10916,
+              -0.0825,
+              -0.04299,
+              -0.01373,
+              -0.00076,
+              -0.02628
+            ],
+            "filmGain": 0.27273,
+            "shadeBindMax": 0.00157,
+            "wetXYMax": 0.00119,
+            "wetLiftErrorMax": 0.00126,
+            "topSkinResidual": 0.06584,
+            "bottomSkinResidual": 0.02113,
+            "minWetWidth": 0.02544,
+            "maxWetWidth": 0.34305,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              18.77474,
+              -4.99571,
+              -3.70511
+            ],
+            "span": [
+              -0.07616,
+              -0.15491,
+              -0.16253,
+              -0.13627,
+              -0.12235,
+              -0.09826,
+              -0.09073,
+              -0.13052
+            ],
+            "filmGain": 0.27273,
+            "shadeBindMax": 0.00148,
+            "wetXYMax": 0.00096,
+            "wetLiftErrorMax": 0.00145,
+            "topSkinResidual": 0.0487,
+            "bottomSkinResidual": 0.0151,
+            "minWetWidth": -0.03337,
+            "maxWetWidth": 0.30032,
+            "reversed": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "blink": 0.8125,
+          "smile": 1,
+          "screenLeft": {
+            "tip": [
+              -18.38816,
+              -4.93116,
+              -3.83311
+            ],
+            "span": [
+              -0.22365,
+              -0.24517,
+              -0.23738,
+              -0.26637,
+              -0.28634,
+              -0.31592,
+              -0.36195,
+              -0.43265
+            ],
+            "filmGain": 0.15909,
+            "shadeBindMax": 0.00163,
+            "wetXYMax": 0.00124,
+            "wetLiftErrorMax": 0.00131,
+            "topSkinResidual": 0.06088,
+            "bottomSkinResidual": 0.02367,
+            "minWetWidth": -0.02472,
+            "maxWetWidth": 0.25687,
+            "reversed": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "screenRight": {
+            "tip": [
+              18.77474,
+              -4.99364,
+              -3.71134
+            ],
+            "span": [
+              -0.11456,
+              -0.21706,
+              -0.25477,
+              -0.2844,
+              -0.32988,
+              -0.36401,
+              -0.41557,
+              -0.49681
+            ],
+            "filmGain": 0.15909,
+            "shadeBindMax": 0.00154,
+            "wetXYMax": 0.00099,
+            "wetLiftErrorMax": 0.0015,
+            "topSkinResidual": 0.04361,
+            "bottomSkinResidual": 0.01834,
+            "minWetWidth": -0.0733,
+            "maxWetWidth": 0.22524,
+            "reversed": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        },
+        {
+          "blink": 0.875,
+          "smile": 1,
+          "screenLeft": {
+            "tip": [
+              -18.38816,
+              -4.92664,
+              -3.83751
+            ],
+            "span": [
+              -0.30106,
+              -0.34289,
+              -0.36558,
+              -0.45022,
+              -0.52966,
+              -0.61811,
+              -0.72313,
+              -0.83902
+            ],
+            "filmGain": 0.04545,
+            "shadeBindMax": 0.00169,
+            "wetXYMax": 0.00129,
+            "wetLiftErrorMax": 0.00136,
+            "topSkinResidual": 0.05593,
+            "bottomSkinResidual": 0.02672,
+            "minWetWidth": -0.10832,
+            "maxWetWidth": 0.17069,
+            "reversed": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "screenRight": {
+            "tip": [
+              18.77474,
+              -4.99156,
+              -3.71757
+            ],
+            "span": [
+              -0.15293,
+              -0.2792,
+              -0.34699,
+              -0.4325,
+              -0.53739,
+              -0.62976,
+              -0.74041,
+              -0.86311
+            ],
+            "filmGain": 0.04545,
+            "shadeBindMax": 0.0016,
+            "wetXYMax": 0.00102,
+            "wetLiftErrorMax": 0.00155,
+            "topSkinResidual": 0.03854,
+            "bottomSkinResidual": 0.02159,
+            "minWetWidth": -0.15799,
+            "maxWetWidth": 0.15017,
+            "reversed": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        },
+        {
+          "blink": 0.9,
+          "smile": 1,
+          "screenLeft": {
+            "tip": [
+              -18.38816,
+              -4.92483,
+              -3.83926
+            ],
+            "span": [
+              -0.33201,
+              -0.38198,
+              -0.41686,
+              -0.52375,
+              -0.62698,
+              -0.73899,
+              -0.86761,
+              -1.00157
+            ],
+            "filmGain": 0,
+            "shadeBindMax": 0.00171,
+            "wetXYMax": 0.00131,
+            "wetLiftErrorMax": 0.00137,
+            "topSkinResidual": 0.05396,
+            "bottomSkinResidual": 0.02841,
+            "minWetWidth": -0.14255,
+            "maxWetWidth": 0.13621,
+            "reversed": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "screenRight": {
+            "tip": [
+              18.77474,
+              -4.99073,
+              -3.72006
+            ],
+            "span": [
+              -0.16827,
+              -0.30404,
+              -0.38387,
+              -0.49174,
+              -0.62039,
+              -0.73606,
+              -0.87035,
+              -1.00963
+            ],
+            "filmGain": 0,
+            "shadeBindMax": 0.00163,
+            "wetXYMax": 0.00104,
+            "wetLiftErrorMax": 0.00157,
+            "topSkinResidual": 0.03652,
+            "bottomSkinResidual": 0.0229,
+            "minWetWidth": -0.1929,
+            "maxWetWidth": 0.12014,
+            "reversed": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        },
+        {
+          "blink": 1,
+          "smile": 1,
+          "screenLeft": {
+            "tip": [
+              -18.38816,
+              -4.91761,
+              -3.8463
+            ],
+            "span": [
+              -0.45572,
+              -0.53831,
+              -0.62193,
+              -0.81786,
+              -1.0162,
+              -1.22251,
+              -1.44552,
+              -1.65176
+            ],
+            "filmGain": 0,
+            "shadeBindMax": 0.00181,
+            "wetXYMax": 0.00138,
+            "wetLiftErrorMax": 0.00145,
+            "topSkinResidual": 0.04608,
+            "bottomSkinResidual": 0.03516,
+            "minWetWidth": -0.27946,
+            "maxWetWidth": 3e-05,
+            "reversed": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "screenRight": {
+            "tip": [
+              18.77474,
+              -4.98741,
+              -3.73002
+            ],
+            "span": [
+              -0.22957,
+              -0.40341,
+              -0.53138,
+              -0.72866,
+              -0.95233,
+              -1.16128,
+              -1.39013,
+              -1.5957
+            ],
+            "filmGain": 0,
+            "shadeBindMax": 0.00172,
+            "wetXYMax": 0.00109,
+            "wetLiftErrorMax": 0.00164,
+            "topSkinResidual": 0.02845,
+            "bottomSkinResidual": 0.02934,
+            "minWetWidth": -0.33255,
+            "maxWetWidth": 3e-05,
+            "reversed": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        }
+      ],
+      "visibility": [
+        {
+          "blink": 0,
+          "smile": 0,
+          "yaw": 0,
+          "screenLeft": {
+            "wetSamples": 70,
+            "wetVisible": 70,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "globeSamples": 64719,
+            "exposedGlobe": 8423
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 65,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 62696,
+            "exposedGlobe": 7508
+          }
+        },
+        {
+          "blink": 0,
+          "smile": 0,
+          "yaw": -35,
+          "screenLeft": {
+            "wetSamples": 70,
+            "wetVisible": 70,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "globeSamples": 64719,
+            "exposedGlobe": 5182
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 65,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 62696,
+            "exposedGlobe": 11115
+          }
+        },
+        {
+          "blink": 0,
+          "smile": 0,
+          "yaw": 35,
+          "screenLeft": {
+            "wetSamples": 70,
+            "wetVisible": 67,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "globeSamples": 64719,
+            "exposedGlobe": 11849
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 65,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 62696,
+            "exposedGlobe": 4463
+          }
+        },
+        {
+          "blink": 1,
+          "smile": 0,
+          "yaw": 0,
+          "screenLeft": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 64719,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 62696,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 1,
+          "smile": 0,
+          "yaw": -35,
+          "screenLeft": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 64719,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 62696,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 1,
+          "smile": 0,
+          "yaw": 35,
+          "screenLeft": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 64719,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 62696,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 0,
+          "smile": 0.62,
+          "yaw": 0,
+          "screenLeft": {
+            "wetSamples": 70,
+            "wetVisible": 68,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "globeSamples": 64719,
+            "exposedGlobe": 7341
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 65,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 62696,
+            "exposedGlobe": 6416
+          }
+        },
+        {
+          "blink": 0,
+          "smile": 0.62,
+          "yaw": -35,
+          "screenLeft": {
+            "wetSamples": 70,
+            "wetVisible": 69,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "globeSamples": 64719,
+            "exposedGlobe": 4363
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 64,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 62696,
+            "exposedGlobe": 9608
+          }
+        },
+        {
+          "blink": 0,
+          "smile": 0.62,
+          "yaw": 35,
+          "screenLeft": {
+            "wetSamples": 70,
+            "wetVisible": 66,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "globeSamples": 64719,
+            "exposedGlobe": 10424
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 65,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 62696,
+            "exposedGlobe": 3670
+          }
+        },
+        {
+          "blink": 0.8125,
+          "smile": 0.62,
+          "yaw": 0,
+          "screenLeft": {
+            "wetSamples": 70,
+            "wetVisible": 49,
+            "reversedVisible": 0,
+            "visibleStations": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 45,
+            "reversedVisible": 0,
+            "visibleStations": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 0.8125,
+          "smile": 0.62,
+          "yaw": -35,
+          "screenLeft": {
+            "wetSamples": 70,
+            "wetVisible": 38,
+            "reversedVisible": 0,
+            "visibleStations": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 40,
+            "reversedVisible": 0,
+            "visibleStations": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 0.8125,
+          "smile": 0.62,
+          "yaw": 35,
+          "screenLeft": {
+            "wetSamples": 70,
+            "wetVisible": 44,
+            "reversedVisible": 0,
+            "visibleStations": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 39,
+            "reversedVisible": 0,
+            "visibleStations": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 0.875,
+          "smile": 0.62,
+          "yaw": 0,
+          "screenLeft": {
+            "wetSamples": 70,
+            "wetVisible": 15,
+            "reversedVisible": 0,
+            "visibleStations": [
+              11,
+              12,
+              13,
+              14
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 23,
+            "reversedVisible": 3,
+            "visibleStations": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 0.875,
+          "smile": 0.62,
+          "yaw": -35,
+          "screenLeft": {
+            "wetSamples": 70,
+            "wetVisible": 11,
+            "reversedVisible": 0,
+            "visibleStations": [
+              12,
+              13,
+              14
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 20,
+            "reversedVisible": 3,
+            "visibleStations": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 0.875,
+          "smile": 0.62,
+          "yaw": 35,
+          "screenLeft": {
+            "wetSamples": 70,
+            "wetVisible": 11,
+            "reversedVisible": 0,
+            "visibleStations": [
+              11,
+              12,
+              13,
+              14
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 18,
+            "reversedVisible": 0,
+            "visibleStations": [
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 1,
+          "smile": 0.62,
+          "yaw": 0,
+          "screenLeft": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 64719,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 62696,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 1,
+          "smile": 0.62,
+          "yaw": -35,
+          "screenLeft": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 64719,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 62696,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 1,
+          "smile": 0.62,
+          "yaw": 35,
+          "screenLeft": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 64719,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 62696,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 0,
+          "smile": 1,
+          "yaw": 0,
+          "screenLeft": {
+            "wetSamples": 70,
+            "wetVisible": 68,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "globeSamples": 64719,
+            "exposedGlobe": 6696
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 65,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 62696,
+            "exposedGlobe": 5756
+          }
+        },
+        {
+          "blink": 0,
+          "smile": 1,
+          "yaw": -35,
+          "screenLeft": {
+            "wetSamples": 70,
+            "wetVisible": 69,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "globeSamples": 64719,
+            "exposedGlobe": 3874
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 63,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 62696,
+            "exposedGlobe": 8684
+          }
+        },
+        {
+          "blink": 0,
+          "smile": 1,
+          "yaw": 35,
+          "screenLeft": {
+            "wetSamples": 70,
+            "wetVisible": 64,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "globeSamples": 64719,
+            "exposedGlobe": 9497
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 65,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 62696,
+            "exposedGlobe": 3206
+          }
+        },
+        {
+          "blink": 0.75,
+          "smile": 1,
+          "yaw": 0,
+          "screenLeft": {
+            "wetSamples": 70,
+            "wetVisible": 50,
+            "reversedVisible": 0,
+            "visibleStations": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 46,
+            "reversedVisible": 6,
+            "visibleStations": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 0.75,
+          "smile": 1,
+          "yaw": -35,
+          "screenLeft": {
+            "wetSamples": 70,
+            "wetVisible": 43,
+            "reversedVisible": 0,
+            "visibleStations": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 40,
+            "reversedVisible": 0,
+            "visibleStations": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 0.75,
+          "smile": 1,
+          "yaw": 35,
+          "screenLeft": {
+            "wetSamples": 70,
+            "wetVisible": 44,
+            "reversedVisible": 0,
+            "visibleStations": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 41,
+            "reversedVisible": 1,
+            "visibleStations": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 0.8125,
+          "smile": 1,
+          "yaw": 0,
+          "screenLeft": {
+            "wetSamples": 70,
+            "wetVisible": 21,
+            "reversedVisible": 0,
+            "visibleStations": [
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 27,
+            "reversedVisible": 4,
+            "visibleStations": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 0.8125,
+          "smile": 1,
+          "yaw": -35,
+          "screenLeft": {
+            "wetSamples": 70,
+            "wetVisible": 17,
+            "reversedVisible": 0,
+            "visibleStations": [
+              11,
+              12,
+              13,
+              14
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 23,
+            "reversedVisible": 4,
+            "visibleStations": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 0.8125,
+          "smile": 1,
+          "yaw": 35,
+          "screenLeft": {
+            "wetSamples": 70,
+            "wetVisible": 19,
+            "reversedVisible": 0,
+            "visibleStations": [
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 24,
+            "reversedVisible": 2,
+            "visibleStations": [
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 0.875,
+          "smile": 1,
+          "yaw": 0,
+          "screenLeft": {
+            "wetSamples": 70,
+            "wetVisible": 3,
+            "reversedVisible": 0,
+            "visibleStations": [
+              14
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 19,
+            "reversedVisible": 0,
+            "visibleStations": [
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 0.875,
+          "smile": 1,
+          "yaw": -35,
+          "screenLeft": {
+            "wetSamples": 70,
+            "wetVisible": 3,
+            "reversedVisible": 0,
+            "visibleStations": [
+              14
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 11,
+            "reversedVisible": 0,
+            "visibleStations": [
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 0.875,
+          "smile": 1,
+          "yaw": 35,
+          "screenLeft": {
+            "wetSamples": 70,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 19,
+            "reversedVisible": 0,
+            "visibleStations": [
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 0,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 1,
+          "smile": 1,
+          "yaw": 0,
+          "screenLeft": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 64719,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 62696,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 1,
+          "smile": 1,
+          "yaw": -35,
+          "screenLeft": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 64719,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 62696,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 1,
+          "smile": 1,
+          "yaw": 35,
+          "screenLeft": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 64719,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 62696,
+            "exposedGlobe": 0
+          }
+        }
+      ],
+      "independent": [
+        {
+          "side": "screenLeft",
+          "blink": 1,
+          "smile": 0,
+          "activeSpanDrift": 0,
+          "inactiveSpanDrift": 0
+        },
+        {
+          "side": "screenLeft",
+          "blink": 0,
+          "smile": 0.62,
+          "activeSpanDrift": 0,
+          "inactiveSpanDrift": 0
+        },
+        {
+          "side": "screenLeft",
+          "blink": 0.8125,
+          "smile": 0.62,
+          "activeSpanDrift": 0,
+          "inactiveSpanDrift": 0
+        },
+        {
+          "side": "screenRight",
+          "blink": 1,
+          "smile": 0,
+          "activeSpanDrift": 0,
+          "inactiveSpanDrift": 0
+        },
+        {
+          "side": "screenRight",
+          "blink": 0,
+          "smile": 0.62,
+          "activeSpanDrift": 0,
+          "inactiveSpanDrift": 0
+        },
+        {
+          "side": "screenRight",
+          "blink": 0.8125,
+          "smile": 0.62,
+          "activeSpanDrift": 0,
+          "inactiveSpanDrift": 0
+        }
+      ],
+      "summary": {
+        "shadeBindMax": 0.00181,
+        "wetXYMax": 0.00138,
+        "wetLiftErrorMax": 0.00164,
+        "closedExposedGlobe": 0,
+        "closedGlobeSamples": 1146735,
+        "reversedVisible": 23,
+        "openGapAt1mm": [
+          1.75389,
+          1.27116
+        ]
+      }
+    },
+    {
+      "dir": "Zhou 11",
+      "avatarSHA256": "c8cac74d6232696272db8a98ddbd1cd3bb1971448de18a1e5d65324b85be45ae",
+      "eyeShaderSHA256": "2c026b4eb09e1f33aa216fc7a753032a9c348efbed21803668f29b6d040f7193",
+      "wetAdvance": 0.24,
+      "eyes": {
+        "screenLeft": {
+          "id": 6683,
+          "sign": -1,
+          "innerSamples": 13,
+          "sheets": {
+            "shade": [
+              65,
+              9
+            ],
+            "wet": [
+              65,
+              7
+            ]
+          },
+          "rest": {
+            "shaderOrigin": [
+              -19.41,
+              -4.92
+            ],
+            "stripAtOriginY": [
+              -5.54872,
+              -4.28902
+            ],
+            "signedOffsetFromMidline": -0.00113,
+            "outsideStripBy": 0
+          },
+          "anchors": [
+            [
+              6683,
+              -16.9711,
+              -5.59906,
+              -4.00684
+            ],
+            [
+              6686,
+              -17.09753,
+              -5.15332,
+              -3.78429
+            ],
+            [
+              6689,
+              -17.49366,
+              -4.53754,
+              -3.31056
+            ],
+            [
+              6690,
+              -18.49042,
+              -3.4416,
+              -2.38355
+            ],
+            [
+              6737,
+              -19.99055,
+              -1.79548,
+              -1.28152
+            ],
+            [
+              6748,
+              -18.35385,
+              -5.64986,
+              -3.40829
+            ],
+            [
+              6673,
+              -17.84535,
+              -5.8173,
+              -3.83732
+            ],
+            [
+              6674,
+              -17.5147,
+              -5.90094,
+              -4.07481
+            ],
+            [
+              6677,
+              -17.24267,
+              -5.91694,
+              -4.20152
+            ],
+            [
+              6680,
+              -17.08838,
+              -5.83144,
+              -4.15104
+            ]
+          ]
+        },
+        "screenRight": {
+          "id": 555,
+          "sign": 1,
+          "innerSamples": 13,
+          "sheets": {
+            "shade": [
+              65,
+              9
+            ],
+            "wet": [
+              65,
+              7
+            ]
+          },
+          "rest": {
+            "shaderOrigin": [
+              19.98,
+              -5.03
+            ],
+            "stripAtOriginY": [
+              -5.54882,
+              -4.50249
+            ],
+            "signedOffsetFromMidline": -0.00434,
+            "outsideStripBy": 0
+          },
+          "anchors": [
+            [
+              555,
+              17.48248,
+              -6.16217,
+              -3.82706
+            ],
+            [
+              558,
+              17.65426,
+              -5.82924,
+              -3.61716
+            ],
+            [
+              561,
+              18.06128,
+              -5.20703,
+              -3.13922
+            ],
+            [
+              562,
+              19.06921,
+              -3.9203,
+              -2.25435
+            ],
+            [
+              609,
+              20.51201,
+              -1.96771,
+              -1.28499
+            ],
+            [
+              620,
+              18.80878,
+              -5.85708,
+              -3.35041
+            ],
+            [
+              545,
+              18.29848,
+              -6.09395,
+              -3.73909
+            ],
+            [
+              546,
+              17.97929,
+              -6.21987,
+              -3.94703
+            ],
+            [
+              549,
+              17.72204,
+              -6.29551,
+              -4.04034
+            ],
+            [
+              552,
+              17.58791,
+              -6.28735,
+              -3.97234
+            ]
+          ]
+        }
+      },
+      "poses": [
+        {
+          "blink": 0,
+          "smile": 0,
+          "screenLeft": {
+            "tip": [
+              -16.9711,
+              -5.59906,
+              -4.00684
+            ],
+            "span": [
+              1.0318,
+              1.3423,
+              1.8709,
+              2.63614,
+              3.33677,
+              4.17859,
+              4.87529,
+              5.62788
+            ],
+            "filmGain": 1,
+            "shadeBindMax": 0,
+            "wetXYMax": 0,
+            "wetLiftErrorMax": 0,
+            "topSkinResidual": 0.14174,
+            "bottomSkinResidual": 0.01719,
+            "minWetWidth": 0.45777,
+            "maxWetWidth": 1.50423,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.48248,
+              -6.16217,
+              -3.82706
+            ],
+            "span": [
+              0.61676,
+              0.9092,
+              1.43918,
+              2.29603,
+              3.16374,
+              4.06571,
+              4.75367,
+              5.47395
+            ],
+            "filmGain": 1,
+            "shadeBindMax": 0,
+            "wetXYMax": 0,
+            "wetLiftErrorMax": 0,
+            "topSkinResidual": 0.16784,
+            "bottomSkinResidual": 0.02042,
+            "minWetWidth": 0.31288,
+            "maxWetWidth": 1.40838,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.25,
+          "smile": 0,
+          "screenLeft": {
+            "tip": [
+              -16.96964,
+              -5.58099,
+              -4.02198
+            ],
+            "span": [
+              0.67651,
+              0.91706,
+              1.32272,
+              1.90646,
+              2.42327,
+              3.03522,
+              3.54151,
+              4.07561
+            ],
+            "filmGain": 1,
+            "shadeBindMax": 0.00024,
+            "wetXYMax": 0.00024,
+            "wetLiftErrorMax": 0.00024,
+            "topSkinResidual": 0.11249,
+            "bottomSkinResidual": 0.01488,
+            "minWetWidth": 0.34303,
+            "maxWetWidth": 1.12826,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.48199,
+              -6.15387,
+              -3.85001
+            ],
+            "span": [
+              0.43097,
+              0.62895,
+              1.02393,
+              1.66972,
+              2.30686,
+              2.95466,
+              3.44903,
+              3.95908
+            ],
+            "filmGain": 1,
+            "shadeBindMax": 0.00024,
+            "wetXYMax": 0.00024,
+            "wetLiftErrorMax": 0.00024,
+            "topSkinResidual": 0.1294,
+            "bottomSkinResidual": 0.01405,
+            "minWetWidth": 0.23476,
+            "maxWetWidth": 1.05633,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.5,
+          "smile": 0,
+          "screenLeft": {
+            "tip": [
+              -16.96817,
+              -5.56292,
+              -4.03712
+            ],
+            "span": [
+              0.3364,
+              0.49912,
+              0.77583,
+              1.16656,
+              1.49733,
+              1.87902,
+              2.19207,
+              2.51412
+            ],
+            "filmGain": 0.72727,
+            "shadeBindMax": 0.00049,
+            "wetXYMax": 0.00048,
+            "wetLiftErrorMax": 0.00047,
+            "topSkinResidual": 0.09031,
+            "bottomSkinResidual": 0.024,
+            "minWetWidth": 0.22828,
+            "maxWetWidth": 0.75228,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.4815,
+              -6.14557,
+              -3.87296
+            ],
+            "span": [
+              0.25421,
+              0.35397,
+              0.60958,
+              1.03512,
+              1.43907,
+              1.83524,
+              2.13447,
+              2.43971
+            ],
+            "filmGain": 0.72727,
+            "shadeBindMax": 0.00048,
+            "wetXYMax": 0.00048,
+            "wetLiftErrorMax": 0.00048,
+            "topSkinResidual": 0.10291,
+            "bottomSkinResidual": 0.02633,
+            "minWetWidth": 0.15663,
+            "maxWetWidth": 0.70428,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.625,
+          "smile": 0,
+          "screenLeft": {
+            "tip": [
+              -16.96744,
+              -5.55389,
+              -4.04468
+            ],
+            "span": [
+              0.17193,
+              0.29297,
+              0.50291,
+              0.79245,
+              1.02843,
+              1.29612,
+              1.51164,
+              1.73007
+            ],
+            "filmGain": 0.5,
+            "shadeBindMax": 0.00061,
+            "wetXYMax": 0.0006,
+            "wetLiftErrorMax": 0.00059,
+            "topSkinResidual": 0.07832,
+            "bottomSkinResidual": 0.02879,
+            "minWetWidth": 0.17091,
+            "maxWetWidth": 0.56429,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.48126,
+              -6.14142,
+              -3.88444
+            ],
+            "span": [
+              0.16898,
+              0.21848,
+              0.40276,
+              0.71452,
+              1.00064,
+              1.27239,
+              1.47355,
+              1.6784
+            ],
+            "filmGain": 0.5,
+            "shadeBindMax": 0.0006,
+            "wetXYMax": 0.00059,
+            "wetLiftErrorMax": 0.0006,
+            "topSkinResidual": 0.08911,
+            "bottomSkinResidual": 0.03251,
+            "minWetWidth": 0.11757,
+            "maxWetWidth": 0.52826,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.75,
+          "smile": 0,
+          "screenLeft": {
+            "tip": [
+              -16.96671,
+              -5.54486,
+              -4.05225
+            ],
+            "span": [
+              0.01119,
+              0.08875,
+              0.23033,
+              0.41537,
+              0.55545,
+              0.71,
+              0.82751,
+              0.94389
+            ],
+            "filmGain": 0.27273,
+            "shadeBindMax": 0.00073,
+            "wetXYMax": 0.00072,
+            "wetLiftErrorMax": 0.00071,
+            "topSkinResidual": 0.0657,
+            "bottomSkinResidual": 0.03361,
+            "minWetWidth": 0.11353,
+            "maxWetWidth": 0.3763,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.48101,
+              -6.13727,
+              -3.89591
+            ],
+            "span": [
+              0.08571,
+              0.08433,
+              0.19619,
+              0.39159,
+              0.5591,
+              0.70743,
+              0.81024,
+              0.91604
+            ],
+            "filmGain": 0.27273,
+            "shadeBindMax": 0.00072,
+            "wetXYMax": 0.00071,
+            "wetLiftErrorMax": 0.00072,
+            "topSkinResidual": 0.07493,
+            "bottomSkinResidual": 0.03874,
+            "minWetWidth": 0.07851,
+            "maxWetWidth": 0.35223,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.8125,
+          "smile": 0,
+          "screenLeft": {
+            "tip": [
+              -16.96634,
+              -5.54034,
+              -4.05604
+            ],
+            "span": [
+              -0.06788,
+              -0.01263,
+              0.09412,
+              0.22568,
+              0.31738,
+              0.41574,
+              0.48407,
+              0.55002
+            ],
+            "filmGain": 0.15909,
+            "shadeBindMax": 0.00079,
+            "wetXYMax": 0.00078,
+            "wetLiftErrorMax": 0.00077,
+            "topSkinResidual": 0.05915,
+            "bottomSkinResidual": 0.03604,
+            "minWetWidth": 0.08485,
+            "maxWetWidth": 0.28231,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.48089,
+              -6.1352,
+              -3.90165
+            ],
+            "span": [
+              0.0448,
+              0.01777,
+              0.093,
+              0.22924,
+              0.33716,
+              0.42416,
+              0.47771,
+              0.53448
+            ],
+            "filmGain": 0.15909,
+            "shadeBindMax": 0.00078,
+            "wetXYMax": 0.00077,
+            "wetLiftErrorMax": 0.00078,
+            "topSkinResidual": 0.06769,
+            "bottomSkinResidual": 0.04186,
+            "minWetWidth": 0.05898,
+            "maxWetWidth": 0.26422,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.875,
+          "smile": 0,
+          "screenLeft": {
+            "tip": [
+              -16.96598,
+              -5.53582,
+              -4.05982
+            ],
+            "span": [
+              -0.14608,
+              -0.11352,
+              -0.04226,
+              0.03518,
+              0.07826,
+              0.12068,
+              0.13972,
+              0.15564
+            ],
+            "filmGain": 0.04545,
+            "shadeBindMax": 0.00085,
+            "wetXYMax": 0.00084,
+            "wetLiftErrorMax": 0.00082,
+            "topSkinResidual": 0.05243,
+            "bottomSkinResidual": 0.03847,
+            "minWetWidth": 0.05616,
+            "maxWetWidth": 0.18832,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.48077,
+              -6.13312,
+              -3.90738
+            ],
+            "span": [
+              0.00435,
+              -0.04847,
+              -0.01012,
+              0.06626,
+              0.11441,
+              0.14037,
+              0.14459,
+              0.15266
+            ],
+            "filmGain": 0.04545,
+            "shadeBindMax": 0.00085,
+            "wetXYMax": 0.00083,
+            "wetLiftErrorMax": 0.00085,
+            "topSkinResidual": 0.06036,
+            "bottomSkinResidual": 0.04499,
+            "minWetWidth": 0.03944,
+            "maxWetWidth": 0.17621,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.9,
+          "smile": 0,
+          "screenLeft": {
+            "tip": [
+              -16.96583,
+              -5.53402,
+              -4.06133
+            ],
+            "span": [
+              -0.17712,
+              -0.15373,
+              -0.09679,
+              -0.04124,
+              -0.0177,
+              0.00243,
+              0.00173,
+              -0.00226
+            ],
+            "filmGain": 0,
+            "shadeBindMax": 0.00088,
+            "wetXYMax": 0.00087,
+            "wetLiftErrorMax": 0.00085,
+            "topSkinResidual": 0.0497,
+            "bottomSkinResidual": 0.03945,
+            "minWetWidth": 0.04469,
+            "maxWetWidth": 0.15072,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.48072,
+              -6.13229,
+              -3.90968
+            ],
+            "span": [
+              -0.01171,
+              -0.07486,
+              -0.05135,
+              0.0009,
+              0.02509,
+              0.0267,
+              0.01118,
+              -0.00014
+            ],
+            "filmGain": 0,
+            "shadeBindMax": 0.00087,
+            "wetXYMax": 0.00086,
+            "wetLiftErrorMax": 0.00087,
+            "topSkinResidual": 0.0574,
+            "bottomSkinResidual": 0.04625,
+            "minWetWidth": 0.03163,
+            "maxWetWidth": 0.141,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 1,
+          "smile": 0,
+          "screenLeft": {
+            "tip": [
+              -16.96524,
+              -5.52679,
+              -4.06739
+            ],
+            "span": [
+              -0.29994,
+              -0.31378,
+              -0.31482,
+              -0.34829,
+              -0.40325,
+              -0.47185,
+              -0.55164,
+              -0.63463
+            ],
+            "filmGain": 0,
+            "shadeBindMax": 0.00097,
+            "wetXYMax": 0.00096,
+            "wetLiftErrorMax": 0.00094,
+            "topSkinResidual": 0.03851,
+            "bottomSkinResidual": 0.04336,
+            "minWetWidth": -0.00193,
+            "maxWetWidth": 0.00148,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.48052,
+              -6.12897,
+              -3.91886
+            ],
+            "span": [
+              -0.0752,
+              -0.17991,
+              -0.21617,
+              -0.26157,
+              -0.3335,
+              -0.4288,
+              -0.52339,
+              -0.61173
+            ],
+            "filmGain": 0,
+            "shadeBindMax": 0.00097,
+            "wetXYMax": 0.00095,
+            "wetLiftErrorMax": 0.00097,
+            "topSkinResidual": 0.0454,
+            "bottomSkinResidual": 0.05128,
+            "minWetWidth": -0.00168,
+            "maxWetWidth": 0.00146,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0,
+          "smile": 0.62,
+          "screenLeft": {
+            "tip": [
+              -17.05708,
+              -5.60753,
+              -3.9463
+            ],
+            "span": [
+              0.9152,
+              1.18493,
+              1.66019,
+              2.33455,
+              2.97535,
+              3.75018,
+              4.37226,
+              5.05569
+            ],
+            "filmGain": 1,
+            "shadeBindMax": 0.00059,
+            "wetXYMax": 0.00056,
+            "wetLiftErrorMax": 0.00058,
+            "topSkinResidual": 0.1384,
+            "bottomSkinResidual": 0.01411,
+            "minWetWidth": 0.45777,
+            "maxWetWidth": 1.50423,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.55998,
+              -6.19729,
+              -3.78831
+            ],
+            "span": [
+              0.49904,
+              0.74768,
+              1.20932,
+              1.96727,
+              2.76461,
+              3.60024,
+              4.21258,
+              4.86954
+            ],
+            "filmGain": 1,
+            "shadeBindMax": 0.00059,
+            "wetXYMax": 0.00059,
+            "wetLiftErrorMax": 0.00052,
+            "topSkinResidual": 0.16073,
+            "bottomSkinResidual": 0.02444,
+            "minWetWidth": 0.31288,
+            "maxWetWidth": 1.40838,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.25,
+          "smile": 0.62,
+          "screenLeft": {
+            "tip": [
+              -17.05561,
+              -5.58947,
+              -3.96143
+            ],
+            "span": [
+              0.56679,
+              0.76452,
+              1.11393,
+              1.60695,
+              2.05904,
+              2.60398,
+              3.03605,
+              3.49875
+            ],
+            "filmGain": 1,
+            "shadeBindMax": 0.00078,
+            "wetXYMax": 0.00071,
+            "wetLiftErrorMax": 0.00068,
+            "topSkinResidual": 0.1108,
+            "bottomSkinResidual": 0.01167,
+            "minWetWidth": 0.34303,
+            "maxWetWidth": 1.12826,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.55949,
+              -6.18899,
+              -3.81126
+            ],
+            "span": [
+              0.31897,
+              0.47046,
+              0.79461,
+              1.34084,
+              1.90438,
+              2.48336,
+              2.90365,
+              3.34731
+            ],
+            "filmGain": 1,
+            "shadeBindMax": 0.00072,
+            "wetXYMax": 0.00068,
+            "wetLiftErrorMax": 0.00069,
+            "topSkinResidual": 0.12939,
+            "bottomSkinResidual": 0.01333,
+            "minWetWidth": 0.23476,
+            "maxWetWidth": 1.05633,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.5,
+          "smile": 0.62,
+          "screenLeft": {
+            "tip": [
+              -17.05415,
+              -5.5714,
+              -3.97657
+            ],
+            "span": [
+              0.23278,
+              0.35138,
+              0.56852,
+              0.86931,
+              1.13307,
+              1.44495,
+              1.68415,
+              1.93259
+            ],
+            "filmGain": 0.72727,
+            "shadeBindMax": 0.00098,
+            "wetXYMax": 0.00086,
+            "wetLiftErrorMax": 0.00079,
+            "topSkinResidual": 0.08801,
+            "bottomSkinResidual": 0.02057,
+            "minWetWidth": 0.22828,
+            "maxWetWidth": 0.75228,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.559,
+              -6.18069,
+              -3.83421
+            ],
+            "span": [
+              0.14756,
+              0.19855,
+              0.38085,
+              0.70612,
+              1.03339,
+              1.35814,
+              1.58478,
+              1.8206
+            ],
+            "filmGain": 0.72727,
+            "shadeBindMax": 0.00093,
+            "wetXYMax": 0.00086,
+            "wetLiftErrorMax": 0.00093,
+            "topSkinResidual": 0.10246,
+            "bottomSkinResidual": 0.02255,
+            "minWetWidth": 0.15663,
+            "maxWetWidth": 0.70428,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.625,
+          "smile": 0.62,
+          "screenLeft": {
+            "tip": [
+              -17.05342,
+              -5.56237,
+              -3.98414
+            ],
+            "span": [
+              0.07103,
+              0.14761,
+              0.29621,
+              0.49642,
+              0.66414,
+              0.86063,
+              1.00249,
+              1.1462
+            ],
+            "filmGain": 0.5,
+            "shadeBindMax": 0.00108,
+            "wetXYMax": 0.00093,
+            "wetLiftErrorMax": 0.00085,
+            "topSkinResidual": 0.0757,
+            "bottomSkinResidual": 0.02535,
+            "minWetWidth": 0.17091,
+            "maxWetWidth": 0.56429,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.55876,
+              -6.17654,
+              -3.84569
+            ],
+            "span": [
+              0.06488,
+              0.06461,
+              0.17434,
+              0.38544,
+              0.59334,
+              0.79238,
+              0.9217,
+              1.05563
+            ],
+            "filmGain": 0.5,
+            "shadeBindMax": 0.00105,
+            "wetXYMax": 0.00094,
+            "wetLiftErrorMax": 0.00105,
+            "topSkinResidual": 0.08843,
+            "bottomSkinResidual": 0.02879,
+            "minWetWidth": 0.11757,
+            "maxWetWidth": 0.52826,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.75,
+          "smile": 0.62,
+          "screenLeft": {
+            "tip": [
+              -17.05268,
+              -5.55333,
+              -3.99171
+            ],
+            "span": [
+              -0.08733,
+              -0.0541,
+              0.02416,
+              0.12061,
+              0.19112,
+              0.2731,
+              0.31711,
+              0.35769
+            ],
+            "filmGain": 0.27273,
+            "shadeBindMax": 0.00118,
+            "wetXYMax": 0.00104,
+            "wetLiftErrorMax": 0.00091,
+            "topSkinResidual": 0.06275,
+            "bottomSkinResidual": 0.03016,
+            "minWetWidth": 0.11353,
+            "maxWetWidth": 0.3763,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.55851,
+              -6.17239,
+              -3.85716
+            ],
+            "span": [
+              -0.01591,
+              -0.06799,
+              -0.03191,
+              0.06244,
+              0.15018,
+              0.22453,
+              0.25624,
+              0.28961
+            ],
+            "filmGain": 0.27273,
+            "shadeBindMax": 0.00117,
+            "wetXYMax": 0.00103,
+            "wetLiftErrorMax": 0.00117,
+            "topSkinResidual": 0.07401,
+            "bottomSkinResidual": 0.03506,
+            "minWetWidth": 0.07851,
+            "maxWetWidth": 0.35223,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.8125,
+          "smile": 0.62,
+          "screenLeft": {
+            "tip": [
+              -17.05232,
+              -5.54882,
+              -3.99549
+            ],
+            "span": [
+              -0.16525,
+              -0.15414,
+              -0.11176,
+              -0.06843,
+              -0.04697,
+              -0.02186,
+              -0.02695,
+              -0.03734
+            ],
+            "filmGain": 0.15909,
+            "shadeBindMax": 0.00123,
+            "wetXYMax": 0.0011,
+            "wetLiftErrorMax": 0.00094,
+            "topSkinResidual": 0.05603,
+            "bottomSkinResidual": 0.03258,
+            "minWetWidth": 0.08485,
+            "maxWetWidth": 0.28231,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.55839,
+              -6.17031,
+              -3.8629
+            ],
+            "span": [
+              -0.05561,
+              -0.13378,
+              -0.13493,
+              -0.09995,
+              -0.07258,
+              -0.06019,
+              -0.07738,
+              -0.09378
+            ],
+            "filmGain": 0.15909,
+            "shadeBindMax": 0.00123,
+            "wetXYMax": 0.00107,
+            "wetLiftErrorMax": 0.00123,
+            "topSkinResidual": 0.06665,
+            "bottomSkinResidual": 0.03821,
+            "minWetWidth": 0.05898,
+            "maxWetWidth": 0.26422,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.875,
+          "smile": 0.62,
+          "screenLeft": {
+            "tip": [
+              -17.05195,
+              -5.5443,
+              -3.99927
+            ],
+            "span": [
+              -0.24236,
+              -0.25366,
+              -0.2476,
+              -0.25825,
+              -0.28612,
+              -0.31763,
+              -0.37191,
+              -0.43289
+            ],
+            "filmGain": 0.04545,
+            "shadeBindMax": 0.00129,
+            "wetXYMax": 0.00116,
+            "wetLiftErrorMax": 0.00097,
+            "topSkinResidual": 0.04914,
+            "bottomSkinResidual": 0.03501,
+            "minWetWidth": 0.05616,
+            "maxWetWidth": 0.18832,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.55827,
+              -6.16824,
+              -3.86863
+            ],
+            "span": [
+              -0.09487,
+              -0.19923,
+              -0.23789,
+              -0.26297,
+              -0.29615,
+              -0.34543,
+              -0.41158,
+              -0.47743
+            ],
+            "filmGain": 0.04545,
+            "shadeBindMax": 0.00129,
+            "wetXYMax": 0.00112,
+            "wetLiftErrorMax": 0.00129,
+            "topSkinResidual": 0.0592,
+            "bottomSkinResidual": 0.04136,
+            "minWetWidth": 0.03944,
+            "maxWetWidth": 0.17621,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.9,
+          "smile": 0.62,
+          "screenLeft": {
+            "tip": [
+              -17.05181,
+              -5.54249,
+              -4.00079
+            ],
+            "span": [
+              -0.27297,
+              -0.29333,
+              -0.30192,
+              -0.3344,
+              -0.38208,
+              -0.43616,
+              -0.51015,
+              -0.59125
+            ],
+            "filmGain": 0,
+            "shadeBindMax": 0.00131,
+            "wetXYMax": 0.00119,
+            "wetLiftErrorMax": 0.00098,
+            "topSkinResidual": 0.04634,
+            "bottomSkinResidual": 0.03599,
+            "minWetWidth": 0.04469,
+            "maxWetWidth": 0.15072,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.55822,
+              -6.16741,
+              -3.87093
+            ],
+            "span": [
+              -0.11045,
+              -0.22531,
+              -0.27905,
+              -0.32835,
+              -0.3858,
+              -0.45967,
+              -0.54543,
+              -0.63096
+            ],
+            "filmGain": 0,
+            "shadeBindMax": 0.00131,
+            "wetXYMax": 0.00114,
+            "wetLiftErrorMax": 0.00131,
+            "topSkinResidual": 0.05619,
+            "bottomSkinResidual": 0.04263,
+            "minWetWidth": 0.03163,
+            "maxWetWidth": 0.141,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 1,
+          "smile": 0.62,
+          "screenLeft": {
+            "tip": [
+              -17.05122,
+              -5.53527,
+              -4.00684
+            ],
+            "span": [
+              -0.39413,
+              -0.45113,
+              -0.51906,
+              -0.64034,
+              -0.76768,
+              -0.91157,
+              -1.06452,
+              -1.22549
+            ],
+            "filmGain": 0,
+            "shadeBindMax": 0.0014,
+            "wetXYMax": 0.00129,
+            "wetLiftErrorMax": 0.00102,
+            "topSkinResidual": 0.03487,
+            "bottomSkinResidual": 0.0399,
+            "minWetWidth": -0.00193,
+            "maxWetWidth": 0.00148,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.55802,
+              -6.16409,
+              -3.88011
+            ],
+            "span": [
+              -0.17209,
+              -0.3291,
+              -0.44359,
+              -0.59089,
+              -0.74572,
+              -0.91749,
+              -1.08173,
+              -1.24548
+            ],
+            "filmGain": 0,
+            "shadeBindMax": 0.00141,
+            "wetXYMax": 0.00121,
+            "wetLiftErrorMax": 0.00141,
+            "topSkinResidual": 0.04399,
+            "bottomSkinResidual": 0.0477,
+            "minWetWidth": -0.00168,
+            "maxWetWidth": 0.00146,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0,
+          "smile": 1,
+          "screenLeft": {
+            "tip": [
+              -17.10978,
+              -5.61273,
+              -3.90919
+            ],
+            "span": [
+              0.84365,
+              1.08791,
+              1.52978,
+              2.14966,
+              2.75358,
+              3.48694,
+              4.0626,
+              4.70355
+            ],
+            "filmGain": 1,
+            "shadeBindMax": 0.00095,
+            "wetXYMax": 0.0009,
+            "wetLiftErrorMax": 0.00094,
+            "topSkinResidual": 0.13632,
+            "bottomSkinResidual": 0.01142,
+            "minWetWidth": 0.45777,
+            "maxWetWidth": 1.50423,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.60748,
+              -6.21881,
+              -3.76456
+            ],
+            "span": [
+              0.42469,
+              0.64735,
+              1.06723,
+              1.765,
+              2.51835,
+              3.31323,
+              3.87854,
+              4.49628
+            ],
+            "filmGain": 1,
+            "shadeBindMax": 0.00095,
+            "wetXYMax": 0.00095,
+            "wetLiftErrorMax": 0.00084,
+            "topSkinResidual": 0.15633,
+            "bottomSkinResidual": 0.02685,
+            "minWetWidth": 0.31288,
+            "maxWetWidth": 1.40838,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.25,
+          "smile": 1,
+          "screenLeft": {
+            "tip": [
+              -17.10831,
+              -5.59466,
+              -3.92432
+            ],
+            "span": [
+              0.49862,
+              0.67035,
+              0.98451,
+              1.42336,
+              1.83596,
+              2.33898,
+              2.72487,
+              3.14369
+            ],
+            "filmGain": 1,
+            "shadeBindMax": 0.00113,
+            "wetXYMax": 0.00105,
+            "wetLiftErrorMax": 0.00102,
+            "topSkinResidual": 0.10969,
+            "bottomSkinResidual": 0.00898,
+            "minWetWidth": 0.34303,
+            "maxWetWidth": 1.12826,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.60699,
+              -6.21051,
+              -3.78751
+            ],
+            "span": [
+              0.2481,
+              0.37199,
+              0.65284,
+              1.13852,
+              1.65603,
+              2.19277,
+              2.56697,
+              2.96945
+            ],
+            "filmGain": 1,
+            "shadeBindMax": 0.00103,
+            "wetXYMax": 0.001,
+            "wetLiftErrorMax": 0.00097,
+            "topSkinResidual": 0.12934,
+            "bottomSkinResidual": 0.0154,
+            "minWetWidth": 0.23476,
+            "maxWetWidth": 1.05633,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.5,
+          "smile": 1,
+          "screenLeft": {
+            "tip": [
+              -17.10685,
+              -5.57659,
+              -3.93946
+            ],
+            "span": [
+              0.16771,
+              0.26016,
+              0.44028,
+              0.68716,
+              0.90963,
+              1.1782,
+              1.37144,
+              1.57462
+            ],
+            "filmGain": 0.72727,
+            "shadeBindMax": 0.00133,
+            "wetXYMax": 0.0012,
+            "wetLiftErrorMax": 0.00114,
+            "topSkinResidual": 0.08652,
+            "bottomSkinResidual": 0.01842,
+            "minWetWidth": 0.22828,
+            "maxWetWidth": 0.75228,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.6065,
+              -6.20221,
+              -3.81046
+            ],
+            "span": [
+              0.07997,
+              0.10197,
+              0.23943,
+              0.50374,
+              0.78307,
+              1.06396,
+              1.24546,
+              1.43815
+            ],
+            "filmGain": 0.72727,
+            "shadeBindMax": 0.00124,
+            "wetXYMax": 0.00117,
+            "wetLiftErrorMax": 0.0012,
+            "topSkinResidual": 0.10212,
+            "bottomSkinResidual": 0.02027,
+            "minWetWidth": 0.15663,
+            "maxWetWidth": 0.70428,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.625,
+          "smile": 1,
+          "screenLeft": {
+            "tip": [
+              -17.10611,
+              -5.56756,
+              -3.94703
+            ],
+            "span": [
+              0.00736,
+              0.05808,
+              0.16857,
+              0.31503,
+              0.44069,
+              0.59301,
+              0.68902,
+              0.78678
+            ],
+            "filmGain": 0.5,
+            "shadeBindMax": 0.00143,
+            "wetXYMax": 0.00128,
+            "wetLiftErrorMax": 0.00119,
+            "topSkinResidual": 0.07401,
+            "bottomSkinResidual": 0.02319,
+            "minWetWidth": 0.17091,
+            "maxWetWidth": 0.56429,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.60626,
+              -6.19806,
+              -3.82194
+            ],
+            "span": [
+              -0.00115,
+              -0.03102,
+              0.0331,
+              0.18304,
+              0.34202,
+              0.49642,
+              0.58105,
+              0.67088
+            ],
+            "filmGain": 0.5,
+            "shadeBindMax": 0.00134,
+            "wetXYMax": 0.00126,
+            "wetLiftErrorMax": 0.00132,
+            "topSkinResidual": 0.08795,
+            "bottomSkinResidual": 0.02653,
+            "minWetWidth": 0.11757,
+            "maxWetWidth": 0.52826,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.75,
+          "smile": 1,
+          "screenLeft": {
+            "tip": [
+              -17.10538,
+              -5.55853,
+              -3.9546
+            ],
+            "span": [
+              -0.14969,
+              -0.14196,
+              -0.10284,
+              -0.05998,
+              -0.03235,
+              0.00461,
+              0.00287,
+              -0.00319
+            ],
+            "filmGain": 0.27273,
+            "shadeBindMax": 0.00154,
+            "wetXYMax": 0.00135,
+            "wetLiftErrorMax": 0.00125,
+            "topSkinResidual": 0.06086,
+            "bottomSkinResidual": 0.028,
+            "minWetWidth": 0.11353,
+            "maxWetWidth": 0.3763,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.60601,
+              -6.19391,
+              -3.83341
+            ],
+            "span": [
+              -0.08035,
+              -0.16266,
+              -0.17295,
+              -0.13999,
+              -0.10214,
+              -0.07321,
+              -0.08575,
+              -0.09743
+            ],
+            "filmGain": 0.27273,
+            "shadeBindMax": 0.00144,
+            "wetXYMax": 0.00134,
+            "wetLiftErrorMax": 0.00144,
+            "topSkinResidual": 0.07338,
+            "bottomSkinResidual": 0.03283,
+            "minWetWidth": 0.07851,
+            "maxWetWidth": 0.35223,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.8125,
+          "smile": 1,
+          "screenLeft": {
+            "tip": [
+              -17.10501,
+              -5.55401,
+              -3.95838
+            ],
+            "span": [
+              -0.227,
+              -0.24121,
+              -0.23843,
+              -0.2486,
+              -0.27044,
+              -0.2908,
+              -0.34158,
+              -0.39895
+            ],
+            "filmGain": 0.15909,
+            "shadeBindMax": 0.00159,
+            "wetXYMax": 0.00139,
+            "wetLiftErrorMax": 0.00128,
+            "topSkinResidual": 0.05403,
+            "bottomSkinResidual": 0.03042,
+            "minWetWidth": 0.08485,
+            "maxWetWidth": 0.28231,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.60589,
+              -6.19184,
+              -3.83915
+            ],
+            "span": [
+              -0.11928,
+              -0.22797,
+              -0.27588,
+              -0.3024,
+              -0.32542,
+              -0.35882,
+              -0.42003,
+              -0.48197
+            ],
+            "filmGain": 0.15909,
+            "shadeBindMax": 0.0015,
+            "wetXYMax": 0.00139,
+            "wetLiftErrorMax": 0.0015,
+            "topSkinResidual": 0.06596,
+            "bottomSkinResidual": 0.036,
+            "minWetWidth": 0.05898,
+            "maxWetWidth": 0.26422,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.875,
+          "smile": 1,
+          "screenLeft": {
+            "tip": [
+              -17.10465,
+              -5.5495,
+              -3.96216
+            ],
+            "span": [
+              -0.3035,
+              -0.33994,
+              -0.37394,
+              -0.438,
+              -0.5096,
+              -0.587,
+              -0.68693,
+              -0.79523
+            ],
+            "filmGain": 0.04545,
+            "shadeBindMax": 0.00164,
+            "wetXYMax": 0.00143,
+            "wetLiftErrorMax": 0.00131,
+            "topSkinResidual": 0.04704,
+            "bottomSkinResidual": 0.03285,
+            "minWetWidth": 0.05616,
+            "maxWetWidth": 0.18832,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.60577,
+              -6.18976,
+              -3.84488
+            ],
+            "span": [
+              -0.15778,
+              -0.29293,
+              -0.37873,
+              -0.46544,
+              -0.54949,
+              -0.64495,
+              -0.7549,
+              -0.86676
+            ],
+            "filmGain": 0.04545,
+            "shadeBindMax": 0.00156,
+            "wetXYMax": 0.00143,
+            "wetLiftErrorMax": 0.00156,
+            "topSkinResidual": 0.05843,
+            "bottomSkinResidual": 0.03917,
+            "minWetWidth": 0.03944,
+            "maxWetWidth": 0.17621,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 0.9,
+          "smile": 1,
+          "screenLeft": {
+            "tip": [
+              -17.1045,
+              -5.54769,
+              -3.96368
+            ],
+            "span": [
+              -0.33388,
+              -0.37929,
+              -0.42812,
+              -0.51399,
+              -0.60556,
+              -0.70571,
+              -0.82532,
+              -0.95388
+            ],
+            "filmGain": 0,
+            "shadeBindMax": 0.00166,
+            "wetXYMax": 0.00144,
+            "wetLiftErrorMax": 0.00132,
+            "topSkinResidual": 0.0442,
+            "bottomSkinResidual": 0.03382,
+            "minWetWidth": 0.04469,
+            "maxWetWidth": 0.15072,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.60572,
+              -6.18893,
+              -3.84718
+            ],
+            "span": [
+              -0.17306,
+              -0.31883,
+              -0.41985,
+              -0.53082,
+              -0.63935,
+              -0.75955,
+              -0.88901,
+              -1.02075
+            ],
+            "filmGain": 0,
+            "shadeBindMax": 0.00158,
+            "wetXYMax": 0.00145,
+            "wetLiftErrorMax": 0.00158,
+            "topSkinResidual": 0.05539,
+            "bottomSkinResidual": 0.04044,
+            "minWetWidth": 0.03163,
+            "maxWetWidth": 0.141,
+            "reversed": []
+          }
+        },
+        {
+          "blink": 1,
+          "smile": 1,
+          "screenLeft": {
+            "tip": [
+              -17.10392,
+              -5.54046,
+              -3.96973
+            ],
+            "span": [
+              -0.45414,
+              -0.53583,
+              -0.64472,
+              -0.81922,
+              -0.99118,
+              -1.18182,
+              -1.38032,
+              -1.58928
+            ],
+            "filmGain": 0,
+            "shadeBindMax": 0.00174,
+            "wetXYMax": 0.0015,
+            "wetLiftErrorMax": 0.00137,
+            "topSkinResidual": 0.03255,
+            "bottomSkinResidual": 0.03773,
+            "minWetWidth": -0.00193,
+            "maxWetWidth": 0.00148,
+            "reversed": []
+          },
+          "screenRight": {
+            "tip": [
+              17.60552,
+              -6.18561,
+              -3.85636
+            ],
+            "span": [
+              -0.23351,
+              -0.42184,
+              -0.58423,
+              -0.79339,
+              -1.00008,
+              -1.21879,
+              -1.42638,
+              -1.6371
+            ],
+            "filmGain": 0,
+            "shadeBindMax": 0.00168,
+            "wetXYMax": 0.00152,
+            "wetLiftErrorMax": 0.00168,
+            "topSkinResidual": 0.04307,
+            "bottomSkinResidual": 0.04553,
+            "minWetWidth": -0.00168,
+            "maxWetWidth": 0.00146,
+            "reversed": []
+          }
+        }
+      ],
+      "visibility": [
+        {
+          "blink": 0,
+          "smile": 0,
+          "yaw": 0,
+          "screenLeft": {
+            "wetSamples": 65,
+            "wetVisible": 65,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 76591,
+            "exposedGlobe": 7639
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 65,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 65763,
+            "exposedGlobe": 7137
+          }
+        },
+        {
+          "blink": 0,
+          "smile": 0,
+          "yaw": -35,
+          "screenLeft": {
+            "wetSamples": 65,
+            "wetVisible": 60,
+            "reversedVisible": 0,
+            "visibleStations": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 76591,
+            "exposedGlobe": 4198
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 63,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 65763,
+            "exposedGlobe": 10693
+          }
+        },
+        {
+          "blink": 0,
+          "smile": 0,
+          "yaw": 35,
+          "screenLeft": {
+            "wetSamples": 65,
+            "wetVisible": 62,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 76591,
+            "exposedGlobe": 10611
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 65,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 65763,
+            "exposedGlobe": 3589
+          }
+        },
+        {
+          "blink": 1,
+          "smile": 0,
+          "yaw": 0,
+          "screenLeft": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 76591,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 65763,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 1,
+          "smile": 0,
+          "yaw": -35,
+          "screenLeft": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 76591,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 65763,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 1,
+          "smile": 0,
+          "yaw": 35,
+          "screenLeft": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 76591,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 65763,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 0,
+          "smile": 0.62,
+          "yaw": 0,
+          "screenLeft": {
+            "wetSamples": 65,
+            "wetVisible": 63,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 76591,
+            "exposedGlobe": 6730
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 65,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 65763,
+            "exposedGlobe": 6153
+          }
+        },
+        {
+          "blink": 0,
+          "smile": 0.62,
+          "yaw": -35,
+          "screenLeft": {
+            "wetSamples": 65,
+            "wetVisible": 63,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 76591,
+            "exposedGlobe": 3516
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 61,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 65763,
+            "exposedGlobe": 9291
+          }
+        },
+        {
+          "blink": 0,
+          "smile": 0.62,
+          "yaw": 35,
+          "screenLeft": {
+            "wetSamples": 65,
+            "wetVisible": 58,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 76591,
+            "exposedGlobe": 9766
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 65,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 65763,
+            "exposedGlobe": 2927
+          }
+        },
+        {
+          "blink": 1,
+          "smile": 0.62,
+          "yaw": 0,
+          "screenLeft": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 76591,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 65763,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 1,
+          "smile": 0.62,
+          "yaw": -35,
+          "screenLeft": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 76591,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 65763,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 1,
+          "smile": 0.62,
+          "yaw": 35,
+          "screenLeft": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 76591,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 65763,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 0,
+          "smile": 1,
+          "yaw": 0,
+          "screenLeft": {
+            "wetSamples": 65,
+            "wetVisible": 63,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 76591,
+            "exposedGlobe": 6167
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 64,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 65763,
+            "exposedGlobe": 5558
+          }
+        },
+        {
+          "blink": 0,
+          "smile": 1,
+          "yaw": -35,
+          "screenLeft": {
+            "wetSamples": 65,
+            "wetVisible": 64,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 76591,
+            "exposedGlobe": 3112
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 57,
+            "reversedVisible": 0,
+            "visibleStations": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 65763,
+            "exposedGlobe": 8433
+          }
+        },
+        {
+          "blink": 0,
+          "smile": 1,
+          "yaw": 35,
+          "screenLeft": {
+            "wetSamples": 65,
+            "wetVisible": 58,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 76591,
+            "exposedGlobe": 8981
+          },
+          "screenRight": {
+            "wetSamples": 65,
+            "wetVisible": 65,
+            "reversedVisible": 0,
+            "visibleStations": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "globeSamples": 65763,
+            "exposedGlobe": 2541
+          }
+        },
+        {
+          "blink": 1,
+          "smile": 1,
+          "yaw": 0,
+          "screenLeft": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 76591,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 65763,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 1,
+          "smile": 1,
+          "yaw": -35,
+          "screenLeft": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 76591,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 65763,
+            "exposedGlobe": 0
+          }
+        },
+        {
+          "blink": 1,
+          "smile": 1,
+          "yaw": 35,
+          "screenLeft": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 76591,
+            "exposedGlobe": 0
+          },
+          "screenRight": {
+            "wetSamples": 0,
+            "wetVisible": 0,
+            "reversedVisible": 0,
+            "visibleStations": [],
+            "globeSamples": 65763,
+            "exposedGlobe": 0
+          }
+        }
+      ],
+      "independent": [
+        {
+          "side": "screenLeft",
+          "blink": 1,
+          "smile": 0,
+          "activeSpanDrift": 0,
+          "inactiveSpanDrift": 0
+        },
+        {
+          "side": "screenLeft",
+          "blink": 0,
+          "smile": 0.62,
+          "activeSpanDrift": 0,
+          "inactiveSpanDrift": 0
+        },
+        {
+          "side": "screenLeft",
+          "blink": 0.8125,
+          "smile": 0.62,
+          "activeSpanDrift": 0,
+          "inactiveSpanDrift": 0
+        },
+        {
+          "side": "screenRight",
+          "blink": 1,
+          "smile": 0,
+          "activeSpanDrift": 0,
+          "inactiveSpanDrift": 0
+        },
+        {
+          "side": "screenRight",
+          "blink": 0,
+          "smile": 0.62,
+          "activeSpanDrift": 0,
+          "inactiveSpanDrift": 0
+        },
+        {
+          "side": "screenRight",
+          "blink": 0.8125,
+          "smile": 0.62,
+          "activeSpanDrift": 0,
+          "inactiveSpanDrift": 0
+        }
+      ],
+      "summary": {
+        "shadeBindMax": 0.00174,
+        "wetXYMax": 0.00152,
+        "wetLiftErrorMax": 0.00168,
+        "closedExposedGlobe": 0,
+        "closedGlobeSamples": 1281186,
+        "reversedVisible": 0,
+        "openGapAt1mm": [
+          1.8709,
+          1.43918
+        ]
+      }
+    }
+  ],
+  "errors": []
+}

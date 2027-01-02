@@ -1,0 +1,17 @@
+__pycache__/
+node_modules/
+native17/
+runtime/
+renders/
+lin17/core/linxu.bin
+lin17/studio/textures/
+lin17/studio/groom.bin
+lin17/studio/groom-mobile.bin
+data18/lower.bin
+data18/lower.json
+data18/registration.json
+data18/framing.json
+repo/characters/r11/dermis-0.webp
+data17/adjustedpart*-n
+data17/eyes.bin
+data17/normal-corrected

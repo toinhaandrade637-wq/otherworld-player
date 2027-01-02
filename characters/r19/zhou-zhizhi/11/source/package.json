@@ -1,0 +1,5 @@
+{
+  "private": true, "type":"module", "name":"zhou-zhizhi-r19", "version":"19.0.0",
+  "scripts":{"build":"bash build.sh","check":"node scripts17/test.mjs"},
+  "devDependencies":{"esbuild":"0.25.12","sharp":"0.35.6"}
+}

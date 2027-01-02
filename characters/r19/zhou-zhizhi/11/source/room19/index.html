@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN" data-portrait="zhizhi" data-groom data-download-bytes="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>人间乐园 · THE HUMAN GAME | 周之之 · 三维预版</title>
+<link rel="icon" href="data:,">
+<link rel="modulepreload" href="./avatar.js?v=19.4.r7">
+<link rel="modulepreload" href="./compile.js">
+<style>
+html, body, #stage, canvas { width: 100%; height: 100%; margin: 0; overflow: hidden; background: transparent }
+body { color: #26241f; font: 14px/1.55 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif }
+#stage { position: absolute; inset: 0; margin: auto }
+canvas { display: block; touch-action: none; cursor: grab; user-select: none; opacity: 0 }
+canvas.ready { opacity: 1 }
+canvas:active { cursor: grabbing }
+html:not([data-embedded]) #stage { width: min(100vw,75vh); height: min(100vh,133.333333vw) }
+[data-embedded] footer, [data-embedded] header { display: none }
+header, footer, [role="alert"], noscript { position: fixed; background: rgb(250 249 246 / 90%); padding: 7px 12px; border-radius: 7px }
+header { top: max(10px, env(safe-area-inset-top)); left: 12px; pointer-events: none; letter-spacing: .08em; font-size: 12px }
+footer { bottom: max(10px, env(safe-area-inset-bottom)); left: 12px; max-width: calc(100% - 48px); font-size: 12px }
+footer span { display: inline-block }
+a { color: inherit; text-underline-offset: .2em }
+[role="alert"], noscript { top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(82vw, 25rem); overflow-wrap: anywhere; white-space: pre-line; margin: 0 }
+</style>
+<script>
+if (self !== top) document.documentElement.dataset.embedded = '';
+if (/iPad|iPhone|Android/.test(navigator.userAgent) ||
+    (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform))) {
+  document.documentElement.dataset.ios = '';
+}
+window.stageHidden = false;
+</script>
+</head>
+<body>
+<main id="stage">
+  <canvas aria-label="周之之实时三维模型。拖动旋转，滚轮或双指缩放。"></canvas>
+</main>
+<!-- The hair renderer attaches its controls here. The parent owns the interface. -->
+<div id="panel" hidden></div>
+<header>人间乐园 · THE HUMAN GAME</header>
+<footer>
+  <span>周之之改编版　Based on <a href="https://github.com/ddalcu/super-real">super-real</a> by David Dalcu</span>
+  <span>　<a href="../source/">许可与对应源码</a></span>
+</footer>
+<p role="alert" hidden></p>
+<noscript>需要启用 JavaScript 和 WebGPU 才能查看周之之的三维模型。</noscript>
+<script>
+// Starting after load lets an embedding page attach its lin-ready and
+// lin-error listeners without waiting for the GPU or the model download.
+window.addEventListener('load', () => {
+  import('./avatar.js?v=19.4.r7').catch(error => {
+    const notice = document.querySelector('[role="alert"]');
+    notice.textContent = '周之之的三维模块未能加载，请刷新页面重试。';
+    notice.hidden = false;
+    console.error(error);
+    window.dispatchEvent(new Event('lin-error'));
+  });
+}, {once: true});
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+{
+  "lower_sha256": "18bfdd714beb4026935558e7e2ac9afa44b49d7d8d6e8ce90d1925a3dcb5cc52",
+  "geometry_sha256": "a896ceadfce680cb89bb3f9b02ac628c7c9d2bfa77c3b89cce40e7786414daed",
+  "triangles": {
+    "upper": 92530,
+    "dress": 324824,
+    "arms": {
+      "x-": 51716,
+      "x+": 51714
+    }
+  },
+  "transverse_crossings": {
+    "shoulders_chest_vs_dress": {
+      "pairs": 0,
+      "examples": []
+    },
+    "shoulders_chest_self": {
+      "pairs": 0,
+      "examples": []
+    },
+    "arm_vs_arm": {
+      "pairs": 0,
+      "examples": []
+    },
+    "head_vs_cap": {
+      "pairs": 0,
+      "examples": []
+    },
+    "x-_self": {
+      "pairs": 0,
+      "examples": []
+    },
+    "x-_vs_shoulder": {
+      "pairs": 0,
+      "examples": []
+    },
+    "x-_arm_hand_vs_dress": {
+      "pairs": 0,
+      "examples": []
+    },
+    "x-_tape_vs_dress": {
+      "pairs": 0,
+      "examples": []
+    },
+    "x+_self": {
+      "pairs": 0,
+      "examples": []
+    },
+    "x+_vs_shoulder": {
+      "pairs": 0,
+      "examples": []
+    },
+    "x+_arm_hand_vs_dress": {
+      "pairs": 0,
+      "examples": []
+    },
+    "x+_tape_vs_dress": {
+      "pairs": 0,
+      "examples": []
+    }
+  },
+  "tape_clearance_mm": {
+    "x-": {
+      "samples": 4476,
+      "outside_search": 0,
+      "min": 1.4079,
+      "max": 3.1132
+    },
+    "x+": {
+      "samples": 4476,
+      "outside_search": 0,
+      "min": 1.4397,
+      "max": 2.9865
+    }
+  },
+  "pass": true
+}

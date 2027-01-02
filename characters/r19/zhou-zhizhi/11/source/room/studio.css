@@ -1,0 +1,360 @@
+/* R7 room layout, with the full-width R19 camera below the controls. */
+*{box-sizing:border-box}
+[hidden],.icons{display:none!important}
+body{margin:0;font:14px/1.5 -apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;height:100dvh;overflow:hidden;user-select:none;-webkit-user-select:none}
+button,a{border:0;margin:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer;text-decoration:none;touch-action:manipulation}
+button,a{transition:background-color .18s,color .18s}
+a:focus-visible{outline:2px solid #f1dec1;outline-offset:2px}
+svg{display:block;width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+main{display:contents}
+body{--smoke:#a4a6a0;--ink:#f6f5f0;--muted:#c6c8c2;--tone:#efe4cd;--hairline:#ffffff1a;--pill:#ffffff0e;--lit:#ffffff22;--edge:clamp(24px,3vw,75px);color:var(--ink);background:#2c2e2a radial-gradient(ellipse 51% 93% at 44% 65%,#64655d 0,#40423c 54%,#2c2e2a 100%) fixed}
+#folio{position:fixed;inset:0;z-index:2;display:grid;grid-template-columns:var(--left) minmax(0,1fr) var(--right);grid-template-rows:var(--head) minmax(0,1fr) var(--foot);padding:0 var(--edge);isolation:isolate;outline:none;font-size:clamp(14px,1.03vw,19px)}
+#folio button{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;color:inherit;letter-spacing:.02em;cursor:pointer;border-radius:9px;font:inherit;line-height:1.4;gap:.55em;min-height:34px;flex-shrink:0}
+#folio button:disabled{cursor:default;opacity:.32}
+#folio button:enabled:hover{background-color:#ffffff12;color:#fff}
+#folio button:focus-visible,#folio input:focus-visible{outline:2px solid #f1dec1;outline-offset:2px}
+#folio button svg{width:1.35em;height:1.35em;stroke-width:1.65}
+#folio [aria-pressed=true]{color:#fff}
+#folio .cap,#wordmark,.launch,.seg,#species,.signature,#views,.lenses,#editBar,#castbar,#cast,#controls,#modelTools,#rigBar,#compareViews,.line{display:flex;align-items:center}
+.cap{grid-column:1/-1;grid-row:1;justify-content:space-between;z-index:4}
+#folio #wordmark{font-weight:500;margin-left:-.55em;padding:0 .5em;gap:.3em}
+#folio #wordmark svg{width:1.17em}
+.launch{gap:1.5vw}
+#folio #pure{font-size:.9em;color:#c4c6bf;padding:0 12px}
+#folio .exit{width:38px;margin-right:-9px}
+.seg{background:#ffffff0a;border-radius:10px;padding:4px;width:100%;gap:3px}
+#folio .seg button{flex:1;height:2.6em;padding:0 .65em;color:#d3d5ce;font-size:.94em;border-radius:7px}
+#folio .seg [aria-pressed=true],#folio .lenses [aria-pressed=true],#folio #species [aria-pressed=true],#folio #modelTools [aria-pressed=true]{background:#ffffff20;color:white;font-weight:500}
+#folio .modes{position:absolute;left:var(--axis);transform:translateX(-50%);width:max-content;border-radius:100px;background:#1718155e}
+#folio .modes button{padding:0 1.54em;border-radius:100px}
+#folio .modes [aria-pressed=true]{background:#f6f5f1;color:#252923}
+.sideBar{align-self:center;grid-area:2/1;z-index:1;margin-top:-10vh}
+.signature,#species{flex-direction:column;align-items:flex-start}
+.signature{margin-bottom:clamp(32px,7vh,118px)}
+#ordinal{color:#c1c3b8;font-size:.76em;letter-spacing:.18em}
+#f-name{font:500 clamp(30px,min(3.2vw,6vh),64px)/1.3 "Songti SC","Noto Serif CJK SC",STSong,SimSun,serif;letter-spacing:.09em;margin:.22em 0}
+#nowLook{color:#c8c9c2;font-size:.95em;letter-spacing:.06em}
+#species{gap:1.1vh}
+#folio #species button{padding:0 1.15em;gap:.85em;justify-content:flex-start;min-width:10.8em;min-height:clamp(41px,5.3vh,62px);margin-left:-1.15em;color:#dbdcd6}
+#folio #species button[aria-pressed=true]{color:white}
+.lenses{grid-area:2/2;justify-self:center;align-self:end;z-index:3;gap:.35em;white-space:nowrap;background:#1b1e1ace;backdrop-filter:blur(13px);border:1px solid #ffffff12;border-radius:28px;padding:4px;width:max-content;max-width:100%;overflow:auto;scrollbar-width:none;display:flex;justify-content:safe center}
+#folio .lenses button{padding:0 .95em;min-height:2.6em;border-radius:32px;font-size:.87em;color:#e1e3dc}
+.inspector{grid-area:2/3;display:flex;flex-direction:column;justify-content:space-between;min-height:0;padding-left:2vw;gap:2vh}
+#controls{align-items:stretch;flex-direction:column;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff22 transparent;padding:3px 4px 7px}
+#sliders label{display:grid;grid-template-columns:1fr auto;gap:1.6vh;font-size:.94em;margin:clamp(15px,3.1vh,60px) 0 0}
+#sliders output{color:#b9bcb4;font: .94em system-ui; font-variant-numeric:tabular-nums}
+#sliders input{appearance:none;-webkit-appearance:none;margin:0;width:100%;height:1em;cursor:ew-resize;background:linear-gradient(90deg,#fff1 min(50%,var(--at)),#ebe7de66 min(50%,var(--at)),#ebe7de66 max(50%,var(--at)),#fff1 max(50%,var(--at)));border-radius:4px}
+#sliders input::-webkit-slider-thumb{-webkit-appearance:none;width:4px;height:1.35em;background:#f6f4ec;border-radius:2px}
+#sliders input::-moz-range-thumb{width:4px;height:1.35em;background:#f6f4ec;border:0;border-radius:2px}
+#editBar,#rigBar{gap:.12em;font-size:.89em;border-top:1px solid var(--hairline);padding-top:1.8vh}
+#folio #editBar button,#folio #rigBar button{padding:0 .6em;min-height:3em}
+#folio #editBar :is(#undo,#redo){padding:0 .45em}
+#folio #editBar #savePhoto,#folio #rigBar #save{margin-left:auto;padding:0 1.5em;background:#efefe9;color:#262824;font-weight:500}
+#f-titles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9vw .55vw;margin:2.8vh 0}
+#folio #f-titles button{flex-direction:column;width:100%;gap:5px;border:0;font-size:.93em;white-space:normal;line-height:1.45;padding-bottom:.5em}
+#f-titles img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:9px;margin-bottom:.4em;border:2px solid transparent}
+#f-titles small{font-size:.87em;color:#bfc1ba}
+#f-titles [aria-pressed=true] img{border-color:#fbf7e9}
+#theme,#motionTitle{font-size:1.2em;margin:1.2vh 0;font-weight:500}
+#intro,#help{font-size:.95em;color:#cccec8;line-height:1.89;max-width:30em}
+#folio :is(#pin,#showPair){padding:0 1em;border:1px solid #ffffff30;font-size:.9em;margin:2em .65em 0 0}
+#castbar{grid-area:3/1/4/-1;justify-content:center;gap:1.2vw;position:relative}
+#cast{position:relative;gap:clamp(4px,1vw,28px);overflow:auto;scrollbar-width:none}
+#folio #cast button{padding:6px .7em;gap:.65em;font-size:.94em;border:1px solid transparent;border-radius:44px;color:#d4d6cc}
+#folio #cast img{height:auto;width:clamp(34px,4.3vh,64px);aspect-ratio:1;border-radius:50%;object-fit:cover;filter:brightness(.83)}
+#folio #cast [aria-pressed=true]{color:white;border-color:#fff4;background:#ffffff14}
+#folio #cast [aria-pressed=true] img{filter:none}
+#folio #castbar>button{border-radius:50%;height:38px;width:38px}
+#folio #modelTools{align-items:stretch;gap:1em;flex-wrap:wrap;margin:3vh 0 2vh}
+#folio #modelTools button{min-height:3em;padding:0 1.05em;color:#edece8;background-color:#ffffff0c;border:0}
+#folio #modelTools button[aria-pressed=true]{background:#ffffff25}
+#compareViews{gap:15px;justify-content:center}
+#compareViews button{min-height:42px;padding:0 7px}
+#comparison{background:#292b26;color:#fff;border:1px solid #fff2;padding:18px min(2.3vw,32px);border-radius:20px;max-width:98vw;width:min(88vw,1060px);height:min(90dvh,950px)}
+#comparison[open]{display:grid;grid-template-rows:45px minmax(0,1fr) 55px;overflow:hidden}
+#comparison::backdrop{background:#101210bd;backdrop-filter:blur(12px)}
+#comparison .line{justify-content:space-between}
+#comparison .line button{width:40px;font-size:22px}
+.rack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1vw}
+#folio .rack button{display:grid;grid-template-rows:minmax(0,1fr) 34px;height:100%;min-height:0;gap:4px;justify-content:stretch;overflow:hidden}
+.rack img{height:100%;object-fit:contain;min-height:0}
+@media(max-width:1120px){#folio #cast button{padding:5px;gap:5px}#castbar,#cast{gap:4px}#folio #species button{min-width:9.5em}#folio #editBar button{padding:0 .45em}#folio #editBar #savePhoto{padding:0 1em}#folio .lenses button{padding:0 .65em}}
+#sliders label:first-child{margin-top:2.7vh}
+#folio #editBar button{font-size:.97em}
+#folio .cap,#castbar{pointer-events:none}
+#folio .cap>*,#castbar>*{pointer-events:auto}
+#folio #cast [aria-pressed=true] img{box-shadow:0 0 0 1px #fff5}
+
+#folio{--left:clamp(155px,17vw,340px);--right:clamp(306px,29vw,540px);--head:clamp(64px,10vh,95px);--foot:clamp(82px,11.8vh,120px);--axis:calc(50% + (var(--left) - var(--right))/2)}
+.exit,#save{display:flex;align-items:center;justify-content:center;gap:.55em;border-radius:9px;min-height:38px}
+#save{min-height:3em}
+.exit:hover{background:#ffffff12}
+#views{gap:.35em}
+body[data-mode=photo] #folio .lenses #views button{padding-inline:.78em}
+#folio .lenses #expand{padding:0 .75em}
+#folio #species button[disabled]{opacity:.68;cursor:not-allowed}
+#folio #species button[data-tab=act]{display:none}
+body[data-mode=model] #folio #species button[data-tab=act]{display:inline-flex}
+#redo svg,.next svg{transform:scaleX(-1)}
+#original,#compare{touch-action:none}
+#expression{display:flex;gap:.6em;flex-wrap:wrap;width:100%}
+#folio #expression button{padding:0 1em}
+#controls>*{flex:none}
+#controls{overscroll-behavior:contain}
+#inspect{margin-top:2.2vh}
+#folio #angles button{padding:0 .2em}
+#magnify{display:flex;gap:.3em;align-items:center;margin-top:.7em;font-size:.9em}
+#folio #magnify button{padding:0 .6em}
+#folio #magnify :is(#smaller,#larger){font-size:1.24em}
+#scale{font-variant-numeric:tabular-nums}
+#compare{margin-left:auto}
+#folio #magnify [aria-pressed=true]{background:#ffffff20}
+#degrees{opacity:.72}
+#folio #rigBar #cameraToggle{margin-left:.8em;padding:0 .45em;gap:.35em}
+#cameraToggle svg{transform:rotate(90deg);width:.94em}
+#cameraToggle[aria-expanded=true] svg{transform:rotate(-90deg)}
+#cameraToggle[aria-expanded=true]{background:var(--pill)}
+#folio #cast #lin{color:white}
+#lin img,#f-titles img{background:#eeedeb}
+#cast button:disabled{width:clamp(82px,6.9vw,153px);opacity:1}
+#cast button:disabled::before{content:"";width:clamp(34px,4.3vh,64px);aspect-ratio:1;border-radius:50%;border:1px dashed #ffffff40;background:#ffffff06}
+#folio #cast{justify-content:safe center}
+.credits{position:absolute;bottom:4px;right:var(--edge);z-index:3;font:10px/1.4 system-ui,sans-serif;gap:8px;color:#bfc1ba}
+.credits a{text-decoration:underline;text-underline-offset:2px}
+.credits{display:flex}
+#comparison .line{display:flex}
+#comparison .rack img{width:auto;max-width:100%;justify-self:center;background:linear-gradient(135deg,#f8f8f8,#e7e7e7)}
+#comparison .rack button{position:relative}
+#comparison .rack span{align-self:center}
+#comparison .switches button[aria-pressed=true]{background:#ffffff19}
+#folio #restore{position:fixed;top:max(16px,env(safe-area-inset-top));right:var(--edge);z-index:5;padding:0 1em;min-height:39px;border-radius:22px;background:#181b17b0;font-size:14px}
+#problem,#empty,noscript{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#343731;flex-direction:column;margin:0;z-index:3}
+#empty{inset:var(--head) 0 var(--foot);background:none}
+#folio :is(#retry,#returnLin){padding:.5em 1em;background:var(--lit)}
+.vacant #folio :is(main,#modes,.launch),.clean #folio :is(header,.sideBar,.lenses,.inspector,#castbar){display:none}
+body[data-env="1"]{background:radial-gradient(ellipse at 45% 52%,#91857a,#3f3733 73%)}
+body[data-env="2"]{background:radial-gradient(ellipse at 45% 52%,#575e69,#181c23 73%)}
+body.clean #folio{--axis:50%}
+#stage{grid-area:2/1/3/-1;margin:0 calc(-1 * var(--edge));position:relative;min-height:0;min-width:0}
+body.clean #stage{position:fixed;inset:0;grid-area:auto;margin:0}
+#screen{position:absolute;inset:0;min-height:0;overflow:clip;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;container-type:size}
+#frame,#interactive,#interactive iframe,#gestures{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
+#frame{isolation:isolate}
+#plate,#retouched,#reference{position:absolute;left:var(--axis);top:50%;height:100%;width:auto;max-width:none;transform:translate(-50%,-50%);-webkit-user-select:none;user-select:none;pointer-events:none}
+
+#gestures{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#gestures.panning{cursor:move}
+#gestures:active{cursor:grabbing}
+#interactive{visibility:hidden;pointer-events:none}
+#interactive iframe{color-scheme:normal}
+#frame.live:not(.waiting) #interactive{visibility:visible}
+#frame.live:not(.waiting) #plate,#frame.comparing #plate,#frame.live.comparing #interactive{visibility:hidden}
+#frame[data-view=full]:not(.comparing)::before{content:'';position:absolute;top:var(--floor,96%);left:var(--center,50%);height:6%;width:31cqh;transform:translate(-50%,-50%) scale(var(--mag,1));background:radial-gradient(ellipse,#090b09a8,transparent 68%);pointer-events:none}
+#triptych{display:flex;justify-content:center;align-items:center;top:0;height:calc(100% - 52px)}
+#triptych button{width:33.333%;display:grid;justify-items:center;justify-content:center;overflow:clip;font-size:14px}
+
+#frame{--mag:1}
+body[data-mode=model]:not(.clean) #frame{height:calc(100% - 50px)}
+body[data-mode=model]:not(.clean,.zoomed)[data-view=face] :is(#plate,#interactive){mask-image:linear-gradient(black 85%,transparent)}
+#triptych{position:absolute;left:var(--axis);transform:translateX(-50%);width:min(96cqh,calc(100vw - 2 * var(--edge) - var(--left) - var(--right)))}
+#triptych img{height:min(78cqh,46cqw,100cqh - 92px);width:auto}
+#folio #triptych button{display:grid;gap:3px}
+body[data-mode=photo]:not(.clean) :is(#plate,#retouched){height:91%;top:45.5%}
+body[data-mode=photo][data-view=face]:not(.clean) :is(#plate,#retouched){height:min(99cqh,100vw - 2 * var(--edge) - var(--left) - var(--right));top:auto;bottom:0;translate:0 50%;mask-image:linear-gradient(black 73%,transparent),linear-gradient(90deg,transparent,black 11%,black 89%,transparent);mask-composite:intersect}
+body[data-mode=photo][data-view=half]:not(.clean) :is(#plate,#retouched){height:min(132cqh,1.24 * (100vw - 2 * var(--edge) - var(--left) - var(--right)));top:0;translate:0 50%;mask-image:linear-gradient(black 48%,transparent 76%)}
+body[data-mode=photo]:is([data-view=full],[data-view=side],[data-view=back]):not(.clean) #frame:before{
+ content:"";position:absolute;pointer-events:none;width:calc(100vw - var(--left) - var(--right) - 2 * var(--edge));left:var(--center,var(--axis));height:26%;top:var(--base,87%);transform:translate(-50%,-50%) scale(var(--mag));
+ background:radial-gradient(ellipse 24% 23% at 50% 51%,#161712cf,transparent 80%),radial-gradient(ellipse 49% 48% at 50% 51%,#e6e5d06e,transparent 99%)
+}
+body.clean[data-mode=photo] :is(#plate,#retouched){width:100%;object-fit:contain}
+#frame.editing #plate{visibility:hidden}
+#frame.comparing #retouched{visibility:hidden}
+@media (max-width:980px) and (min-width:761px) and (orientation:landscape){
+ #folio{--left:135px;--right:265px;grid-template-columns:135px 1fr 265px;font-size:13px}
+ #folio #species button{min-width:0}
+ #folio #cast button{flex-direction:column;font-size:11px;gap:2px;border:0;width:66px;border-radius:9px}
+ #folio #editBar #savePhoto{padding:0 .65em}
+}
+@media (max-width:1100px) and (orientation:portrait),(max-width:379px){
+ body{--edge:14px;background:radial-gradient(ellipse 96% 49% at 50% 31%,#5c5e57,#2c2e2a)}
+ #folio .modes{left:50%;padding:2px}
+ #folio .modes button{min-height:29px;font-size:12px;padding:0 11px}
+ #folio #pure{padding:0 6px;font-size:11px}
+ #folio #wordmark{font-size:12px;gap:0}
+ #folio .exit{display:flex;width:32px;margin-right:-7px}
+ .launch{gap:2px}
+ #folio #wordmark{min-height:36px}
+ .sideBar{display:contents}
+ .signature{position:absolute;left:4%;top:9%;pointer-events:none;text-shadow:0 1px 6px #1f201f;z-index:2}
+ #f-name{font-size:19px;font-family:inherit}
+ #nowLook{font-size:10px}#ordinal{display:none}
+ #views,.lenses{bottom:0;padding:2px}
+ #folio :is(#views,.lenses) button{font-size:12px;min-height:28px;padding:0 .9em}
+ #castbar{grid-area:3/1;margin:0 -14px}
+ #folio #castbar>button{display:none}
+ #cast{padding:0 5px;gap:0;width:100%;justify-content:safe center}
+ #folio #cast button{flex-direction:column;gap:2px;font-size:10px;border-radius:9px;width:max(12.45%,45px);padding:3px 0}
+ #folio #cast button img{width:28px}
+ #species{grid-area:4/1;flex-direction:row;align-items:center;justify-content:space-between;gap:2px;border-bottom:1px solid var(--hairline)}
+ #folio #species button{min-width:0;font-size:13px;padding:0 5px;flex:1;gap:4px;margin:0;justify-content:center;min-height:32px}
+ #folio #species button svg{display:none}
+ .inspector{grid-area:5/1;width:100%;padding:5px 0 0;gap:6px;align-self:stretch}
+ #controls{padding:0 2px 6px;overscroll-behavior-y:contain}
+ #sliders{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;padding:4px}
+ #sliders label,#sliders label:first-child{margin-top:2px;gap:5px;font-size:12px}
+ #sliders input{height:11px;touch-action:pan-y}
+ #editTools .seg,#lookTabs{width:min(78%,350px);margin:0 auto}
+ #folio .inspector .seg button{min-height:25px;height:25px}
+ #editBar,#rigBar{padding-top:4px;gap:6px}
+ #folio #editBar button,#folio #rigBar button{min-height:31px}
+ #f-titles{gap:12px;margin:7px 0;display:flex;justify-content:center}
+ #folio #f-titles button{width:29%;padding:0;gap:1px}
+ #f-titles img{height:clamp(44px,10dvh,95px);width:auto;object-fit:cover;margin-bottom:1px}
+ #f-titles small{font-size:10px}
+ #theme{display:none}
+ #intro,#help{max-width:none;font-size:12px}
+ #folio #modelTools button{min-height:31px;padding:0 8px}
+ #motionTitle{display:none}
+ #comparison{width:98vw;height:min(78vh,580px);padding:8px}
+ #folio .rack button{font-size:11px}
+}
+@media (max-height:560px) and (orientation:landscape) and (min-width:380px), (min-width:380px) and (max-width:760px) and (orientation:landscape){
+  body{--edge:14px}
+ #folio{--left:125px;--right:243px;grid-template-columns:125px minmax(0,1fr) 243px;grid-template-rows:42px minmax(0,1fr) 53px;font-size:12px;padding:0 14px}
+ .signature{margin-bottom:7px}#ordinal{display:none}#f-name{font-size:18px}
+ #folio #species button{min-height:29px;gap:5px;padding:0 6px;margin-left:0;min-width:9em}
+ .sideBar{margin:0}#sliders label{margin-top:10px;gap:5px}#sliders input{height:9px}
+ #folio #cast button{width:65px;height:49px;padding:0;gap:1px;flex-flow:column;font-size:10px;border-radius:9px}
+ #folio #cast img{width:27px}
+ #folio #castbar>button{width:23px}
+ #views,.lenses{padding:2px}
+ #folio :is(#views,.lenses) button{padding:0 7px;min-height:26px}
+ #folio #editBar button,#folio #rigBar button{min-height:28px}
+}
+.inspector{z-index:2;min-width:0}
+#controls{overflow-x:hidden}
+#folio .seg button{min-width:0}
+#sliders label{min-width:0}
+#sliders input{min-width:0}
+#folio #castbar>button{flex:none}
+#folio #cast button:disabled{flex:0 1 clamp(86px,7vw,160px);min-width:0}
+#folio #cast{width:min(62.4vw,1420px);overflow:visible}
+#folio #castbar>button:disabled{opacity:.64}
+#folio #cast button:disabled{opacity:1}
+#folio #cast button:disabled::before{flex:none}
+#folio #magnify{flex-wrap:wrap}
+#folio .lenses button{letter-spacing:0}
+#folio #compareViews button{padding:0 .4em}
+#folio .lenses{min-width:0}
+#folio #controls{min-width:0}
+#folio #inspect{padding:0 2px}
+#folio #editBar,#folio #rigBar{flex-shrink:0}
+#folio #sliders input{font-family:inherit}
+#folio .credits{white-space:nowrap}
+body[data-mode=photo] #stage{touch-action:none}
+#folio #comparison{overscroll-behavior:contain}
+@media(max-width:1200px){
+ #folio #editBar{font-size:12px}
+ #folio #expression{gap:5px}
+ #folio #expression button{padding:0 .65em}
+ #folio #cast{width:70vw}
+}
+@media(max-width:980px),(max-height:560px){
+ #folio #cast{width:75vw}
+ #folio #cast button:disabled::before{width:27px}
+ #folio #magnify{gap:0}
+ #folio #magnify button{padding:0 .45em}
+ #folio #editBar{font-size:11px}
+ #folio #editBar button{padding:0 .3em}
+ #folio #editBar #savePhoto{padding:0 .65em}
+ #folio #expression{font-size:12px}
+ #folio .credits{font-size:9px;gap:6px}
+}
+@media(max-height:560px) and (orientation:landscape) and (min-width:380px), (min-width:380px) and (max-width:760px) and (orientation:landscape){
+ #folio{--foot:53px;--head:42px}
+ #folio #cast button#lin{flex-flow:row;width:auto;padding:0 8px;gap:4px;height:32px}
+ #folio #cast{width:68vw;margin-bottom:10px}
+ #folio #cast button:disabled{height:37px}
+ #folio .credits{bottom:1px}
+ #folio #modelTools{gap:6px}
+ #folio #modelTools button{min-height:30px;padding:0 .5em}
+ #folio .lenses{max-width:calc(100% + 24px)}
+ #views,.lenses{gap:1px}
+ #folio .lenses button,#folio .lenses #expand,body[data-mode=photo] #folio .lenses #views button{font-size:11px;padding:0 .5em}
+ body[data-mode=model]:not(.clean) #frame{height:calc(100% - 34px)}
+}
+@media (max-width:1100px) and (orientation:portrait),(max-width:379px){
+ body{--edge:14px}
+ #folio{--left:0px;--right:0px;--foot:52px;--head:48px;grid-template-columns:100%;grid-template-rows:48px minmax(0,1fr) 52px 38px minmax(152px,30dvh);font-size:13px;padding:env(safe-area-inset-top) var(--edge) max(6px,env(safe-area-inset-bottom))}
+ #folio{padding-bottom:max(19px,env(safe-area-inset-bottom))}
+ #folio .lenses{grid-area:2/1;gap:0;max-width:calc(100% + 20px)}
+ #folio #views{gap:1px}
+ #folio .lenses button,#folio .lenses #expand{font-size:12px;padding:0 min(2.8vw,18px)}
+ #folio .signature{top:calc(53px + env(safe-area-inset-top))}
+ #folio #cast{width:min(100%,520px)}
+ #folio #cast #lin{flex-flow:row;gap:5px;padding:3px 7px;border-radius:25px;width:auto;font-size:12px}
+ #folio #cast button:disabled{flex-basis:12%;border:none}
+ #folio #cast button:disabled:before{width:min(6vw,28px)}
+ #folio #editBar{font-size:12px}
+ #folio #editBar button{padding:0 .6em}
+ #folio #editBar #savePhoto{padding:0 1em}
+ #folio #editBar,#folio #rigBar{gap:2px}
+ #folio #save{min-height:31px}
+ #folio #modelTools{margin:3px 0;gap:5px;flex-wrap:wrap}
+ #folio #modelTools button{min-height:29px}
+ #folio #expression{width:auto}
+ #folio #inspect{margin-top:5px}
+ #folio #magnify{margin-top:3px}
+ #folio #compareViews{gap:4px}
+ #folio #rigBar #cameraToggle{margin-left:6px}
+ #folio #modelTools{align-items:center}
+ #folio .credits{left:0;right:0;bottom:max(1px,env(safe-area-inset-bottom) - 16px);justify-content:center}
+ #folio #triptych{width:100cqw;height:calc(100% - 37px)}
+ body[data-view=three] .signature{display:none}
+ #folio #triptych img{height:min(80cqh,98cqw,100cqh - 70px)}
+ body[data-mode=model]:not(.clean) #frame{height:calc(100% - 38px)}
+ body[data-mode=photo]:is([data-view=full],[data-view=side],[data-view=back]):not(.clean) :is(#plate,#retouched){height:calc(100% - 36px);top:calc(50% - 18px)}
+ body[data-mode=photo][data-view=face]:not(.clean) :is(#plate,#retouched){height:min(99cqh,100cqw);bottom:max(0px,50cqh - 50cqw)}
+ body[data-mode=photo][data-view=half]:not(.clean) :is(#plate,#retouched){height:min(132cqh,125cqw)}
+}
+@media(max-width:370px){
+ #folio #editBar button{padding:0 .4em}
+ #folio #species button{padding:0 2px;font-size:12px}
+ #folio #species{gap:0}
+ #folio .modes button{padding:0 .7em}
+ #folio .lenses button,#folio .lenses #expand{padding:0 .62em}
+ #folio #pure{padding:0 1px}
+ #folio .credits span:first-child{font-size:8px}
+}
+@media(orientation:landscape) and (min-width:380px) and (max-width:660px){
+ body{--edge:9px}
+ #folio{--left:clamp(68px,17vw,100px);--right:clamp(162px,36vw,215px);grid-template-columns:var(--left) minmax(0,1fr) var(--right);padding-inline:var(--edge);font-size:11px}
+ #folio #species button{min-width:0;width:100%;padding:0 4px;gap:4px}
+ #folio #cast{width:75vw}
+ #folio #cast button:disabled::before{width:21px}
+ #folio #editBar,#folio #rigBar{font-size:10px}
+ #folio #editBar #savePhoto,#folio #rigBar #save{padding:0 .5em}
+ #folio #editBar button{padding:0 .2em}
+ #folio .seg button{padding:0 .2em;min-height:26px}
+ #folio .modes button{padding:0 .9em}
+ #folio .inspector{padding-left:5px}
+ #folio #sliders label{margin-top:7px;gap:4px}
+ #folio #expression{gap:2px;font-size:11px}
+ #folio #expression button{padding:0 .5em}
+ #folio .lenses{max-width:calc(100% + 22px)}
+ #folio #rigBar #cameraToggle{padding:0;gap:2px;margin-left:4px}
+ #folio #f-titles button{font-size:10px}
+ #folio .credits{font-size:8px}
+ #folio #compareViews button{font-size:12px}
+ #folio #magnify button{font-size:11px;padding:0 .35em}
+}
+@media(orientation:landscape) and (min-width:380px) and (max-width:520px){
+ #folio #species svg,#folio #save svg,#folio #wordmark svg{display:none}
+ #folio #species button{justify-content:center;padding:0}
+ #folio #editBar :is(#undo,#redo){padding:0 .1em}
+ #folio #editBar #savePhoto{padding:0 .3em}
+ #folio #castbar>button{display:none}
+ #folio #cast{width:96vw}
+ #folio #pure{padding:0 .25em}
+ #folio .lenses{max-width:calc(100% + 10px)}
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "before": "async function createRenderer(device) {\n",
+    "after": "async function createRenderer(device, readback) {\n"
+  },
+  {
+    "before": "  const context = canvas.getContext('webgpu');\n  context.configure({ device, format: canvasFormat, alphaMode: 'premultiplied' });\n",
+    "after": "  const presenter = readback ? (await import('./presenter.js')).createPresenter(device,canvas,canvasFormat) : null;\n  const context = presenter || canvas.getContext('webgpu');\n  if (!presenter) context.configure({ device, format: canvasFormat, alphaMode: 'premultiplied' });\n"
+  },
+  {
+    "before": "  for (const worker of workers.splice(0)) worker.terminate();\n  let posed = false;\n",
+    "after": "  for (const worker of workers.splice(0)) worker.terminate();\n  let transfer;\n  let posed = false;\n"
+  },
+  {
+    "before": "    if (plate) encoder.copyTextureToBuffer({ texture: plate.texture }, plate.destination, [width, height]);\n    commands[0] = encoder.finish();\n",
+    "after": "    if (plate) encoder.copyTextureToBuffer({ texture: plate.texture }, plate.destination, [width, height]);\n    if (!plate) presenter?.copy(encoder);\n    commands[0] = encoder.finish();\n"
+  },
+  {
+    "before": "    queue.submit(commands);\n  };\n",
+    "after": "    queue.submit(commands);\n    transfer = presenter && !plate ? presenter.present() : null;\n  };\n"
+  },
+  {
+    "before": "  draw.done = () => queue.onSubmittedWorkDone();\n",
+    "after": "  draw.done = () => transfer || queue.onSubmittedWorkDone();\n"
+  },
+  {
+    "before": "    if (appGpu.isFallbackAdapter || /swiftshader|llvmpipe/i.test(appGpu.description||'')) limitPixels=488000\n",
+    "after": "    const software = appGpu.isFallbackAdapter || /swiftshader|llvmpipe/i.test([appGpu.architecture,appGpu.description].join(' '));\n    if (software) limitPixels=window.manualReview ? 2200000 : 1050000;\n"
+  },
+  {
+    "before": "    const renderer = await createRenderer(device);\n",
+    "after": "    const renderer = await createRenderer(device, software);\n"
+  }
+]

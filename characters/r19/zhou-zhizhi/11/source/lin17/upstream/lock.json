@@ -1,0 +1,146 @@
+{
+  "repository": "https://github.com/hidoba/claudia.actor",
+  "commit": "1c082d5c5d3f546f1460ea197a1447b5a308c7a9",
+  "dependencies": {
+    "web/avatar.js": {
+      "path": "lin17/upstream/web/avatar.js",
+      "sha256": "cb341b124d6bb7c67b240ddb5da1271897b94c6d5384609a669518e7164311df"
+    },
+    "shaders/lighting.wgsl": {
+      "path": "lin17/upstream/shaders/lighting.wgsl",
+      "sha256": "72f5f503e059f51590dbe6fb198e6ee1daac48cc507ae1555002d01b1c186764"
+    },
+    "shaders/skin.wgsl": {
+      "path": "lin17/upstream/shaders/skin.wgsl",
+      "sha256": "23fa00b99604c2112d0a469c2ecea7b8858f6f657255a67c0d9f63538a55ea14"
+    },
+    "core/deform.zig": {
+      "path": "lin17/core/deform.zig",
+      "sha256": "ee27cbc3ab09c69fd37e8d350073cdb8c0421a80e2ad79f212531c6c6fec1ade"
+    },
+    "core/gnm.zig": {
+      "path": "lin17/core/gnm.zig",
+      "sha256": "bdb930481b1cec1c27676e72c4f3b857d422ce638325a280ae44f52731aaffb5"
+    },
+    "core/mesh.zig": {
+      "path": "lin17/core/mesh.zig",
+      "sha256": "0856b28fd0250715b01a40a4a6ae761576679d689d019382f0c50fba87620e5d"
+    },
+    "core/mesh_eye.zig": {
+      "path": "lin17/core/mesh_eye.zig",
+      "sha256": "d8497972e75c2840b62f0849687cf2da3e2e2b89f5c693ceb9125797db37aa26"
+    },
+    "core/mesh_base.zig": {
+      "path": "lin17/core/mesh_base.zig",
+      "sha256": "2fa5e5fd3d5a178a981cd0710c471f72a98735127ddc791556a8cef7fd30bfd3"
+    },
+    "core/mesh_mouth.zig": {
+      "path": "lin17/core/mesh_mouth.zig",
+      "sha256": "69960d4a71da531337d6797f800f5d5319f84230af11d1cef46f57688b1aed8a"
+    },
+    "core/fit.zig": {
+      "path": "lin17/core/fit.zig",
+      "sha256": "0baf4b9f6721bd1484050255bab09af7ffcfb306e4bbde24fa51ceb10d0f0cc3"
+    },
+    "core/voice.zig": {
+      "path": "lin17/core/voice.zig",
+      "sha256": "09f6aac8b9a74bb67a7f7711d38753cf81c00b442ee1434f8d8df052730a7bfc"
+    },
+    "core/clothes.zig": {
+      "path": "lin17/core/clothes.zig",
+      "sha256": "2a14f152ad11e11b3f82e117942a204b2b994087c54b919c3e3f30c4c5b49c74"
+    },
+    "shaders/common.wgsl": {
+      "path": "lin17/shaders/common.wgsl",
+      "sha256": "1d99a50dbb98a376be955fc03b96d2684b1d333942733887b14adfdfb4323749"
+    },
+    "shaders/shadow.wgsl": {
+      "path": "lin17/shaders/shadow.wgsl",
+      "sha256": "e82b7c8ab7953abf0640a078cc615ba4122a91ce522ec3dc9ff06819b6fbbd66"
+    },
+    "shaders/sss.wgsl": {
+      "path": "lin17/shaders/sss.wgsl",
+      "sha256": "34161e78a9a7be4fa7e92ad7484b5f77ec5913d13eaba8b1633c1e5323fb272e"
+    },
+    "studio/shaders/fibres.wgsl": {
+      "path": "lin17/studio/shaders/fibres.wgsl",
+      "sha256": "43735c62fddc50731b74637695a63903080c0c83f06e6757116f68772e3b2b10"
+    },
+    "studio/shaders/mouth.wgsl": {
+      "path": "lin17/studio/shaders/mouth.wgsl",
+      "sha256": "64b9b36e427a2fc89741e6e23727e76c44fa8db5df9701c020adddb6af185d9d"
+    },
+    "studio/shaders/groom_depth.wgsl": {
+      "path": "lin17/studio/shaders/groom_depth.wgsl",
+      "sha256": "642b7fe858e0c7d5b74699f5f487d5e668ec27b2cb8cb6d3eed9b03f8368a16b"
+    },
+    "studio/shaders/shutter.wgsl": {
+      "path": "lin17/studio/shaders/shutter.wgsl",
+      "sha256": "402e288898e27855e781fe1e2e60eef45b8f363ef856d77a0db067896638e57d"
+    },
+    "studio/shaders/velocity.wgsl": {
+      "path": "lin17/studio/shaders/velocity.wgsl",
+      "sha256": "db72494ce0a70e98bcbbea3bdff5f3bee1accabfa6f43fc73b314ea381627115"
+    },
+    "studio/shaders/lens.wgsl": {
+      "path": "lin17/studio/shaders/lens.wgsl",
+      "sha256": "6637f370867afa269cd2d7a9c501af908cf7d0f857ff697e5f9bdb81a390950e"
+    },
+    "studio/shaders/background.wgsl": {
+      "path": "lin17/studio/shaders/background.wgsl",
+      "sha256": "ca67ccd893a320ba5e21be3dc3c0f9694588c31fe40fee4304b726531f8fbfa0"
+    },
+    "web/compile.js": {
+      "path": "lin17/web/compile.js",
+      "sha256": "803fef4df9ef50a587ede5ed365c3e7908f5fdebd55f6da5c6b661cd00839953"
+    },
+    "studio/packets.js": {
+      "path": "lin17/studio/packets.js",
+      "sha256": "e2c14717811fa769a6917397c80df93c306954d7eb1993b6ad7107c3e056acbf"
+    },
+    "studio/portrait.js": {
+      "path": "lin17/studio/portrait.js",
+      "sha256": "361ea93b088384acc7da19f84502b0452cf856ab3bbeccd8327f72b0503d7b06"
+    },
+    "studio/motion.js": {
+      "path": "lin17/studio/motion.js",
+      "sha256": "9180a86803916f7c32263e8076e1b37aa1ec74ec776af38ab48d4b57c4ed92ce"
+    },
+    "studio/pack-runtime.mjs": {
+      "path": "lin17/studio/pack-runtime.mjs",
+      "sha256": "d26ad0f3471b29fd10160238e92474809264c4a4450af6b5406316d33680b9f0"
+    },
+    "NOTICE": {
+      "path": "lin17/upstream/NOTICE",
+      "sha256": "ce85a5abbefd2e0a8831ad4306a85839546d31f9d6d1a2138ea8479f0f5ed468"
+    },
+    "LICENSE": {
+      "path": "lin17/upstream/LICENSE",
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    "ENGINE.md": {
+      "path": "lin17/upstream/ENGINE.md",
+      "sha256": "04dc805589d3e15661e5520a572e0dbd3d3792dac047d233ce937cc7459221f1"
+    },
+    "studio/shaders/clothes.wgsl": {
+      "path": "lin17/upstream/studio/shaders/clothes.wgsl",
+      "sha256": "f5698fb14711940d973f316a0083170dbd979265f49ffa994352e42edca1bfa3"
+    },
+    "studio/textures/skin-micro-x.avif": {
+      "path": "lin17/upstream/studio/textures/skin-micro-x.avif",
+      "sha256": "dc2a9e7a51866351e14fca230755a0e93c918b6ccca1fdd16b76130a20ddd4d5"
+    },
+    "studio/textures/skin-micro-y.avif": {
+      "path": "lin17/upstream/studio/textures/skin-micro-y.avif",
+      "sha256": "d2dc76431ae32efe2ec65f803e2875cb0be71d540a4bbd2d12617c4cc4bb0ac1"
+    },
+    "studio/textures/skin-micro-z.avif": {
+      "path": "lin17/upstream/studio/textures/skin-micro-z.avif",
+      "sha256": "1540b61332d37d2a251c703f8ebf7d602876753419e44d973c965064bd39c8de"
+    },
+    "studio/textures/skin-micro-w.avif": {
+      "path": "lin17/upstream/studio/textures/skin-micro-w.avif",
+      "sha256": "96836a97329899557858e32e3cd83510a9024e0bfbb948123c8eda1a77221703"
+    }
+  }
+}
