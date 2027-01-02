@@ -1,3 +1,4 @@
+import {makeSerpent} from './serpent.js?v=r22';
 import {makeSeated,seatDepths} from './lens/roles.js?v=r20';
 // A single open-topped rotunda for the three-room overview. All dimensions are metres.
 export function court(K,root,{setTable=true}={}){
@@ -297,10 +298,6 @@ export function court(K,root,{setTable=true}={}){
   trim(roof,m,0,y,0,r,w,r>2?112:40).rotation.x=PI/2;
  }
  cyl(roof,ember,0,10.125,0,1.32,1.32,.041,44);
- for(const s of sides)for(const b of sides){
-  const [x,,z]=strandAnchor(s,b);
-  rod(roof,dark,[x*1.11,6.12,z*1.3],[x*1.11,10.01,z*1.3],.012,.012,6);
- }
  // The approach has its own barrel vault, below the height of the dome.
  function barrel(u,z){
   const a=u*PI;
@@ -472,24 +469,10 @@ export function court(K,root,{setTable=true}={}){
   };
  });
  }
- // A continuous three-dimensional figure eight. The crossing strands sit at different heights.
- const pendant=group(root,0,3.13,0);
- // Keep the suspension and both loops together for overhead table cutaways.
- if(setTable)pendant.userData.live=true;
- function strand(t){return [1.06*sin(t),.112*cos(t),.43*sin(2*t)]}
- function strandAnchor(s,b){return strand((s>0?1:-1)*(b>0?PI/3:PI*2/3))}
- const path=Array.from({length:84},(_,i)=>strand(i*tau/84));
- tube(pendant,brass,path,.081,112,10,true);
- for(let i=0;i<66;i++){
-  const t=i*tau/66,p=strand(t),v=new T.Vector3(...strand(t+.01)).sub(new T.Vector3(...p)).normalize();
-  const band=trim(pendant,copper,...p,.08,.008,9);
-  band.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),v);
- }
- for(const s of sides)for(const b of sides){
-  const [x,y,z]=strandAnchor(s,b);
-  rod(pendant,dark,[x,y,z],[x*1.11,3,z*1.3],.012,.012,6);
-  ball(pendant,brass,x,y+.082,z,.043,.042,.043,7);
- }
+ // One model in both table layouts. Keep the complete suspension in
+ // the same cutaway group, so no orphaned cables remain over the die.
+ const pendant=makeSerpent({compact:K.compact,scale:1.25,drop:10.125-3.13});
+ pendant.position.y=3.13;root.add(pendant);
  return {people,roof,pendant,dieContact,reliefs,
   setDoor(side,t){
    const pair=doors.get(side);

@@ -4,7 +4,7 @@
 <style>body{background:#181715;color:#f6ebd7;max-width:940px;margin:auto;padding:24px;font:15px/1.7 sans-serif}a{color:#ecbd78}iframe{width:100%;aspect-ratio:2.15;border:none}pre{white-space:pre-wrap}h1{font:24px serif}</style>
 </head><body>
 <a href="../../index.html#ep00">返回制作台</a><h1>万界骰庭 · 路线复测</h1>
-<iframe title="勘景场景" id="frame" src="index.html?eco&amp;v=r21"></iframe>
+<iframe title="勘景场景" id="frame" src="index.html?eco&amp;v=r22"></iframe>
 <pre id="status">正在准备 WebGL 场景…</pre>
 <script type="module">
 import {layout,basinWakes} from './museum.js?v=r8';
@@ -62,6 +62,12 @@ try {
  check(start.relief===(start.fast?0:4),'门雕高度图未按首次画质建立');
  check(Object.values(start.startup).length===5&&Object.values(start.startup).every(x=>Number.isFinite(x)&&x>=0),'缺少分段载入计时');
  check(start.built.join(',')==='court'&&start.furnished===false,'初次进入提前建立了两翼或背后的休息区');
+ check(groups.find(g=>g.id==='space').items.some(i=>i.id==='space:serpent'),'缺少六视角入口');
+ check(cameras.find(c=>c.id==='cSnake')?.label==='莫比乌斯衔尾蛇','衔尾蛇机位名称未更新');
+ api.setCamera('cSnake');api.capture();
+ const snake=api.inspect();
+ check(snake.active==='cSnake'&&snake.area==='court'&&snake.eye.every(Number.isFinite)&&snake.looking.every(Number.isFinite),'金蛇近景未对准主庭');
+ api.setCamera('court');
  api.setCamera('cBack');api.capture();
  check(api.inspect().furnished===true,'回望走廊时休息区尚未建立');
  check(JSON.stringify(api.verify())===JSON.stringify(rows),'休息区显现前后地面或碰撞发生变化');
@@ -179,7 +185,7 @@ try {
  api.setCamera('court');
  check(!api.inspect().wading.live,'切机位后仍有脚印');
  check(api.capture().startsWith('data:image/png;base64,'),'无法截取 PNG');
- el.textContent=['通过 · 37 个机位编号、三域俯视与步行切换、34 秒长镜头定位及倒放、42 组地面采样、六人排演 '+block.samples+' 个脚点（四种画幅，吊索视线检查，最近中心距 '+block.spacing+' 米）、两门连走四次过门、启动分段计时、回望走廊前后碰撞一致、画质切换与门雕恢复、折返、接手、实际涉水、停步消散、跳转清除与 PNG 输出。','',
+ el.textContent=['通过 · 37 个机位编号、衔尾蛇近景与六视角入口、三域俯视与步行切换、34 秒长镜头定位及倒放、42 组地面采样、六人排演 '+block.samples+' 个脚点（四种画幅，吊索视线检查，最近中心距 '+block.spacing+' 米）、两门连走四次过门、启动分段计时、回望走廊前后碰撞一致、画质切换与门雕恢复、折返、接手、实际涉水、停步消散、跳转清除与 PNG 输出。','',
  '圆墙半径 '+circle.radius+' 米，弧段采样 '+circle.vertices+' 点，最大弦高 '+(circle.sag*1000).toFixed(2)+' 毫米。正反环行共 '+circle.steps+' 步，检查两侧闭门、前厅止步与走廊双向通行。','',
  '七条路线正反向每 4 厘米测一次，共 '+view.samples+' 段。最大视线变化 '+view.peak+'°，最大视高变化 '+(view.lift*100).toFixed(2)+' 厘米。模拟长帧快进，最大转角 '+view.maxFrame+'°。涉水低头、抬头均保持原脚点。','',
  ...rows.filter(r=>r.dir===1&&!r.pull).map(r=>routes[r.id].label+'   /   '+r.samples+' 点   /   最大台阶 '+r.maxStep+' 米')].join('\n');

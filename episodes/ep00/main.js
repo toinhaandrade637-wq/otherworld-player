@@ -133,7 +133,7 @@ async function loadModel(id,seq){
  const live=()=>!disposed&&request===seq;
  notify('正在准备三域机位…',15000);
  try{
-  const {makeWorld}=await import('./showcase-world.js?v=r21');
+  const {makeWorld}=await import('./showcase-world.js?v=r22');
   if(!live())return false;
   loadingModel??=makeWorld(renderer,camera,async()=>{
    await new Promise(r=>requestAnimationFrame(r));checkOpen();
@@ -296,6 +296,11 @@ function show(id,instant=true){
 }
 function shotFov(shot){
  if(shot.span)return Math.atan(Math.max(shot.depth,shot.span/camera.aspect)/(2*shot.pos[1]))*360/Math.PI;
+ if(shot.key==='cSnake'){
+  // The right-hand tools occupy proportionally more width in portrait.
+  const margin=standalone?1.18:Math.max(1.29,1.15/(1-122/innerWidth));
+  return Math.atan(Math.max(.793,margin/camera.aspect)/3.25)*360/Math.PI;
+ }
  if(shot.key==='court')return clamp(Math.atan(1.348/camera.aspect)*360/Math.PI,51,99);
  return camera.aspect<1.18?Math.min(98,shot.fov*1.29):shot.fov
 }
@@ -617,7 +622,7 @@ function render(full=false){
  // The two thresholds are transition zones, not a cut to another camera.
  const weight=smooth(clamp((Math.abs(x)-6.5)/9.5,0,1));
  const blend=(area==='court'?0:1)*(1-open[key])+weight*open[key];
- light(rooms[area],area,false,blend,key,rooms,open[key]);
+ light(rooms[area],area,false,blend,key,rooms,open[key],mode==='orbit'&&active==='cSnake');
  simplify(K.fast&&scene.overrideMaterial!==white);
  drawSurface(()=>{
   if(K.fast){
@@ -698,7 +703,7 @@ function verifyCircle(){
 }
 function snapshot(){
  const button=(id,label,active=false,disabled=false)=>({id,label,active,disabled,type:'button'});
- const cameras=shots.map(s=>({id:s.key,label:s.label,active:s.key===active,group:labels[s.id],thumb:'episodes/ep00/stills/'+s.key+'.webp?v='+(s.cut?'r21':'r11')}));
+ const cameras=shots.map(s=>({id:s.key,label:s.label,active:s.key===active,group:labels[s.id],thumb:'episodes/ep00/stills/'+s.key+'.webp?v='+(['court','cHigh','cBack','cSnake'].includes(s.key)?'r22':s.cut?'r21':'r11')}));
  return {cameras,activeCamera:active,cameraModified:modified,nativePanel:{available:false,open:false},
   readout:{canFreeWalk:mode!=='blocking'&&mode!=='crane',walking:mode!=='orbit',freeWalking:mode==='walk',walkLocation:mode==='walk'?stateZone():'',touring:mode==='tour'},
   groups:[

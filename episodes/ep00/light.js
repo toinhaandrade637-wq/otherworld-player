@@ -38,18 +38,20 @@ export function stage(canvas){
  let last='',mode=1;
  const V=(...a)=>new T.Vector3(...a);
  const tint=(a,b,t)=>new T.Color(a).lerp(new T.Color(b),t);
- function light(area,zone,reset=false,blend=0,gate,rooms,aperture=0){
+ function light(area,zone,reset=false,blend=0,gate,rooms,aperture=0,serpent=false){
   const {root,lamps}=area,g=zone==='garden',m=zone==='museum',p=root.worldToLocal(camera.position.clone()),hall=!m&&!g;
   const cross=aperture>0&&blend>0&&blend<1;
-  const key=(cross?gate+'Transit':'')+zone+(hall&&p.z>20?'rest':'')+(m?Math.round(p.y/13.44):'')+K.eco+'-'+K.fast;
+  const key=(cross?gate+'Transit':'')+zone+(hall&&p.z>20?'rest':'')+(m?Math.round(p.y/13.44):'')+K.eco+'-'+K.fast+'-'+serpent;
   if(last!==key||reset){
-   crown.intensity=hall&&p.z<20?69:0;crown.position.set(0,6.8,0);
+   // Feather the overhead light for the metal close-up. The long
+   // shot's hot reflection otherwise washes out the eyes and scale ridges.
+   crown.intensity=hall&&p.z<20?(serpent?18:69):0;crown.position.set(0,6.8,0);
    for(const r of rakes)r.intensity=hall&&p.z<20?18:0;
    scene.environment=K.fast?null:hall?roomLight():environment();
    scene.background=new T.Color(g?0xd3dbc9:m?0x152329:0x220f12);
    scene.fog=new T.FogExp2(g?0xb9c6b0:m?0x3f575c:0x542225,g?.017:m?.021:.012);
    scene.environmentIntensity=g?.33:m?.228:.365;
-   renderer.toneMappingExposure=(g?1.05:m?1.04:1.12)*mode;
+   renderer.toneMappingExposure=(g?1.05:m?1.04:serpent?.8:1.12)*mode;
    hemi.color.set(g?0xeaf6ff:m?0xcee2f6:0xffe3cd);hemi.groundColor.set(g?0x66754b:m?0x5b5153:0xa06057);
    hemi.intensity=g?.57:m?.48:.575;
    sun.color.set(g?0xffe1b3:m?0xc3eaff:0xffddb4);sun.intensity=g?3.9:m?1.28:.56;

@@ -1,3 +1,4 @@
+import {makeSerpent} from './serpent.js?v=r22';
 import {batch} from './kit.js';
 
 // A13 / A39 / A14. Local origin at table centre. Y is up, -Z points at the departure gate.
@@ -503,57 +504,10 @@ export function build(K) {
   }
   ring(mirror,gold,0,2.944,.036,.149,.021);
   ball(mirror,bronze,0,2.949,.018,.073,.117,.049);light(registry,0,2.543,.681,0xffba7b,5.7,3.8);
-  // Two intertwined repoussé snakes form the suspended loop. Individually modelled eyes, scales, jaw hoops, links.
-  const sn=group(court,0,3.96,0);
-  const scales=tex(1024,128,(g,w,h)=>{
-    g.fillStyle='#593320';g.fillRect(0,0,w,h);
-    for(let i=-1;i<33;i++)for(let j=-1;j<9;j++){
-      const x=32*i+16*(j&1),y=16*j;
-      const grad=g.createLinearGradient(x-6,y-8,x+6,y+8);
-      grad.addColorStop(0,'#62382e');grad.addColorStop(.45,'#fce0b4');grad.addColorStop(.73,'#d39252');grad.addColorStop(1,'#764229');
-      g.fillStyle=grad;g.beginPath();g.moveTo(x,y-14);g.lineTo(x+15,y);g.lineTo(x,y+14);g.lineTo(x-15,y);g.closePath();g.fill();
-    }
-  });
-  const snakeSkin=new T.MeshStandardMaterial({map:scales,bumpMap:scales,bumpScale:.004,metalness:.74,roughness:.32});
-  scales.repeat.set(3,1);scales.wrapS=T.RepeatWrapping;
-  for(let d of [-1,1]){
-    let body=group(sn,0,0,0,d===1?0:pi);
-    // Both animals turn through a common horizontal figure eight. Their
-    // spines separate vertically at the crossing by more than two radii.
-    const path=Array.from({length:49},(_,i)=>{
-      const a=pi*i/48;
-      return [.754*cos(a),.04*cos(a)**2-d*.095*sin(a),-d*.315*sin(2*a)];
-    });
-    tube(body,snakeSkin,path,.065,128,12);
-    let head=group(body,.757,.081,d*.037,-1.47*d);
-    head.scale.setScalar(.54);
-    ball(head,bronze,-.043,.024,0,.245,.113,.153,22);
-    ball(head,trim,.11,.023,.002,.203,.072,.137,18);
-    ball(head,dark,.126,-.032,.003,.201,.032,.125,16);
-    ball(head,bronze,.109,-.061,.001,.187,.041,.119,18);
-    for(let s of [-1,1]){
-      tube(head,trim,[[-.135,.053,s*.13],[-.018,.093,s*.135],[.112,.091,s*.109],[.212,.054,s*.082]],.016,13);
-      ball(head,dark,.039,.047,s*.132,.063,.038,.02,12);
-      ball(head,red,.047,.048,s*.147,.042,.028,.019,12);
-      ball(head,shadow,.053,.046,s*.162,.013,.023,.009,10);
-      ball(head,bone,.063,.059,s*.169,.008,.008,.005,8);
-      ball(head,dark,.224,.068,s*.076,.026,.012,.017,10);
-      cyl(head,bone,.212,-.069,s*.094,.016,.002,.088,8);
-    }
-    ring(head,gold,.284,-.163,.003,.161,.016,36).scale.x*=.768;
-    const x=d*.533,y=d===1?-.047:.087;
-    // The back pair carry the two lobes. The front hanger forks below
-    // its coupling, clear of the crossover and of both readers.
-    rod(sn,bronze,[x,y,-.315],[x,7.32,-.315],.011);
-    cyl(sn,gold,x,y+.136,-.315,.023,.043,.16,10);
-    ring(sn,trim,x,y+.019,-.315,.089,.012,24).rotation.y=-d*.29;
-    rod(sn,bronze,[0,.598,.315],[x,.069-y,.315],.009);
-    ring(sn,bronze,x,.041-y,.315,.086,.011,22);
-  }
-  cyl(sn,bronze,0,3.96,.315,.011,.011,6.72,10);
-  cyl(sn,gold,0,.665,.315,.032,.052,.15,12);
-  ring(sn,trim,0,.603,.315,.063,.012,18);
-  light(sn,.42,.86,1.01,0xffd9a1,3.1,3.4);
+  // The cable and sculpture share one transform above the centre of the table.
+  const pendant=makeSerpent({compact:K.compact});
+  pendant.position.y=3.96;court.add(pendant);
+  light(pendant,.08,.82,1.08,0xffe7ba,1,3.4);
   light(court,0,3,1.3,0xffe2c9,7.5,7.8);
   // Axial return gallery, 4.5 m wide. Repeated pointed ribs stay clear of the walking envelope.
   const passage=group(root,0,0,11.5),length=12.74;
@@ -871,7 +825,7 @@ export function build(K) {
     ['cBack','长桌回望',[0,1.92,-4.67],[0,1.808,8],48],
     ['cTable','名册与红笔',[.344,1.236,2.131],[.002,.789,1.453],31],
     ['cPaper','桌脚折纸',[1.016,.102,2.804],[.606,.056,2.497],29],
-    ['cSnake','双头蛇环',[0,4.89,1.93],[0,3.99,0],34],
+    ['cSnake','莫比乌斯衔尾蛇',[-.09,4.044+3.25*sin(.574),3.25*cos(.574)],[.032,4.044,0],30],
     ['cRegistry','观察侧',[2.272,1.886,-3.38],[6.651,1.519,-5.644],46],
     ['cMain','七槽出发门',[0,2.62,-6.1],[0,3.345,-15.51],48],
     ['cGarden','左门 · 万象花园',[-4.07,2.172,0],[-11,2.743,0],51],
@@ -890,5 +844,5 @@ export function build(K) {
     {name:'长桌至博物馆右门',points:[anchor,[2.86,0,3.498],[4.453,0,0],[8,0,0],[11,0,0]]},
     {name:'骰台环行至留声机',points:[entrance,[0,0,29.988],[0,-.145,30.48],...Array.from({length:31},(_,i)=>[-4.52*sin(tau*i/40),-.29,36-4.52*cos(tau*i/40)]),[5.52,-.145,36],[5.99,0,36]]},
   ];
-  return {root,shots,paths,ground,zone,doors,seats,furnish,outline:pts,polished,rotunda:{R,zn,zs,north,south,side,gateZ,arcs}};
+  return {root,pendant,shots,paths,ground,zone,doors,seats,furnish,outline:pts,polished,rotunda:{R,zn,zs,north,south,side,gateZ,arcs}};
 }

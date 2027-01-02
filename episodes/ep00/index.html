@@ -2,9 +2,9 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#16110f"><title>万界骰庭 · 人间乐园 · THE HUMAN GAME</title><link rel="icon" href="data:,">
-<script type="importmap">{"imports":{"./props.js":"./props.js?v=r11","./draft.js":"./draft.js?v=r8","three":"../../assets/props/vendor/three-r170/three.module.min.js","./blocking.js":"./blocking.js?v=r11","./court.js":"./court.js?v=r11","./finish.js":"./finish.js?v=r11","./garden.js":"./garden.js?v=r8","./kit.js":"./kit.js?v=r4","./light.js":"./light.js?v=r8","./museum.js":"./museum.js?v=r8","./main.js":"./main.js?v=r21","./walk.js":"./walk.js?v=r8","./doors.js":"./doors.js?v=r7","./passage.js":"./passage.js?v=r8","./plan.js":"./plan.js?v=r8"}}</script>
+<script type="importmap">{"imports":{"./props.js":"./props.js?v=r11","./draft.js":"./draft.js?v=r8","three":"../../assets/props/vendor/three-r170/three.module.min.js","./blocking.js":"./blocking.js?v=r22","./court.js":"./court.js?v=r22","./finish.js":"./finish.js?v=r11","./garden.js":"./garden.js?v=r8","./kit.js":"./kit.js?v=r4","./light.js":"./light.js?v=r22","./museum.js":"./museum.js?v=r8","./main.js":"./main.js?v=r22","./walk.js":"./walk.js?v=r8","./doors.js":"./doors.js?v=r7","./passage.js":"./passage.js?v=r8","./plan.js":"./plan.js?v=r8"}}</script>
 <link rel="modulepreload" href="../../assets/props/vendor/three-r170/three.module.min.js">
-<link rel="modulepreload" href="./main.js?v=r21">
+<link rel="modulepreload" href="./main.js?v=r22">
 <link rel="preload" as="image" href="./art/garden.webp" crossorigin>
 <link rel="preload" as="image" href="./art/museum.webp" crossorigin>
 <link rel="preload" as="image" href="./art/seal.webp" crossorigin>
@@ -25,7 +25,7 @@
  const extra=['controls/OrbitControls.js','utils/BufferGeometryUtils.js','environments/RoomEnvironment.js'];
  const urls=Object.keys(imports).filter(k=>k!=='three'&&k!=='./main.js').map(k=>imports[k]);
  if(overhead)urls.unshift('./atlas.js?v=r20');
- if(shot==='cSky'||shot==='mRift')urls.unshift('./showcase-world.js?v=r21','./showcase-court.js?v=r20','./showcase-garden.js?v=r13','./showcase-vault.js?v=r21','./lens/roles.js?v=r20','./lens/cast.js?v=r20');
+ if(shot==='cSky'||shot==='mRift')urls.unshift('./showcase-world.js?v=r22','./showcase-court.js?v=r22','./showcase-garden.js?v=r13','./showcase-vault.js?v=r21','./lens/roles.js?v=r20','./lens/cast.js?v=r20');
  for(const href of [...extra.map(k=>new URL(k,lib)),...urls]){
   const link=document.createElement('link');link.rel='modulepreload';link.href=href;document.head.append(link)
  }
@@ -176,7 +176,7 @@ else {
   poster.alt=shot==='cZenith'?'圆庭俯视预览':'三域全景预览';
   label.id='introStatus';label.setAttribute('role','status');label.textContent='静态预览 · 正在准备三门庭';
   overlay.replaceChildren(poster,label);
- }else if(shot!=='cSky'&&shot!=='mRift')document.getElementById('view').style.background='center / cover url(stills/hero.webp?v=r11)';
+ }else if(shot!=='cSky'&&shot!=='mRift')document.getElementById('view').style.background='center / cover url(stills/hero.webp?v=r22)';
 }
 const fail=message=>{let n=document.getElementById('load');n.hidden=false;if(inStudio)parent.postMessage({type:'ep00-fail',reason:message},location.origin);n.textContent='场景未能载入 · '+message};
 // Presentation controls use only the published scene's public toolbar interface.
@@ -184,10 +184,11 @@ function connectShowcase(){
  const api=window.EP00;
  const choices=[
   ['lens','桌面取景 · 机位与焦段'],
-  ['showcase','三域俯视']
+  ['showcase','三域俯视'],
+  ['serpent','衔尾蛇 · 六视角']
  ];
  const open=name=>{
-  const dest=new URL('./'+name+'.html?v=20270101-r21',location.href);
+  const dest=new URL('./'+name+'.html?v=20270102-r22',location.href);
   if(api.inspect().white)dest.searchParams.set('white','1');
   const host=inStudio?parent:window;
   host.location.assign(dest.href);
@@ -205,14 +206,15 @@ function connectShowcase(){
  api.invoke=(id,value)=>{
    if(id==='space:showcase')return api.setCamera('cSky');
    if(id==='space:lens')return open('lens');
+   if(id==='space:serpent')return open('serpent');
    return invoke(id,value);
  };
  if(!inStudio){
   const menu=document.getElementById('action');
-  menu.options[0].after(new Option(choices[0][1],'lens'),new Option('多焦段勘景','showcase'));
+  menu.options[0].after(new Option(choices[0][1],'lens'),new Option('多焦段勘景','showcase'),new Option(choices[2][1],'serpent'));
   menu.addEventListener('change',event=>{
    const name=menu.value;
-   if(name!=='lens'&&name!=='showcase')return;
+   if(!choices.some(([id])=>id===name))return;
    event.stopImmediatePropagation();
    menu.value='';
    open(name)
@@ -233,5 +235,5 @@ function connectShowcase(){
  if(tour&&state().groups.some(g=>g.id==='route'&&g.items.some(o=>o.id==='tour:'+tour)))invoke('tour:'+tour);
  else if(query.get('walk')==='1')invoke('space:walk')
 }
-import('./main.js?v=r21').then(connectShowcase).catch(e=>{if(e.name==='AbortError'&&e.message==='场景已经关闭')return;fail(e.message+'。请使用支持 WebGL 2 的浏览器通过 HTTP 打开。');console.error(e)});
+import('./main.js?v=r22').then(connectShowcase).catch(e=>{if(e.name==='AbortError'&&e.message==='场景已经关闭')return;fail(e.message+'。请使用支持 WebGL 2 的浏览器通过 HTTP 打开。');console.error(e)});
 </script></body></html>

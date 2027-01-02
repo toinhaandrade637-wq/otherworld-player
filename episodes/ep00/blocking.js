@@ -52,12 +52,11 @@ export function blockLens(camera,t){
 }
 
 export function checkBlocking(rooms){
- // Check the ray to each head against a padded envelope around the ring
- // and its three hangers. This is independent of actor-to-actor spacing.
- const box=(x,y,z,w,h,d)=>new T.Box3(new T.Vector3(x-w,y,z-d),new T.Vector3(x+w,y+h,z+d));
- const hardware=[box(0,3.70,0,.99,.96,.5),box(0,4.47,.315,.10,6.9,.10),
-  ...[-.533,.533].map(x=>box(x,3.84,-.315,.10,7.5,.10))];
- const ray=new T.Ray(),v=new T.Vector3();
+ // Broad phase on the mounted pendant, followed by rays against the
+ // actual straps, wires and sculpture, capped at each performer's head.
+ const pendant=rooms.court.pendant;
+ const envelope=new T.Box3().setFromObject(pendant,true);
+ const cast=new T.Raycaster(),ray=cast.ray,v=new T.Vector3();
  const views=[21/9,16/9,4/3,9/16].map(a=>new T.PerspectiveCamera(51,a,.083,204));
  let min=Infinity,previous;
  try{
@@ -66,8 +65,9 @@ export function checkBlocking(rooms){
    for(const view of views){
     blockLens(view,t);view.updateMatrixWorld();ray.origin.copy(view.position);
     for(const [x,,z] of positions){
-     ray.direction.set(x,1.64,z).sub(ray.origin).normalize();
-     if(hardware.some(b=>ray.intersectsBox(b)))throw Error('吊饰挡住头部 · '+t);
+     ray.direction.set(x,1.64,z).sub(ray.origin);
+     cast.far=ray.direction.length();ray.direction.normalize();
+     if(ray.intersectsBox(envelope)&&cast.intersectObject(pendant,true).length)throw Error('吊饰挡住头部 · '+t);
      for(const h of [0,1.78]){
       v.set(x,h,z).project(view);
       if(Math.max(Math.abs(v.x),Math.abs(v.y),Math.abs(v.z))>=1)throw Error('排演出画 · '+t+' / '+view.aspect)
