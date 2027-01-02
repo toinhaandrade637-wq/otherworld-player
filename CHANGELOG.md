@@ -1,5 +1,10 @@
 # 版本记录
 
+## 2027-01-02 · 万界骰庭 R25 · 横跨桌宽的衔尾蛇
+
+- 从入口看向圆门，衔尾蛇左低右高。调整[桌边仰视](episodes/ep00/index.html?v=20270102-r25&shot=cSnake)与[正面远望](episodes/ep00/index.html?v=20270102-r25&shot=cSnake&stand=far)的站位。
+- 重新塑造交叉长弧和鳞片转面。新增[斜视](episodes/ep00/serpent.html?v=20270102-r25&view=oblique)及[版本对照](episodes/ep00/stills/serpent-oblique-r25.webp)。[六视图与复测记录](episodes/ep00/README.md)
+
 ## 2027-01-02 · 万界骰庭 R24 · 衔尾蛇六视图
 
 - [单体模型](episodes/ep00/serpent.html?v=20270102-r24)可切换暖金鳞片、白模和吊绳。[六视图](episodes/ep00/serpent.html?v=20270102-r24&view=six)按顶、正、后、底、左、右排列。

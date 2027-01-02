@@ -1,7 +1,7 @@
 // EP00 • one suspended ouroboros. Coordinates are metres about the centre of the ring.
 import * as T from 'three';
 import {mergeGeometries} from '../../assets/props/vendor/three-r170/utils/BufferGeometryUtils.js';
-import {scaleMaterial} from './serpent-skin.js?v=r24';
+import {scaleMaterial} from './serpent-skin.js?v=r25';
 
 const {PI,sin,cos,abs,max,min,pow,sign}=Math,tau=2*PI;
 const V=(...a)=>new T.Vector3(...a);
@@ -9,14 +9,10 @@ const power=(v,k)=>sign(v)*pow(abs(v),k);
 const ease=(x,a,b)=>T.MathUtils.smoothstep(x,a,b);
 const rows=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n,i));
 
-// Positive span runs down the length of the table. The visitor stands on
-// its west side. Two loops open across the room, with a separate vertical
-// displacement for the overpass. This keeps the returns apart when seen
-// from a standing eye as well as through the roof.
-const yaw=PI/2,bite=.901;
-export const along=V(cos(yaw),0,sin(yaw));
-const across=V(-sin(yaw),0,cos(yaw));
-const local=(x,y,z)=>along.clone().multiplyScalar(x).addScaledVector(across,z).setY(y);
+// From the entrance (+Z), +X is the right side of the short end.
+// The span, both drops and the bite share this frame in both halls.
+const bite=.901;
+export const along=V(1,0,0);
 
 // Pairs of half-frame slopes keep the same standing mark and sightline on
 // landscape and portrait screens. The last mark frames only the mouth.
@@ -24,12 +20,12 @@ const mark=(label,x,z,y,wide,tall,dx=0,dz=0)=>({
  label,pos:[x,1.63,z],look:[dx,y,dz],wide,tall
 });
 export const stands={
- table:mark('桌边仰视',-2.65,.205,4.01,.486,.312),
- below:mark('近仰',-1.88,.64,4.01,.64,.39,0,.405),
- back:mark('对侧',1.42,.65,3.98,.643,.343,0,.14),
- far:mark('远望',-6.32,0,3.96,.296,.177),
- hall:mark('厅内全景',-6.32,0,2.71,.587,.466),
- bite:mark('咬合特写',-2.63,.96,4.405,.145,.09,-.482,.884)
+ table:mark('桌边仰视',.204,3.45,3.98,.436,.279),
+ below:mark('近仰',.22,3.119,3.975,.456,.292),
+ back:mark('对侧',-1.16,-10.65,3.96,.174,.10),
+ far:mark('远望',0,6.32,3.96,.296,.177),
+ hall:mark('厅内全景',0,9.85,2.75,.464,.358),
+ bite:mark('咬合特写',.93,3.15,4.45,.122,.081,.86,.494)
 };
 export function standFov(stand,aspect,clearWidth=1,clearHeight=1){
  return Math.atan(max(stand.tall/clearHeight,stand.wide/(aspect*clearWidth)))*360/PI;
@@ -37,38 +33,49 @@ export function standFov(stand,aspect,clearWidth=1,clearHeight=1){
 const vertical=V(0,1,0);
 class Spine extends T.Curve {
  getPoint(t,out=V()){
-  // The same horizontal envelope carries both returns. Two local
-  // bends route the overpass around the core, then bring the long
-  // arcs back into register in plan and elevation. Both rotations
-  // and the change in elevation are baked into this single curve.
+  // Low harmonics spread the change of direction across both returns.
+  // Coefficients are in metres, fitted to equal spans and depth, a
+  // clear overpass, and smooth turns in space and in oblique views.
   const a=bite-t*tau,s=sin(a),c=cos(a),sweep=sin(2*a);
-  const reach=s*(.72+.28*s*s-.275*c**6);
-  const cross=c**25*(1-sweep*sweep),bend=c**15*sweep*sweep;
-  const shoulder=c*sweep**4;
-  const x=1.331*reach;
-  const y=.225*reach+.309*sweep-.082*cross+.222*bend-.011*shoulder;
-  const z=.10*reach+.4726*sweep+.083*cross-.226*bend+.00235*shoulder;
-  return out.copy(along).multiplyScalar(x).addScaledVector(across,z).setY(y);
+  const q3=cos(3*a),q5=cos(5*a),q7=cos(7*a),q9=cos(9*a),v4=sin(4*a),v6=sin(6*a);
+  const x=1.331*s*(1-.256826*c*c-.096423*c**4)
+    -c**3*(.051968+.030731*s+.145763*s*s+.100106*s**3);
+  const y=s*(.245161+.135382*c*c-.231926*c**4-.164562*c**6)
+    +.298831*sweep+.002142*v4+.003581*v6
+    -.029288*c-.036557*q3-.018807*q5-.010707*q7-.001437*q9;
+  const z=s*(.093218+.024119*c*c+.090461*c**4-.045993*c**6)
+    +.469606*sweep+.016294*v4-.003902*v6
+    -.002427*c+.014998*q3-.001069*q5+.012486*q7+.004498*q9;
+  return out.set(x,y,z);
  }
 }
 const path=new Spine();
 path.arcLengthDivisions=1024;
 export const length=path.getLength();
 
-// Use a periodic reference frame, not a Frenet normal (it can flip at an
-// inflection). Distances inside the jaws use the same local coordinates
-// as the body, unrolled through s=0. The twist is quiet under the eyes.
+// Parallel transport gives the body a smooth frame even where the
+// centreline has an inflection. Carry the first cross section along the
+// spine and account for the small accumulated roll of this closed path.
+const divisions=path.arcLengthDivisions;
+const direction=t=>path.getPoint(t+.00001).sub(path.getPoint(t-.00001)).normalize();
+const tangents=rows(divisions,direction);
+const axes=[V().crossVectors(vertical,tangents[0]).normalize().applyAxisAngle(tangents[0],-1.225)];
+const step=new T.Quaternion();
+for(let i=1;i<=divisions;i++){
+ step.setFromUnitVectors(tangents[i-1],tangents[i]);
+ axes.push(axes[i-1].clone().applyQuaternion(step));
+}
+const endAxis=axes[divisions];
+const halfTurn=PI+Math.atan2(V().crossVectors(endAxis,axes[0]).dot(tangents[0]),endAxis.dot(axes[0]));
+
 export function section(s){
  const u=s/length,t=path.getUtoTmapping(u<0?u+1:min(1,u));
- const p=path.getPoint(t);
- const tangent=path.getPoint(t+.00001).sub(path.getPoint(t-.00001)).normalize();
- const roll=-1.225+PI*ease(u,.139,.856)
-  +1.39*ease(u,.339,.537)*(1-ease(u,.56,.668))
-  -.71*ease(u,.022,.109)*(1-ease(u,.132,.246))
-  +1.23*ease(u,.111,.294)*(1-ease(u,.341,.56))
-  -1.81*ease(u,.358,.645)*(1-ease(u,.659,.856))
-  -.18*ease(u,.744,.84)*(1-ease(u,.878,.97));
- const w=V().crossVectors(vertical,tangent).normalize().applyAxisAngle(tangent,roll);
+ const p=path.getPoint(t),tangent=direction(t);
+ const j=Math.min(divisions,Math.round(t*divisions));
+ // Roll in one direction. The tips remain quiet where the teeth meet.
+ const progress=.43*ease(u,.022,.2)+.32*ease(u,.215,.523)+.25*ease(u,.418,.841);
+ const w=axes[j].clone().applyQuaternion(step.setFromUnitVectors(tangents[j],tangent))
+  .applyAxisAngle(tangent,u<0?halfTurn-PI:halfTurn*progress);
  const n=V().crossVectors(tangent,w);
  const point=(x,y)=>p.clone().addScaledVector(w,x).addScaledVector(n,y);
  const shoulder=ease(u,.014,.044),broad=ease(u,.024,.058),tail=ease(u,.95,.989);
@@ -408,7 +415,7 @@ function head(parts,m,compact){
 export const suspension=[-1.61,1.61].map(angle=>{
  const u=path.getLengths()[Math.round(((bite-angle)/tau+1)%1*path.arcLengthDivisions)]/length;
  const f=section(u*length);
- const bearing=local(Math.sign(angle)*.16,1,0);
+ const bearing=V(Math.sign(angle)*.16,1,0);
  const surface=rows(180,v=>shell(f,v*tau,.0025)).reduce((a,b)=>a.dot(bearing)>b.dot(bearing)?a:b);
  return {u,surface};
 });
@@ -462,7 +469,7 @@ function hangers(parent,m,height){
   stem(m.edge,.004,.009,.011,.0075);
   const ring=new T.TorusGeometry(.011,.0028,8,24);
   const centre=surface.clone().addScaledVector(axis,.019);
-  add(m.gold,ring.rotateY(-yaw).translate(...centre));
+  add(m.gold,ring.translate(...centre));
   stem(m.base,.028,.072,.008,.0046);
   stem(m.gold,.031,.042,.009,.007);
   for(const t of [.035,.042,.056,.065])stem(m.edge,t,t+.002,.0098-(t-.035)*.14);

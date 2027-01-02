@@ -14,9 +14,16 @@ assert(start.w.dot(end.w)<-.99999&&start.n.dot(end.n)<-.99999,'衔接处未转�
 // Sample the swollen body, not just the centre line. Exclude neighbours
 // less than 1/15th of a lap apart when measuring the two crossing runs.
 const N=2400,frames=Array.from({length:N},(_,i)=>section(i*length/N));
-let clearance=Infinity;
+let clearance=Infinity,curvature=0,roll=0;
+const transport=new T.Quaternion();
 for(const [i,a] of frames.entries()){
- const b=frames[(i+1)%N];
+ // Use the final frame at the seam. Its axes are reversed after a half-turn.
+ const b=frames[i+1]??end;
+ const carried=a.w.clone().applyQuaternion(transport.setFromUnitVectors(a.tangent,b.tangent));
+ const delta=Math.atan2(V().crossVectors(carried,b.w).dot(b.tangent),carried.dot(b.w));
+ assert(delta>=-1e-6&&delta<.01,'蛇身有回扭或突转');
+ roll+=delta;
+ curvature=Math.max(curvature,a.tangent.angleTo(b.tangent)/a.p.distanceTo(b.p));
  assert(a.width>=a.depth&&a.depth>0);
  if(i/N>=.11&&i/N<=.81)assert(a.depth/a.width>.96,'主干压扁');
  assert(a.tangent.angleTo(b.tangent)*a.width<a.p.distanceTo(b.p),'弯曲半径小于横截面');
@@ -27,9 +34,16 @@ for(const [i,a] of frames.entries()){
 }
 // The tighter weave must still leave 30 mm beyond two circumscribed
 // radii. This includes the small strip interpolation error in compact mode.
+assert(curvature<3.1,'外圈或交叉转弯过急');
+assert(roll>Math.PI*.8&&roll<Math.PI*1.2,'转动圈数异常');
+console.log('最大曲率 %s /m',curvature.toFixed(3));
 assert(clearance>.03,'交叉处间隔不足');
 assert.equal(suspension.length,2);
 const [left,right]=suspension.map(s=>s.surface);
+// The entrance looks down the table from +Z. Testing only the model's
+// own axis would also pass if the whole pendant were hung lengthwise.
+assert(left.x<-1.24&&right.x>1.24&&Math.max(Math.abs(left.z),Math.abs(right.z))<.2,'吊点应横跨桌宽');
+assert(stands.table.pos[2]>3.05&&stands.far.pos[2]>stands.table.pos[2]&&stands.back.pos[2]<0,'桌边与对侧机位反向');
 assert(left.dot(along)<-1.24&&right.dot(along)>1.24,'吊索应分别落在两圈外端');
 assert(right.y-left.y>.38&&right.y-left.y<.48,'应保持轻微的左低右高');
 const across=V().crossVectors(along,V().set(0,1,0));
@@ -150,16 +164,16 @@ for(const compact of [false,true]){
  checkBite(root);
  // Equal reach alone doesn't guarantee equally sized visible openings.
  // Measure the two apertures from both sides, in plan and in elevation.
- const ortho={顶:[0,10,0],正:[-10,0,0],后:[10,0,0],底:[0,-10,0],
-  全貌:[...stands.table.pos]};
+ const ortho={顶:[0,10,0],正:[0,0,10],后:[0,0,-10],底:[0,-10,0],
+  斜视:[-8.08068,3.35887,-4.83948],全貌:[...stands.table.pos]};
  for(const [id,[x,y,z]] of Object.entries(ortho)){
   const pos=id==='全貌'?[x*3,3.96+3*(y-stands.table.look[1]),z*3]:[x,y+3.96,z];
-  const view={pos,look:[0,3.96,0],up:x?[0,1,0]:[Math.sign(y),0,0]};
+  const view={pos,look:[0,3.96,0],up:z?[0,1,0]:[0,0,-Math.sign(y)]};
   const [large,small]=openings(root.getObjectByName('衔尾蛇'),view,1);
   assert(small>18&&large/small<1.015,id+' 正交开口失衡 '+[large,small]);
-  console.log(id+'视开口面积比',(large/small).toFixed(4));
+  console.log(id+' · 开口面积比',(large/small).toFixed(4));
  }
- assert.deepEqual(stands.far.pos,[-6.32,1.63,0]);
+ assert.deepEqual(stands.far.pos,[0,1.63,6.32]);
  assert.deepEqual(stands.far.look,[0,3.96,0]);
  for(const [id,view] of Object.entries(stands)){
   if(id==='bite')continue;

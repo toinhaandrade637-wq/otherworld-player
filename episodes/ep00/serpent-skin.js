@@ -16,7 +16,7 @@ export function scaleMaterial(T,compact=false){
  const fan=d=>-d*d*(.36+.14*d*d);
  for(let j=0;j<h;j++){
   const around=(j+.5)/h,latitude=around<.75?around-.25:around-1.25;
-  const belly=(.5-abs(latitude))/.078;
+  const belly=(.5-abs(latitude))/.108;
   const v=8+16*latitude-.18*sin(tau*latitude*8/3);
   const row=floor(v),t=v-row,tip0=fan(t),tip1=.5+fan(1-t);
   const brush=grain(),flank=abs(latitude)*2;
@@ -29,9 +29,9 @@ export function scaleMaterial(T,compact=false){
     const q=x+.285*belly*belly,n=floor(q),f=q-n;
     const shade=tint[n%columns],root=ramp(f*16)*ramp((1-f)*36);
     const lip=ridge((f-.908)/.108),crown=f*(1-f)*4;
-    const rim=ridge((belly-.938)/.043),cut=ramp((1-belly)*28);
+    const rim=ridge((belly-.939)/.038),cut=ramp((1-belly)*28);
     const grainLine=noise*.052+.017*sin(tau*(12*f+shade+brush*.23));
-    const bright=.455+.145*f+.119*crown+.14*lip+.11*rim+.11*shade-.16*belly*belly;
+    const bright=.568+.15*f+.141*crown+.14*lip+.11*rim+.11*shade-.16*belly*belly;
     value=(bright+grainLine)*(.16+.84*root)*(.41+.59*cut);
     depth=(.35+.195*crown+.23*f+.123*lip+.113*rim)*(.3+.7*root)*cut;
     polish=.49-.165*lip-.09*crown-.09*rim+.07*shade+grainLine;
@@ -49,7 +49,7 @@ export function scaleMaterial(T,compact=false){
     const facets=sin(tau*(d*(5+2*tip)+lean+.14*tip));
     const burnish=.068*noise+.027*brush+.013*facets;
     const dome=crown*(.88-.13*tip)+.17*lean*d;
-    value=(.292+.237*dome+.18*(.5-tip)+.14*keel+.221*lip+
+    value=(.254+.216*dome+.18*(.5-tip)+.14*keel+.221*lip+
       .36*shade-.153*flank+burnish)*(.29+.71*edge);
     depth=(.16+.42*dome+.24*(.73-tip)+.105*keel+.067*lip+
       .06*shade+.007*facets)*(.18+.82*edge);
@@ -61,7 +61,7 @@ export function scaleMaterial(T,compact=false){
    value=ramp(value);
    gold[k]=81+value*(335-162*value);
    gold[k+1]=34+value*(240-35*value);
-   gold[k+2]=8+value*(72+94*value*value);
+   gold[k+2]=8+value*(72+(belly<1?123:84)*value*value);
    relief[k]=depth*255;
    relief[k+1]=255*max(.235,polish)/.57;
    relief[k+2]=255*metal;
