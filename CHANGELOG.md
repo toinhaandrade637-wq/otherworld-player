@@ -1,5 +1,10 @@
 # 版本记录
 
+## 2027-01-02 · 人物 R19 · 制作方法与复核记录
+
+- 增补[制作手册](characters/modeling/README.md)、[三人复盘](characters/modeling/cases.md)、[Claudia 两个版本的源码导读](characters/modeling/claudia.md)和[单人复核表](characters/modeling/review.md)。另存版本、原帧、源码与机位台账。
+- 增加离线核验及程希发束抽样检查。保留周之之的眼角交叠和程希的发丝投影风险。未改动人物、页面、场景或运行资产。
+
 ## 2027-01-02 · 万界骰庭 R29 · 衔尾蛇六向回弧
 
 - 调整两圈的过弯位置，放圆顶底轮廓并拉开侧面前后两股。新增六向投影的转角检查。

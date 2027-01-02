@@ -1,0 +1,315 @@
+{
+  "project_base": "b8c5d9560e5e33b3da64c8994f69a61c4182a5f8",
+  "claudia": {
+    "pinned": "1c082d5c5d3f546f1460ea197a1447b5a308c7a9",
+    "compared": "c2779894f42aaedac92525def0de7eef859aa247",
+    "changed_inputs": [
+      "ENGINE.md",
+      "NOTICE",
+      "shaders/common.wgsl",
+      "shaders/lighting.wgsl",
+      "shaders/shadow.wgsl",
+      "shaders/skin.wgsl",
+      "studio/motion.js",
+      "studio/shaders/clothes.wgsl",
+      "studio/shaders/lens.wgsl",
+      "studio/shaders/mouth.wgsl",
+      "studio/shaders/shutter.wgsl",
+      "studio/shaders/velocity.wgsl",
+      "web/avatar.js"
+    ],
+    "inputs": {
+      "ENGINE.md": "04dc805589d3e15661e5520a572e0dbd3d3792dac047d233ce937cc7459221f1",
+      "LICENSE": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+      "NOTICE": "ce85a5abbefd2e0a8831ad4306a85839546d31f9d6d1a2138ea8479f0f5ed468",
+      "core/clothes.zig": "2a14f152ad11e11b3f82e117942a204b2b994087c54b919c3e3f30c4c5b49c74",
+      "core/deform.zig": "ee27cbc3ab09c69fd37e8d350073cdb8c0421a80e2ad79f212531c6c6fec1ade",
+      "core/fit.zig": "0baf4b9f6721bd1484050255bab09af7ffcfb306e4bbde24fa51ceb10d0f0cc3",
+      "core/gnm.zig": "bdb930481b1cec1c27676e72c4f3b857d422ce638325a280ae44f52731aaffb5",
+      "core/mesh.zig": "0856b28fd0250715b01a40a4a6ae761576679d689d019382f0c50fba87620e5d",
+      "core/mesh_base.zig": "2fa5e5fd3d5a178a981cd0710c471f72a98735127ddc791556a8cef7fd30bfd3",
+      "core/mesh_eye.zig": "d8497972e75c2840b62f0849687cf2da3e2e2b89f5c693ceb9125797db37aa26",
+      "core/mesh_mouth.zig": "69960d4a71da531337d6797f800f5d5319f84230af11d1cef46f57688b1aed8a",
+      "core/voice.zig": "09f6aac8b9a74bb67a7f7711d38753cf81c00b442ee1434f8d8df052730a7bfc",
+      "shaders/common.wgsl": "1d99a50dbb98a376be955fc03b96d2684b1d333942733887b14adfdfb4323749",
+      "shaders/lighting.wgsl": "72f5f503e059f51590dbe6fb198e6ee1daac48cc507ae1555002d01b1c186764",
+      "shaders/shadow.wgsl": "e82b7c8ab7953abf0640a078cc615ba4122a91ce522ec3dc9ff06819b6fbbd66",
+      "shaders/skin.wgsl": "23fa00b99604c2112d0a469c2ecea7b8858f6f657255a67c0d9f63538a55ea14",
+      "shaders/sss.wgsl": "34161e78a9a7be4fa7e92ad7484b5f77ec5913d13eaba8b1633c1e5323fb272e",
+      "studio/motion.js": "9180a86803916f7c32263e8076e1b37aa1ec74ec776af38ab48d4b57c4ed92ce",
+      "studio/pack-runtime.mjs": "d26ad0f3471b29fd10160238e92474809264c4a4450af6b5406316d33680b9f0",
+      "studio/packets.js": "e2c14717811fa769a6917397c80df93c306954d7eb1993b6ad7107c3e056acbf",
+      "studio/portrait.js": "361ea93b088384acc7da19f84502b0452cf856ab3bbeccd8327f72b0503d7b06",
+      "studio/shaders/background.wgsl": "ca67ccd893a320ba5e21be3dc3c0f9694588c31fe40fee4304b726531f8fbfa0",
+      "studio/shaders/clothes.wgsl": "f5698fb14711940d973f316a0083170dbd979265f49ffa994352e42edca1bfa3",
+      "studio/shaders/fibres.wgsl": "43735c62fddc50731b74637695a63903080c0c83f06e6757116f68772e3b2b10",
+      "studio/shaders/groom_depth.wgsl": "642b7fe858e0c7d5b74699f5f487d5e668ec27b2cb8cb6d3eed9b03f8368a16b",
+      "studio/shaders/lens.wgsl": "6637f370867afa269cd2d7a9c501af908cf7d0f857ff697e5f9bdb81a390950e",
+      "studio/shaders/mouth.wgsl": "64b9b36e427a2fc89741e6e23727e76c44fa8db5df9701c020adddb6af185d9d",
+      "studio/shaders/shutter.wgsl": "402e288898e27855e781fe1e2e60eef45b8f363ef856d77a0db067896638e57d",
+      "studio/shaders/velocity.wgsl": "db72494ce0a70e98bcbbea3bdff5f3bee1accabfa6f43fc73b314ea381627115",
+      "studio/textures/skin-micro-w.avif": "96836a97329899557858e32e3cd83510a9024e0bfbb948123c8eda1a77221703",
+      "studio/textures/skin-micro-x.avif": "dc2a9e7a51866351e14fca230755a0e93c918b6ccca1fdd16b76130a20ddd4d5",
+      "studio/textures/skin-micro-y.avif": "d2dc76431ae32efe2ec65f803e2875cb0be71d540a4bbd2d12617c4cc4bb0ac1",
+      "studio/textures/skin-micro-z.avif": "1540b61332d37d2a251c703f8ebf7d602876753419e44d973c965064bd39c8de",
+      "web/avatar.js": "cb341b124d6bb7c67b240ddb5da1271897b94c6d5384609a669518e7164311df",
+      "web/compile.js": "803fef4df9ef50a587ede5ed365c3e7908f5fdebd55f6da5c6b661cd00839953"
+    }
+  },
+  "characters": {
+    "lin": {
+      "name": "林序",
+      "edition": "R19.4-r7",
+      "scope": "main",
+      "source_revision": "9e3c0b6bfc04cd7864ec35c5b166e554e8662b40",
+      "lock_sha256": "f245b87e7ef3ce533307088fc5d8ac87c0392087d078c84dc37e2a80b393fc19",
+      "locked_files": 31,
+      "runtime_manifest_sha256": "5d096638c0427a3aefe0cf85f4c3fd1e88c2740a5c919a73804e96c5525372a7",
+      "wasm_sha256": "5853dad466b574c804ed879484a8ab0d3eec25ddfbffcb9ed5270da78fef8c3f",
+      "source_zip_sha256": "7515b0311bf7df97b8309f8d092210db5d060fe3c8cee4255174dc45dff58cb5",
+      "frame_sha256": {
+        "front": "ad3edf35e0832a414e421e4dbec679785a3c3b0d91a7912f2f0d6e6d165dceeb",
+        "oblique": "8c1448c62ce54bb82db4da08ddde38b367fb52526e929bb1c181c2e436a11dad",
+        "side": "413ad7cc4a0c312efb7ea036080240b35ed5e076ff98e8ad511b03727eb6c96f",
+        "reverse": "33bccdd5b4e6531b52bcdd00f39c40c0c120c46374a67eb1856c812169bb3580",
+        "back": "bce4a2730a4cf93f7e88d0b8d1a84610007cfbecaa7a3c537fa751b478d529cc",
+        "frontal_eyes": "db126c88d93f9b912424f045990cac650d6dbf08699d71cb0277448afbad6db6",
+        "eye": "98949b0b3e569b8bfa8911221f64562d8010fcdc2af6d179b8bacef51101eb60",
+        "half": "c7d744d4b3f8c2cf549384b20f6672e4b6c1f3b48098af7162dbb059cb7345bd",
+        "full": "b8c6f41e24b77c3ac8d2de85de1c3896d22d4b0204b9d687bed0cacb414af7ee",
+        "half_side": "e6e812ecdf03497dfa083d5ea137f9323c27c887d7820aa0c653db95015106eb",
+        "half_back": "2d9cf2fd944b6dfd8c12b41c540bd24bde4d5e81fbe4ceed2ba3e1db5e92fc12",
+        "half_reverse": "33828f31a743f7aa51aa775567bf0b591434db1fa48932c6678dad89139441d1",
+        "half_oblique": "b6b74aa440264a9a5b22c2b1ef2101123c2dddffd55e53f92756382aff773d95",
+        "full_side": "68444634f295a9afc06a451a1955be3aee7acb4adde2fa71127bd0a90baa4351",
+        "full_back": "0a6c08ac4b4848948d353fd70f2f848dffb60ef9504f2c8560fc5e506701e9de",
+        "full_reverse": "7bbcdda5eeb975cc888d951455f0ac2b8c71593e054ff729ce9cba97e1c31c6e",
+        "full_oblique": "c11677a5eee634f5d52be12fc5cc6f9d7f6b1999965b60933f11abfac4979597"
+      },
+      "source_files": 289,
+      "source_tree_sha256": "5e567fa228e126f8baad1a1457db7481b6f9d8f91b8a2173ef906ba6cae6cb7f"
+    },
+    "zhou": {
+      "name": "周之之",
+      "edition": "11",
+      "scope": "review",
+      "source_revision": "92c17dd085e83e1d214ddd3d0ea6a847e9166e30",
+      "lock_sha256": "ac7d14f86a72ad5703f3d4554f4b6dfa70c7023b34024ab93cba5e4afb88edf6",
+      "locked_files": 35,
+      "runtime_manifest_sha256": "3b6c60b740cfd353bf0a896c3b50095a248d25206f28b59a00d3f4e5e560888c",
+      "wasm_sha256": "c8cac74d6232696272db8a98ddbd1cd3bb1971448de18a1e5d65324b85be45ae",
+      "review_revision": "8ceecf010e4310dade546d6d22c074dd12ed8260",
+      "frame_sha256": {
+        "frontal_eyes": "a6190e34365d4cdb9963532ea1b44e43f76840fc41856d50505e9ee024e9ceed",
+        "eye": "b2de0a7321b3c36663c521f87c81064ecb8699f2b609de3425e97941a8f749a1",
+        "front": "6ebd597956ace1ba8330ad298e49fc2aec497c915fecddc764ebc777bbf5dee5",
+        "oblique": "4348ffe5f6a995f0982cad3d950b1df45f98ac7499272ff572931301e4ea65af",
+        "side": "db97a7c9a01a997a0d377e11aaebaece14423774430d8ecc04bc99a42f3f2abe",
+        "reverse": "d910a5993a317b65585cfc6ce8f555480adb4a521e8528323ed7a5a3ec4e06f5",
+        "back": "772093e2fd2607533717a6e361856cfc55dabf773247345f4445bdef6366eea8",
+        "half": "ccc4ecc2bd26bafb0d0e2160904e183a6ee36aa8f3c44ab8ab3750ae86cf3ebc",
+        "half_side": "70cff1334398d76fc714278614952bb1e563cf2489220986e62958272b0ada3f",
+        "full": "f1faa63be2f42137b185512972e050f0b300968ab4161db767a55662ae93e435",
+        "full_side": "367551ee1105262ea0d210cac4ae6ae94039c904900588c2b7fb0f281fb2fcaa",
+        "half_oblique": "366a5164cebd395817130df7517d86cbe2f78509296338eff0fe1e2c39fa67ee",
+        "full_oblique": "5216370d971559d716974bb55b803b39394e7577fabda6a18082c174d37c9612",
+        "half_reverse": "55a86209680a3307091875edc8511db766289ab184946305ce8045c30b827578",
+        "full_reverse": "1b3b70ba9f44f118a5d212a4a753c4f4ea239f44cd1954f8b5b603b3c3c76f05",
+        "half_back": "a9d85ea0c6d39aa76e1c007707d00838897f6474b7d58a795faa1936dbd3e671",
+        "full_back": "c42201fc9765cd9e75f483f92c5bfda0c9f91cac1c0045b168831b1a606f7704"
+      },
+      "source_files": 325,
+      "source_tree_sha256": "0e11f1b87098701236a49fc4a6e12f721bdefaa2e44eea9dbd3bb925e971b316"
+    },
+    "cheng": {
+      "name": "程希",
+      "edition": "03",
+      "scope": "local",
+      "source_revision": "795374cfb15b4d42fdd76c880754170197a0d10b",
+      "lock_sha256": "ac7d14f86a72ad5703f3d4554f4b6dfa70c7023b34024ab93cba5e4afb88edf6",
+      "locked_files": 35,
+      "runtime_manifest_sha256": "042d83eb7d4a78b0fce9378a75eece37b35bbbbf9c7de27ee519d96449b1bd2e",
+      "wasm_sha256": "8418c8d96392586a92ef1678398a01d7ab34839f78a36cca03e71334413bee81",
+      "frame_sha256": {
+        "front": "1606bf6fbcb237dd8564d2e493a64b5643b134f7cff80991bcd8d557950437b1",
+        "reverse": "233ea6aa60fc32d0f181b50e8169fb92f2cc3e625ac2bfb9b0c0916b545e5b97",
+        "oblique": "111eae55a8b4fb7b872af8dcaa5a32ef5ad15ea85ab0e02cc02f1d48aa6ec983",
+        "eye": "7addf5e6272ea703f898495696529e803fa25509ee35ff9d697d93847b342b87",
+        "frontal_eyes": "c6553b34706771ce6f86ed0c349cc96fe434ba76778f00185c3d4952e11d7308",
+        "side": "daea556ca343c58567fb8c5d04776a9fb93bbedd2fc4451681611ca0039235f4",
+        "back": "166b4cb559d80c1509e221bb80f0660d919fec7f74292098908c5525abfcc552",
+        "full": "ac06f3657f62e2a01a4a2961e8eb52e60fd03bef4d95193aef2e1814076bc911",
+        "full_reverse": "223034a524d61281965fe0e4bc4ceee91aaa24c6ee32fb7c3c6a1c13f2f4d9f1",
+        "half": "67090356ddc8ea68895bc20bef4a38cbdb183115802ef5e5b2d6fdb1f5db13d4",
+        "half_side": "be4df4eee337a55c535e902179b09922fea0ecd82d77c11419ba4f3fa4515956",
+        "half_reverse": "a6f9956fad5dfe13989e2d80c153490af01d705d50399984ea305734ec67e2f3",
+        "half_oblique": "e84f6620eb3e1d50e1d091bdc7aa0bf432d1a6d844ed6003e831c78d2930177c",
+        "full_oblique": "e13291e388418a791bec40aeab70abc2766fb790debc682611b10e402254d9b9",
+        "full_side": "e37eb45572d292b78304348606fda6887fc8767591430d7d85a3e72990596286",
+        "half_back": "e7d193b52b1ceb8268ffaa5154d0c32ff2e5835f642cab4fd2045c79db10512e",
+        "full_back": "c5ea805087ecc2cfc8104ac78d70664e3e198513942bb38e6ea8e33fc0269323"
+      },
+      "source_files": 326,
+      "source_tree_sha256": "f183f5a51d02c20c493f00636dda6f32ece8d20b176abebfe6a7d2c853800112"
+    }
+  },
+  "cameras": {
+    "front": [
+      1620,
+      918,
+      0.0,
+      -0.11,
+      1.152
+    ],
+    "oblique": [
+      1620,
+      918,
+      -0.64,
+      -0.11,
+      1.152
+    ],
+    "side": [
+      1620,
+      918,
+      -1.53,
+      -0.16,
+      1.152
+    ],
+    "reverse": [
+      1620,
+      918,
+      1.57,
+      -0.16,
+      1.152
+    ],
+    "back": [
+      1620,
+      918,
+      3.03,
+      -0.09,
+      1.152
+    ],
+    "frontal_eyes": [
+      1620,
+      918,
+      0.0,
+      -0.11,
+      2.15
+    ],
+    "eye": [
+      1620,
+      918,
+      0.69,
+      -0.16,
+      2.15
+    ],
+    "half": [
+      891,
+      1188,
+      0.0,
+      -0.11,
+      0.366
+    ],
+    "full": [
+      891,
+      1188,
+      0.0,
+      -0.11,
+      0.218
+    ],
+    "half_side": [
+      891,
+      1188,
+      -1.53,
+      -0.16,
+      0.366
+    ],
+    "half_back": [
+      891,
+      1188,
+      3.03,
+      -0.09,
+      0.366
+    ],
+    "half_reverse": [
+      891,
+      1188,
+      1.57,
+      -0.16,
+      0.366
+    ],
+    "half_oblique": [
+      891,
+      1188,
+      -0.64,
+      -0.11,
+      0.366
+    ],
+    "full_side": [
+      891,
+      1188,
+      -1.53,
+      -0.16,
+      0.218
+    ],
+    "full_back": [
+      891,
+      1188,
+      3.03,
+      -0.09,
+      0.218
+    ],
+    "full_reverse": [
+      891,
+      1188,
+      1.57,
+      -0.16,
+      0.218
+    ],
+    "full_oblique": [
+      891,
+      1188,
+      -0.64,
+      -0.11,
+      0.218
+    ]
+  },
+  "camera_fields": [
+    "width_px",
+    "height_px",
+    "yaw_rad",
+    "pitch_rad",
+    "zoom"
+  ],
+  "cheng_extra": {
+    "crown": [
+      1620,
+      918,
+      0,
+      1.01,
+      1.04
+    ],
+    "rear": [
+      1620,
+      918,
+      2.85,
+      0.81,
+      1.08
+    ]
+  },
+  "notes": {
+    "lin": "双臂自然垂放。指长与接缝的静态检查不覆盖动态抓握。",
+    "zhou": "独立审看。背面推定，闭眼时内眦仍有局部交叠风险。",
+    "cheng": "本地预版。分缝偏暗，耳廓明暗与鬓角仍需复核。未随记录发布模型。"
+  },
+  "cheng_extra_sha256": {
+    "crown": "fd7e07a90240c3902bc1b793bb7861149343a199798407ae411ab12e35008128",
+    "rear": "f0c34a981392f0f7d5200c4e49a553f691b4a372d61c63974c97f21a581c2e36"
+  },
+  "cheng_probe_sha256": {
+    "lin17/studio/groom.bin": "d37ff61222ddd123c7d93f61957527f7c212e62737e306dfe9c3c4e1278fba6a",
+    "lin17/studio/groom-mobile.bin": "9c58447d0245d32bf02e639b9df2e9a2cc2af4453597191ed16814eb13009854",
+    "runtime/groom.js": "6d52337dc40caab604beb28712fde0dcc9c1767076e9579b964d5958abc30fbb",
+    "runtime/shaders/groom.wgsl": "c4c247a5e4f3f632c07e79e0d0be20dc2e08b8edd016d3893958f246cb316964"
+  }
+}

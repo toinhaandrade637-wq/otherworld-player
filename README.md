@@ -23,7 +23,7 @@
 - [EP06 织梦 · 梦境集市](https://toinhaandrade637-wq.github.io/otherworld-player/#ep06)
 - [EP07 镜像群岛 · 预演](https://toinhaandrade637-wq.github.io/otherworld-player/#ep07)
 - [EP08 人间 · 第零号世界](https://toinhaandrade637-wq.github.io/otherworld-player/#ep08)
-- [人物造型室](https://toinhaandrade637-wq.github.io/otherworld-player/characters/)
+- [人物造型室](https://toinhaandrade637-wq.github.io/otherworld-player/characters/) · [R19 人物制作手册](characters/modeling/README.md)
 - [公共道具 · 八卦骰](https://toinhaandrade637-wq.github.io/otherworld-player/#props)
 
 ## 本地预览与检查
