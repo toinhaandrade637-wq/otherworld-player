@@ -120,7 +120,7 @@ nav .group:first-child button:is([data-view=oblique],[data-view=opposite]){flex-
 <body data-initial="hero">
 <header>
  <div class="identity">
-  <a class="brand" href="../../index.html?v=ui26#ep00" title="返回制作台"><img src="../../assets/brand/the-human-game.svg" alt="人间乐园 · THE HUMAN GAME"></a>
+  <a class="brand" href="../../index.html?v=ui27#ep00" title="返回制作台"><img src="../../assets/brand/the-human-game.svg" alt="人间乐园 · THE HUMAN GAME"></a>
   <div class="title"><small>EP00　万界骰庭</small><h1>莫比乌斯衔尾蛇</h1></div>
  </div>
  <div class="controls">
@@ -131,7 +131,7 @@ nav .group:first-child button:is([data-view=oblique],[data-view=opposite]){flex-
   <button id="cords" aria-pressed="false" title="显示或隐藏吊绳及吊扣">吊绳<i></i></button>
   <button class="icon" id="save" title="保存当前视图 PNG" aria-label="保存当前视图 PNG"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></button>
   <button class="icon" id="full" title="全屏" aria-label="全屏" hidden><svg viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></button>
-  <a class="scene" href="./index.html?v=20270102-r29&amp;shot=cSnake"><span>桌边</span>仰视 ↗</a>
+  <a class="scene" href="./index.html?v=20270102-r30&amp;shot=cSnake"><span>桌边</span>仰视 ↗</a>
  </div>
 </header>
 <main>
@@ -162,7 +162,7 @@ nav .group:first-child button:is([data-view=oblique],[data-view=opposite]){flex-
 import * as T from 'three';
 import {RoomEnvironment} from '../../assets/props/vendor/three-r170/environments/RoomEnvironment.js';
 import {OrbitControls} from '../../assets/props/vendor/three-r170/controls/OrbitControls.js';
-import {makeSerpent,section,stands,standFov,length} from './serpent.js?v=r29';
+import {makeSerpent,section,stands,standFov,length} from './serpent.js?v=r30';
 
 const $=s=>document.querySelector(s),canvas=$('canvas'),grid=$('#grid'),loading=$('#loading');
 const params=new URLSearchParams(location.search);
@@ -205,7 +205,7 @@ function start(){
  const env=new RoomEnvironment(),pm=new T.PMREMGenerator(gl);
  scene.environment=pm.fromScene(env,.038).texture;
  scene.environmentRotation.y=Math.PI/2;scene.environmentIntensity=.45;env.dispose();pm.dispose();
- const pendant=makeSerpent(),rig=pendant.getObjectByName('两侧悬挂');
+ const pendant=makeSerpent({centred:true}),rig=pendant.getObjectByName('两侧悬挂');
  scene.add(pendant,new T.HemisphereLight(0xfff6e9,0xe4eafa,.30));
  // A soft key above the shields and a cool return below the belly.
  // Both materials use the same geometry, lights and projection.
@@ -315,7 +315,7 @@ function start(){
    $('#viewName').textContent=label;
    camera=sightlines[name]&&!fitRig?perspective:ortho;
    $('.readout span').textContent=camera.isPerspectiveCamera?'透视投影':'正交投影';
-   $('#hint').textContent=camera.isPerspectiveCamera?(name==='far'?'初始眼高 1.63 米　距桌心 6.32 米　仰角 20.2°':'圆门侧回望　眼高 1.63 米'):'拖动旋转　滚轮或双指缩放　双击复位';
+   $('#hint').textContent=camera.isPerspectiveCamera?(name==='far'?'初始眼高 1.63 米　距桌心 6.32 米　仰角 21.7°':'圆门侧回望　眼高 1.63 米'):'拖动旋转　滚轮或双指缩放　双击复位';
    $('.scene').href=$('.scene').href.split('&stand=')[0]+(camera.isPerspectiveCamera?'&stand='+(name==='opposite'?'back':'far'):'');
    const centre=pose(camera,name);
    if(fitRig){camera.position.sub(centre).add(rigCentre);centre.copy(rigCentre)}

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 const vendor=new URL('../../assets/props/vendor/three-r170/three.module.min.js',import.meta.url);
 registerHooks({resolve(s,ctx,next){return next(s==='three'?vendor.href:s,ctx)}});
 const T=await import('three');
-const {makeSerpent,section,suspension,length,along,stands,standFov}=await import('./serpent.js');
+const {makeSerpent,section,suspension,length,along,vertical,hallY,stageY,stands,standFov}=await import('./serpent.js');
 const V=()=>new T.Vector3();
 const at=(a,i)=>V().fromBufferAttribute(a,i);
 const start=section(0),end=section(length);
@@ -45,8 +45,8 @@ const [left,right]=suspension.map(s=>s.surface);
 assert(left.x<-1.24&&right.x>1.24&&Math.max(Math.abs(left.z),Math.abs(right.z))<.2,'吊点应横跨桌宽');
 assert(stands.table.pos[2]>3.05&&stands.far.pos[2]>stands.table.pos[2]&&stands.back.pos[2]<0,'桌边与对侧机位反向');
 assert(left.dot(along)<-1.24&&right.dot(along)>1.24,'吊索应分别落在两圈外端');
-assert(right.y-left.y>.38&&right.y-left.y<.48,'应保持轻微的左低右高');
-const across=V().crossVectors(along,V().set(0,1,0));
+assert(right.y-left.y>.87&&right.y-left.y<1.12,'左低右高，吊点高差不足或过大');
+const across=V().crossVectors(along,vertical);
 for(const sign of [-1,1]){
  const half=frames.map(f=>f.p).filter(p=>sign*p.dot(along)>0);
  const span=Math.max(...half.map(p=>sign*p.dot(along)));
@@ -54,7 +54,7 @@ for(const sign of [-1,1]){
  assert(Math.abs(span-1.331)<.001&&Math.abs(Math.max(...depths)-Math.min(...depths)-.95)<.001,'两圈的跨度或进深不一致');
 }
 for(const {surface} of suspension){
- const cable=new T.Line3(surface.clone().setY(surface.y+.068),surface.clone().setY(7.32));
+ const cable=new T.Line3(surface.clone().setY(surface.y+.068),surface.clone().setY(11.28-hallY));
  for(const f of frames){
   const gap=cable.closestPointToPoint(f.p,true,V()).distanceTo(f.p)-f.width-.0075;
   assert(gap>.035,'吊绳碰到蛇身');
@@ -111,11 +111,11 @@ checkProjectedTurns(frames);
 // omitting the central crossover. The projected width normalises for zoom.
 {
  const view=stands.back;
- assert.deepEqual(view.pos,[-1.28,1.63,-10.65]);
- assert.deepEqual(view.look,[0,3.96,0]);
+ assert.deepEqual(view.pos,[-.08,1.63,-10.65]);
+ assert.deepEqual(view.look,[0,hallY,0]);
  const cam=new T.PerspectiveCamera(standFov(view,1),1,.083,204);
  cam.position.fromArray(view.pos);cam.lookAt(...view.look);cam.updateMatrixWorld();
- const line=frames.map(({p})=>new T.Vector2().copy(p.clone().setY(p.y+3.96).project(cam)));
+ const line=frames.map(({p})=>new T.Vector2().copy(p.clone().setY(p.y+hallY).project(cam)));
  const xs=line.map(p=>p.x),min=Math.min(...xs),max=Math.max(...xs);
  const span=max-min,mid=(max+min)/2;
  // Equal aperture areas can hide unequal widths. Find the crossing in
@@ -160,8 +160,8 @@ function openings(model,view,aspect){
  const c=view.up?new T.OrthographicCamera(-2,2,2,-2,.01,25)
   :new T.PerspectiveCamera(standFov(view,aspect),aspect,.083,204);
  if(view.up)c.up.fromArray(view.up);
- c.position.set(...view.pos);c.position.y-=3.96;
- c.lookAt(V().fromArray(view.look).sub(V().set(0,3.96,0)));c.updateMatrixWorld();
+ c.position.set(...view.pos);c.position.y-=hallY;
+ c.lookAt(V().fromArray(view.look).sub(V().set(0,hallY,0)));c.updateMatrixWorld();
  const meshes=[];
  model.traverse(m=>{if(m.isMesh)meshes.push(m)});
  const W=768,H=W,N=W*H,mat=new T.Matrix4(),xyz=V();
@@ -203,9 +203,19 @@ function openings(model,view,aspect){
    for(const l of [k-W,k+W,k-1,k+1])if(l>=0&&l<N&&!mask[l]){mask[l]=2;stack[n++]=l}
   }
   if(!i)total=N-n;
-  else if(n>32)areas.push(n/total*100)
+  else if(n>32){
+   let x=0,y=0;
+   for(let j=0;j<n;j++){x+=stack[j]%W;y+=Math.floor(stack[j]/W)}
+   areas.push({area:n/total*100,x:x/n,y:y/n});
+  }
  }
- return areas.sort((a,b)=>b-a).slice(0,2);
+ // The two holes, not the two ferrules, define the tilt seen from the room.
+ const lobes=areas.sort((a,b)=>b.area-a.area).slice(0,2);
+ assert.equal(lobes.length,2,'未能分辨两圈');
+ const [l,r]=[...lobes].sort((a,b)=>a.x-b.x);
+ // Undo viewport normalisation before measuring the line through their centroids.
+ const slope=Math.atan2(r.y-l.y,(r.x-l.x)*aspect)*180/Math.PI;
+ return [lobes[0].area,lobes[1].area,slope];
 }
 
 function checkBite(root){
@@ -278,7 +288,7 @@ function turntable(snake){
  console.log('仰视、平视、俯视各 360 个方位的外轮廓与整周闭合通过');
 }
 for(const compact of [false,true]){
- const root=makeSerpent({compact});
+ const root=makeSerpent({compact,centred:true});
  root.updateMatrixWorld(true);
  assert.equal(root.getObjectsByProperty('name','单首 · 衔尾').length,1);
  const body=root.getObjectByName('单面半扭转 · 鳞身');
@@ -296,25 +306,36 @@ for(const compact of [false,true]){
  const ortho={顶:[0,10,0],正:[0,0,10],后:[0,0,-10],底:[0,-10,0],
   斜视:[-8.08068,3.35887,-4.83948],全貌:[...stands.table.pos]};
  for(const [id,[x,y,z]] of Object.entries(ortho)){
-  const pos=id==='全貌'?[x*3,3.96+3*(y-stands.table.look[1]),z*3]:[x,y+3.96,z];
-  const view={pos,look:[0,3.96,0],up:z?[0,1,0]:[0,0,-Math.sign(y)]};
-  const [large,small]=openings(root.getObjectByName('衔尾蛇'),view,1);
+  const pos=id==='全貌'?[x*3,hallY+3*(y-stands.table.look[1]),z*3]:[x,y+hallY,z];
+  const view={pos,look:[0,hallY,0],up:z?[0,1,0]:[0,0,-Math.sign(y)]};
+  const [large,small,slope]=openings(root.getObjectByName('衔尾蛇'),view,1);
   assert(small>18&&large/small<1.015,id+' 正交开口失衡 '+[large,small]);
+  if(id==='正'||id==='后'){
+   const angle=id==='正'?slope:-slope;
+   console.log(id+'视两圈中心连线倾角',slope.toFixed(1)+'°');
+   assert(angle>10&&angle<25,'正背倾角异常');
+  }
   console.log(id+' · 开口面积比',(large/small).toFixed(4));
  }
- assert.deepEqual(stands.far.pos,[0,1.63,6.32]);
- assert.deepEqual(stands.far.look,[0,3.96,0]);
+ assert.deepEqual(stands.far.pos,[.264,1.63,6.32]);
+ assert.deepEqual(stands.far.look,[0,hallY,0]);
  for(const [id,view] of Object.entries(stands)){
   if(id==='bite')continue;
   for(const aspect of [16/9,390/844]){
-   const [large,small]=openings(root.getObjectByName('衔尾蛇'),view,aspect);
+   const [large,small,slope]=openings(root.getObjectByName('衔尾蛇'),view,aspect);
    assert(small>14&&large/small<(id==='hall'?1.03:1.015),view.label+' 两圈开口失衡 '+[large,small]);
+   const angle=id==='back'?-slope:slope;
+   if(aspect>1)console.log(view.label,'两圈中心连线倾角',slope.toFixed(1)+'°');
+   assert(angle>8&&angle<30,view.label+' 两圈倾角异常 '+slope);
    if(aspect>1)console.log(view.label,'两孔占轮廓面积',large.toFixed(2)+'%',small.toFixed(2)+'%');
   }
  }
  const box=new T.Box3().setFromObject(root.getObjectByName('衔尾蛇'),true);
- assert(box.min.y+3.96>3.25&&box.min.y+3.13>2.3,'吊饰净空不足');
- for(const [model,ceiling,centre] of [[root,11.28,3.96],[makeSerpent({compact,drop:10.125-3.13}),10.125,3.13]]){
+ assert(box.min.y+hallY>3.25&&box.min.y+stageY>2.3,'吊饰净空不足');
+ for(const [model,ceiling,centre,expectedY] of [[makeSerpent({compact}),11.28,3.96,hallY],[makeSerpent({compact,drop:10.125-3.13}),10.125,3.13,stageY]]){
+  const installed=model.getObjectByName('衔尾蛇');
+  assert(Math.abs(installed.position.y+centre-expectedY)<1e-6,'悬挂高度偏移');
+  assert(Math.abs(new T.Box3().setFromObject(installed,true).min.y+centre-box.min.y-expectedY)<1e-5,'实景与单体净空不同');
   assert(Math.abs(new T.Box3().setFromObject(model,true).max.y+centre-ceiling)<.0001,'顶座未贴合');
  }
  console.log(compact?'轻量':'精细','单首咬合、网格、半扭转接缝和悬挂净空通过');

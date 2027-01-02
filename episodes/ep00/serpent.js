@@ -12,7 +12,16 @@ const rows=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n,i));
 // From the entrance (+Z), +X is the right side of the short end.
 // The span, both drops and the bite share this frame in both halls.
 const bite=1.094;
-export const along=V(1,0,0);
+// Rotate the complete sculpture in its own frame. The drops, sockets
+// and ceiling plates stay plumb in the room, even in the reduced set.
+const mount=new T.Quaternion().setFromEuler(new T.Euler(0,-3*PI/180,11.5*PI/180,'XYZ'));
+export const along=V(1,0,0).applyQuaternion(mount);
+export const vertical=V(0,1,0).applyQuaternion(mount);
+// Both existing ceiling mounts use the same local origin. Raise the body
+// inside the mount to preserve clearance under the lower loop.
+const lift=.18;
+export const hallY=3.96+lift,stageY=3.13+lift;
+const jaw=V(.965,.492,.341).applyQuaternion(mount);
 
 // Pairs of half-frame slopes keep the same standing mark and sightline on
 // landscape and portrait screens. The last mark frames only the mouth.
@@ -20,17 +29,17 @@ const mark=(label,x,z,y,wide,tall,dx=0,dz=0)=>({
  label,pos:[x,1.63,z],look:[dx,y,dz],wide,tall
 });
 export const stands={
- table:mark('桌边仰视',.148,3.45,3.98,.436,.279),
- below:mark('近仰',.16,3.119,3.975,.456,.292),
- back:mark('对侧',-1.28,-10.65,3.96,.174,.10),
- far:mark('远望',0,6.32,3.96,.296,.177),
- hall:mark('厅内全景',0,9.85,2.75,.464,.358),
- bite:mark('咬合特写',1.067,3.15,4.452,.122,.081,.965,.341)
+ table:mark('桌边仰视',.464,3.45,hallY-.019,.436,.307),
+ below:mark('近仰',.49,3.119,hallY-.024,.456,.333),
+ back:mark('对侧',-.08,-10.65,hallY,.174,.11),
+ far:mark('远望',.264,6.32,hallY,.296,.18),
+ hall:mark('厅内全景',0,9.85,2.85,.464,.358),
+ bite:mark('咬合特写',jaw.x+.102,jaw.z+2.809,hallY+jaw.y,.122,.081,jaw.x,jaw.z)
 };
 export function standFov(stand,aspect,clearWidth=1,clearHeight=1){
  return Math.atan(max(stand.tall/clearHeight,stand.wide/(aspect*clearWidth)))*360/PI;
 }
-const vertical=V(0,1,0);
+
 // A single periodic spine in 3D. Each row is [sin XYZ, cos XYZ] in metres.
 // Stagger the peaks of height and depth to open up the end-on arcs.
 // Keep the paired lobes equal in reach and let the two runs cross in air.
@@ -54,7 +63,7 @@ class Spine extends T.Curve {
    const s=sin((i+1)*a),c=cos((i+1)*a);
    x+=sx*s+cx*c;y+=sy*s+cy*c;z+=sz*s+cz*c;
   }
-  return out.set(x,y,z);
+  return out.set(x,y,z).applyQuaternion(mount);
  }
 }
 const path=new Spine();
@@ -90,7 +99,7 @@ export function section(s){
  // through the crossover, then draw the last bend into the bite.
  const shoulder=ease(u,.009,.032),broad=ease(u,.022,.062);
  const swell=ease(u,.058,.155)*(1-ease(u,.762,.938));
- const muscle=swell*(.004+.0035*cos(2*tau*(u-.184)));
+ const muscle=swell*(.004-.0006*p.dot(along)+.0035*cos(2*tau*(u-.184)));
  const taper=ease(u,.821,.97),tail=ease(u,.935,.989);
  // Keep the trunk nearly circular. Only the short section by the jaws
  // narrows to fit the bite. The dorsal and ventral rows carry the twist.
@@ -497,7 +506,7 @@ function hangers(parent,m,height){
  finish();
 }
 
-export function makeSerpent({compact=false,scale=1,drop=7.32}={}){
+export function makeSerpent({compact=false,scale=1,drop=7.32,centred=false}={}){
  const root=new T.Group(),snake=new T.Group(),rig=new T.Group();
  root.name='莫比乌斯衔尾蛇';root.userData.live=true;
  snake.name='衔尾蛇';rig.name='两侧悬挂';
@@ -509,7 +518,11 @@ export function makeSerpent({compact=false,scale=1,drop=7.32}={}){
  const trunk=new T.Mesh(ribbon(compact),materials.scales);
  trunk.name='单面半扭转 · 鳞身';trunk.castShadow=trunk.receiveShadow=true;
  snake.add(trunk);
- hangers(rig,materials,drop/scale);
+ // Inspection views orbit the centre of the sculpture. Installed instances
+ // keep the original room anchor and both fittings flush with the ceiling.
+ const rise=centred?0:lift;
+ snake.position.y=rig.position.y=rise/scale;
+ hangers(rig,materials,(drop-lift)/scale);
  root.add(snake,rig);root.scale.setScalar(scale);
  return root;
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:,">
-<title>人间乐园 · THE HUMAN GAME　万界骰庭 · 衔尾蛇同步对照　R28 / R29</title>
+<title>人间乐园 · THE HUMAN GAME　万界骰庭 · 衔尾蛇同步对照　R29 / R30</title>
 <script type="importmap">{"imports":{"three":"../../assets/props/vendor/three-r170/three.module.min.js"}}</script>
 <style>
 *{box-sizing:border-box}
@@ -86,14 +86,14 @@ footer{padding-bottom:max(14px,env(safe-area-inset-bottom));border-top:1px solid
 </head>
 <body>
 <header>
- <div class="identity"><a class="brand" href="../../index.html?v=ui26#ep00" title="返回制作台"><img src="../../assets/brand/the-human-game.svg" alt="人间乐园 · THE HUMAN GAME"></a><div><small>万界骰庭　/　同步对照</small><h1>莫比乌斯衔尾蛇</h1></div></div>
+ <div class="identity"><a class="brand" href="../../index.html?v=ui27#ep00" title="返回制作台"><img src="../../assets/brand/the-human-game.svg" alt="人间乐园 · THE HUMAN GAME"></a><div><small>万界骰庭　/　同步对照</small><h1>莫比乌斯衔尾蛇</h1></div></div>
  <div class="link"><svg viewBox="0 0 24 24"><path d="M9 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M15 10a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg>同步旋转与缩放</div>
  <button id="shadow" aria-pressed="true" title="关闭投影，查看交叉处轮廓"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>投影</button>
  <div class="materials" role="group" aria-label="材质"><button id="white" aria-pressed="true">白模</button><button id="gold" aria-pressed="false">暖金</button></div>
 </header>
 <main>
- <section><div class="label"><b>R28</b>调整前<span>BEFORE</span></div><div class="frame"></div></section>
- <section><div class="label"><b>R29</b>调整后<span>AFTER</span></div><div class="frame"></div></section>
+ <section><div class="label"><b>R29</b>调整前<span>BEFORE</span></div><div class="frame"></div></section>
+ <section><div class="label"><b>R30</b>调整后<span>AFTER</span></div><div class="frame"></div></section>
  <canvas aria-label="拖动任一侧同步旋转，滚轮或双指同步缩放"></canvas>
  <div class="pose"></div><div id="loading">正在加载两版模型…</div>
 </main>
@@ -105,8 +105,8 @@ footer{padding-bottom:max(14px,env(safe-area-inset-bottom));border-top:1px solid
 <script type="module">
 import * as T from 'three';
 import {RoomEnvironment} from '../../assets/props/vendor/three-r170/environments/RoomEnvironment.js';
-import {makeSerpent as old} from './serpent-r28.js?v=r28';
-import {makeSerpent as current} from './serpent.js?v=r29';
+import {makeSerpent as old} from './serpent-r29.js?v=r29';
+import {makeSerpent as current} from './serpent.js?v=r30';
 const $=s=>document.querySelector(s),main=$('main'),canvas=$('canvas'),loading=$('#loading');
 const views={top:['顶视图',0,90],front:['正视图',0,0],back:['后视图',180,0],bottom:['底视图',0,-90],left:['左视图',-90,0],right:['右视图',90,0],angle:['45° 斜观',45,-30]};
 try{
@@ -118,7 +118,7 @@ const env=new RoomEnvironment(),pm=new T.PMREMGenerator(gl),texture=pm.fromScene
 const clay=new T.MeshStandardMaterial({color:0xc6c6c6,roughness:.84});
 const vertices=[],keys=[];
 function sceneFor(create){
- const scene=new T.Scene(),body=create();
+ const scene=new T.Scene(),body=create({centred:true});
  scene.environment=texture;scene.environmentRotation.y=Math.PI/2;scene.environmentIntensity=.45;
  body.getObjectByName('两侧悬挂').visible=false;
  scene.add(body,new T.HemisphereLight(0xfff6e9,0xe4eafa,.30));
@@ -144,7 +144,7 @@ function sceneFor(create){
 const scenes=[sceneFor(old),sceneFor(current)],points=new Float32Array(vertices);
 vertices.length=0;
 const buttons={},frames=[...document.querySelectorAll('.frame')];
-let rects=[],updateShadow=true,yaw=0,pitch=90,zoom=1,selected='top',free=false,pending=0;
+let rects=[],updateShadow=true,yaw=0,pitch=0,zoom=1,selected='front',free=false,pending=0;
 const degree=Math.PI/180;
 function draw(){
  pending=0;
@@ -218,6 +218,7 @@ window.onkeydown=e=>{
  const dir={ArrowRight:[5,0],ArrowLeft:[-5,0],ArrowDown:[0,-5],ArrowUp:[0,5]}[e.key];if(dir){e.preventDefault();orbit(...dir)}
 };
 new ResizeObserver(size).observe(main);window.addEventListener('resize',size);
+if(new URLSearchParams(location.search).get('finish')==='gold')material(false);
 size();cancelAnimationFrame(pending);draw();loading.hidden=true;
 canvas.onwebglcontextlost=e=>{e.preventDefault();loading.textContent='图形连接中断，请重新载入页面。';loading.hidden=false};
 }catch(e){loading.textContent='请使用支持 WebGL 2 的浏览器打开。';console.error(e)}
