@@ -1,7 +1,7 @@
 // EP00 • one suspended ouroboros. Coordinates are metres about the centre of the ring.
 import * as T from 'three';
 import {mergeGeometries} from '../../assets/props/vendor/three-r170/utils/BufferGeometryUtils.js';
-import {scaleMaterial} from './serpent-skin.js?v=r26';
+import {scaleMaterial} from './serpent-skin.js?v=r27';
 
 const {PI,sin,cos,abs,max,min,pow,sign}=Math,tau=2*PI;
 const V=(...a)=>new T.Vector3(...a);
@@ -11,7 +11,7 @@ const rows=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n,i));
 
 // From the entrance (+Z), +X is the right side of the short end.
 // The span, both drops and the bite share this frame in both halls.
-const bite=1.071;
+const bite=1.015;
 export const along=V(1,0,0);
 
 // Pairs of half-frame slopes keep the same standing mark and sightline on
@@ -20,32 +20,40 @@ const mark=(label,x,z,y,wide,tall,dx=0,dz=0)=>({
  label,pos:[x,1.63,z],look:[dx,y,dz],wide,tall
 });
 export const stands={
- table:mark('桌边仰视',.112,3.45,3.98,.436,.279),
- below:mark('近仰',.131,3.119,3.975,.456,.292),
+ table:mark('桌边仰视',.148,3.45,3.98,.436,.279),
+ below:mark('近仰',.16,3.119,3.975,.456,.292),
  back:mark('对侧',-1.28,-10.65,3.96,.174,.10),
  far:mark('远望',0,6.32,3.96,.296,.177),
  hall:mark('厅内全景',0,9.85,2.75,.464,.358),
- bite:mark('咬合特写',1.115,3.15,4.405,.122,.081,1.035,.452)
+ bite:mark('咬合特写',1.18,3.15,4.443,.122,.081,1.092,.293)
 };
 export function standFov(stand,aspect,clearWidth=1,clearHeight=1){
  return Math.atan(max(stand.tall/clearHeight,stand.wide/(aspect*clearWidth)))*360/PI;
 }
 const vertical=V(0,1,0);
+// Periodic spine fitted in 3D to both ends of the long table, the plan
+// and the elevation. Each row is [sin XYZ, cos XYZ] in metres for one
+// harmonic. The curve and its derivatives close smoothly at the bite.
+const harmonics=[
+ [1.26240030,.14202045,.02355507,.06828384,.00109206,.02415157],
+ [.01128332,.39926771,.43736421,.00262508,.05681494,.06586834],
+ [-.08847715,-.01741432,.08201794,.00382871,-.01885063,.07152225],
+ [-.03321187,-.00681519,.03528529,.00143028,.01762351,.06435144],
+ [-.02411712,-.01427911,-.00845791,-.00761914,-.01756323,-.00041304],
+ [-.00245487,-.00371686,-.01446821,-.00850706,-.00259459,-.00374808],
+ [.00280728,-.00228825,-.01473001,-.00201654,-.00765321,.01285161],
+ [.00803844,-.00138395,-.01148007,-.00830340,.00375686,.00259499],
+ [.00509412,.00574538,-.00792163,-.00193532,-.00600809,.00474464],
+];
 class Spine extends T.Curve {
  getPoint(t,out=V()){
-  // Low harmonics spread the change of direction across both returns.
-  // Coefficients are in metres, fitted to equal spans and depth, a
-  // clear overpass, and smooth turns in space and in oblique views.
-  const a=bite-t*tau,s=sin(a),c=cos(a),sweep=sin(2*a);
-  const q3=cos(3*a),q5=cos(5*a),q7=cos(7*a),q9=cos(9*a),v4=sin(4*a),v6=sin(6*a);
-  const x=1.331*s*(1-.254269*c*c-.002248*c**4)
-    +c**3*(-.073370-.043676*s-.137650*s*s-.090738*s**3);
-  const y=s*(.195294+.238819*c*c-.164387*c**4-.264243*c**6)
-    +.292819*sweep-.011462*v4+.000428*v6
-    -.032920*c-.041120*q3-.019606*q5-.009481*q7-.001747*q9;
-  const z=s*(.082290+.076539*c*c+.093869*c**4+.003268*c**6)
-    +.473721*sweep+.025988*v4+.001937*v6
-    -.008201*c+.005551*q3-.002855*q5+.008817*q7+.003638*q9;
+  const a=bite-t*tau;
+  let x=0,y=0,z=0;
+  for(let i=0;i<harmonics.length;i++){
+   const [sx,sy,sz,cx,cy,cz]=harmonics[i];
+   const s=sin((i+1)*a),c=cos((i+1)*a);
+   x+=sx*s+cx*c;y+=sy*s+cy*c;z+=sz*s+cz*c;
+  }
   return out.set(x,y,z);
  }
 }
@@ -417,7 +425,7 @@ function head(parts,m,compact){
 
 // Two independent vertical drops flank the sculpture. Keep the swept
 // throat and crossover free of strings, including in the overhead shot.
-export const suspension=[-1.561,1.561].map(angle=>{
+export const suspension=[-1.493,1.506].map(angle=>{
  const u=path.getLengths()[Math.round(((bite-angle)/tau+1)%1*path.arcLengthDivisions)]/length;
  const f=section(u*length);
  const bearing=V(Math.sign(angle)*.16,1,0);

@@ -62,6 +62,31 @@ for(const {surface} of suspension){
 }
 console.log('悬点高差 %s m，交叉净距保守估值 %s m',(right.y-left.y).toFixed(3),clearance.toFixed(3));
 
+// Keep the opposite-side eye fixed. Measure the visible bend in screen space,
+// omitting the central crossover. The projected width normalises for zoom.
+{
+ const view=stands.back;
+ assert.deepEqual(view.pos,[-1.28,1.63,-10.65]);
+ assert.deepEqual(view.look,[0,3.96,0]);
+ const cam=new T.PerspectiveCamera(standFov(view,1),1,.083,204);
+ cam.position.fromArray(view.pos);cam.lookAt(...view.look);cam.updateMatrixWorld();
+ const line=frames.map(({p})=>new T.Vector2().copy(p.clone().setY(p.y+3.96).project(cam)));
+ const xs=line.map(p=>p.x),span=Math.max(...xs)-Math.min(...xs);
+ let cw=0,ccw=0,radius=Infinity;
+ for(const [i,p] of line.entries()){
+  if(p.x<.05*span)continue;
+  const a=line[(i+N-1)%N],b=line[(i+1)%N];
+  const u=p.clone().sub(a),v=b.clone().sub(p);
+  const angle=Math.atan2(u.cross(v),u.dot(v));
+  if(angle>0)ccw+=angle;else cw-=angle;
+  // Circumradius of the three consecutive projected centreline points.
+  radius=Math.min(radius,a.distanceTo(b)/(2*Math.abs(Math.sin(angle))*span));
+ }
+ const reverse=Math.min(cw,ccw)*180/Math.PI;
+ console.log('对侧右圈累计回弯 %s°，最小半径占全宽 %s%',reverse.toFixed(2),(radius*100).toFixed(2));
+ assert(Number.isFinite(radius)&&radius>.055&&reverse<2,'对侧右圈出现急折或回弯');
+}
+
 // Measure projected openings from the walkable marks. Rasterize the
 // meshes directly to include the head, the roll and the full thickness.
 function openings(model,view,aspect){

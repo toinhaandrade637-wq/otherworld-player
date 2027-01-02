@@ -1,5 +1,21 @@
 # EP00　万界骰庭
 
+## R27　衔尾蛇的对侧回弧
+
+[对侧实景](index.html?v=20270102-r27&shot=cSnake&stand=back)　·　[前后对照](stills/serpent-back-r27.webp)　·　[桌边仰视](index.html?v=20270102-r27&shot=cSnake&stand=table)　·　[远望](index.html?v=20270102-r27&shot=cSnake&stand=far)　·　[庭内六个机位](stills/standing-r27.webp)
+
+在圆门一侧回望，原先画面右下的蛇身在穿过交叉点后会回折。R27 重画了两道空间曲线，放开外端回转的半径，保留了同一对侧机位。沿长桌从入口看向圆门，左低右高，单个蛇头在右圈上沿咬住尾部。走到圆门侧，画面左右随视角对调。
+
+[对侧模型](serpent.html?v=20270102-r27&view=opposite)　·　[单体模型](serpent.html?v=20270102-r27)　·　[三档转台](serpent-turntable.html?v=20270102-r27)　·　[暖金六视图](serpent.html?v=20270102-r27&view=six)　·　[白模六视图](serpent.html?v=20270102-r27&view=six&white=1)
+
+- 拖动旋转，滚轮或双指缩放，双击复位。B 切换暖金和白模，R 显示或隐藏吊绳。0 显示六面，1 到 6 单看顶、正、后、底、左、右。正视沿桌长水平观察，远望和仰视保留人眼透视。顺着蛇身所在平面看时两圈会互相遮挡。
+- 两圈中心线各跨 1.331 米，进深各 0.950 米。吊点距地面约 3.770 米和 4.167 米，高差约 39.6 厘米。交叉处按两个截面的外接圆估算，净距约 3.7 厘米。
+- [暖金静帧](stills/serpent-r27.webp)　·　[白模静帧](stills/serpent-white-r27.webp)　·　[斜视对照](stills/serpent-oblique-r27.webp)　·　[正视与远望](stills/serpent-front-r27.webp)
+
+### R27 复测
+
+在本目录用 Node 22.15 或更新版本运行 `node check-serpent.mjs`。新增对侧右圈检查，固定视点、视线和投影，略去中心交叉，沿右圈累加反向转角，并用连续三点计算局部弯曲半径。R26 和 R27 的累计回弯分别为 19.23° 和 0.00°，最小半径分别约为投影全宽的 2.91% 和 6.99%。两种网格精度还会检查衔尾接缝、咬合、半扭转、间距、各机位开口面积和三档高度各 360 个方向的轮廓范围。用 `sha256sum -c SHOWCASE-R27.sha256` 和 `sha256sum -c SHA256SUMS` 核对文件。
+
 ## R26　衔尾蛇的长弧与转面
 
 [联动转台](serpent-turntable.html?v=20270102-r26)　·　[旋转模型](serpent.html?v=20270102-r26)　·　[斜视](serpent.html?v=20270102-r26&view=oblique)　·　[暖金六视图](serpent.html?v=20270102-r26&view=six)　·　[白模六视图](serpent.html?v=20270102-r26&view=six&white=1)　·　[桌边仰视](index.html?v=20270102-r26&shot=cSnake)　·　[远望](index.html?v=20270102-r26&shot=cSnake&stand=far)

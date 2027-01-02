@@ -5,7 +5,7 @@ import {RoomEnvironment} from '../../assets/props/vendor/three-r170/environments
 import {finish} from './finish.js?v=r11';
 import {garden} from './showcase-garden.js?v=r13';
 import {vault} from './showcase-vault.js?v=r21';
-import {court} from './showcase-court.js?v=r26';
+import {court} from './showcase-court.js?v=r27';
 
 const {sin,cos,PI,min,max,abs,sign,hypot}=Math,T=K.T,clamp=T.MathUtils.clamp;
 export const D=24.5,gate=11;

@@ -1,4 +1,4 @@
-import {makeSerpent} from './serpent.js?v=r26';
+import {makeSerpent} from './serpent.js?v=r27';
 import {makeSeated,seatDepths} from './lens/roles.js?v=r20';
 // A single open-topped rotunda for the three-room overview. All dimensions are metres.
 export function court(K,root,{setTable=true}={}){

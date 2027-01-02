@@ -93,7 +93,7 @@ body:has(#panel:not([hidden])) main{align-items:flex-start;padding-top:5px}
 <symbol id="gridIcon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="M9 4v16m6-16v16M2 12h20"/></symbol>
 </defs></svg>
 <header>
-<div class="brand row"><a id="brand" href="../../index.html#ep00"><img src="../../assets/brand/the-human-game.svg" alt="人间乐园 · THE HUMAN GAME"></a><h1>万界骰庭</h1><i class="line"></i><a id="back" href="./showcase.html?v=r26">三域同框<svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
+<div class="brand row"><a id="brand" href="../../index.html#ep00"><img src="../../assets/brand/the-human-game.svg" alt="人间乐园 · THE HUMAN GAME"></a><h1>万界骰庭</h1><i class="line"></i><a id="back" href="./showcase.html?v=r27">三域同框<svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
 <nav aria-label="场景设置">
 <label><select id="actor" aria-label="人物白模"><option value="7">六席与主位</option><option value="6">仅六席</option><option value="0">纯场景</option></select></label>
 <label><select id="light" aria-label="光照"><option value="soft">柔光</option><option value="side">侧光</option></select></label>
@@ -130,6 +130,6 @@ body:has(#panel:not([hidden])) main{align-items:flex-start;padding-top:5px}
 <script>
 window.failLens=e=>{if(window.name==='ep00-lens'&&parent!==self)parent.postMessage({type:'ep00:lens:error'},'*');document.querySelector('#load span').textContent='三维载入中断。请检查 WebGL 2 支持并重试。';document.getElementById('load').hidden=false;document.getElementById('retry').hidden=false;console.error(e)};
 document.getElementById('retry').onclick=()=>location.reload();
-import('./lens/view.js?v=r26').catch(window.failLens);
+import('./lens/view.js?v=r27').catch(window.failLens);
 </script>
 </body></html>
