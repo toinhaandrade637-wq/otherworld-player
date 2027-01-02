@@ -49,7 +49,7 @@ python3 -m http.server 8084 --bind 127.0.0.1 --directory zig-out/claudia-hair
 
 [原发束打包](https://github.com/hidoba/claudia.actor/blob/1c082d5c5d3f546f1460ea197a1447b5a308c7a9/studio/pack_groom.py) · [样条拟合](https://github.com/hidoba/claudia.actor/blob/1c082d5c5d3f546f1460ea197a1447b5a308c7a9/studio/fit_groom.cpp) · [采样与绘制](https://github.com/hidoba/claudia.actor/blob/1c082d5c5d3f546f1460ea197a1447b5a308c7a9/studio/groom.js) · [发丝着色](https://github.com/hidoba/claudia.actor/blob/1c082d5c5d3f546f1460ea197a1447b5a308c7a9/studio/shaders/groom.wgsl) · [引导链](https://github.com/hidoba/claudia.actor/blob/1c082d5c5d3f546f1460ea197a1447b5a308c7a9/studio/hair-dynamics.js)
 
-上游取已有的发束点、宽度、变换和发夹，按位置、切向和半径误差选择控制点。运行时把样条重采样成带状几何。写深度的核心遮掉不可见部分，细发与飞发保留连续覆盖。发丝亮点沿发长分布，按局部方向过滤孤立闪光。发根、发缝、耳前遮挡和马尾重力仍要通过三维曲线解决。
+上游取已有的发束点、宽度、变换和发夹，以位置、切向和宽度（发丝直径）的误差选择控制点，保留发根、中点和发梢。上游宽度按每毫米 512 个量化单位编码。运行时把样条重采样成带状几何。写深度的核心遮掉不可见部分，细发与飞发保留连续覆盖。发丝亮点沿发长分布，按局部方向过滤孤立闪光。发根、发缝、耳前遮挡和马尾重力仍要通过三维曲线解决。
 
 | 参数，斜杠两边为普通发与飞发 | Claudia 锁定版 | 林序与周之之 | 程希 03 |
 | --- | ---: | ---: | ---: |
