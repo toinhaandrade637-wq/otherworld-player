@@ -69,11 +69,11 @@ export function scaleMaterial(T,compact=false){
   }
  }
  // Convert relief to tangent-space normals before filtering. The height
- // range is 3.1 mm on a nominal 7 m body with a flattened cross section.
+ // range is 3.1 mm on a nominal 7.6 m body with a near-circular section.
  // This keeps the depth of the bevels stable while the camera moves.
- const dx=.0031*w*repeats/(2*7.23);
+ const dx=.0031*w*repeats/(2*7.6);
  for(let j=0;j<h;j++){
-  const a=tau*(j+.5)/h,s=.079*sin(a),c=.047*cos(a);
+  const a=tau*(j+.5)/h,s=.080*sin(a),c=.078*cos(a);
   const dy=.0031*h/(2*tau*sqrt(s*s+c*c));
   const above=((j+1)%h)*w,below=((j+h-1)%h)*w;
   for(let i=0;i<w;i++){

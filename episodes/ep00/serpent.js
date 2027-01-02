@@ -1,7 +1,7 @@
 // EP00 • one suspended ouroboros. Coordinates are metres about the centre of the ring.
 import * as T from 'three';
 import {mergeGeometries} from '../../assets/props/vendor/three-r170/utils/BufferGeometryUtils.js';
-import {scaleMaterial} from './serpent-skin.js?v=r23';
+import {scaleMaterial} from './serpent-skin.js?v=r24';
 
 const {PI,sin,cos,abs,max,min,pow,sign}=Math,tau=2*PI;
 const V=(...a)=>new T.Vector3(...a);
@@ -13,7 +13,7 @@ const rows=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n,i));
 // its west side. Two loops open across the room, with a separate vertical
 // displacement for the overpass. This keeps the returns apart when seen
 // from a standing eye as well as through the roof.
-const yaw=1.514,bite=.901;
+const yaw=PI/2,bite=.901;
 export const along=V(cos(yaw),0,sin(yaw));
 const across=V(-sin(yaw),0,cos(yaw));
 const local=(x,y,z)=>along.clone().multiplyScalar(x).addScaledVector(across,z).setY(y);
@@ -24,12 +24,12 @@ const mark=(label,x,z,y,wide,tall,dx=0,dz=0)=>({
  label,pos:[x,1.63,z],look:[dx,y,dz],wide,tall
 });
 export const stands={
- table:mark('桌边仰视',-2.65,.566,4.01,.479,.292),
- below:mark('近仰',-2.047,.616,4.039,.567,.35,0,.132),
- back:mark('对侧',2.225,-1.053,3.934,.52,.283,0,-.13),
- far:mark('远望',-6.32,2.405,3.491,.36,.25),
- hall:mark('厅内全景',-6.32,2.405,2.62,.587,.466),
- bite:mark('咬合特写',-2.63,.932,4.262,.14,.091,-.444,.913)
+ table:mark('桌边仰视',-2.65,.205,4.01,.486,.312),
+ below:mark('近仰',-1.88,.64,4.01,.64,.39,0,.405),
+ back:mark('对侧',1.42,.65,3.98,.643,.343,0,.14),
+ far:mark('远望',-6.32,0,3.96,.296,.177),
+ hall:mark('厅内全景',-6.32,0,2.71,.587,.466),
+ bite:mark('咬合特写',-2.63,.96,4.405,.145,.09,-.482,.884)
 };
 export function standFov(stand,aspect,clearWidth=1,clearHeight=1){
  return Math.atan(max(stand.tall/clearHeight,stand.wide/(aspect*clearWidth)))*360/PI;
@@ -37,13 +37,17 @@ export function standFov(stand,aspect,clearWidth=1,clearHeight=1){
 const vertical=V(0,1,0);
 class Spine extends T.Curve {
  getPoint(t,out=V()){
-  // The crossing displacement and its derivative vanish at both
-  // shoulders. Each loop reaches 1.331 m and spans 0.970 m in depth.
-  const a=bite-t*tau,s=sin(a),sweep=sin(2*a),cross=cos(a)**7*(1-sweep*sweep);
-  const reach=s*(.72+.28*s*s);
+  // The same horizontal envelope carries both returns. Two local
+  // bends route the overpass around the core, then bring the long
+  // arcs back into register in plan and elevation. Both rotations
+  // and the change in elevation are baked into this single curve.
+  const a=bite-t*tau,s=sin(a),c=cos(a),sweep=sin(2*a);
+  const reach=s*(.72+.28*s*s-.275*c**6);
+  const cross=c**25*(1-sweep*sweep),bend=c**15*sweep*sweep;
+  const shoulder=c*sweep**4;
   const x=1.331*reach;
-  const y=.227*reach+.148*sweep-.124*cross;
-  const z=.485*sweep+.124*cross;
+  const y=.225*reach+.309*sweep-.082*cross+.222*bend-.011*shoulder;
+  const z=.10*reach+.4726*sweep+.083*cross-.226*bend+.00235*shoulder;
   return out.copy(along).multiplyScalar(x).addScaledVector(across,z).setY(y);
  }
 }
@@ -67,9 +71,11 @@ export function section(s){
  const w=V().crossVectors(vertical,tangent).normalize().applyAxisAngle(tangent,roll);
  const n=V().crossVectors(tangent,w);
  const point=(x,y)=>p.clone().addScaledVector(w,x).addScaledVector(n,y);
- const shoulder=ease(u,.002,.051),broad=ease(u,.042,.105),tail=.1*ease(u,.793,.901)+.90*ease(u,.897,.996);
- const width=.0445+.0155*shoulder+.021*broad-.0365*tail;
- const depth=.031+.013*shoulder+.004*broad-.017*tail;
+ const shoulder=ease(u,.014,.044),broad=ease(u,.024,.058),tail=ease(u,.95,.989);
+ // Keep the trunk nearly circular. Only the short section by the jaws
+ // narrows to fit the bite. The dorsal and ventral rows carry the twist.
+ const width=.0445+.0185*shoulder+.017*broad-.0355*tail;
+ const depth=.031+.025*shoulder+.022*broad-.047*tail;
  return {p,tangent,w,n,point,width,depth};
 }
 
@@ -399,7 +405,7 @@ function head(parts,m,compact){
 
 // Two independent vertical drops flank the sculpture. Keep the swept
 // throat and crossover free of strings, including in the overhead shot.
-export const suspension=[-1.665,1.665].map(angle=>{
+export const suspension=[-1.61,1.61].map(angle=>{
  const u=path.getLengths()[Math.round(((bite-angle)/tau+1)%1*path.arcLengthDivisions)]/length;
  const f=section(u*length);
  const bearing=local(Math.sign(angle)*.16,1,0);

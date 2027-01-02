@@ -18,13 +18,16 @@ let clearance=Infinity;
 for(const [i,a] of frames.entries()){
  const b=frames[(i+1)%N];
  assert(a.width>=a.depth&&a.depth>0);
+ if(i/N>=.11&&i/N<=.81)assert(a.depth/a.width>.96,'主干压扁');
  assert(a.tangent.angleTo(b.tangent)*a.width<a.p.distanceTo(b.p),'弯曲半径小于横截面');
  for(let k=i+N/15;k<Math.min(N,i+N-N/15);k++){
   const f=frames[k];
   clearance=Math.min(clearance,a.p.distanceTo(f.p)-a.width-f.width);
  }
 }
-assert(clearance>.09,'交叉处间隔不足');
+// The tighter weave must still leave 30 mm beyond two circumscribed
+// radii. This includes the small strip interpolation error in compact mode.
+assert(clearance>.03,'交叉处间隔不足');
 assert.equal(suspension.length,2);
 const [left,right]=suspension.map(s=>s.surface);
 assert(left.dot(along)<-1.24&&right.dot(along)>1.24,'吊索应分别落在两圈外端');
@@ -34,7 +37,7 @@ for(const sign of [-1,1]){
  const half=frames.map(f=>f.p).filter(p=>sign*p.dot(along)>0);
  const span=Math.max(...half.map(p=>sign*p.dot(along)));
  const depths=half.map(p=>p.dot(across));
- assert(Math.abs(span-1.331)<.001&&Math.abs(Math.max(...depths)-Math.min(...depths)-.97)<.001,'两圈的跨度或进深不一致');
+ assert(Math.abs(span-1.331)<.001&&Math.abs(Math.max(...depths)-Math.min(...depths)-.95)<.001,'两圈的跨度或进深不一致');
 }
 for(const {surface} of suspension){
  const cable=new T.Line3(surface.clone().setY(surface.y+.068),surface.clone().setY(7.32));
@@ -48,12 +51,14 @@ console.log('悬点高差 %s m，交叉净距保守估值 %s m',(right.y-left.y)
 // Measure projected openings from the walkable marks. Rasterize the
 // meshes directly to include the head, the roll and the full thickness.
 function openings(model,view,aspect){
- const c=new T.PerspectiveCamera(standFov(view,aspect),aspect,.083,204);
+ const c=view.up?new T.OrthographicCamera(-2,2,2,-2,.01,25)
+  :new T.PerspectiveCamera(standFov(view,aspect),aspect,.083,204);
+ if(view.up)c.up.fromArray(view.up);
  c.position.set(...view.pos);c.position.y-=3.96;
  c.lookAt(V().fromArray(view.look).sub(V().set(0,3.96,0)));c.updateMatrixWorld();
  const meshes=[];
  model.traverse(m=>{if(m.isMesh)meshes.push(m)});
- const W=448,H=W,N=W*H,mat=new T.Matrix4(),xyz=V();
+ const W=768,H=W,N=W*H,mat=new T.Matrix4(),xyz=V();
  const xy=[];
  let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
  for(const m of meshes){
@@ -143,11 +148,24 @@ for(const compact of [false,true]){
  }
  root.traverse(o=>{if(o.isMesh)checkMesh(o)});
  checkBite(root);
+ // Equal reach alone doesn't guarantee equally sized visible openings.
+ // Measure the two apertures from both sides, in plan and in elevation.
+ const ortho={顶:[0,10,0],正:[-10,0,0],后:[10,0,0],底:[0,-10,0],
+  全貌:[...stands.table.pos]};
+ for(const [id,[x,y,z]] of Object.entries(ortho)){
+  const pos=id==='全貌'?[x*3,3.96+3*(y-stands.table.look[1]),z*3]:[x,y+3.96,z];
+  const view={pos,look:[0,3.96,0],up:x?[0,1,0]:[Math.sign(y),0,0]};
+  const [large,small]=openings(root.getObjectByName('衔尾蛇'),view,1);
+  assert(small>18&&large/small<1.015,id+' 正交开口失衡 '+[large,small]);
+  console.log(id+'视开口面积比',(large/small).toFixed(4));
+ }
+ assert.deepEqual(stands.far.pos,[-6.32,1.63,0]);
+ assert.deepEqual(stands.far.look,[0,3.96,0]);
  for(const [id,view] of Object.entries(stands)){
   if(id==='bite')continue;
   for(const aspect of [16/9,390/844]){
    const [large,small]=openings(root.getObjectByName('衔尾蛇'),view,aspect);
-   assert(small>14&&large/small<(id==='table'?1.02:1.055),view.label+' 两圈开口失衡 '+[large,small]);
+   assert(small>14&&large/small<(id==='hall'?1.03:1.015),view.label+' 两圈开口失衡 '+[large,small]);
    if(aspect>1)console.log(view.label,'两孔占轮廓面积',large.toFixed(2)+'%',small.toFixed(2)+'%');
   }
  }

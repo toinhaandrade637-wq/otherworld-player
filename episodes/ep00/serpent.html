@@ -3,159 +3,391 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#151110">
+<meta name="theme-color" content="#121313">
 <title>人间乐园 · THE HUMAN GAME　万界骰庭 · 莫比乌斯衔尾蛇</title>
 <link rel="icon" href="data:,">
 <script type="importmap">{"imports":{"three":"../../assets/props/vendor/three-r170/three.module.min.js"}}</script>
 <style>
 *{box-sizing:border-box}
-body{--gold:#f1c888;--line:#c2a5803b;color:#f3e3c8;background:#151110;font:14px system-ui,sans-serif;margin:0;display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh;overflow:hidden}
-header,nav,.mode,.group{display:flex;align-items:center;gap:8px}
-header,nav{padding:14px max(env(safe-area-inset-left),3vw);background:#171311}
-header{border-bottom:1px solid var(--line);gap:20px;padding-top:max(12px,env(safe-area-inset-top))}
-.brand{display:flex}.brand img{width:98px}
-.title{border-left:1px solid var(--line);padding-left:20px}
-small{font-size:10px;letter-spacing:.19em;color:#c3a786}
-h1{font:500 21px/1.4 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.12em;margin:0}
-.mode{margin-left:auto}
-button,.scene{border-radius:5px;padding:0 16px;line-height:38px;font-size:14px;font-family:inherit;color:#dfccb3;border:1px solid var(--line);cursor:pointer;background:transparent;white-space:nowrap;text-decoration:none}
-button:hover,.scene:hover{border-color:#d4b079;color:#fff2da}
-button:focus-visible,a:focus-visible{outline:2px solid #f2ce9b;outline-offset:2px}
-button[aria-pressed=true]{background:#edc78d;color:#23180e;border-color:#edc78d}
-.mode button[aria-pressed=true]{background:#51361e;color:var(--gold);border-color:#be8e51}
-.scene{color:var(--gold);border:none;padding-right:0}
-main{position:relative;min-width:0;min-height:0;background:radial-gradient(ellipse closest-side at 48% 45%,#362b27,#211b1a 80%,#181413 145%);overflow:hidden}
+[hidden]{display:none!important}
+:root{color-scheme:dark;--warm:#ecc78a;--line:#ffffff21;--dim:#b0aaa0;--pad:clamp(14px,2.5vw,48px)}
+body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;background:#111212;color:#f3ede4;font:14px/1.45 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+header,.identity,.controls,.group,nav,.tools,.readout,.material,button,.scene,.brand{display:flex;align-items:center}
+button,.scene{font:inherit;color:var(--dim);border:1px solid transparent;background:none;white-space:nowrap;cursor:pointer;text-decoration:none;gap:7px;justify-content:center;line-height:1;min-height:37px;padding:0 13px;border-radius:7px;touch-action:manipulation}
+button:hover,.scene:hover{background:#ffffff0d;color:white}
+button:focus-visible,a:focus-visible{outline:2px solid var(--warm);outline-offset:-2px}
+button[aria-pressed=true]{background:#f4ce9230;color:#ffda9e;border-color:#e7bd7940}
+header{justify-content:space-between;gap:16px;padding:max(13px,env(safe-area-inset-top)) var(--pad) 13px;border-bottom:1px solid var(--line)}
+.brand img{width:92px}
+.title{margin-left:20px;border-left:1px solid var(--line);padding-left:20px}
+small{font-size:10px;letter-spacing:.2em;color:#c5a779}
+h1{margin:0;font:500 21px/1.45 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.1em}
+.controls{gap:5px}
+.material,.group{padding:3px;border-radius:10px;gap:3px;background:#ffffff06;border:1px solid var(--line)}
+.material{margin-right:12px}
+.material button{min-width:80px}
+.material button::before{content:"";border-radius:50%;width:15px;height:15px;background:radial-gradient(circle at 35% 23%,#fff,#bcbdbd 49%,#6a6a6a 93%);box-shadow:inset 0 0 0 1px #ffffff2b}
+.material #gold::before{background:linear-gradient(135deg,#94551b,#ffedbc 34%,#b87422 56%,#edc278)}
+#clay[aria-pressed=true]{background:#ffffff1a;color:white;border-color:var(--line)}
+.scene{margin-left:10px;padding-right:0;color:var(--warm)}
+.icon{padding:0;width:37px}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+main{position:relative;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 48% 47%,#322b25 0,#211f1d 48%,#141515 92%)}
+main.white{background:radial-gradient(ellipse at 48% 47%,#303337,#191b1d 84%)}
 canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
 canvas:active{cursor:grabbing}
-nav{border-top:1px solid var(--line);justify-content:center;gap:20px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
-.group+.group{padding-left:20px;border-left:1px solid var(--line)}
-#hint{position:absolute;margin:0;bottom:14px;right:3vw;pointer-events:none;color:#bda88f;font-size:12px;letter-spacing:.06em;text-shadow:0 1px 4px black}
-#loading{position:absolute;inset:0;display:grid;place-content:center;margin:0;color:var(--gold);pointer-events:none}
-#loading[hidden]{display:none}
-@media(max-width:760px){
- header{gap:12px}.brand img{width:78px}.title{padding-left:12px}h1{font-size:16px}small{letter-spacing:.04em}
- button,.scene{font-size:13px;padding:0 10px}.mode,.group{gap:5px}
- nav{gap:10px}.group+.group{padding-left:10px}
+.readout,.tools,#hint,#loading{position:absolute}
+.readout{left:var(--pad);top:19px;gap:11px;color:var(--dim);font-size:12px;pointer-events:none}
+.readout span{border-left:1px solid #ffffff35;padding-left:12px}
+.readout strong{font-size:14px;letter-spacing:.08em;font-weight:500;color:#e8d8bc}
+.tools{right:var(--pad);top:12px;gap:3px}
+.tools button{background:#141515a6;border-color:#ffffff16}
+.tools button:hover{background:#2a2927}
+.tools button[aria-pressed=true]{color:var(--warm);border-color:#dab06d7d}
+#hint{bottom:13px;text-align:center;width:100%;pointer-events:none;font-size:12px;letter-spacing:.08em;color:#b2aca0;text-shadow:0 1px 4px black}
+#loading{inset:0;display:grid;place-content:center;background:#171717;color:#dcc3a0;margin:0}
+#grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--cols),1fr);grid-template-rows:repeat(var(--rows),1fr)}
+#grid button{align-items:start;justify-content:start;gap:10px;border:0;border-radius:0;box-shadow:inset -1px -1px #f6e5cb1c;padding:14px 18px;color:#e2d8c7;font-size:13px;letter-spacing:.05em}
+#grid button:hover{background:#fff1cf05;box-shadow:inset 0 0 0 1px var(--warm)}
+#grid b{font:12px monospace;letter-spacing:.08em;color:#c4a574}
+#grid svg{margin-left:auto;width:15px;height:15px;color:#b7a992}
+nav{justify-content:center;gap:clamp(12px,2vw,42px);padding:14px var(--pad) max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+nav button{padding:0 clamp(8px,1.1vw,22px);letter-spacing:.05em}
+nav button[aria-pressed=true]{background:#eac589;color:#251b11}
+nav button[data-view=six] svg{width:16px;height:16px}
+#cords{margin-right:8px}
+#cords i{display:flex;align-items:center;width:27px;height:16px;padding:2px;background:#525250;border-radius:12px}
+#cords i:before{content:"";width:12px;height:12px;background:#f2eee8;border-radius:50%}
+#cords[aria-pressed=true] i{background:#e7bd79;justify-content:end}
+#cords[aria-pressed=true] i:before{background:#312313}
+nav .axis{gap:4px}
+@media(max-width:1090px){nav .group button{padding:0 8px}}
+@media(max-width:920px){nav .axis button{padding:0 7px;font-size:13px}}
+@media(max-width:595px) and (max-height:490px){nav .group button{padding:0 5px;font-size:11px}}
+
+.axis .suffix{margin-left:-7px}
+@media(max-width:1030px){#cords{padding:0 6px;margin:0}.scene span{display:none}.material{margin-right:1px}}
+@media(max-width:960px){
+ .title{margin-left:10px;padding-left:10px}.brand img{width:76px}h1{font-size:17px}
+ button,.scene{font-size:13px;padding:0 8px}.material{margin-right:4px}.scene{margin:0;padding-right:0}
+ nav{gap:8px}nav button{padding:0 8px}.axis button{padding:0 10px}
 }
-@media(max-width:550px){
- header{display:grid;grid-template-columns:auto 1fr auto;gap:10px;padding:9px 12px}
- .mode{margin:0;grid-column:1/3;grid-row:2}.scene{grid-area:2/3;padding:0}
- .brand img{width:80px}.title{grid-column:2/4}
- .mode button{line-height:33px;padding:0 15px}
- nav{display:block;padding:10px 12px max(12px,env(safe-area-inset-bottom))}
- nav button{flex:1;padding:0}
- .group+.group{padding-left:0;border:none;margin-top:7px}
- #hint{width:100%;right:0;text-align:center;font-size:11px}
+@media(max-width:780px){
+ header{display:grid;gap:8px;grid-template-columns:1fr auto;padding:9px var(--pad)}
+ .controls{grid-row:2;grid-column:1/-1}.scene{position:absolute;right:var(--pad);top:11px}
+ .material{margin-right:auto}.material button{min-width:63px;padding:0 7px}
+ .controls{gap:3px}
+ nav{flex-direction:column;padding:8px var(--pad) max(10px,env(safe-area-inset-bottom));gap:7px}
+ .group{width:100%;max-width:500px}
+ nav .group button{padding:0;flex:1;min-width:0;font-size:13px}
+ #grid button{padding:9px;gap:5px;font-size:12px}
+ #grid b{font-size:10px}
+ .readout{gap:6px}.readout span{display:none}
+ #hint{font-size:11px}
 }
-@media(max-height:490px){
- header,nav{padding:5px 12px}.brand img{width:73px}small,#hint{display:none}h1{font-size:16px}
- button,.scene{line-height:32px}
+@media(max-width:435px){
+ .brand img{width:65px}.title{padding-left:9px;margin-left:8px}h1{font-size:15px;letter-spacing:.06em}
+ .scene{font-size:12px;top:8px}.scene span,.axis .suffix{display:none}
+ .controls .icon{padding:0;width:32px}
+ .material button{font-size:12px;padding:0 5px;gap:5px;min-width:56px}
+ .material button:before{width:11px;height:11px}
+ #cords{padding:0 4px;font-size:12px;gap:4px}
+ .tools{top:9px}.tools button{min-height:33px}.tools .icon{width:31px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ header,nav{display:flex;flex-direction:row;padding:5px 10px}
+ .title{margin-left:9px;padding-left:9px}h1{font-size:15px}.brand img{width:64px}
+ button,.scene{min-height:31px;font-size:12px}
+ .group button,nav .group button{min-height:30px;padding:0 7px}
+ .group{width:auto}.axis .suffix,small,#hint,.scene span{display:none}
+ .scene{position:static}header{gap:6px}.controls{margin-left:auto}
+ .readout{top:9px}.tools{top:6px}.tools button{min-height:28px}
+ #grid button{padding:6px 10px;font-size:11px}#grid b{font-size:10px}
+}
+@media(max-width:690px) and (max-height:490px) and (orientation:landscape){
+ .brand img{width:52px}.title,.scene{display:none}.material button{min-width:56px}
 }
 </style>
 </head>
-<body>
+<body data-initial="hero">
 <header>
- <a class="brand" href="../../index.html?v=ui26#ep00" title="返回制作台"><img src="../../assets/brand/the-human-game.svg" alt="人间乐园 · THE HUMAN GAME"></a>
- <div class="title"><small>EP00　万界骰庭</small><h1>莫比乌斯衔尾蛇</h1></div>
- <div class="mode"><button id="cords" aria-pressed="true">吊绳</button><button id="clay" aria-pressed="false">白模</button></div>
- <a class="scene" href="./index.html?v=20270102-r23&amp;shot=cSnake">桌边仰视 ↗</a>
+ <div class="identity">
+  <a class="brand" href="../../index.html?v=ui26#ep00" title="返回制作台"><img src="../../assets/brand/the-human-game.svg" alt="人间乐园 · THE HUMAN GAME"></a>
+  <div class="title"><small>EP00　万界骰庭</small><h1>莫比乌斯衔尾蛇</h1></div>
+ </div>
+ <div class="controls">
+  <div class="material" role="group" aria-label="表面材质">
+   <button id="gold" aria-pressed="true">暖金鳞片</button>
+   <button id="clay" aria-pressed="false">白模</button>
+  </div>
+  <button id="cords" aria-pressed="false" title="显示或隐藏吊绳及吊扣">吊绳<i></i></button>
+  <button class="icon" id="save" title="保存当前视图 PNG" aria-label="保存当前视图 PNG"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></button>
+  <button class="icon" id="full" title="全屏" aria-label="全屏" hidden><svg viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></button>
+  <a class="scene" href="./index.html?v=20270102-r24&amp;shot=cSnake"><span>桌边</span>仰视 ↗</a>
+ </div>
 </header>
 <main>
- <canvas aria-label="悬吊金蛇三维模型"></canvas>
- <p id="loading">正在载入金蛇…</p>
- <p id="hint">拖动旋转　滚轮或双指缩放　双击复位</p>
+ <canvas aria-label="可旋转的衔尾蛇三维模型"></canvas>
+ <div id="grid" aria-label="六个正交方向，点击查看单幅" hidden></div>
+ <div class="readout"><strong id="viewName"></strong><span>正交投影</span></div>
+ <div class="tools">
+  <button id="rigFit" hidden>全长</button>
+  <button id="minus" class="icon" aria-label="缩小" title="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button id="plus" class="icon" aria-label="放大" title="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg></button>
+  <button id="reset" class="icon" aria-label="复位" title="复位"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3.7 9a9 9 0 1 1-.2 5"/></svg></button>
+ </div>
+ <div id="hint">拖动旋转　滚轮或双指缩放　双击复位</div>
+ <p id="loading" role="status">正在载入衔尾蛇…</p>
 </main>
 <nav aria-label="模型视角">
- <div class="group"><button data-view="hero">悬吊全貌</button><button data-view="bite">咬合特写</button></div>
- <div class="group"><button data-view="front">正面</button><button data-view="back">背面</button><button data-view="left">左侧</button><button data-view="right">右侧</button><button data-view="top">俯视</button><button data-view="bottom">仰视</button></div>
+ <div class="group">
+  <button data-view="hero">模型全貌</button>
+  <button data-view="far">正面远望</button>
+  <button data-view="bite">咬合特写</button>
+  <button data-view="six"><svg viewBox="0 0 20 20"><path d="M1 4h18v12H1zM7 4v12m6-12v12M1 10h18"/></svg>六视图</button>
+ </div>
+ <div class="group axis"></div>
 </nav>
 <script type="module">
 import * as T from 'three';
 import {RoomEnvironment} from '../../assets/props/vendor/three-r170/environments/RoomEnvironment.js';
 import {OrbitControls} from '../../assets/props/vendor/three-r170/controls/OrbitControls.js';
-import {makeSerpent,section,stands,length} from './serpent.js?v=r23';
+import {makeSerpent,section,stands,standFov,length} from './serpent.js?v=r24';
 
-const canvas=document.querySelector('canvas'),loading=document.querySelector('#loading');
+const $=s=>document.querySelector(s),canvas=$('canvas'),grid=$('#grid'),loading=$('#loading');
 const params=new URLSearchParams(location.search);
+// Front is the long side of the table, facing east. For both plan views
+// screen-right stays +Z. Flip the up axis when looking from underneath.
+const axes=[
+ ['top','顶视图',[0,1,0]],['front','正视图',[-1,0,0]],['back','后视图',[1,0,0]],
+ ['bottom','底视图',[0,-1,0]],['left','左视图',[0,0,-1]],['right','右视图',[0,0,1]]
+];
 const direction=({pos,look})=>pos.map((v,i)=>v-look[i]);
-const views={
- hero:direction(stands.table),bite:direction(stands.bite),
- front:[-1,0,0],back:[1,0,0],left:[0,0,-1],right:[0,0,1],top:[0,1,0],bottom:[0,-1,0]
-};
+const views={hero:direction(stands.table),far:direction(stands.far),bite:direction(stands.bite)};
+for(const [i,[name,label,dir]] of axes.entries()){
+ views[name]=dir;
+ const button=document.createElement('button');
+ button.dataset.view=name;
+ button.innerHTML=label[0]+'<span class="suffix">视图</span>';
+ button.setAttribute('aria-label',label);
+ button.title=label+' · '+(i+1);
+ $('.axis').append(button);
+ const cell=document.createElement('button');
+ cell.dataset.face=name;
+ cell.innerHTML='<b>0'+(i+1)+'</b>'+label+'<svg viewBox="0 0 18 18"><path d="M5 13 13 5m-7 0h7v7"/></svg>';
+ cell.setAttribute('aria-label','单独查看'+label);
+ grid.append(cell);
+}
 const buttons=[...document.querySelectorAll('button[data-view]')];
 function start(){
  const gl=new T.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:true});
  gl.setPixelRatio(Math.min(2,devicePixelRatio));
- gl.toneMapping=T.ACESFilmicToneMapping;gl.toneMappingExposure=.88;
- const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.01,24);
+ gl.toneMapping=T.ACESFilmicToneMapping;
+ gl.toneMappingExposure=.86;
+ gl.autoClear=false;
+ gl.shadowMap.enabled=true;
+ gl.shadowMap.type=T.PCFSoftShadowMap;
+ gl.shadowMap.autoUpdate=false;
+ const scene=new T.Scene(),ortho=new T.OrthographicCamera(-1,1,1,-1,.01,25);
+ const perspective=new T.PerspectiveCamera(30,1,.083,204);
+ let camera=ortho;
  const env=new RoomEnvironment(),pm=new T.PMREMGenerator(gl);
- scene.environment=pm.fromScene(env,.033).texture;
- scene.environmentIntensity=.49;env.dispose();pm.dispose();
+ scene.environment=pm.fromScene(env,.038).texture;
+ scene.environmentIntensity=.45;env.dispose();pm.dispose();
  const pendant=makeSerpent(),rig=pendant.getObjectByName('两侧悬挂');
- scene.add(pendant,new T.HemisphereLight(0xffefdc,0xbba3a1,.49));
- for(const [v,c,i] of [[[-3,4,2],0xfff1d5,1.87],[[1.3,1,-3],0xffdfbc,1.7],[[4,1.5,2],0xd8edff,.62]]){
-  const light=new T.DirectionalLight(c,i);
-  light.position.set(...v);scene.add(light);
+ scene.add(pendant,new T.HemisphereLight(0xfff6e9,0xe4eafa,.30));
+ // A soft key above the shields and a cool return below the belly.
+ // Both materials use the same geometry, lights and projection.
+ function light(x,y,z,color,power){
+  const lamp=new T.DirectionalLight(color,power);
+  lamp.position.set(x,y,z);scene.add(lamp);return lamp;
  }
- const clay=new T.MeshStandardMaterial({color:0xbdbdbd,roughness:.83});
- const cords=document.querySelector('#cords'),white=document.querySelector('#clay');
- const draw=()=>gl.render(scene,camera);
- let active,controls;
- function syncButtons(){
-  cords.setAttribute('aria-pressed',String(rig.visible));
-  white.setAttribute('aria-pressed',String(!!scene.overrideMaterial));
- }
- cords.onclick=()=>{rig.visible=!rig.visible;syncButtons();draw()};
- white.onclick=()=>{scene.overrideMaterial=scene.overrideMaterial?null:clay;syncButtons();draw()};
- if(params.get('white')==='1')scene.overrideMaterial=clay;
-
- // Project the spine with a margin for its cross section, even between
- // presets. Retain manual zoom and pan when reframing a diagonal view.
- const centre=new T.Vector3(),sample=Array.from({length:256},(_,i)=>{
-  const s=length*i/256,{p,width}=section(s);
-  return {p,r:(s<.22||length-s<.117) ? .122 : width};
+ const key=light(-3.1,4.7,2.3,0xfff0de,1.92);
+ key.castShadow=true;
+ Object.assign(key.shadow.camera,{left:-1.65,right:1.65,top:1.65,bottom:-1.65,near:.1,far:10});
+ key.shadow.camera.updateProjectionMatrix();
+ key.shadow.mapSize.set(2048,2048);key.shadow.normalBias=.0013;key.shadow.bias=-.00014;
+ light(1.4,1.2,-3,0xffe7c3,1.39);
+ light(4,1.5,2,0xe0edff,.53);
+ light(1,-3.6,-1.8,0xe6efff,1.27);
+ const clay=new T.MeshStandardMaterial({color:0xc6c6c6,roughness:.84});
+ const cords=$('#cords'),white=$('#clay'),gold=$('#gold');
+ let active,controls,fitRig=false,gridCols=2;
+ const rigCentre=new T.Box3().setFromObject(pendant,true).getCenter(new T.Vector3());
+ // Only the snake has to fit the frame. The suspension goes up to the roof.
+ const spine=Array.from({length:320},(_,i)=>{
+  const s=length*i/320,{p,width}=section(s);
+  return {p,r:(s<.24||length-s<.125) ? .122 : width};
  });
- function fit(){
-  const w=canvas.clientWidth,h=canvas.clientHeight;
-  if(!w||!h)return;
-
-  const ratio=w/h;
-  let half=active==='bite'?Math.max(.175,.315/ratio):.435;
-  if(active!=='bite'){
-   const across=new T.Vector3(1,0,0).applyQuaternion(camera.quaternion);
-   const up=new T.Vector3(0,1,0).applyQuaternion(camera.quaternion);
-   const offset=new T.Vector3();
-   for(const {p,r} of sample){
-    offset.subVectors(p,centre);
-    half=Math.max(half,(Math.abs(offset.dot(across))+r)*1.065/ratio,(Math.abs(offset.dot(up))+r)*1.065);
-   }
-  }
-  Object.assign(camera,{left:-half*ratio,right:half*ratio,top:half,bottom:-half});
-  camera.updateProjectionMatrix();draw();
- }
- function select(name){
-  controls?.dispose();
-  active=name;
-  for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.view===active));
+ const right=new T.Vector3(),up=new T.Vector3();
+ function pose(cam,name){
   const dir=new T.Vector3(...views[name]).normalize();
   const target=name==='bite'?section(.066).p:new T.Vector3();
-  centre.copy(target);camera.position.copy(target).addScaledVector(dir,10);
-  camera.up.set(0,1,0);
-  if(Math.abs(dir.y)===1)camera.up.set(dir.y,0,0);
-  camera.zoom=1;
-  camera.lookAt(target);
-  controls=new OrbitControls(camera,canvas);
-  controls.target.copy(target);controls.minZoom=.32;controls.maxZoom=14;
-  controls.update();controls.addEventListener('change',fit);
-  rig.visible=name==='hero';
-  fit();syncButtons();
+  // Use the exact eye and sight line of the hall, in pendant coordinates.
+  if(cam.isPerspectiveCamera)cam.position.fromArray(views.far);
+  else cam.position.copy(target).addScaledVector(dir,10);
+  if(Math.abs(dir.y)===1)cam.up.set(dir.y,0,0);else cam.up.set(0,1,0);
+  cam.zoom=1;cam.lookAt(target);
+  return target;
  }
- canvas.ondblclick=()=>select(active);
+ function frame(cam,w,h,name,margin){
+  const ratio=w/h;
+  if(cam.isPerspectiveCamera){
+   cam.aspect=ratio;
+   cam.fov=standFov(stands.far,ratio,1,Math.min(1,Math.max(.52,(h-184)/(h*.73))));
+   cam.updateProjectionMatrix();return;
+  }
+  let half=name==='bite'?Math.max(.18,.316/ratio):.001;
+  if(fitRig){
+   // The ceiling anchors and the body fit inside this sphere at any yaw.
+   half=4.5*Math.max(1,1/ratio);
+  }else if(name!=='bite'){
+   right.set(1,0,0).applyQuaternion(cam.quaternion);
+   up.set(0,1,0).applyQuaternion(cam.quaternion);
+   for(const {p,r} of spine){
+    half=Math.max(half,(Math.abs(p.dot(right))+r)*margin/ratio,(Math.abs(p.dot(up))+r)*margin);
+   }
+  }
+  Object.assign(cam,{left:-half*ratio,right:half*ratio,top:half,bottom:-half});
+  cam.updateProjectionMatrix();
+ }
+ const cameras=axes.map(([name])=>{
+  const cam=camera.clone();pose(cam,name);return cam;
+ });
+ function draw(){
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  if(!w||!h)return;
+  gl.setViewport(0,0,w,h);gl.clear();
+  if(active==='six'){
+   const cw=w/gridCols,ch=h/(6/gridCols),bar=Math.min(33,ch*.17);
+   for(const [i,cam] of cameras.entries()){
+    const bh=ch-bar;
+    gl.setViewport(i%gridCols*cw,h-(Math.floor(i/gridCols)+1)*ch,cw,bh);
+    frame(cam,cw,bh,axes[i][0],1.14);
+    gl.render(scene,cam);
+   }
+  }else{
+   frame(camera,w,h,active,w<600?1.11:1.145);gl.render(scene,camera);
+  }
+ }
+ function size(){
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  gridCols=w/h>1.85?3:2;
+  grid.style.setProperty('--cols',gridCols);grid.style.setProperty('--rows',6/gridCols);
+  gl.setSize(w,h,false);draw();
+ }
+ function setMaterial(isWhite){
+  scene.overrideMaterial=isWhite?clay:null;
+  $('main').classList.toggle('white',isWhite);
+  white.setAttribute('aria-pressed',String(isWhite));
+  gold.setAttribute('aria-pressed',String(!isWhite));
+  if(active)draw();
+ }
+ function setRig(show){
+  rig.visible=show;
+  cords.setAttribute('aria-pressed',String(show));
+  $('#rigFit').hidden=!show;
+  gl.shadowMap.needsUpdate=true;
+ }
+ function select(name,fullLength=false){
+  controls?.dispose();controls=null;active=name;
+  const six=name==='six';
+  if(six)$('.scene').href=$('.scene').href.split('&stand=')[0];
+  for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.view===name));
+  grid.hidden=!six;canvas.setAttribute('aria-hidden',String(six));
+  for(const el of ['.tools','.readout','#hint'])$(el).hidden=six;
+  fitRig=!six&&rig.visible&&fullLength;
+  $('#rigFit').textContent=fitRig?'蛇身':'全长';
+  $('#rigFit').setAttribute('aria-pressed',String(fitRig));
+  if(!six){
+   const label=fitRig?'悬吊全长':buttons.find(b=>b.dataset.view===name).textContent;
+   $('#viewName').textContent=label;
+   camera=name==='far'&&!fitRig?perspective:ortho;
+   $('.readout span').textContent=camera.isPerspectiveCamera?'透视投影':'正交投影';
+   $('#hint').textContent=camera.isPerspectiveCamera?'初始眼高 1.63 米　距桌心 6.32 米　仰角 20.2°':'拖动旋转　滚轮或双指缩放　双击复位';
+   $('.scene').href=$('.scene').href.split('&stand=')[0]+(camera.isPerspectiveCamera?'&stand=far':'');
+   const centre=pose(camera,name);
+   if(fitRig){camera.position.sub(centre).add(rigCentre);centre.copy(rigCentre)}
+   controls=new OrbitControls(camera,canvas);
+   controls.target.copy(centre);controls.minZoom=.32;controls.maxZoom=14;controls.minDistance=.5;controls.maxDistance=30;
+   controls.update();controls.addEventListener('change',()=>{
+    $('#viewName').textContent=camera.position.clone().sub(controls.target).normalize()
+     .dot(new T.Vector3(...views[active]).normalize())<.99999?'自由视角':label;
+    draw();
+   });
+  }
+  draw();
+ }
+ // Copy the on-screen render without the toolbar. Label each tile in
+ // overview mode so a saved board can be read without the viewer.
+ function save(){
+  draw();
+  const output=document.createElement('canvas'),ctx=output.getContext('2d');
+  const w=output.width=canvas.width,h=output.height=canvas.height;
+  const paper=!!scene.overrideMaterial;
+  ctx.fillStyle=paper?'#232629':'#201e1b';ctx.fillRect(0,0,w,h);
+  ctx.drawImage(canvas,0,0);
+  if(active==='six'){
+   const cw=w/gridCols,ch=h/(6/gridCols),unit=Math.min(cw/13,ch/9,17*gl.getPixelRatio());
+   ctx.font='500 '+unit+'px system-ui,sans-serif';
+   for(const [i,[,label]] of axes.entries()){
+    const x=i%gridCols*cw,y=Math.floor(i/gridCols)*ch;
+    ctx.strokeStyle='#ffffff20';ctx.strokeRect(x,y,cw,ch);
+    ctx.fillStyle='#f1dcb7';ctx.fillText('0'+(i+1)+'   '+label,x+unit,y+1.45*unit);
+   }
+  }
+  output.toBlob(blob=>{
+   if(!blob)return;
+   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+   a.download='Ouroboros-'+(paper?'white':'gold')+'-'+active+'.png';a.click();
+   setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  });
+ }
+ gold.onclick=()=>setMaterial(false);
+ white.onclick=()=>setMaterial(true);
+ cords.onclick=()=>{
+  setRig(!rig.visible);
+  if(fitRig)select(active);else draw();
+ };
+ $('#rigFit').onclick=()=>select(active,!fitRig);
+ for(const id of ['minus','plus'])$('#'+id).onclick=()=>{
+  camera.zoom=T.MathUtils.clamp(camera.zoom*(id==='plus'?1.25:.8),controls.minZoom,controls.maxZoom);draw();
+ };
+ $('#save').onclick=save;
+ $('#reset').onclick=canvas.ondblclick=()=>select(active);
+ const full=$('#full');
+ full.hidden=!document.fullscreenEnabled;
+ full.onclick=async()=>{
+  try{
+   if(document.fullscreenElement)await document.exitFullscreen();
+   else await document.documentElement.requestFullscreen();
+  }catch{full.hidden=true}
+ };
+ document.addEventListener('fullscreenchange',()=>{
+  full.title=document.fullscreenElement?'退出全屏':'全屏';full.setAttribute('aria-label',full.title);
+ });
  for(const b of buttons)b.onclick=()=>select(b.dataset.view);
+ for(const b of grid.children)b.onclick=()=>select(b.dataset.face);
+ addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+  if(/^[1-6]$/.test(e.key))select(axes[Number(e.key)-1][0]);
+  if(e.key==='0')select('six');
+  if(e.code==='KeyR')cords.click();
+  if(e.code==='KeyB')setMaterial(!scene.overrideMaterial);
+ });
+ const initial=params.get('view')||document.body.dataset.initial;
  gl.setSize(canvas.clientWidth,canvas.clientHeight,false);
- select(Object.hasOwn(views,params.get('view'))?params.get('view'):'hero');
- new ResizeObserver(()=>{gl.setSize(canvas.clientWidth,canvas.clientHeight,false);fit()}).observe(canvas);
+ setRig(params.get('cords')==='1');
+ setMaterial(params.get('white')==='1');
+ gridCols=canvas.clientWidth/canvas.clientHeight>1.85?3:2;
+ grid.style.setProperty('--cols',gridCols);grid.style.setProperty('--rows',6/gridCols);
+ select(initial==='six'||Object.hasOwn(views,initial)?initial:'hero');
+ new ResizeObserver(size).observe(canvas);
  loading.hidden=true;
+ canvas.addEventListener('webglcontextlost',e=>{
+  e.preventDefault();loading.hidden=false;loading.textContent='图形上下文中断，请重新载入页面。';
+ });
+ canvas.addEventListener('webglcontextrestored',()=>{gl.shadowMap.needsUpdate=true;size();loading.hidden=true});
 }
 try{start()}catch(e){loading.textContent='模型未能载入，请使用支持 WebGL 2 的浏览器。';console.error(e)}
 </script>

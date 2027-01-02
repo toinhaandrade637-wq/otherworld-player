@@ -1,5 +1,10 @@
 # 版本记录
 
+## 2027-01-02 · 万界骰庭 R24 · 衔尾蛇六视图
+
+- [单体模型](episodes/ep00/serpent.html?v=20270102-r24)可切换暖金鳞片、白模和吊绳。[六视图](episodes/ep00/serpent.html?v=20270102-r24&view=six)按顶、正、后、底、左、右排列。
+- 调整两圈开口、圆身和收尾，区分水平正视和站在[长桌远处仰望](episodes/ep00/index.html?v=20270102-r24&shot=cSnake&stand=far)的画面。[尺寸与复测记录](episodes/ep00/README.md)
+
 ## 2027-01-02 · 万界骰庭 R23 · 从桌边仰望衔尾蛇
 
 - [桌边仰视](episodes/ep00/index.html?v=20270102-r23&shot=cSnake)和[远望](episodes/ep00/index.html?v=20270102-r23&shot=cSnake&stand=far)均从站立视高取景。两圈同尺寸，左低右高，吊点高差约 40 厘米。调整金鳞、腹甲、单首咬合和翻面弧线。
