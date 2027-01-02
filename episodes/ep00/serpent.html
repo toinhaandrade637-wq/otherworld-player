@@ -131,7 +131,7 @@ nav .group:first-child button:is([data-view=oblique],[data-view=opposite]){flex-
   <button id="cords" aria-pressed="false" title="显示或隐藏吊绳及吊扣">吊绳<i></i></button>
   <button class="icon" id="save" title="保存当前视图 PNG" aria-label="保存当前视图 PNG"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></button>
   <button class="icon" id="full" title="全屏" aria-label="全屏" hidden><svg viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></button>
-  <a class="scene" href="./index.html?v=20270102-r30&amp;shot=cSnake"><span>桌边</span>仰视 ↗</a>
+  <a class="scene" href="./index.html?v=20270103-r31&amp;shot=cSnake"><span>桌边</span>仰视 ↗</a>
  </div>
 </header>
 <main>
@@ -162,7 +162,7 @@ nav .group:first-child button:is([data-view=oblique],[data-view=opposite]){flex-
 import * as T from 'three';
 import {RoomEnvironment} from '../../assets/props/vendor/three-r170/environments/RoomEnvironment.js';
 import {OrbitControls} from '../../assets/props/vendor/three-r170/controls/OrbitControls.js';
-import {makeSerpent,section,stands,standFov,length} from './serpent.js?v=r30';
+import {makeSerpent,section,stands,standFov,length} from './serpent.js?v=r31';
 
 const $=s=>document.querySelector(s),canvas=$('canvas'),grid=$('#grid'),loading=$('#loading');
 const params=new URLSearchParams(location.search);
@@ -174,7 +174,7 @@ const axes=[
 ];
 const direction=({pos,look})=>pos.map((v,i)=>v-look[i]);
 const sightlines={far:stands.far,opposite:stands.back};
-const views={opposite:direction(stands.back),oblique:[-8.08068,3.35887,-4.83948],hero:direction(stands.table),far:direction(stands.far),bite:direction(stands.bite)};
+const views={opposite:direction(stands.back),oblique:[-3,-4,8],hero:direction(stands.table),far:direction(stands.far),bite:direction(stands.bite)};
 for(const [i,[name,label,dir]] of axes.entries()){
  views[name]=dir;
  const button=document.createElement('button');
@@ -248,7 +248,7 @@ function start(){
    cam.fov=standFov(sightlines[name],ratio,1,Math.min(1,Math.max(.52,(h-184)/(h*.73))));
    cam.updateProjectionMatrix();return;
   }
-  let half=name==='bite'?Math.max(.18,.316/ratio):.001;
+  let half=name==='bite'?Math.max(.227,.36/ratio):.001;
   if(fitRig){
    // The ceiling anchors and the body fit inside this sphere at any yaw.
    half=4.5*Math.max(1,1/ratio);

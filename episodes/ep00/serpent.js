@@ -10,18 +10,33 @@ const ease=(x,a,b)=>T.MathUtils.smoothstep(x,a,b);
 const rows=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n,i));
 
 // From the entrance (+Z), +X is the right side of the short end.
-// The span, both drops and the bite share this frame in both halls.
-const bite=1.094;
-// Rotate the complete sculpture in its own frame. The drops, sockets
-// and ceiling plates stay plumb in the room, even in the reduced set.
-const mount=new T.Quaternion().setFromEuler(new T.Euler(0,-3*PI/180,11.5*PI/180,'XYZ'));
-export const along=V(1,0,0).applyQuaternion(mount);
-export const vertical=V(0,1,0).applyQuaternion(mount);
-// Both existing ceiling mounts use the same local origin. Raise the body
-// inside the mount to preserve clearance under the lower loop.
+// A sweep about the table's short axis, with two banks and a lifted return.
+// Angle zero is the near pass through the waist. The return runs behind it.
+const bite=2.22;
+export const along=V(1,0,0),vertical=V(0,1,0);
 const lift=.18;
 export const hallY=3.96+lift,stageY=3.13+lift;
-const jaw=V(.965,.492,.341).applyQuaternion(mount);
+// Periodic centreline in metres. In each row: XYZ sine, XYZ cosine.
+// The lobes have different banks. Their front/back and up/down extrema
+// occur at different stations so the returns do not collapse edge-on.
+const sweep=[
+ [1.190312092, 0.269377983, 0.066605876, 0.007010217, -0.066070943, 0.043360667],
+ [-0.059159453, 0.523288729, 0.541474398, -0.022664052, -0.082378602, 0.127622286],
+ [-0.136525941, -0.046394761, 0.013032535, -0.010961145, -0.052838154, 0.096292818],
+ [0.005967100, 0.052733413, -0.009731584, -0.009912059, 0.007527317, 0.004316485],
+ [-0.035705336, -0.015538242, 0.025363590, -0.002723659, -0.023367405, -0.002384144],
+ [0.000479494, 0.003362822, -0.002034972, 0.007928521, 0.002501166, -0.009048061],
+ [0.001267948, -0.012199100, -0.003833501, 0.005314043, 0.011113337, 0.015710793]
+];
+function centre(a,out=V()){
+ out.set(0,0,0);
+ for(let i=0;i<sweep.length;i++){
+  const [x,y,z,X,Y,Z]=sweep[i],s=sin((i+1)*a),c=cos((i+1)*a);
+  out.x+=x*s+X*c;out.y+=y*s+Y*c;out.z+=z*s+Z*c;
+ }
+ return out;
+}
+const jaw=centre(bite);
 
 // Pairs of half-frame slopes keep the same standing mark and sightline on
 // landscape and portrait screens. The last mark frames only the mouth.
@@ -34,37 +49,14 @@ export const stands={
  back:mark('对侧',-.08,-10.65,hallY,.174,.11),
  far:mark('远望',.264,6.32,hallY,.296,.18),
  hall:mark('厅内全景',0,9.85,2.85,.464,.358),
- bite:mark('咬合特写',jaw.x+.102,jaw.z+2.809,hallY+jaw.y,.122,.081,jaw.x,jaw.z)
+ bite:mark('咬合特写',jaw.x-.48,jaw.z+3.82,hallY+jaw.y,.096,.073,jaw.x,jaw.z)
 };
 export function standFov(stand,aspect,clearWidth=1,clearHeight=1){
  return Math.atan(max(stand.tall/clearHeight,stand.wide/(aspect*clearWidth)))*360/PI;
 }
 
-// A single periodic spine in 3D. Each row is [sin XYZ, cos XYZ] in metres.
-// Stagger the peaks of height and depth to open up the end-on arcs.
-// Keep the paired lobes equal in reach and let the two runs cross in air.
-const harmonics=[
- [1.23250367,.08980874,.02413223,-.02693260,.01165003,.04027828],
- [-.05435221,.47844780,.43963440,.02367302,.03807298,.03822715],
- [-.14146253,-.06466088,.08281568,.00275600,-.02590835,.03983337],
- [-.01192138,.00979137,.00967961,.00173760,.00873786,.02686146],
- [-.04952666,-.03097325,.01556098,-.00559394,.00288942,.02785699],
- [.00777201,-.01422513,-.01772167,-.01928218,-.01506655,-.00334343],
- [.00167322,.00097592,-.00651080,.00040783,-.01003588,.00549271],
- [.00697882,-.00643212,-.00876882,.00039141,.00085097,.00534473],
- [.00595157,.00760797,-.00490129,-.00118383,-.00022721,.00614134],
-];
 class Spine extends T.Curve {
- getPoint(t,out=V()){
-  const a=bite-t*tau;
-  let x=0,y=0,z=0;
-  for(let i=0;i<harmonics.length;i++){
-   const [sx,sy,sz,cx,cy,cz]=harmonics[i];
-   const s=sin((i+1)*a),c=cos((i+1)*a);
-   x+=sx*s+cx*c;y+=sy*s+cy*c;z+=sz*s+cz*c;
-  }
-  return out.set(x,y,z).applyQuaternion(mount);
- }
+ getPoint(t,out=V()){return centre(bite-t*tau,out)}
 }
 const path=new Spine();
 path.arcLengthDivisions=1024;
@@ -76,7 +68,7 @@ export const length=path.getLength();
 const divisions=path.arcLengthDivisions;
 const direction=t=>path.getPoint(t+.00001).sub(path.getPoint(t-.00001)).normalize();
 const tangents=rows(divisions,direction);
-const axes=[V().crossVectors(vertical,tangents[0]).normalize().applyAxisAngle(tangents[0],-1.225)];
+const axes=[V().crossVectors(V(-.18,.46,.785),tangents[0]).normalize().applyAxisAngle(tangents[0],-.26)];
 const step=new T.Quaternion();
 for(let i=1;i<=divisions;i++){
  step.setFromUnitVectors(tangents[i-1],tangents[i]);
@@ -90,26 +82,29 @@ export function section(s){
  const p=path.getPoint(t),tangent=direction(t);
  const j=Math.min(divisions,Math.round(t*divisions));
  // Roll in one direction. The tips remain quiet where the teeth meet.
- const progress=.37*ease(u,.015,.231)+.43*ease(u,.09,.648)+.2*ease(u,.404,.891);
+ const progress=.385*ease(u,.141,.401)+.24*ease(u,.24,.727)+.375*ease(u,.632,.906);
  const w=axes[j].clone().applyQuaternion(step.setFromUnitVectors(tangents[j],tangent))
   .applyAxisAngle(tangent,u<0?halfTurn-PI:halfTurn*progress);
  const n=V().crossVectors(tangent,w);
  const point=(x,y)=>p.clone().addScaledVector(w,x).addScaledVector(n,y);
- // The neck fills gradually behind the cheek. Preserve a round trunk
- // through the crossover, then draw the last bend into the bite.
+ // Flare out behind the cheek. Draw the last bend back into the bite.
  const shoulder=ease(u,.009,.032),broad=ease(u,.022,.062);
  const swell=ease(u,.058,.155)*(1-ease(u,.762,.938));
  const muscle=swell*(.004-.0006*p.dot(along)+.0035*cos(2*tau*(u-.184)));
  const taper=ease(u,.821,.97),tail=ease(u,.935,.989);
- // Keep the trunk nearly circular. Only the short section by the jaws
- // narrows to fit the bite. The dorsal and ventral rows carry the twist.
- const width=.0445+.0185*shoulder+.011*broad+muscle-.005*taper-.0245*tail;
- const depth=.031+.025*shoulder+.0165*broad+muscle-.005*taper-.0365*tail;
+ // Broad, convex shoulders and a narrow flank reveal the half-turn in silhouette.
+ // Fade out the bank near the neck so that the taper still fits between the teeth.
+ const bank=ease(u,.046,.14)*(1-ease(u,.82,.936));
+ const width=.0445+.0185*shoulder+.011*broad+muscle-.005*taper-.0245*tail+.041*bank;
+ const depth=.031+.025*shoulder+.0165*broad+muscle-.005*taper-.0365*tail-.026*bank;
  return {p,tangent,w,n,point,width,depth};
 }
 
 function shell(f,a,offset=0){
- const x=cos(a),y=sin(a);
+ // Keep a convex belly on the wider part of the sweep. The cheek
+ // and tail are elliptical at the bite.
+ const flat=ease(f.width,.082,.116);
+ const x=cos(a),y=sin(a)*(1+.26*flat*cos(a)**2);
  return f.point((f.width+offset)*x,(f.depth+offset)*y);
 }
 
@@ -175,7 +170,7 @@ export function ribbon(compact=false){
   const other=crossings[p.distanceToSquared(crossings[0])<p.distanceToSquared(crossings[1])?1:0];
   dir.subVectors(other,p);
   const d=dir.length(),face=max(0,dir.dot(normal.fromBufferAttribute(normals,i))/d);
-  const shadow=.79*face*Math.exp(-8*d*d)*max(0,1-abs(p.dot(along))/.61);
+  const shadow=.87*face*Math.exp(-5.5*d*d)*max(0,1-abs(p.dot(along))/.64);
   rgb[3*i]=1-.94*shadow;rgb[3*i+1]=rgb[3*i+2]=1-shadow;
  }
  g.setAttribute('color',new T.BufferAttribute(rgb,3));
@@ -435,12 +430,12 @@ function head(parts,m,compact){
  }
 }
 
-// Two independent vertical drops flank the sculpture. Keep the swept
-// throat and crossover free of strings, including in the overhead shot.
-export const suspension=[-1.51,1.462].map(angle=>{
- const u=path.getLengths()[Math.round(((bite-angle)/tau+1)%1*path.arcLengthDivisions)]/length;
+// One vertical suspension on each outer turn, clear of the mouth.
+// Their projected span passes through the estimated balance point of the sweep.
+export const suspension=[-1.799,1.465].map(angle=>{
+ const u=path.getLengths()[Math.round(((bite-angle)/tau+1)%1*divisions)]/length;
  const f=section(u*length);
- const bearing=V(Math.sign(angle)*.16,1,0);
+ const bearing=V(0,1,0);
  const surface=rows(180,v=>shell(f,v*tau,.0025)).reduce((a,b)=>a.dot(bearing)>b.dot(bearing)?a:b);
  return {u,surface};
 });
@@ -498,7 +493,7 @@ function hangers(parent,m,height){
   stem(m.base,.028,.072,.008,.0046);
   stem(m.gold,.031,.042,.009,.007);
   for(const t of [.035,.042,.056,.065])stem(m.edge,t,t+.002,.0098-(t-.035)*.14);
-  stem(cord,.068,reach,.0075);
+  stem(cord,.068,reach,.0062);
   stem(m.gold,reach-.095,reach-.04,.013,.061);
   stem(m.edge,reach-.046,reach-.028,.068,.076);
   stem(m.umber,reach-.029,reach,.083);
@@ -518,8 +513,24 @@ export function makeSerpent({compact=false,scale=1,drop=7.32,centred=false}={}){
  const trunk=new T.Mesh(ribbon(compact),materials.scales);
  trunk.name='单面半扭转 · 鳞身';trunk.castShadow=trunk.receiveShadow=true;
  snake.add(trunk);
+ // A narrow, rolled edge follows the two lips of the twisted strip.
+ // Both runs belong to one boundary. Follow each station twice, indexing
+ // the opposite lip on lap two. Leave the last few cm under the head.
+ const bevels=parts(snake);
+ for(const side of [-1,1]){
+  const band=rows(compact?160:288,v=>{
+   const s=.186+v*(length-.265),f=section(s);
+   const fringe=.15+.85*ease(v,0,.052)*(1-ease(v,.902,1));
+   return rows(compact?6:8,j=>{
+    const t=tau*j;
+    return f.point(side*(f.width+fringe*(.0032*cos(t)-.001)),side*fringe*.0062*sin(t));
+   });
+  });
+  bevels.add(materials.edge,loft(band));
+ }
+ bevels.finish();
  // Inspection views orbit the centre of the sculpture. Installed instances
- // keep the original room anchor and both fittings flush with the ceiling.
+ // keep the room anchor and both fittings flush with the ceiling.
  const rise=centred?0:lift;
  snake.position.y=rig.position.y=rise/scale;
  hangers(rig,materials,(drop-lift)/scale);

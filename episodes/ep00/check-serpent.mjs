@@ -15,52 +15,87 @@ assert(start.w.dot(end.w)<-.99999&&start.n.dot(end.n)<-.99999,'衔接处未转�
 // less than 1/15th of a lap apart when measuring the two crossing runs.
 const N=2400,frames=Array.from({length:N},(_,i)=>section(i*length/N));
 let clearance=Infinity,curvature=0,roll=0;
-const transport=new T.Quaternion();
+const transport=new T.Quaternion(),transported=start.w.clone();
 for(const [i,a] of frames.entries()){
  // Use the final frame at the seam. Its axes are reversed after a half-turn.
  const b=frames[i+1]??end;
  const carried=a.w.clone().applyQuaternion(transport.setFromUnitVectors(a.tangent,b.tangent));
+ transported.applyQuaternion(transport);
  const delta=Math.atan2(V().crossVectors(carried,b.w).dot(b.tangent),carried.dot(b.w));
  assert(delta>=-1e-6&&delta<.01,'蛇身有回扭或突转');
  roll+=delta;
  curvature=Math.max(curvature,a.tangent.angleTo(b.tangent)/a.p.distanceTo(b.p));
  assert(a.width>=a.depth&&a.depth>0);
- if(i/N>=.11&&i/N<=.81)assert(a.depth/a.width>.96,'主干压扁');
+ if(i/N>=.15&&i/N<=.81)assert(a.width>2*a.depth&&a.width<2.6*a.depth,'主干未保留宽背和窄侧');
  assert(a.tangent.angleTo(b.tangent)*a.width<a.p.distanceTo(b.p),'弯曲半径小于横截面');
  for(let k=i+N/15;k<Math.min(N,i+N-N/15);k++){
   const f=frames[k];
   clearance=Math.min(clearance,a.p.distanceTo(f.p)-a.width-f.width);
  }
 }
-// The tighter weave must still leave 30 mm beyond two circumscribed
-// radii. This includes the small strip interpolation error in compact mode.
+// A non-planar closed spine also rotates the transported frame. Remove
+// that contribution before counting the intentional half-twist.
+const phase=Math.atan2(V().crossVectors(transported,start.w).dot(start.tangent),transported.dot(start.w));
+assert(Math.abs(roll-phase-Math.PI)<1e-3,'半扭转圈数异常');
 assert(curvature<3.1,'外圈或交叉转弯过急');
-assert(roll>Math.PI*.8&&roll<Math.PI*1.2,'转动圈数异常');
-console.log('最大曲率 %s /m',curvature.toFixed(3));
-assert(clearance>.03,'交叉处间隔不足');
+assert(clearance>.125,'交叉净距不足');
+const waist=frames.filter((f,i)=>f.p.x*frames[(i+1)%N].p.x<0).sort((a,b)=>b.p.z-a.p.z);
+assert.equal(waist.length,2);
+const [near,far]=waist;
+assert(near.p.z-far.p.z>.35 && far.p.y-near.p.y>.14,'交叉未前低后高');
+assert(near.tangent.x*far.tangent.x<0,'两段应从相反方向穿过中线');
+assert(start.p.x>.8 && start.p.y<-.16 && start.p.z<-.36,'咬合点应在右圈下行回弯');
 assert.equal(suspension.length,2);
 const [left,right]=suspension.map(s=>s.surface);
-// The entrance looks down the table from +Z. Testing only the model's
-// own axis would also pass if the whole pendant were hung lengthwise.
 assert(left.x<-1.24&&right.x>1.24&&Math.max(Math.abs(left.z),Math.abs(right.z))<.2,'吊点应横跨桌宽');
 assert(stands.table.pos[2]>3.05&&stands.far.pos[2]>stands.table.pos[2]&&stands.back.pos[2]<0,'桌边与对侧机位反向');
-assert(left.dot(along)<-1.24&&right.dot(along)>1.24,'吊索应分别落在两圈外端');
-assert(right.y-left.y>.87&&right.y-left.y<1.12,'左低右高，吊点高差不足或过大');
+assert(left.dot(along)<-1.24&&right.dot(along)>1.24,'两根吊索应分别落在两圈外端');
+assert(right.y-left.y>.45&&right.y-left.y<.65,'外侧吊点高差异常');
 const across=V().crossVectors(along,vertical);
 for(const sign of [-1,1]){
  const half=frames.map(f=>f.p).filter(p=>sign*p.dot(along)>0);
  const span=Math.max(...half.map(p=>sign*p.dot(along)));
- const depths=half.map(p=>p.dot(across));
- assert(Math.abs(span-1.331)<.001&&Math.abs(Math.max(...depths)-Math.min(...depths)-.95)<.001,'两圈的跨度或进深不一致');
+ const depths=half.map(p=>p.dot(across)),depth=Math.max(...depths)-Math.min(...depths);
+ assert(Math.abs(span-1.3)<.02&&depth>1.08&&depth<1.21,'两圈的跨度或进深异常');
 }
-for(const {surface} of suspension){
- const cable=new T.Line3(surface.clone().setY(surface.y+.068),surface.clone().setY(11.28-hallY));
- for(const f of frames){
-  const gap=cable.closestPointToPoint(f.p,true,V()).distanceTo(f.p)-f.width-.0075;
-  assert(gap>.035,'吊绳碰到蛇身');
+// Approximate a uniform casting by section area, bracketing the extra
+// material at the head. Its mass centre should hang below the support axis.
+const axis=new T.Line3(left.clone().setY(0),right.clone().setY(0));
+for(const extra of [0,.005,.01]){
+ const mass=V();let total=0;
+ for(const [i,f] of frames.entries()){
+  const slice=f.width*f.depth+(i/N<.042?extra:0);
+  mass.addScaledVector(f.p,slice);total+=slice;
+ }
+ mass.divideScalar(total);
+ const xy=mass.clone().setY(0),u=axis.closestPointToPointParameter(xy,true);
+ assert(u>.4&&u<.6&&xy.distanceTo(axis.at(u,V()))<.018,'重心偏离双吊点');
+ assert(mass.y+.2<T.MathUtils.lerp(left.y,right.y,u),'重心高于支点');
+}
+// Check the actual swept mesh at both resolutions. Include face interiors,
+// edges and the origin of the upward ray just above each metal connector.
+function checkCords(body){
+ const tri=new T.Triangle(),hit=V();
+ for(const {surface} of suspension){
+  const start=surface.clone().addScaledVector(vertical,.068),ray=new T.Ray(start,vertical);
+  let d2=Infinity;
+  body.traverse(o=>{
+   if(!o.isMesh)return;
+   const {attributes:{position},index}=o.geometry;
+   for(let i=0;i<index.count;i+=3){
+    tri.setFromAttributeAndIndices(position,index.getX(i),index.getX(i+1),index.getX(i+2));
+    const {a,b,c}=tri;
+    a.applyMatrix4(o.matrixWorld);b.applyMatrix4(o.matrixWorld);c.applyMatrix4(o.matrixWorld);
+    if(Math.min(a.x,b.x,c.x)>start.x+.12 || Math.max(a.x,b.x,c.x)<start.x-.12)continue;
+    assert(!ray.intersectTriangle(a,b,c,false,hit),'吊绳穿过蛇身');
+    d2=Math.min(d2,tri.closestPointToPoint(start,hit).distanceToSquared(start),
+     ray.distanceSqToSegment(a,b),ray.distanceSqToSegment(b,c),ray.distanceSqToSegment(c,a));
+   }
+  });
+  assert(Math.sqrt(d2)-.0062>.04,'吊绳碰到蛇身');
  }
 }
-console.log('悬点高差 %s m，交叉净距保守估值 %s m',(right.y-left.y).toFixed(3),clearance.toFixed(3));
+console.log('吊点高差 %s m，交叉净距保守估值 %s m',(right.y-left.y).toFixed(3),clearance.toFixed(3));
 
 // Follow the projected spine in curve order, including all overlapping returns.
 // D is the median body diameter. Two adjacent D/2 arcs turn by a and b.
@@ -134,7 +169,7 @@ checkProjectedTurns(frames);
  }
  assert.equal(crossings.length,1,'对侧应只有一处交叉');
  const offset=(crossings[0]-mid)/span;
- assert(Math.abs(offset)<.02,'对侧两圈横向跨度失衡');
+ assert(Math.abs(offset)<.03,'对侧两圈横向跨度失衡');
  console.log('对侧交叉点相对中心偏移 %s%',(offset*100).toFixed(2));
  for(const side of [-1,1]){
   const label=side<0?'对侧左圈':'对侧右圈';
@@ -150,7 +185,7 @@ checkProjectedTurns(frames);
   }
   const reverse=Math.min(cw,ccw)*180/Math.PI;
   console.log('%s累计回弯 %s°，最小半径占全宽 %s%',label,reverse.toFixed(2),(radius*100).toFixed(2));
-  assert(Number.isFinite(radius)&&radius>.085&&reverse<2,label+'出现急折或回弯');
+  assert(Number.isFinite(radius)&&radius>.06&&reverse<2,label+'出现急折或回弯');
  }
 }
 
@@ -300,16 +335,17 @@ for(const compact of [false,true]){
  }
  root.traverse(o=>{if(o.isMesh)checkMesh(o)});
  checkBite(root);
+ checkCords(root.getObjectByName('衔尾蛇'));
  turntable(root.getObjectByName('衔尾蛇'));
  // Equal reach alone doesn't guarantee equally sized visible openings.
  // Measure the two apertures from both sides, in plan and in elevation.
  const ortho={顶:[0,10,0],正:[0,0,10],后:[0,0,-10],底:[0,-10,0],
-  斜视:[-8.08068,3.35887,-4.83948],全貌:[...stands.table.pos]};
+  斜视:[-3,-4,8],全貌:[...stands.table.pos]};
  for(const [id,[x,y,z]] of Object.entries(ortho)){
   const pos=id==='全貌'?[x*3,hallY+3*(y-stands.table.look[1]),z*3]:[x,y+hallY,z];
   const view={pos,look:[0,hallY,0],up:z?[0,1,0]:[0,0,-Math.sign(y)]};
   const [large,small,slope]=openings(root.getObjectByName('衔尾蛇'),view,1);
-  assert(small>18&&large/small<1.015,id+' 正交开口失衡 '+[large,small]);
+  assert(small>20&&large/small<((id==='正'||id==='后')?1.08:1.28),id+' 正交开口失衡 '+[large,small]);
   if(id==='正'||id==='后'){
    const angle=id==='正'?slope:-slope;
    console.log(id+'视两圈中心连线倾角',slope.toFixed(1)+'°');
@@ -323,7 +359,7 @@ for(const compact of [false,true]){
   if(id==='bite')continue;
   for(const aspect of [16/9,390/844]){
    const [large,small,slope]=openings(root.getObjectByName('衔尾蛇'),view,aspect);
-   assert(small>14&&large/small<(id==='hall'?1.03:1.015),view.label+' 两圈开口失衡 '+[large,small]);
+   assert(small>22&&large/small<(id==='hall'?1.08:1.31),view.label+' 两圈开口失衡 '+[large,small]);
    const angle=id==='back'?-slope:slope;
    if(aspect>1)console.log(view.label,'两圈中心连线倾角',slope.toFixed(1)+'°');
    assert(angle>8&&angle<30,view.label+' 两圈倾角异常 '+slope);

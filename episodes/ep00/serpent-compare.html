@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:,">
-<title>人间乐园 · THE HUMAN GAME　万界骰庭 · 衔尾蛇同步对照　R29 / R30</title>
+<title>人间乐园 · THE HUMAN GAME　万界骰庭 · 衔尾蛇同步对照　R30 / R31</title>
 <script type="importmap">{"imports":{"three":"../../assets/props/vendor/three-r170/three.module.min.js"}}</script>
 <style>
 *{box-sizing:border-box}
@@ -92,8 +92,8 @@ footer{padding-bottom:max(14px,env(safe-area-inset-bottom));border-top:1px solid
  <div class="materials" role="group" aria-label="材质"><button id="white" aria-pressed="true">白模</button><button id="gold" aria-pressed="false">暖金</button></div>
 </header>
 <main>
- <section><div class="label"><b>R29</b>调整前<span>BEFORE</span></div><div class="frame"></div></section>
- <section><div class="label"><b>R30</b>调整后<span>AFTER</span></div><div class="frame"></div></section>
+ <section><div class="label"><b>R30</b>调整前<span>BEFORE</span></div><div class="frame"></div></section>
+ <section><div class="label"><b>R31</b>调整后<span>AFTER</span></div><div class="frame"></div></section>
  <canvas aria-label="拖动任一侧同步旋转，滚轮或双指同步缩放"></canvas>
  <div class="pose"></div><div id="loading">正在加载两版模型…</div>
 </main>
@@ -105,10 +105,10 @@ footer{padding-bottom:max(14px,env(safe-area-inset-bottom));border-top:1px solid
 <script type="module">
 import * as T from 'three';
 import {RoomEnvironment} from '../../assets/props/vendor/three-r170/environments/RoomEnvironment.js';
-import {makeSerpent as old} from './serpent-r29.js?v=r29';
-import {makeSerpent as current} from './serpent.js?v=r30';
+import {makeSerpent as old} from './serpent-r30.js?v=r30';
+import {makeSerpent as current} from './serpent.js?v=r31';
 const $=s=>document.querySelector(s),main=$('main'),canvas=$('canvas'),loading=$('#loading');
-const views={top:['顶视图',0,90],front:['正视图',0,0],back:['后视图',180,0],bottom:['底视图',0,-90],left:['左视图',-90,0],right:['右视图',90,0],angle:['45° 斜观',45,-30]};
+const views={top:['顶视图',0,90],front:['正视图',0,0],back:['后视图',180,0],bottom:['底视图',0,-90],left:['左视图',-90,0],right:['右视图',90,0],angle:['交错斜观',-21,-25]};
 try{
 const gl=new T.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:true});
 gl.toneMapping=T.ACESFilmicToneMapping;gl.toneMappingExposure=.86;gl.autoClear=false;
@@ -218,7 +218,9 @@ window.onkeydown=e=>{
  const dir={ArrowRight:[5,0],ArrowLeft:[-5,0],ArrowDown:[0,-5],ArrowUp:[0,5]}[e.key];if(dir){e.preventDefault();orbit(...dir)}
 };
 new ResizeObserver(size).observe(main);window.addEventListener('resize',size);
-if(new URLSearchParams(location.search).get('finish')==='gold')material(false);
+const params=new URLSearchParams(location.search);
+if(params.get('finish')==='gold')material(false);
+if(Object.hasOwn(views,params.get('view')))pose(params.get('view'));
 size();cancelAnimationFrame(pending);draw();loading.hidden=true;
 canvas.onwebglcontextlost=e=>{e.preventDefault();loading.textContent='图形连接中断，请重新载入页面。';loading.hidden=false};
 }catch(e){loading.textContent='请使用支持 WebGL 2 的浏览器打开。';console.error(e)}
