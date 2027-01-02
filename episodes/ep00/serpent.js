@@ -1,7 +1,7 @@
 // EP00 • one suspended ouroboros. Coordinates are metres about the centre of the ring.
 import * as T from 'three';
 import {mergeGeometries} from '../../assets/props/vendor/three-r170/utils/BufferGeometryUtils.js';
-import {scaleMaterial} from './serpent-skin.js?v=r22';
+import {scaleMaterial} from './serpent-skin.js?v=r23';
 
 const {PI,sin,cos,abs,max,min,pow,sign}=Math,tau=2*PI;
 const V=(...a)=>new T.Vector3(...a);
@@ -9,20 +9,42 @@ const power=(v,k)=>sign(v)*pow(abs(v),k);
 const ease=(x,a,b)=>T.MathUtils.smoothstep(x,a,b);
 const rows=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n,i));
 
-// A lifted lemniscate. In the reference view the diagonal from lower
-// left to upper right passes in front of the other strand. The normal
-// offset at the crossing gives both strands room to turn in 3D.
-export const incline=.39;
-const bite=1.025;
-const front=V(0,sin(incline),cos(incline));
+// Positive span runs down the length of the table. The visitor stands on
+// its west side. Two loops open across the room, with a separate vertical
+// displacement for the overpass. This keeps the returns apart when seen
+// from a standing eye as well as through the roof.
+const yaw=1.514,bite=.901;
+export const along=V(cos(yaw),0,sin(yaw));
+const across=V(-sin(yaw),0,cos(yaw));
+const local=(x,y,z)=>along.clone().multiplyScalar(x).addScaledVector(across,z).setY(y);
+
+// Pairs of half-frame slopes keep the same standing mark and sightline on
+// landscape and portrait screens. The last mark frames only the mouth.
+const mark=(label,x,z,y,wide,tall,dx=0,dz=0)=>({
+ label,pos:[x,1.63,z],look:[dx,y,dz],wide,tall
+});
+export const stands={
+ table:mark('桌边仰视',-2.65,.566,4.01,.479,.292),
+ below:mark('近仰',-2.047,.616,4.039,.567,.35,0,.132),
+ back:mark('对侧',2.225,-1.053,3.934,.52,.283,0,-.13),
+ far:mark('远望',-6.32,2.405,3.491,.36,.25),
+ hall:mark('厅内全景',-6.32,2.405,2.62,.587,.466),
+ bite:mark('咬合特写',-2.63,.932,4.262,.14,.091,-.444,.913)
+};
+export function standFov(stand,aspect,clearWidth=1,clearHeight=1){
+ return Math.atan(max(stand.tall/clearHeight,stand.wide/(aspect*clearWidth)))*360/PI;
+}
+const vertical=V(0,1,0);
 class Spine extends T.Curve {
  getPoint(t,out=V()){
-  const a=bite-t*tau,s=sin(a),sweep=sin(2*a),cross=cos(a)**5;
-  // The lobes bank in opposite directions. The low arc swings away
-  // from the viewer, while the upper arc reaches towards the light.
-  return out.set(.965*s*(.74+.26*s*s)*(1-.035*s),
-   .437*s*(.92+.08*s*s)+(.214-.026*s)*sweep+.061*cross,
-   .165*s-(.243+.038*s)*sweep+.116*cross+.078*(s*s-.37));
+  // The crossing displacement and its derivative vanish at both
+  // shoulders. Each loop reaches 1.331 m and spans 0.970 m in depth.
+  const a=bite-t*tau,s=sin(a),sweep=sin(2*a),cross=cos(a)**7*(1-sweep*sweep);
+  const reach=s*(.72+.28*s*s);
+  const x=1.331*reach;
+  const y=.227*reach+.148*sweep-.124*cross;
+  const z=.485*sweep+.124*cross;
+  return out.copy(along).multiplyScalar(x).addScaledVector(across,z).setY(y);
  }
 }
 const path=new Spine();
@@ -33,16 +55,21 @@ export const length=path.getLength();
 // inflection). Distances inside the jaws use the same local coordinates
 // as the body, unrolled through s=0. The twist is quiet under the eyes.
 export function section(s){
- const u=s/length,t=path.getUtoTmapping(u<0?u+1:u);
+ const u=s/length,t=path.getUtoTmapping(u<0?u+1:min(1,u));
  const p=path.getPoint(t);
  const tangent=path.getPoint(t+.00001).sub(path.getPoint(t-.00001)).normalize();
- const roll=PI*ease(u,.044,.953)+.66*sin(tau*u)**3+.64*ease(u,.35,.57)*(1-ease(u,.57,.716));
- const w=front.clone().addScaledVector(tangent,-front.dot(tangent)).normalize().applyAxisAngle(tangent,roll);
+ const roll=-1.225+PI*ease(u,.139,.856)
+  +1.39*ease(u,.339,.537)*(1-ease(u,.56,.668))
+  -.71*ease(u,.022,.109)*(1-ease(u,.132,.246))
+  +1.23*ease(u,.111,.294)*(1-ease(u,.341,.56))
+  -1.81*ease(u,.358,.645)*(1-ease(u,.659,.856))
+  -.18*ease(u,.744,.84)*(1-ease(u,.878,.97));
+ const w=V().crossVectors(vertical,tangent).normalize().applyAxisAngle(tangent,roll);
  const n=V().crossVectors(tangent,w);
  const point=(x,y)=>p.clone().addScaledVector(w,x).addScaledVector(n,y);
- const shoulder=ease(u,.005,.055),broad=ease(u,.067,.195),tail=.52*ease(u,.58,1)+.48*ease(u,.915,1);
- const width=.030+.011*shoulder+.007*broad-.018*tail;
- const depth=.021+.011*shoulder+.003*broad-.014*tail;
+ const shoulder=ease(u,.002,.051),broad=ease(u,.042,.105),tail=.1*ease(u,.793,.901)+.90*ease(u,.897,.996);
+ const width=.0445+.0155*shoulder+.021*broad-.0365*tail;
+ const depth=.031+.013*shoulder+.004*broad-.017*tail;
  return {p,tangent,w,n,point,width,depth};
 }
 
@@ -102,26 +129,45 @@ export function ribbon(compact=false){
  const slices=compact?200:320,sides=compact?24:40;
  const frames=rows(slices,u=>section(u*length));
  const rings=frames.map(f=>rows(sides,v=>shell(f,tau*v)));
- return loft(rings,true);
+ const g=loft(rings,true);
+ // Soft occlusion between the two runs. Only surfaces facing the other
+ // run lose light. The colour field stays attached as the viewer moves.
+ const points=g.attributes.position,normals=g.attributes.normal;
+ const rgb=new Float32Array(points.count*3),dir=V(),p=V(),normal=V();
+ const crossings=[0,-PI].map(a=>path.getPoint((bite-a)/tau));
+ for(let i=0;i<points.count;i++){
+  p.fromBufferAttribute(points,i);
+  const other=crossings[p.distanceToSquared(crossings[0])<p.distanceToSquared(crossings[1])?1:0];
+  dir.subVectors(other,p);
+  const d=dir.length(),face=max(0,dir.dot(normal.fromBufferAttribute(normals,i))/d);
+  const shadow=.79*face*Math.exp(-8*d*d)*max(0,1-abs(p.dot(along))/.61);
+  rgb[3*i]=1-.94*shadow;rgb[3*i+1]=rgb[3*i+2]=1-shadow;
+ }
+ g.setAttribute('color',new T.BufferAttribute(rgb,3));
+ return g;
 }
 
 // Fine variations in the head shields are independent of the scale map.
 // Red is height, green is roughness. The eyes and teeth have separate finishes.
 function finishes(compact){
- const metal=(name,color,roughness,metalness)=>new T.MeshStandardMaterial({name,color,roughness,metalness});
+ function metal(name,color,roughness,metalness){
+  const material=new T.MeshStandardMaterial({name,color,roughness,metalness});
+  if(metalness>.6)material.userData.gold=true;
+  return material;
+ }
  const N=compact?128:256,bytes=new Uint8Array(N*N*4),tint=new Uint8ClampedArray(bytes.length);
  let seed=638;
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){
   const u=tau*i/N,v=tau*j/N,k=4*(j*N+i);
   const noise=(seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296-.5;
   const grain=sin(13*u+22*v+2*sin(6*u))*.32+sin(41*v+7*sin(4*u))*.21+noise;
-  bytes[k]=128+62*grain;bytes[k+1]=191+43*grain+16*sin(4*u+3*v);
+  bytes[k]=128+62*grain;bytes[k+1]=195+44*grain+22*sin(4*u+3*v);
   bytes[k+2]=bytes[k+3]=255;
   // Darken only the undercut. Keep a narrow polished rim on each scute,
   // so the individual plates still read in the single-texture pass.
   const arc=max(0,-sin(v)),lip=pow(sin(u*.5),.45)*arc;
-  const worn=.23+.53*pow(lip,.64)+.14*sin(3.4*lip)+.127*grain+.09*sin(u);
-  tint[k]=125+156*worn;tint[k+1]=49+166*worn;tint[k+2]=6+91*worn;tint[k+3]=255;
+  const worn=.23+.53*pow(lip,.64)+.14*sin(3.4*lip)+.102*grain+.073*sin(u)+.018*sin(11*u+9*lip);
+  tint[k]=110+177*worn;tint[k+1]=40+175*worn;tint[k+2]=6+91*worn;tint[k+3]=255;
  }
  const pores=new T.DataTexture(bytes,N,N);
  pores.wrapS=pores.wrapT=T.RepeatWrapping;pores.generateMipmaps=true;
@@ -131,21 +177,21 @@ function finishes(compact){
   a.roughnessMap=a.bumpMap=pores;a.bumpScale=.044;
   return a;
  }
- const shield=gold('琥珀金 · 头盾',0xffffff,.51,.76);
+ const shield=gold('琥珀金 · 头盾',0xffffff,.64,.79);
  const enamel=new T.DataTexture(new Uint8Array(tint.buffer),N,N);
  enamel.colorSpace=T.SRGBColorSpace;enamel.generateMipmaps=true;
  enamel.magFilter=T.LinearFilter;enamel.minFilter=T.LinearMipmapLinearFilter;enamel.needsUpdate=true;
  shield.map=enamel;
  return {
   shield,scales:scaleMaterial(T,compact),
-  base:gold('蜜金 · 颊鳞',0x6b3b11,.64,.68),
+  base:gold('蜜金 · 颊鳞',0x60330e,.64,.68),
   gold:gold('赤金 · 盾鳞',0xcf882e,.5,.76),
   edge:gold('浅金 · 鳞缘',0xeebe69,.45,.78),
   umber:metal('琥珀褐 · 鳞根',0x4e240d,.56,.35),
   mouth:metal('深绛 · 口腔',0x200909,.64,.08),
   ivory:metal('牙尖',0xffedba,.32,.14),
   eye:irisMaterial(),
-  dark:metal('瞳孔与鼻腔',0x100708,.23,.04)
+  dark:metal('瞳孔与鼻腔',0x100708,.32,.04)
  };
 }
 
@@ -175,7 +221,7 @@ function parts(parent){
  return {add,oval,wire,finish};
 }
 
-const headScale=.677;
+const headScale=1.008;
 function headSection(s){
  // Work in head-local units, including the curved centre of each section.
  const f=section(s*headScale);
@@ -193,8 +239,8 @@ const skull=[
  [.254,.061,-.023,.032],[.278,.022,-.011,.014]
 ];
 const mandible=[
- [-.095,.005,-.057,-.053],[-.090,.032,-.068,-.048],[-.067,.057,-.077,-.039],
- [-.024,.070,-.076,-.030],[.036,.084,-.067,-.018],[.105,.10,-.058,.003],
+ [-.095,.005,-.045,-.041],[-.090,.032,-.059,-.039],[-.067,.057,-.07,-.032],
+ [-.024,.070,-.071,-.028],[.036,.084,-.067,-.018],[.105,.10,-.058,.003],
  [.157,.095,-.058,.018],[.209,.073,-.046,.022],[.249,.042,-.025,.011]
 ];
 function profile(keys,s){
@@ -215,16 +261,16 @@ function irisMaterial(){
  const N=256,data=new Uint8ClampedArray(4*N*N);
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){
   const k=4*(j*N+i),x=2*(i+.5)/N-1,y=2*(j+.5)/N-1;
-  const a=Math.atan2(y,x),r=Math.hypot(x,y),d=abs(x)*3.9+y*y*1.35;
+  const a=Math.atan2(y,x),r=Math.hypot(x,y),d=abs(x)*4.65+y*y*1.41;
   const fibre=sin(115*a+.9*cos(14*r))*.16+.17*cos(57*a+8*r)+.12*sin(183*a-5*r);
-  const v=(.75+.45*(1-r)+fibre)*(1-.78*ease(r,.7,.94))*ease(d,.99,1.08);
+  const v=(.77+.43*(1-r)+fibre)*(1-.78*ease(r,.7,.94))*ease(d,.99,1.08);
   data[k]=5+212*v;data[k+1]=3+v*(107+96*(1-ease(d,1.06,1.47)));
   data[k+2]=1+26*v;data[k+3]=255;
  }
  const map=new T.DataTexture(new Uint8Array(data.buffer),N,N);
  map.colorSpace=T.SRGBColorSpace;map.magFilter=T.LinearFilter;map.generateMipmaps=true;
  map.minFilter=T.LinearMipmapLinearFilter;map.needsUpdate=true;
- return new T.MeshStandardMaterial({name:'金琥珀 · 竖瞳',map,roughness:.16,metalness:.18});
+ return new T.MeshStandardMaterial({name:'金琥珀 · 竖瞳',map,roughness:.23,metalness:.16});
 }
 function iris(parts,m,eye){
  const g=new T.SphereGeometry(1,32,20);
@@ -261,18 +307,18 @@ function head(parts,m,compact){
  function shield(jaw,s0,s1,angle,half,rise,finish,drift=0){
   add(finish===m.gold?m.shield:finish,loft(rows(compact?8:12,u=>{
    const s=s0+(s1-s0)*u,base=face(jaw,s);
-   const breadth=.265+.735*pow(sin(u*PI),.18);
+   const breadth=.21+.79*pow(sin(u*PI),.273);
    return rows(compact?10:16,v=>{
     const a=v*tau;
     return base(angle+drift*(u-.5)+half*breadth*power(cos(a),.8),
-     -.0002-.78*rise*breadth*power(sin(a),.8));
+     -.0002-.82*rise*breadth*power(sin(a),.8));
    });
   })));
  }
  // A median rostral shield, a long frontal plate and paired parietals.
  shield(skull,-.108,-.046,PI/2,.48,.0048,m.gold);
- shield(skull,-.049,.025,PI/2,.55,.006,m.gold);
- shield(skull,.019,.143,PI/2,.39,.0085,m.gold);
+ shield(skull,-.047,.022,PI/2,.51,.006,m.gold);
+ shield(skull,.017,.136,PI/2,.34,.0085,m.gold);
  shield(skull,.136,.237,PI/2,.28,.0057,m.gold);
  for(const side of [-1,1]){
   const angle=a=>side===1?a:PI-a;
@@ -291,17 +337,24 @@ function head(parts,m,compact){
   cheek(skull,.038,.082,.115,.233,.0048,m.gold,-.18);
   cheek(skull,-.075,-.034,.107,.14,.0044,m.gold);
   cheek(mandible,.154,.215,-.04,.62,.0042,m.gold,-.34);
-  cheek(mandible,.123,.158,.035,.62,.0036,m.gold,-.2);
+  cheek(mandible,.103,.13,-.03,.677,.004,m.gold,-.26);
+  cheek(mandible,.126,.158,.035,.65,.0036,m.gold,-.2);
+  cheek(mandible,.105,.142,-.901,.42,.0038,m.gold,-.19);
   cheek(mandible,.131,.195,-.877,.45,.004,m.gold,-.25);
   cheek(skull,.207,.253,.185,.39,.004,m.gold,-.26);
   cheek(skull,.188,.246,.905,.21,.0043,m.gold,-.17);
+  // The lips meet in short, rounded plates at the snout. They lengthen
+  // and lean backwards towards the hinge instead of forming a straight row.
+  const upper=[-.106,-.087,-.063,-.037,-.008,.024,.063,.105];
+  const lower=[-.089,-.074,-.055,-.031,-.004,.027,.063,.105];
   for(let j=0;j<7;j++){
-   const a=-.106+.032*j;
-   cheek(skull,a,a+.035,-.384,.418,.0036,j===0?m.edge:m.gold,-.08);
-   cheek(mandible,max(-.089,a+.008),a+.040,.076,.72,.0036,m.gold,-.14);
-   cheek(mandible,max(-.086,a+.010),a+.043,-.866,.366,.0032,m.gold,-.18);
+   const a=upper[j],b=upper[j+1],c=lower[j],d=lower[j+1];
+   const k=j/6;
+   cheek(skull,a,b+.004,-.384,.345+.084*k,.0034+.0005*k,j===0?m.edge:m.gold,-.06-.147*k);
+   cheek(mandible,c,d+.005,.1-.11*k,.556+.158*k,.0037,m.gold,-.11-.255*k);
+   cheek(mandible,c+.003,d+.007,-.83,.38+.04*k,.0032,m.gold,-.13-.15*k);
   }
-  cheek(mandible,-.089,-.066,-.42,.72,.0044,m.gold,-.2);
+  cheek(mandible,-.089,-.068,-.44,.64,.004,m.gold,-.16);
   for(let j=0;j<5;j++){
    const a=-.071+.052*j;
    cheek(mandible,a,a+.053,-1.35,.23,.0032,m.gold,-.14);
@@ -315,7 +368,12 @@ function head(parts,m,compact){
    return {lens,p,out,x,y};
   }
   // A swept cheek marking leads the eye towards the hinge.
-  cheek(skull,.012,.187,.276,.247,.010,m.umber,-.32);
+  cheek(skull,.012,.187,.29,.169,.009,m.umber,-.34);
+  // Overlap on the temple, following the changing plane of the cheek.
+  for(let j=0;j<3;j++){
+   const a=.068+.031*j;
+   cheek(skull,a,a+.038,.054-.069*j,.114,.009,m.gold,-.28);
+  }
   cheek(skull,-.081,.01,.39,.094,.008,m.umber,-.16);
   const eye=feature(.013,.32,.47,.22);
   eye.lens(m.umber,.001,.034,.022,.006);
@@ -324,7 +382,7 @@ function head(parts,m,compact){
   const lid=(a,r)=>eye.p.clone().addScaledVector(eye.x,.024*cos(a)).addScaledVector(eye.y,.017*sin(a)).addScaledVector(eye.out,r);
   wire(m.gold,rows(32,u=>lid(tau*u,.009)).slice(0,-1),.0019,7,true);
   iris(parts,m,eye);
-  cheek(skull,-.029,.117,.568,.151,.026,m.gold,-.39);
+  cheek(skull,-.029,.117,.588,.167,.019,m.gold,-.34);
   cheek(skull,-.028,.123,.742,.094,.0124,m.edge,-.29);
   const nostril=feature(-.078,.66,1.07,.74);
   nostril.lens(m.umber,.0022,.013,.008,.0031);
@@ -341,10 +399,10 @@ function head(parts,m,compact){
 
 // Two independent vertical drops flank the sculpture. Keep the swept
 // throat and crossover free of strings, including in the overhead shot.
-export const suspension=[-1.86,1.426].map(angle=>{
+export const suspension=[-1.665,1.665].map(angle=>{
  const u=path.getLengths()[Math.round(((bite-angle)/tau+1)%1*path.arcLengthDivisions)]/length;
  const f=section(u*length);
- const bearing=V(Math.sign(angle)*.38,1,0);
+ const bearing=local(Math.sign(angle)*.16,1,0);
  const surface=rows(180,v=>shell(f,v*tau,.0025)).reduce((a,b)=>a.dot(bearing)>b.dot(bearing)?a:b);
  return {u,surface};
 });
@@ -398,11 +456,11 @@ function hangers(parent,m,height){
   stem(m.edge,.004,.009,.011,.0075);
   const ring=new T.TorusGeometry(.011,.0028,8,24);
   const centre=surface.clone().addScaledVector(axis,.019);
-  add(m.gold,ring.translate(...centre));
+  add(m.gold,ring.rotateY(-yaw).translate(...centre));
   stem(m.base,.028,.072,.008,.0046);
   stem(m.gold,.031,.042,.009,.007);
   for(const t of [.035,.042,.056,.065])stem(m.edge,t,t+.002,.0098-(t-.035)*.14);
-  stem(cord,.068,reach,.0045);
+  stem(cord,.068,reach,.0075);
   stem(m.gold,reach-.095,reach-.04,.013,.061);
   stem(m.edge,reach-.046,reach-.028,.068,.076);
   stem(m.umber,reach-.029,reach,.083);
@@ -418,6 +476,7 @@ export function makeSerpent({compact=false,scale=1,drop=7.32}={}){
  const cranium=new T.Group();cranium.name='单首 · 衔尾';cranium.scale.setScalar(headScale);
  snake.add(cranium);
  const jaws=parts(cranium);head(jaws,materials,compact);jaws.finish();
+ materials.scales.userData.gold=true;
  const trunk=new T.Mesh(ribbon(compact),materials.scales);
  trunk.name='单面半扭转 · 鳞身';trunk.castShadow=trunk.receiveShadow=true;
  snake.add(trunk);

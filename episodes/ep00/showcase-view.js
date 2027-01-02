@@ -1,6 +1,6 @@
 import {K} from './kit.js';
 import {loadBagua} from './lens/die.js';
-import {makeWorld,gate,D} from './showcase-world.js?v=r22';
+import {makeWorld,gate,D} from './showcase-world.js?v=r23';
 
 const $=id=>document.getElementById(id),canvas=$('view'),T=K.T;
 const {sin,cos,PI,hypot,min,max,abs,sign}=Math,clamp=T.MathUtils.clamp;
@@ -349,7 +349,7 @@ async function openLens(){
   return;
  }
  try{
-  const params=new URLSearchParams({v:'20270102-r22'});
+  const params=new URLSearchParams({v:'20270102-r23'});
   if(whiteModel)params.set('white','1');
   if(!foyer.people.visible)params.set('pureScene','1');
   const source=window.__lensURL?await window.__lensURL(params):'./lens.html?'+params;

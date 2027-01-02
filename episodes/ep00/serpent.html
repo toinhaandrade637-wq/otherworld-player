@@ -58,7 +58,7 @@ nav{border-top:1px solid var(--line);justify-content:center;gap:20px;padding-bot
  <a class="brand" href="../../index.html?v=ui26#ep00" title="返回制作台"><img src="../../assets/brand/the-human-game.svg" alt="人间乐园 · THE HUMAN GAME"></a>
  <div class="title"><small>EP00　万界骰庭</small><h1>莫比乌斯衔尾蛇</h1></div>
  <div class="mode"><button id="cords" aria-pressed="true">吊绳</button><button id="clay" aria-pressed="false">白模</button></div>
- <a class="scene" href="./index.html?v=20270102-r22&amp;shot=cSnake">回到庭内 ↗</a>
+ <a class="scene" href="./index.html?v=20270102-r23&amp;shot=cSnake">桌边仰视 ↗</a>
 </header>
 <main>
  <canvas aria-label="悬吊金蛇三维模型"></canvas>
@@ -73,13 +73,14 @@ nav{border-top:1px solid var(--line);justify-content:center;gap:20px;padding-bot
 import * as T from 'three';
 import {RoomEnvironment} from '../../assets/props/vendor/three-r170/environments/RoomEnvironment.js';
 import {OrbitControls} from '../../assets/props/vendor/three-r170/controls/OrbitControls.js';
-import {makeSerpent,section,incline,length} from './serpent.js?v=r22';
+import {makeSerpent,section,stands,length} from './serpent.js?v=r23';
 
 const canvas=document.querySelector('canvas'),loading=document.querySelector('#loading');
 const params=new URLSearchParams(location.search);
+const direction=({pos,look})=>pos.map((v,i)=>v-look[i]);
 const views={
- hero:[0,Math.sin(incline),Math.cos(incline)],bite:[.32,.8,1],
- front:[0,0,1],back:[0,0,-1],left:[-1,0,0],right:[1,0,0],top:[0,1,0],bottom:[0,-1,0]
+ hero:direction(stands.table),bite:direction(stands.bite),
+ front:[-1,0,0],back:[1,0,0],left:[0,0,-1],right:[0,0,1],top:[0,1,0],bottom:[0,-1,0]
 };
 const buttons=[...document.querySelectorAll('button[data-view]')];
 function start(){
@@ -112,15 +113,14 @@ function start(){
  // presets. Retain manual zoom and pan when reframing a diagonal view.
  const centre=new T.Vector3(),sample=Array.from({length:256},(_,i)=>{
   const s=length*i/256,{p,width}=section(s);
-  return {p,r:(s<.17||length-s<.09) ? .085 : width};
+  return {p,r:(s<.22||length-s<.117) ? .122 : width};
  });
  function fit(){
   const w=canvas.clientWidth,h=canvas.clientHeight;
   if(!w||!h)return;
 
-  const ratio=w/h,side=active==='left'||active==='right',plan=active==='top'||active==='bottom';
-  const [x,y]=active==='bite'?[.197,.12]:side?[.49,.73]:plan?[1.16,.49]:[1.16,.745];
-  let half=Math.max(y,x/ratio);
+  const ratio=w/h;
+  let half=active==='bite'?Math.max(.175,.315/ratio):.435;
   if(active!=='bite'){
    const across=new T.Vector3(1,0,0).applyQuaternion(camera.quaternion);
    const up=new T.Vector3(0,1,0).applyQuaternion(camera.quaternion);
@@ -138,10 +138,10 @@ function start(){
   active=name;
   for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.view===active));
   const dir=new T.Vector3(...views[name]).normalize();
-  const target=name==='bite'?section(.036).p:new T.Vector3(-.04,name==='hero'?.036:0,0);
+  const target=name==='bite'?section(.066).p:new T.Vector3();
   centre.copy(target);camera.position.copy(target).addScaledVector(dir,10);
   camera.up.set(0,1,0);
-  if(Math.abs(dir.y)===1)camera.up.set(0,0,-dir.y);
+  if(Math.abs(dir.y)===1)camera.up.set(dir.y,0,0);
   camera.zoom=1;
   camera.lookAt(target);
   controls=new OrbitControls(camera,canvas);

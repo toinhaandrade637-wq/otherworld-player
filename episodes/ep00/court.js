@@ -1,4 +1,4 @@
-import {makeSerpent} from './serpent.js?v=r22';
+import {makeSerpent,stands,standFov} from './serpent.js?v=r23';
 import {batch} from './kit.js';
 
 // A13 / A39 / A14. Local origin at table centre. Y is up, -Z points at the departure gate.
@@ -507,8 +507,8 @@ export function build(K) {
   // The cable and sculpture share one transform above the centre of the table.
   const pendant=makeSerpent({compact:K.compact});
   pendant.position.y=3.96;court.add(pendant);
-  light(pendant,.08,.82,1.08,0xffe7ba,1,3.4);
-  light(court,0,3,1.3,0xffe2c9,7.5,7.8);
+  light(pendant,-1.74,-.97,.62,0xfff1dc,3.1,3.76);
+  light(court,.16,2.45,.41,0xffeacc,3.2,6.3);
   // Axial return gallery, 4.5 m wide. Repeated pointed ribs stay clear of the walking envelope.
   const passage=group(root,0,0,11.5),length=12.74;
   box(passage,floor,0,-.16,length/2,4.51,.32,length);
@@ -822,10 +822,10 @@ export function build(K) {
   const shots=[
     ['court','三门庭',[0,1.83,10.93],[0,2.28,-3.5],71.5],
     ['cHigh','长桌俯视',[0,7.05,10.56],[0,1.53,-1],63],
-    ['cBack','长桌回望',[0,1.92,-4.67],[0,1.808,8],48],
+    ['cBack','长桌回望',[0,1.63,-4.79],[0,4.01,8],66],
     ['cTable','名册与红笔',[.344,1.236,2.131],[.002,.789,1.453],31],
     ['cPaper','桌脚折纸',[1.016,.102,2.804],[.606,.056,2.497],29],
-    ['cSnake','莫比乌斯衔尾蛇',[-.09,4.044+3.25*sin(.574),3.25*cos(.574)],[.032,4.044,0],30],
+    ['cSnake','莫比乌斯衔尾蛇',stands.table.pos,stands.table.look,standFov(stands.table,16/9)],
     ['cRegistry','观察侧',[2.272,1.886,-3.38],[6.651,1.519,-5.644],46],
     ['cMain','七槽出发门',[0,2.62,-6.1],[0,3.345,-15.51],48],
     ['cGarden','左门 · 万象花园',[-4.07,2.172,0],[-11,2.743,0],51],

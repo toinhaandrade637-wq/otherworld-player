@@ -9,9 +9,11 @@ import {readyArt,prepareRelief,reliefCount} from './doors.js';
 import {side,world,local,sector,support,travel,tours,audit,framing,guidedStep,verifyView} from './walk.js';
 import {approaches,originalDie} from './props.js';
 import {OrbitControls} from '../../assets/props/vendor/three-r170/controls/OrbitControls.js';
+import {stands,standFov} from './serpent.js?v=r23';
 import {build as court} from './court.js';
 import {build as garden,layout as gardenLayout} from './garden.js';
 import {build as museum,layout as museumLayout} from './museum.js';
+export {stands};
 const standalone=!document.body.classList.contains('embed');
 const startup={modules:Math.round(performance.now())};
 const T=K.T,$=id=>document.getElementById(id),canvas=$('view'),params=new URLSearchParams(location.search);
@@ -44,6 +46,7 @@ K.motionScale=1;
 const paint=finish(renderer,scene,camera,K),controls=new OrbitControls(camera,canvas);
 controls.minDistance=.19;controls.maxDistance=55;controls.zoomSpeed=.7;controls.rotateSpeed=.47;
 const rooms={court:null,garden:gardenLayout(),museum:museumLayout()},labels={court:'万界骰庭',garden:'万象花园',museum:'地狱遗失博物馆'},shots=[];
+let stand=Object.hasOwn(stands,params.get('stand'))?params.get('stand'):'table';
 let active='court',area='court',mode='orbit',modified=false,dirty=true,isReady=false;
 const V=p=>new T.Vector3(...p),clamp=(v,a,b)=>Math.min(Math.max(v,a),b);
 const gray=new T.MeshStandardMaterial({color:0xaaa49b,roughness:.79,side:T.DoubleSide});
@@ -133,7 +136,7 @@ async function loadModel(id,seq){
  const live=()=>!disposed&&request===seq;
  notify('正在准备三域机位…',15000);
  try{
-  const {makeWorld}=await import('./showcase-world.js?v=r22');
+  const {makeWorld}=await import('./showcase-world.js?v=r23');
   if(!live())return false;
   loadingModel??=makeWorld(renderer,camera,async()=>{
    await new Promise(r=>requestAnimationFrame(r));checkOpen();
@@ -258,7 +261,7 @@ const stateZone=()=>{if(compact()&&walker)return model.zone(walker);const [x,y,z
 const current=()=>shots.find(s=>s.key===active);
 function focus(){window.focus();canvas.focus({preventScroll:true})}
 function sync(){
- window.syncEp00Shots?.(active,mode);
+ window.syncEp00Shots?.(active,mode,stand);
  const t=mode==='tour',w=mode==='walk',b=mode==='blocking'||mode==='crane';
  $('plan').hidden=!!walker||b||mode==='orbit'||!planOpen;$('planToggle').hidden=b||!!walker;$('planToggle').setAttribute('aria-pressed',String(planOpen));
  $('tray').hidden=mode==='orbit';$('pad').hidden=!w||!matchMedia('(pointer:coarse)').matches;
@@ -290,7 +293,9 @@ function show(id,instant=true){
  for(const d of ['garden','museum','main']){
   want[d]=0;if(instant){open[d]=0;hall.doors[d](0)}
  }
- camera.position.set(...shot.pos);controls.target.set(...shot.look);camera.fov=shotFov(shot);
+ const view=id==='cSnake'?stands[stand]:shot;
+ camera.position.set(...view.pos);controls.target.set(...view.look);camera.fov=shotFov(shot);
+ if(id!=='cSnake')stand='table';
  camera.updateProjectionMatrix();controls.update();modified=false;
  renderer.shadowMap.needsUpdate=true;sync();return true;
 }
@@ -298,8 +303,9 @@ function shotFov(shot){
  if(shot.span)return Math.atan(Math.max(shot.depth,shot.span/camera.aspect)/(2*shot.pos[1]))*360/Math.PI;
  if(shot.key==='cSnake'){
   // The right-hand tools occupy proportionally more width in portrait.
-  const margin=standalone?1.18:Math.max(1.29,1.15/(1-122/innerWidth));
-  return Math.atan(Math.max(.793,margin/camera.aspect)/3.25)*360/Math.PI;
+  const width=standalone?1:Math.max(.57,1-128/innerWidth);
+  const height=Math.min(1,Math.max(.52,(innerHeight-184)/(innerHeight*.73)));
+  return standFov(stands[stand],camera.aspect,width,height);
  }
  if(shot.key==='court')return clamp(Math.atan(1.348/camera.aspect)*360/Math.PI,51,99);
  return camera.aspect<1.18?Math.min(98,shot.fov*1.29):shot.fov
@@ -622,8 +628,21 @@ function render(full=false){
  // The two thresholds are transition zones, not a cut to another camera.
  const weight=smooth(clamp((Math.abs(x)-6.5)/9.5,0,1));
  const blend=(area==='court'?0:1)*(1-open[key])+weight*open[key];
- light(rooms[area],area,false,blend,key,rooms,open[key],mode==='orbit'&&active==='cSnake');
- simplify(K.fast&&scene.overrideMaterial!==white);
+ // Ease out of the close-up exposure as a walker turns away or
+ // steps back towards a door. The orbit-to-walk handoff has no flash.
+ let focusSnake=mode==='orbit'&&active==='cSnake'?1:0;
+ if(mode==='walk'&&area==='court'){
+  const toSnake=hall.pendant.position.clone().sub(camera.position);
+  const distance=toSnake.length(),gaze=camera.getWorldDirection(new T.Vector3());
+  focusSnake=smooth(clamp((gaze.dot(toSnake.normalize())-.78)/.18,0,1))
+   *smooth(clamp((10-distance)/2.4,0,1))*smooth(clamp(gaze.y/.13,0,1));
+ }
+ // Restore the original Standard materials before assigning reflections
+ // when a compact device switches to full lighting for the first time.
+ const reduced=K.fast&&scene.overrideMaterial!==white;
+ if(!reduced)simplify(false);
+ light(rooms[area],area,false,blend,key,rooms,open[key],focusSnake);
+ if(reduced)simplify(true);
  drawSurface(()=>{
   if(K.fast){
    const dpr=K.pixelRatio*K.motionScale;
@@ -644,6 +663,11 @@ async function toggleDie(){
  finally{diePending=false}
 }
 function invoke(id,value){
+ if(id.startsWith('serpent:')){
+  const name=id.slice(8);
+  if(!Object.hasOwn(stands,name))return false;
+  stand=name;return show('cSnake');
+ }
  if(compact()&&/^(door:|space:(die|seats|land|slots)$)/.test(id))show('court');
  const [type,name]=id.split(':');
  if(type==='tour')return start(Number(name));
@@ -703,12 +727,14 @@ function verifyCircle(){
 }
 function snapshot(){
  const button=(id,label,active=false,disabled=false)=>({id,label,active,disabled,type:'button'});
- const cameras=shots.map(s=>({id:s.key,label:s.label,active:s.key===active,group:labels[s.id],thumb:'episodes/ep00/stills/'+s.key+'.webp?v='+(['court','cHigh','cBack','cSnake'].includes(s.key)?'r22':s.cut?'r21':'r11')}));
+ const cameras=shots.map(s=>({id:s.key,label:s.label,active:s.key===active,group:labels[s.id],thumb:'episodes/ep00/stills/'+s.key+'.webp?v='+(['court','cHigh','cBack','cSnake'].includes(s.key)?'r23':s.cut?'r21':'r11')}));
  return {cameras,activeCamera:active,cameraModified:modified,nativePanel:{available:false,open:false},
   readout:{canFreeWalk:mode!=='blocking'&&mode!=='crane',walking:mode!=='orbit',freeWalking:mode==='walk',walkLocation:mode==='walk'?stateZone():'',touring:mode==='tour'},
   groups:[
    {id:'route',label:'连续步行 · 可中途折返',items:guides.map(p=>button('tour:'+p.id,p.name+' · '+Math.round(p.length)+' m',p===path))},
    {id:'space',label:'三门庭 · 陈设与机构',items:[
+    ...(active==='cSnake'?Object.entries(stands).map(([name,view])=>
+     button('serpent:'+name,'衔尾蛇 · '+view.label,mode==='orbit'&&name===stand)):[]),
     button('space:crane','俯视长镜头 · 三域连拍',mode==='crane'),
     ...['garden','museum','main'].map((k,i)=>button('door:'+k,['左门 · 花园','右门 · 博物馆','正门 · 试开'][i],!!want[k],mode!=='orbit'&&!(mode==='walk'&&gateAt(feet)===k&&!want[k]))),
     button('space:block',mode==='blocking'?'结束六人排演':'六人走位 · 到桌与离场',mode==='blocking'),
@@ -724,7 +750,7 @@ function snapshot(){
 }
 const capture=()=>{render(true);return canvas.toDataURL('image/png')};
 Object.assign(window,{EP00:{get ready(){return isReady},getStudioState:snapshot,setCamera:show,invoke,capture,
- inspect:()=>({active,area,mode,compact:compact(),white:scene.overrideMaterial===white,furnished,startup:{...startup},relief:reliefCount(),wading:rooms.museum.wakes?.report()??null,blocking:mode==='blocking'?{time:playhead,...phase(playhead)}:null,motionScale:K.motionScale??1,built:Object.keys(rooms).filter(k=>rooms[k].root),fast:K.fast,buffer:[canvas.width,canvas.height],feet:feet.slice(),doors:{...open},atDoor:!walker&&mode==='walk'?gateAt(feet):null,chair,slots,die:!!die?.visible,crane:mode==='crane'?filmTime:null,zone:mode==='crane'?$('where').textContent:mode==='orbit'?current().label:stateZone(),metres,dir,pace,pause,eye:camera.position.toArray(),looking:camera.getWorldDirection(new T.Vector3()).toArray()}),
+ inspect:()=>({active,area,mode,stand:active==='cSnake'?stand:null,compact:compact(),white:scene.overrideMaterial===white,furnished,startup:{...startup},relief:reliefCount(),wading:rooms.museum.wakes?.report()??null,blocking:mode==='blocking'?{time:playhead,...phase(playhead)}:null,motionScale:K.motionScale??1,built:Object.keys(rooms).filter(k=>rooms[k].root),fast:K.fast,buffer:[canvas.width,canvas.height],feet:feet.slice(),doors:{...open},atDoor:!walker&&mode==='walk'?gateAt(feet):null,chair,slots,die:!!die?.visible,crane:mode==='crane'?filmTime:null,zone:mode==='crane'?$('where').textContent:mode==='orbit'?current().label:stateZone(),metres,dir,pace,pause,eye:camera.position.toArray(),looking:camera.getWorldDirection(new T.Vector3()).toArray()}),
  verifyCircle,verifyView:()=>verifyView(guides),
  verifyBlocking:()=>{if(mode!=='orbit'||chair||subject)throw Error('请先复位桌椅');return checkBlocking(rooms)},
  verify:()=>{if(mode!=='orbit'||chair||subject)throw Error('请先复位桌椅');return audit(rooms,guides)}},
@@ -795,7 +821,7 @@ if(standalone){
  for(const group of snapshot().groups.slice(1))for(const a of group.items){
   if(a.type!=='button')continue;
   if(group.id==='light')lighting.add(new Option('光照 · '+a.label,a.id,false,a.active));
-  else if(!['space:crane','settings:white','settings:fast','settings:adaptive','settings:eco'].includes(a.id))$('action').add(new Option(a.label,a.id));
+  else if(!a.id.startsWith('serpent:')&&!['space:crane','settings:white','settings:fast','settings:adaptive','settings:eco'].includes(a.id))$('action').add(new Option(a.label,a.id));
  }
  lighting.onchange=()=>{invoke(lighting.value);focus()};
  for(let n=0;n<=7;n++)$('action').add(new Option('试灯 · '+n+' / 7','slots'+n));

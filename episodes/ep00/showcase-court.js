@@ -1,4 +1,4 @@
-import {makeSerpent} from './serpent.js?v=r22';
+import {makeSerpent} from './serpent.js?v=r23';
 import {makeSeated,seatDepths} from './lens/roles.js?v=r20';
 // A single open-topped rotunda for the three-room overview. All dimensions are metres.
 export function court(K,root,{setTable=true}={}){
@@ -471,7 +471,7 @@ export function court(K,root,{setTable=true}={}){
  }
  // One model in both table layouts. Keep the complete suspension in
  // the same cutaway group, so no orphaned cables remain over the die.
- const pendant=makeSerpent({compact:K.compact,scale:1.25,drop:10.125-3.13});
+ const pendant=makeSerpent({compact:K.compact,drop:10.125-3.13});
  pendant.position.y=3.13;root.add(pendant);
  return {people,roof,pendant,dieContact,reliefs,
   setDoor(side,t){

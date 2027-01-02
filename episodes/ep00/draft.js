@@ -40,6 +40,9 @@ const fragmentShader=`
  uniform vec3 ink,selfLit,sky,ground,sun,sunDir,mist,glint;
  uniform vec4 spots[4],details;
  uniform sampler2D image;
+ #ifdef SCALE_NORMAL
+ uniform sampler2D relief;
+ #endif
  #ifdef SEPARATE_GLOW
  uniform sampler2D emission;
  #endif
@@ -52,6 +55,16 @@ const fragmentShader=`
   if(texel.a<details.w)discard;
   vec3 albedo=ink*tint*texel.rgb;
   vec3 N=normalize(dir)*(gl_FrontFacing?1.:-1.);
+  #ifdef SCALE_NORMAL
+   // Follow the half turn in the reduced pass, too. Compute the local
+   // basis per pixel so the UV seam needs no additional vertex buffer.
+   vec3 a=cross(dFdy(world),N),b=cross(N,dFdx(world));
+   vec2 dx=dFdx(coords),dy=dFdy(coords);
+   vec3 T=a*dx.x+b*dy.x,B=a*dx.y+b*dy.y;
+   vec3 map=texture2D(relief,coords).xyz*2.-1.;
+   N=normalize(N*map.z+.825*(T*map.x*inversesqrt(dot(T,T)+1e-22)
+                            +B*map.y*inversesqrt(dot(B,B)+1e-22)));
+  #endif
   vec3 eye=cameraPosition-world;
   vec3 V=normalize(eye);
   vec3 R=reflect(-V,N);
@@ -81,6 +94,18 @@ const fragmentShader=`
   #endif
   col+=highlights*mix(vec3(.012+.094*fresnel),albedo,metal)*(.46+gloss);
   col+=fresnel*(.025*gloss*sky+albedo*.14);
+  #ifdef WARM_GOLD
+   // Broad neutral reflections keep the red velvet bounce out of the
+   // highlights. Two soft strips follow the changing plane of the metal.
+   float band=abs(dot(R,vec3(.74,.54,-.4)));
+   float rim=abs(dot(R,vec3(-.26,.38,.888)));
+   float box=.45*pow(band,12.)+.29*pow(rim,16.);
+   float edge=pow(max(R.y,0.),4.)+.36*pow(max(0.,dot(R,vec3(.93,.36,.065))),14.);
+   col=col*vec3(.95,1.027,1.3)+albedo*(vec3(.135,.205,.39)+box);
+   col+=vec3(1.,.88,.76)*box*(.108+.27*fresnel)*metal;
+   col+=vec3(1.,.765,.54)*edge*metal*(.186+.62*fresnel);
+   col+=albedo.r*vec3(.0,.003,.022);
+  #endif
   if(stone>.5&&world.z<11.5&&abs(world.y)<.025){
    // Local reflection on the wine-coloured floor. Project the reflected ray
    // onto the ring of sconces, widening the highlights at a grazing angle.
@@ -144,6 +169,10 @@ export function lightweight(scene,renderer,lights){
    vertexColors:m.vertexColors,blending:m.blending,transparent:m.transparent,forceSinglePass:true,
    polygonOffset:m.polygonOffset,polygonOffsetFactor:m.polygonOffsetFactor,polygonOffsetUnits:m.polygonOffsetUnits
   });
+  if(m.userData.gold){
+   shader.defines.WARM_GOLD=1;
+   if(m.normalMap){shader.defines.SCALE_NORMAL=1;shader.uniforms.relief={value:m.normalMap}}
+  }
   materials.set(m,shader);return shader
  }
  function replace(o){

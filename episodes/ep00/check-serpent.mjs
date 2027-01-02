@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 const vendor=new URL('../../assets/props/vendor/three-r170/three.module.min.js',import.meta.url);
 registerHooks({resolve(s,ctx,next){return next(s==='three'?vendor.href:s,ctx)}});
 const T=await import('three');
-const {makeSerpent,section,suspension,length}=await import('./serpent.js');
+const {makeSerpent,section,suspension,length,along,stands,standFov}=await import('./serpent.js');
 const V=()=>new T.Vector3();
 const at=(a,i)=>V().fromBufferAttribute(a,i);
 const start=section(0),end=section(length);
@@ -27,15 +27,75 @@ for(const [i,a] of frames.entries()){
 assert(clearance>.09,'交叉处间隔不足');
 assert.equal(suspension.length,2);
 const [left,right]=suspension.map(s=>s.surface);
-assert(left.x<-.86&&right.x>.86&&right.y-left.y>.7,'两侧悬点失去高低差');
+assert(left.dot(along)<-1.24&&right.dot(along)>1.24,'吊索应分别落在两圈外端');
+assert(right.y-left.y>.38&&right.y-left.y<.48,'应保持轻微的左低右高');
+const across=V().crossVectors(along,V().set(0,1,0));
+for(const sign of [-1,1]){
+ const half=frames.map(f=>f.p).filter(p=>sign*p.dot(along)>0);
+ const span=Math.max(...half.map(p=>sign*p.dot(along)));
+ const depths=half.map(p=>p.dot(across));
+ assert(Math.abs(span-1.331)<.001&&Math.abs(Math.max(...depths)-Math.min(...depths)-.97)<.001,'两圈的跨度或进深不一致');
+}
 for(const {surface} of suspension){
  const cable=new T.Line3(surface.clone().setY(surface.y+.068),surface.clone().setY(7.32));
  for(const f of frames){
-  const gap=cable.closestPointToPoint(f.p,true,V()).distanceTo(f.p)-f.width-.0045;
+  const gap=cable.closestPointToPoint(f.p,true,V()).distanceTo(f.p)-f.width-.0075;
   assert(gap>.035,'吊绳碰到蛇身');
  }
 }
 console.log('悬点高差 %s m，交叉净距保守估值 %s m',(right.y-left.y).toFixed(3),clearance.toFixed(3));
+
+// Measure projected openings from the walkable marks. Rasterize the
+// meshes directly to include the head, the roll and the full thickness.
+function openings(model,view,aspect){
+ const c=new T.PerspectiveCamera(standFov(view,aspect),aspect,.083,204);
+ c.position.set(...view.pos);c.position.y-=3.96;
+ c.lookAt(V().fromArray(view.look).sub(V().set(0,3.96,0)));c.updateMatrixWorld();
+ const meshes=[];
+ model.traverse(m=>{if(m.isMesh)meshes.push(m)});
+ const W=448,H=W,N=W*H,mat=new T.Matrix4(),xyz=V();
+ const xy=[];
+ let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
+ for(const m of meshes){
+  mat.copy(c.projectionMatrix).multiply(c.matrixWorldInverse).multiply(m.matrixWorld);
+  const {position}=m.geometry.attributes,U=new Float64Array(position.count),B=new Float64Array(position.count);
+  for(let i=0;i<position.count;i++){
+   xyz.fromBufferAttribute(position,i).applyMatrix4(mat);
+   U[i]=xyz.x;B[i]=xyz.y;
+   x0=Math.min(x0,xyz.x);x1=Math.max(x1,xyz.x);y0=Math.min(y0,xyz.y);y1=Math.max(y1,xyz.y);
+  }
+  xy.push([U,B,m.geometry.index.array]);
+ }
+ assert(x0>-.95&&x1<.95&&y0>-.84&&y1<.84,'全景机位切到蛇身');
+ const scale=(W-4)/Math.max(x1-x0,y1-y0),mask=new Uint8Array(N);
+ for(const [A,B,F] of xy){
+  for(let i=0;i<A.length;i++){A[i]=(A[i]-x0)*scale+2;B[i]=(B[i]-y0)*scale+2}
+  for(let i=0;i<F.length;i+=3){
+   const a=F[i],b=F[i+1],c=F[i+2];
+   const ux=A[b]-A[a],uy=B[b]-B[a],vx=A[c]-A[a],vy=B[c]-B[a];
+   const det=ux*vy-uy*vx;if(det<=0)continue;
+   const lim=Math.min(A[a],A[b],A[c]),right=Math.max(A[a],A[b],A[c]);
+   for(let j=Math.ceil(Math.min(B[a],B[b],B[c]));j<=Math.max(B[a],B[b],B[c]);j++)for(let k=Math.ceil(lim);k<=right;k++){
+    const z=k-A[a],t=j-B[a],p=z*vy-t*vx,q=t*ux-z*uy;
+    if(p>=0&&q>=0&&p+q<=det)mask[j*W+k]=1;
+   }
+  }
+ }
+ // Discard the connected background, then measure the enclosed regions.
+ const stack=new Uint32Array(N),areas=[];
+ let total=0;
+ for(let i=0;i<N;i++){
+  if(mask[i])continue;
+  let n=0;stack[n++]=i;mask[i]=2;
+  for(let j=0;j<n;j++){
+   const k=stack[j];
+   for(const l of [k-W,k+W,k-1,k+1])if(l>=0&&l<N&&!mask[l]){mask[l]=2;stack[n++]=l}
+  }
+  if(!i)total=N-n;
+  else if(n>32)areas.push(n/total*100)
+ }
+ return areas.sort((a,b)=>b-a).slice(0,2);
+}
 
 function checkBite(root){
  const teeth=root.getObjectByName('牙尖'),a=teeth.geometry.attributes.position;
@@ -83,9 +143,17 @@ for(const compact of [false,true]){
  }
  root.traverse(o=>{if(o.isMesh)checkMesh(o)});
  checkBite(root);
+ for(const [id,view] of Object.entries(stands)){
+  if(id==='bite')continue;
+  for(const aspect of [16/9,390/844]){
+   const [large,small]=openings(root.getObjectByName('衔尾蛇'),view,aspect);
+   assert(small>14&&large/small<(id==='table'?1.02:1.055),view.label+' 两圈开口失衡 '+[large,small]);
+   if(aspect>1)console.log(view.label,'两孔占轮廓面积',large.toFixed(2)+'%',small.toFixed(2)+'%');
+  }
+ }
  const box=new T.Box3().setFromObject(root.getObjectByName('衔尾蛇'),true);
- assert(box.min.y+3.96>3.25&&box.min.y*1.25+3.13>2.3,'吊饰净空不足');
- for(const [model,ceiling,centre] of [[root,11.28,3.96],[makeSerpent({compact,scale:1.25,drop:10.125-3.13}),10.125,3.13]]){
+ assert(box.min.y+3.96>3.25&&box.min.y+3.13>2.3,'吊饰净空不足');
+ for(const [model,ceiling,centre] of [[root,11.28,3.96],[makeSerpent({compact,drop:10.125-3.13}),10.125,3.13]]){
   assert(Math.abs(new T.Box3().setFromObject(model,true).max.y+centre-ceiling)<.0001,'顶座未贴合');
  }
  console.log(compact?'轻量':'精细','单首咬合、网格、半扭转接缝和悬挂净空通过');

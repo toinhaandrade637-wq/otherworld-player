@@ -1,73 +1,94 @@
-// One tile around the circumference. The broad ventral plates follow
-// the same rotating frame as the smaller dorsal scales, up to the bite.
+// A wrap of imbricated gold scales and broad ventral scutes. Both turn
+// with the cross section of the body, from the throat back to the bite.
 export function scaleMaterial(T,compact=false){
- const w=compact?512:1024,h=w/2;
+ const w=compact?512:1024,h=w/2,repeats=9,columns=18;
  const gold=new Uint8ClampedArray(w*h*4),relief=new Uint8ClampedArray(w*h*4);
- const {abs,min,max,floor}=Math;
+ const normal=new Uint8ClampedArray(w*h*4);
+ const {abs,min,max,floor,sin,cos,sqrt,PI}=Math,tau=PI*2;
  const ramp=x=>min(1,max(0,x));
+ const ridge=x=>{const r=ramp(1-abs(x));return r*r*(3-2*r)};
  let seed=331;
  const grain=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)-.5;
- const tint=Float32Array.from({length:16*8},grain);
- const tilt=Float32Array.from({length:16*8},grain);
+ const tint=Float32Array.from({length:columns*16},grain);
+ const tilt=Float32Array.from({length:columns*16},grain);
+ // Each row ends in a convex fan. Endpoints differ by half a pitch,
+ // exactly filling the gap between the two adjacent staggered rows.
+ const fan=d=>-d*d*(.36+.14*d*d);
  for(let j=0;j<h;j++){
-  // Widen the dorsal scales a little and run the burnisher with the grain.
-  const around=(j+.5)/h,y=(around*2)%1,v=8*y+.2*Math.sin(2*Math.PI*y);
-  const row=floor(v),t=v-row,brush=grain();
-  // Neighbouring rows are staggered half a pitch. The two bowed edges
-  // partition each pitch exactly, including the edge of the repeat.
-  const root=-.5+t*(.72-.22*t),edge=abs(v-4)*.25;
+  const around=(j+.5)/h,latitude=around<.75?around-.25:around-1.25;
+  const belly=(.5-abs(latitude))/.078;
+  const v=8+16*latitude-.18*sin(tau*latitude*8/3);
+  const row=floor(v),t=v-row,tip0=fan(t),tip1=.5+fan(1-t);
+  const brush=grain(),flank=abs(latitude)*2;
   for(let i=0;i<w;i++){
-   const x=(i+.5)*16/w-.5*row-root;
-   const f=x-floor(x),next=f>1-t;
-   const lane=row+Number(next),d=next?1-t:t;
-   const heel=next?f-1+t:f,tip=1-d-heel;
-   const a=heel-(1-d)*.5,noise=grain();
-   // The eighth half-pitch offset must also wrap the per-scale variations.
-   const index=floor(x)+(lane===8?8:4);
-   const cell=(lane%8)*16+index%16,shade=tint[cell],lean=tilt[cell];
-   // Each scale rises out of its neighbour's shadow to a convex, worn lip.
-   // Slightly different ridge angles break up the long metallic reflection.
-   const bevel=ramp(min(heel,tip)*10);
-   const arch=(1-d*d)*(1-3.6*a*a);
-   const ridge=ramp(1-3.8*abs(v-lane-lean*a*.36))*ramp(.7+1.6*a);
-   const lip=ramp(1-abs(tip-.075-.026*lean)*(15+6*shade))*(1-d);
-   const polish=brush*(.48+.7*lean)+noise*.75;
-   let value=ramp((.34+.30*arch+.435*a+.17*ridge+.34*lip+.415*shade+
-     .06*polish+.21*lean*(v-lane)-.14*edge*edge)*(.095+.905*bevel));
-   const k=4*(i+j*w);
-   // A series of slightly bowed, wide transverse scutes. Draw each
-   // overlap and its shadow in both albedo and linear relief.
-   const belly=abs(around-.75)/.086;
+   const x=(i+.5)*columns/w,noise=grain(),k=(i+j*w)*4;
+   let value,depth,polish,metal;
    if(belly<1){
-    const a=(i+.5)*16/w+.28*belly*belly;
-    const t=a-floor(a),rim=ramp((1-belly)*21);
-    const rise=ramp(t*11)*ramp((1-t)*31);
-    const edge=ramp(1-abs(t-.867)*9);
-    const arc=rise*rim;
-    value=ramp(.47+.23*t+.22*edge+.09*(1-belly)+.085*tint[floor(a)%16]+.055*polish)*(.09+.91*arc);
-    relief[k]=18+arc*(111+57*t+31*edge-26*belly)+6*polish;
-    relief[k+1]=220-43*arc-31*edge+22*polish;
-    relief[k+2]=157+67*arc;
+    // Shallower honey-gold transverse plates. The rolled edge and its
+    // narrow recess continue around each flank, tracing the half turn.
+    const q=x+.285*belly*belly,n=floor(q),f=q-n;
+    const shade=tint[n%columns],root=ramp(f*16)*ramp((1-f)*36);
+    const lip=ridge((f-.908)/.108),crown=f*(1-f)*4;
+    const rim=ridge((belly-.938)/.043),cut=ramp((1-belly)*28);
+    const grainLine=noise*.052+.017*sin(tau*(12*f+shade+brush*.23));
+    const bright=.455+.145*f+.119*crown+.14*lip+.11*rim+.11*shade-.16*belly*belly;
+    value=(bright+grainLine)*(.16+.84*root)*(.41+.59*cut);
+    depth=(.35+.195*crown+.23*f+.123*lip+.113*rim)*(.3+.7*root)*cut;
+    polish=.49-.165*lip-.09*crown-.09*rim+.07*shade+grainLine;
+    metal=.7+.21*root;
    }else{
-    relief[k]=13+bevel*(78+90*arch+115*a+36*ridge+12*lip+38*lean*(v-lane))+7*polish;
-    relief[k+1]=205-58*arch-46*lip-33*ridge+70*lean+28*polish;
-    relief[k+2]=153+77*bevel+19*lip+15*shade;
+    const end=floor(x-.5*row-tip0),u=x-.5*row-tip0-end;
+    const next=u<tip1-tip0,lane=row+Number(next);
+    const d=v-lane,root=next?u:u-(tip1-tip0),tip=next?tip1-tip0-u:1-u;
+    const cell=lane*columns+(end+columns+Number(!next))%columns;
+    const shade=tint[cell],lean=tilt[cell];
+    // The keel tapers towards the tip. Fine striae fan out beside it.
+    const edge=ramp(min(root*11,tip*34)),crown=1-d*d;
+    const keel=ridge((d+lean*.12*tip)/.24)*ramp(1.25-1.4*tip);
+    const lip=ridge((tip-.058)/.063)*ramp(crown*2.7);
+    const facets=sin(tau*(d*(5+2*tip)+lean+.14*tip));
+    const burnish=.068*noise+.027*brush+.013*facets;
+    const dome=crown*(.88-.13*tip)+.17*lean*d;
+    value=(.292+.237*dome+.18*(.5-tip)+.14*keel+.221*lip+
+      .36*shade-.153*flank+burnish)*(.29+.71*edge);
+    depth=(.16+.42*dome+.24*(.73-tip)+.105*keel+.067*lip+
+      .06*shade+.007*facets)*(.18+.82*edge);
+    polish=.531-.165*dome-.084*lip-.045*keel+.10*lean+burnish;
+    metal=.68+.22*edge+.032*shade+.039*lip;
    }
-   // Warm gold, from the dark root to pale polished tips. Keep the
-   // overlap legible even when the light pass samples only this map.
-   gold[k]=44+value*(318-108*value);
-   gold[k+1]=22+value*(201+9*value);
-   gold[k+2]=10+value*(74+96*value*value);
-   gold[k+3]=255;
-   // Three reads height, roughness and metalness from R, G and B. Keep
-   // them linear and independent of the sRGB gold, in one GPU allocation.
-   relief[k+3]=255;
+   // Preserve the burnished rims in the reduced pass, which only
+   // samples albedo. The other channels are linear material properties.
+   value=ramp(value);
+   gold[k]=81+value*(335-162*value);
+   gold[k+1]=34+value*(240-35*value);
+   gold[k+2]=8+value*(72+94*value*value);
+   relief[k]=depth*255;
+   relief[k+1]=255*max(.235,polish)/.57;
+   relief[k+2]=255*metal;
+   gold[k+3]=relief[k+3]=255;
+  }
+ }
+ // Convert relief to tangent-space normals before filtering. The height
+ // range is 3.1 mm on a nominal 7 m body with a flattened cross section.
+ // This keeps the depth of the bevels stable while the camera moves.
+ const dx=.0031*w*repeats/(2*7.23);
+ for(let j=0;j<h;j++){
+  const a=tau*(j+.5)/h,s=.079*sin(a),c=.047*cos(a);
+  const dy=.0031*h/(2*tau*sqrt(s*s+c*c));
+  const above=((j+1)%h)*w,below=((j+h-1)%h)*w;
+  for(let i=0;i<w;i++){
+   const k=4*(j*w+i);
+   const x=dx*(relief[4*(j*w+(i+w-1)%w)]-relief[4*(j*w+(i+1)%w)]);
+   const y=dy*(relief[4*(below+i)]-relief[4*(above+i)]);
+   const factor=127.5/sqrt(x*x+y*y+255*255);
+   normal[k]=127.5+factor*x;normal[k+1]=127.5+factor*y;
+   normal[k+2]=127.5+factor*255;normal[k+3]=255;
   }
  }
  function tile(data){
   const tex=new T.DataTexture(new Uint8Array(data.buffer),w,h);
   tex.wrapS=tex.wrapT=T.RepeatWrapping;
-  tex.repeat.set(9,1);
+  tex.repeat.set(repeats,1);
   tex.generateMipmaps=true;tex.anisotropy=compact?2:4;
   tex.minFilter=T.LinearMipmapLinearFilter;tex.magFilter=T.LinearFilter;
   tex.needsUpdate=true;
@@ -76,7 +97,7 @@ export function scaleMaterial(T,compact=false){
  const map=tile(gold),surface=tile(relief);
  map.colorSpace=T.SRGBColorSpace;
  return new T.MeshStandardMaterial({
-  name:'衔尾蛇 · 暖金叠鳞',map,bumpMap:surface,bumpScale:.84,
-  roughness:.56,roughnessMap:surface,metalness:.92,metalnessMap:surface
+  name:'衔尾蛇 · 暖金叠鳞',vertexColors:true,map,normalMap:tile(normal),
+  roughness:.57,roughnessMap:surface,metalness:.93,metalnessMap:surface
  });
 }

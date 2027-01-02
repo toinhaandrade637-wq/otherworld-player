@@ -4,7 +4,7 @@
 <style>body{background:#181715;color:#f6ebd7;max-width:940px;margin:auto;padding:24px;font:15px/1.7 sans-serif}a{color:#ecbd78}iframe{width:100%;aspect-ratio:2.15;border:none}pre{white-space:pre-wrap}h1{font:24px serif}</style>
 </head><body>
 <a href="../../index.html#ep00">返回制作台</a><h1>万界骰庭 · 路线复测</h1>
-<iframe title="勘景场景" id="frame" src="index.html?eco&amp;v=r22"></iframe>
+<iframe title="勘景场景" id="frame" src="index.html?eco&amp;v=r23"></iframe>
 <pre id="status">正在准备 WebGL 场景…</pre>
 <script type="module">
 import {layout,basinWakes} from './museum.js?v=r8';
@@ -67,6 +67,17 @@ try {
  api.setCamera('cSnake');api.capture();
  const snake=api.inspect();
  check(snake.active==='cSnake'&&snake.area==='court'&&snake.eye.every(Number.isFinite)&&snake.looking.every(Number.isFinite),'金蛇近景未对准主庭');
+ const marks=api.getStudioState().groups.find(g=>g.id==='space').items.filter(b=>b.id?.startsWith('serpent:'));
+ check(marks.length===6&&snake.stand==='table','衔尾蛇缺少桌边机位');
+ for(const mark of marks){
+  check(api.invoke(mark.id),'无法切换 '+mark.label);
+  const view=api.inspect();
+  check(Math.abs(view.eye[1]-1.63)<.0001&&view.looking[1]>.1&&view.stand===mark.id.slice(8),'视高或仰角错误 '+mark.label);
+  check(api.invoke('space:walk'),'接手步行失败 '+mark.label);
+  const walk=api.inspect();
+  check(walk.mode==='walk'&&walk.eye.every((v,i)=>Math.abs(v-view.eye[i])<.001)&&walk.looking.every((v,i)=>Math.abs(v-view.looking[i])<.001),'接手步行跳位 '+mark.label);
+  check(api.invoke('space:walk')&&api.inspect().stand===view.stand,'未回到原机位 '+mark.label);
+ }
  api.setCamera('court');
  api.setCamera('cBack');api.capture();
  check(api.inspect().furnished===true,'回望走廊时休息区尚未建立');
