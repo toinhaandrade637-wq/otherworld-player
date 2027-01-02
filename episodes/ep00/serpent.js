@@ -1,7 +1,7 @@
 // EP00 • one suspended ouroboros. Coordinates are metres about the centre of the ring.
 import * as T from 'three';
 import {mergeGeometries} from '../../assets/props/vendor/three-r170/utils/BufferGeometryUtils.js';
-import {scaleMaterial} from './serpent-skin.js?v=r28';
+import {scaleMaterial} from './serpent-skin.js?v=r29';
 
 const {PI,sin,cos,abs,max,min,pow,sign}=Math,tau=2*PI;
 const V=(...a)=>new T.Vector3(...a);
@@ -11,7 +11,7 @@ const rows=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n,i));
 
 // From the entrance (+Z), +X is the right side of the short end.
 // The span, both drops and the bite share this frame in both halls.
-const bite=1.1;
+const bite=1.094;
 export const along=V(1,0,0);
 
 // Pairs of half-frame slopes keep the same standing mark and sightline on
@@ -25,25 +25,25 @@ export const stands={
  back:mark('对侧',-1.28,-10.65,3.96,.174,.10),
  far:mark('远望',0,6.32,3.96,.296,.177),
  hall:mark('厅内全景',0,9.85,2.75,.464,.358),
- bite:mark('咬合特写',1.108,3.15,4.416,.122,.081,1.013,.343)
+ bite:mark('咬合特写',1.067,3.15,4.452,.122,.081,.965,.341)
 };
 export function standFov(stand,aspect,clearWidth=1,clearHeight=1){
  return Math.atan(max(stand.tall/clearHeight,stand.wide/(aspect*clearWidth)))*360/PI;
 }
 const vertical=V(0,1,0);
 // A single periodic spine in 3D. Each row is [sin XYZ, cos XYZ] in metres.
-// Balance the projected crossover and the radii of both outer bends from
-// both ends of the long table while keeping a clear gap between the runs.
+// Stagger the peaks of height and depth to open up the end-on arcs.
+// Keep the paired lobes equal in reach and let the two runs cross in air.
 const harmonics=[
- [1.24118972,.09721102,.02015971,.01699711,-.01272734,.01654927],
- [-.04216578,.46217162,.45663483,-.00844648,.02913149,.03161669],
- [-.12453322,-.05045882,.05874294,.02257491,-.01420727,.04924102],
- [-.00789077,.00006743,.00930344,-.01509604,.01468919,.02600304],
- [-.04194796,-.00773899,-.01084619,-.01181803,-.01951191,.00754464],
- [.00677613,-.01341499,-.01084982,-.00106705,-.00176163,-.01042633],
- [-.00234918,-.00248218,-.01447291,-.00611782,-.00284839,.02063634],
- [.01130141,-.00149683,-.00621415,.00162289,-.00174785,.00113397],
- [.00027544,.00554265,-.00402237,.00100884,.00230086,.00992755],
+ [1.23250367,.08980874,.02413223,-.02693260,.01165003,.04027828],
+ [-.05435221,.47844780,.43963440,.02367302,.03807298,.03822715],
+ [-.14146253,-.06466088,.08281568,.00275600,-.02590835,.03983337],
+ [-.01192138,.00979137,.00967961,.00173760,.00873786,.02686146],
+ [-.04952666,-.03097325,.01556098,-.00559394,.00288942,.02785699],
+ [.00777201,-.01422513,-.01772167,-.01928218,-.01506655,-.00334343],
+ [.00167322,.00097592,-.00651080,.00040783,-.01003588,.00549271],
+ [.00697882,-.00643212,-.00876882,.00039141,.00085097,.00534473],
+ [.00595157,.00760797,-.00490129,-.00118383,-.00022721,.00614134],
 ];
 class Spine extends T.Curve {
  getPoint(t,out=V()){
@@ -428,7 +428,7 @@ function head(parts,m,compact){
 
 // Two independent vertical drops flank the sculpture. Keep the swept
 // throat and crossover free of strings, including in the overhead shot.
-export const suspension=[-1.493,1.506].map(angle=>{
+export const suspension=[-1.51,1.462].map(angle=>{
  const u=path.getLengths()[Math.round(((bite-angle)/tau+1)%1*path.arcLengthDivisions)]/length;
  const f=section(u*length);
  const bearing=V(Math.sign(angle)*.16,1,0);

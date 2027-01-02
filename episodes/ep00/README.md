@@ -1,5 +1,30 @@
 # EP00　万界骰庭
 
+## R29　衔尾蛇六向回弧
+
+[同步旋转 R28 与 R29](serpent-compare.html?v=20270102-r29)　·　[六向白模前后对照](stills/serpent-axes-r29.webp)　·　[暖金六视图](serpent.html?v=20270102-r29&view=six)　·　[白模六视图](serpent.html?v=20270102-r29&view=six&white=1)　·　[三档转台](serpent-turntable.html?v=20270102-r29)
+
+从顶面看，原先左圈下缘有一段平直，右圈临近交叉处转弯较急。现在两圈沿更长的弧线逐步转向。蛇身先后到达高度和进深的极值，侧面两股之间的空隙随之扩大。接近侧视或沿交叉段看去，前后两股会相互遮挡。六面显示同一个模型，左右视图单独放大，便于看清回弯。
+
+从入口沿长桌望向圆门，左吊点离地约 3.826 米，右吊点约 4.230 米，高差约 40.3 厘米。两圈沿桌宽各跨 1.331 米，进深各 0.950 米。蛇身交叉处按截面外接圆估算的净距约 3.6 厘米。保留一个咬合点、圆身和从背鳞转向腹甲的半圈翻转。
+
+- 同步对照页同时旋转两版模型，使用同一倍率观察。点「投影」可暂时关闭投射阴影，检查交叉处的轮廓。左列或上排采用提交 `2b21c71` 的模型，右列或下排为 R29。
+- 在[单体页](serpent.html?v=20270102-r29)拖动旋转，滚轮或双指缩放。B 切换白模和暖金，R 开关吊绳。按 0 显示六面，按 1 至 6 分别查看顶、正、后、底、左、右。
+- 从 1.63 米眼高查看[桌边仰视](index.html?v=20270102-r29&shot=cSnake&stand=table)、[近仰](index.html?v=20270102-r29&shot=cSnake&stand=below)、[正面远望](index.html?v=20270102-r29&shot=cSnake&stand=far)、[对侧](index.html?v=20270102-r29&shot=cSnake&stand=back)和[咬合](index.html?v=20270102-r29&shot=cSnake&stand=bite)。除咬合特写跟随蛇头外，以上机位沿用 R28。
+- 静帧包括[暖金](stills/serpent-r29.webp)、[白模](stills/serpent-white-r29.webp)、[正视与远望](stills/serpent-front-r29.webp)、[斜视](stills/serpent-oblique-r29.webp)、[对侧版本对照](stills/serpent-back-r29.webp)、[对侧材质对照](stills/serpent-profile-r29.webp)与[六个实景机位](stills/standing-r29.webp)。
+
+### 六个方向分别检查
+
+在本目录用 Node 22.15 或更新版本运行 `node check-serpent.mjs`。沿中心线取 2400 个截面，分别投影到六面。用蛇身直径中位数作标尺，在每个采样点前后各量半个直径长的投影弧线，记录两段的总转角和转角差。表中是全圈最大值，单位为度。相邻两段转角差越小，转向越均匀。
+
+| 正交方向 | R28 总转角 | R29 总转角 | R28 转角差 | R29 转角差 |
+| --- | ---: | ---: | ---: | ---: |
+| 顶、底 | 36.7 | 28.7 | 6.8 | 4.3 |
+| 正、后 | 28.6 | 27.9 | 3.0 | 2.8 |
+| 左、右 | 155.3 | 129.0 | 132.1 | 55.5 |
+
+正侧面因观察方向与弯段接近平行，弧线投影长度会明显缩短。左右两面的总转角须低于 135°，转角差低于 60°。其余四面分别须低于 45° 和 10°。这些界限用于检查当前造型的变化。转台另外以仰、平、俯三档各检验 360 个方位的轮廓范围和整周闭合。验证环境为 Chromium WebGL 和手机尺寸模拟，尚未覆盖实体手机和其他浏览器。文件校验可用 `sha256sum -c SHOWCASE-R29.sha256` 及 `sha256sum -c SHA256SUMS`。
+
 ## R28　衔尾蛇双环与头颈过渡
 
 [庭内对侧](index.html?v=20270102-r28&shot=cSnake&stand=back)　·　[同机位前后对照](stills/serpent-back-r28.webp)　·　[对侧白模和暖金](stills/serpent-profile-r28.webp)　·　[桌边仰视](index.html?v=20270102-r28&shot=cSnake&stand=table)　·　[远望](index.html?v=20270102-r28&shot=cSnake&stand=far)　·　[咬合特写](index.html?v=20270102-r28&shot=cSnake&stand=bite)

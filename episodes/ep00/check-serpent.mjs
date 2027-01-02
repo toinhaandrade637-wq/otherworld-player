@@ -62,6 +62,51 @@ for(const {surface} of suspension){
 }
 console.log('悬点高差 %s m，交叉净距保守估值 %s m',(right.y-left.y).toFixed(3),clearance.toFixed(3));
 
+// Follow the projected spine in curve order, including all overlapping returns.
+// D is the median body diameter. Two adjacent D/2 arcs turn by a and b.
+// |a+b| measures the bend over D. |b-a| is zero on a constant-radius arc.
+function checkProjectedTurns(samples){
+ const n=samples.length,half=samples.map(f=>f.width).sort((a,b)=>a-b)[n>>1];
+ const failed=[];
+ const views=[['顶','x','z',1,-1],['底','x','z',1,1],['正','x','y',1,1],
+  ['后','x','y',-1,1],['左','z','y',1,1],['右','z','y',-1,1]];
+ for(const [name,x,y,sx,sy] of views){
+  const s=[0],angle=[0];
+  const heading=t=>Math.atan2(sy*t[y],sx*t[x]);
+  for(let i=0;i<n;i++){
+   const p=samples[i],q=samples[(i+1)%n];
+   const d=Math.hypot(q.p[x]-p.p[x],q.p[y]-p.p[y]);
+   assert(d>0,name+'视中心线投影退化');
+   const turn=heading(q.tangent)-heading(p.tangent);
+   s.push(s[i]+d);
+   angle.push(angle[i]+Math.atan2(Math.sin(turn),Math.cos(turn)));
+  }
+  // Interpolate the unwrapped tangent by screen distance, including the seam.
+  function at(t){
+   const lap=Math.floor(t/s[n]);
+   t-=lap*s[n];
+   let lo=0,hi=n;
+   while(hi-lo>1){
+    const mid=(lo+hi)>>1;
+    if(s[mid]<=t)lo=mid;else hi=mid;
+   }
+   return lap*angle[n]+angle[lo]+(angle[hi]-angle[lo])*(t-s[lo])/(s[hi]-s[lo]);
+  }
+  let bend=0,jump=0;
+  for(let j=0;j<n;j++){
+   const t=s[n]*j/n,h=at(t),a=h-at(t-half),b=at(t+half)-h;
+   bend=Math.max(bend,Math.abs(a+b)*180/Math.PI);
+   jump=Math.max(jump,Math.abs(a-b)*180/Math.PI);
+  }
+  // Side projections foreshorten four returns along the long axis.
+  const side=x==='z';
+  console.log('%s视一个身径内最大转角 %s°，相邻两段最大转角差 %s°',name,bend.toFixed(1),jump.toFixed(1));
+  if(!(bend<(side?135:45)&&jump<(side?60:10)))failed.push(name);
+ }
+ assert(!failed.length,failed.join('、')+'视蛇身折返过急');
+}
+checkProjectedTurns(frames);
+
 // Keep the opposite-side eye fixed. Measure the visible bend in screen space,
 // omitting the central crossover. The projected width normalises for zoom.
 {

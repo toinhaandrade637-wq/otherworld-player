@@ -1,5 +1,10 @@
 # 版本记录
 
+## 2027-01-02 · 万界骰庭 R29 · 衔尾蛇六向回弧
+
+- 调整两圈的过弯位置，放圆顶底轮廓并拉开侧面前后两股。新增六向投影的转角检查。
+- [同步旋转对照](episodes/ep00/serpent-compare.html?v=20270102-r29)　·　[六向对照](episodes/ep00/stills/serpent-axes-r29.webp)　·　[模型六视图](episodes/ep00/serpent.html?v=20270102-r29&view=six)　·　[桌边仰视](episodes/ep00/index.html?v=20270102-r29&shot=cSnake&stand=table)　·　[检查方法](episodes/ep00/README.md)
+
 ## 2027-01-02 · 万界骰庭 R28 · 衔尾蛇双环与头颈过渡
 
 - 重画两圈过弯，调整交叉位置和颈腹衔接。增加对侧双环的投影检查。
