@@ -1,5 +1,24 @@
 # EP00　万界骰庭
 
+## R28　衔尾蛇双环与头颈过渡
+
+[庭内对侧](index.html?v=20270102-r28&shot=cSnake&stand=back)　·　[同机位前后对照](stills/serpent-back-r28.webp)　·　[对侧白模和暖金](stills/serpent-profile-r28.webp)　·　[桌边仰视](index.html?v=20270102-r28&shot=cSnake&stand=table)　·　[远望](index.html?v=20270102-r28&shot=cSnake&stand=far)　·　[咬合特写](index.html?v=20270102-r28&shot=cSnake&stand=bite)
+
+从圆门一侧回望，R27 的右圈下缘在靠近吊点前才集中转向。R28 让蛇身越过中心后逐渐转弯，放圆左圈底部，收拢两圈的宽度差。保留对侧、桌边和远望的原始站位。新头盾沿颈背收尖，喉鳞从下颌后端接到腹甲。特写跟随新的咬合位置。
+
+两根垂绳横跨桌宽。从入口沿长桌看向圆门，左低右高，吊点离地约 3.793 米和 4.191 米，高差约 39.8 厘米。两圈中心线各跨 1.331 米，进深均为 0.950 米。蛇身在交叉处前后分离，按截面外接圆估算的净距约 3.3 厘米。
+
+[对侧单体模型](serpent.html?v=20270102-r28&view=opposite)　·　[暖金六面](serpent.html?v=20270102-r28&view=six)　·　[白模六面](serpent.html?v=20270102-r28&view=six&white=1)　·　[三档转台](serpent-turntable.html?v=20270102-r28)
+
+- 在单体页拖动旋转、滚轮或双指缩放，双击复位。按 B 切换材质，R 开关吊绳，0 展开六视图，1 至 6 单看顶、正、后、底、左、右。正、后视图采用水平正交投影。正面远望和对侧采用 1.63 米眼高的透视投影。侧向接近环身所在平面时，前后两段会相互遮挡。
+- 静帧可看[暖金](stills/serpent-r28.webp)、[白模](stills/serpent-white-r28.webp)、[斜视](stills/serpent-oblique-r28.webp)、[正视与远望](stills/serpent-front-r28.webp)和[六个实景机位](stills/standing-r28.webp)。
+
+### R28 复测
+
+在本目录用 Node 22.15 或更新版本运行 `node check-serpent.mjs`。沿蛇身取 2400 个截面，检查首尾闭合、半扭转、咬合、净距、两种网格精度和三档高度各 360 个角度的外轮廓范围。新增对侧交点与两侧转弯检查。中心线投影应有一个交点，横向偏移小于全宽的 2%。中心区域外，两圈最小弯曲半径均应大于投影全宽的 8.5%，反向转角均小于 2°。
+
+对侧投影的横向偏移从 3.86% 减到 1.51%，右圈最小弯曲半径从全宽的 6.99% 增至 9.82%。检查使用 Chromium 的 WebGL 和手机尺寸模拟，实机移动设备和其他浏览器尚未覆盖。文件可用 `sha256sum -c SHOWCASE-R28.sha256` 与 `sha256sum -c SHA256SUMS` 校验。
+
 ## R27　衔尾蛇的对侧回弧
 
 [对侧实景](index.html?v=20270102-r27&shot=cSnake&stand=back)　·　[前后对照](stills/serpent-back-r27.webp)　·　[桌边仰视](index.html?v=20270102-r27&shot=cSnake&stand=table)　·　[远望](index.html?v=20270102-r27&shot=cSnake&stand=far)　·　[庭内六个机位](stills/standing-r27.webp)

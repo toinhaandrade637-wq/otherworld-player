@@ -71,20 +71,42 @@ console.log('悬点高差 %s m，交叉净距保守估值 %s m',(right.y-left.y)
  const cam=new T.PerspectiveCamera(standFov(view,1),1,.083,204);
  cam.position.fromArray(view.pos);cam.lookAt(...view.look);cam.updateMatrixWorld();
  const line=frames.map(({p})=>new T.Vector2().copy(p.clone().setY(p.y+3.96).project(cam)));
- const xs=line.map(p=>p.x),span=Math.max(...xs)-Math.min(...xs);
- let cw=0,ccw=0,radius=Infinity;
+ const xs=line.map(p=>p.x),min=Math.min(...xs),max=Math.max(...xs);
+ const span=max-min,mid=(max+min)/2;
+ // Equal aperture areas can hide unequal widths. Find the crossing in
+ // projection by intersecting non-neighbouring portions of the centreline.
+ const crossings=[];
  for(const [i,p] of line.entries()){
-  if(p.x<.05*span)continue;
-  const a=line[(i+N-1)%N],b=line[(i+1)%N];
-  const u=p.clone().sub(a),v=b.clone().sub(p);
-  const angle=Math.atan2(u.cross(v),u.dot(v));
-  if(angle>0)ccw+=angle;else cw-=angle;
-  // Circumradius of the three consecutive projected centreline points.
-  radius=Math.min(radius,a.distanceTo(b)/(2*Math.abs(Math.sin(angle))*span));
+  const u=line[(i+1)%N].clone().sub(p);
+  for(let j=i+N/4;j<Math.min(N,i+3*N/4);j++){
+   const q=line[j],r=line[(j+1)%N];
+   if(Math.abs(q.x-p.x)>Math.abs(u.x)+Math.abs(r.x-q.x))continue;
+   const v=r.clone().sub(q),d=q.clone().sub(p),det=u.cross(v);
+   if(!det)continue;
+   const t=d.cross(v)/det,s=d.cross(u)/det;
+   if(t>=0&&t<1&&s>=0&&s<1)crossings.push(p.x+t*u.x);
+  }
  }
- const reverse=Math.min(cw,ccw)*180/Math.PI;
- console.log('对侧右圈累计回弯 %s°，最小半径占全宽 %s%',reverse.toFixed(2),(radius*100).toFixed(2));
- assert(Number.isFinite(radius)&&radius>.055&&reverse<2,'对侧右圈出现急折或回弯');
+ assert.equal(crossings.length,1,'对侧应只有一处交叉');
+ const offset=(crossings[0]-mid)/span;
+ assert(Math.abs(offset)<.02,'对侧两圈横向跨度失衡');
+ console.log('对侧交叉点相对中心偏移 %s%',(offset*100).toFixed(2));
+ for(const side of [-1,1]){
+  const label=side<0?'对侧左圈':'对侧右圈';
+  let cw=0,ccw=0,radius=Infinity;
+  for(const [i,p] of line.entries()){
+   if(side*p.x<.05*span)continue;
+   const a=line[(i+N-1)%N],b=line[(i+1)%N];
+   const u=p.clone().sub(a),v=b.clone().sub(p);
+   const angle=Math.atan2(u.cross(v),u.dot(v));
+   if(angle>0)ccw+=angle;else cw-=angle;
+   // Circumradius of the three consecutive projected centreline points.
+   radius=Math.min(radius,a.distanceTo(b)/(2*Math.abs(Math.sin(angle))*span));
+  }
+  const reverse=Math.min(cw,ccw)*180/Math.PI;
+  console.log('%s累计回弯 %s°，最小半径占全宽 %s%',label,reverse.toFixed(2),(radius*100).toFixed(2));
+  assert(Number.isFinite(radius)&&radius>.085&&reverse<2,label+'出现急折或回弯');
+ }
 }
 
 // Measure projected openings from the walkable marks. Rasterize the

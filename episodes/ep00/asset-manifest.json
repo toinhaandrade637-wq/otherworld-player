@@ -1,7 +1,7 @@
 {
   "episode": "EP00",
   "title": "万界骰庭",
-  "status": "R27 · 衔尾蛇的对侧回弧 · 在制",
+  "status": "R28 · 衔尾蛇双环与头颈过渡 · 在制",
   "date": "2027-01-02",
   "unit": "m",
   "up": "Y",
@@ -226,13 +226,13 @@
     {
       "path": "CHANGELOG.md",
       "kind": "版本记录",
-      "bytes": 9893,
-      "sha256": "13b711fd0810e6ce0d2fe6bf2750f022f4a34a3efbab276c2588fce69670d63f"
+      "bytes": 10221,
+      "sha256": "91b2e263892aaf3ffc96e3a2a7a49c84ee5af066261dc7d83c01ae5388351f39"
     },
     {
       "path": "README.md",
-      "bytes": 49359,
-      "sha256": "d293fc49eb0fb2962f7059128cffe5ac9b4c9789d2a01feede9776cd09a0fecf",
+      "bytes": 52006,
+      "sha256": "e95c74d15a5b0c8b19bf3aac2fd319e27fb5010f3de2473d82064ab203dc7701",
       "kind": "使用与空间说明"
     },
     {
@@ -268,7 +268,7 @@
     {
       "path": "audit.html",
       "bytes": 13198,
-      "sha256": "f8e436e9a9a0c087181bd202839d78487cb6d78661a9f96263c6e6e2fca42fa1",
+      "sha256": "c0c22899c20bce57c83454321416540859e349cec162f562f5dc3e8fbd4fdb11",
       "kind": "路线复测"
     },
     {
@@ -280,13 +280,13 @@
     {
       "path": "check-serpent.mjs",
       "kind": "咬合、悬挂与网格检查",
-      "bytes": 12763,
-      "sha256": "4d9acd4a46ec6481cdb3df54cc4162e71a19790da450fddb12ae03bd8e799f8b"
+      "bytes": 13723,
+      "sha256": "0a61d6b7ee6161b96d4c65ff39ed7a4e7af9f2042cc157a11cb3de6a60135154"
     },
     {
       "path": "court.js",
       "bytes": 45843,
-      "sha256": "516f3fe7f18d6cb806fa920f691391c25afda17f60c6b6ab1c02859bf0e3dedd",
+      "sha256": "e14a0d7cab0e57d83c7bee63660ebe1a3768e8d4106658336c48f5b00d81c3cc",
       "kind": "场景源码"
     },
     {
@@ -316,7 +316,7 @@
     {
       "path": "index.html",
       "bytes": 17006,
-      "sha256": "d77c7fae0e354434b763cd555cffc44a6bf1c3f42a544b4d67c21b286135c261",
+      "sha256": "f2402f378ca90289c637b39f35ef8e170fbaa5cb3022dca6d6368e8811d140e3",
       "kind": "运行入口"
     },
     {
@@ -329,7 +329,7 @@
       "path": "lens.html",
       "kind": "运行入口",
       "bytes": 14366,
-      "sha256": "29e9dbad76fe47015bc7bd690d967b58bd05324eb709dbc0162ded8423f30569"
+      "sha256": "6abdbb237998e548242304b1e39b964043f512ff159c0abe170722000f4024b2"
     },
     {
       "path": "lens/cast.js",
@@ -383,13 +383,13 @@
       "path": "lens/stage.js",
       "kind": "场景源码",
       "bytes": 9631,
-      "sha256": "fcea4bd007c0a073babd326981dec6bb400df7bb060ca80265837e3fab9795a6"
+      "sha256": "d40112f2b4aed41a70b931eb663e63aa18bc90d3ec822b2adefa8d86557cc361"
     },
     {
       "path": "lens/view.js",
       "kind": "场景源码",
       "bytes": 17557,
-      "sha256": "ee0f8f4fc373bfa1e86b469e8fec194710cf92013fe53c893823e114da9d9494"
+      "sha256": "fbf15407fe512ca6a2dc3c8831a8f87af41fe1307814f3eb14fd71531eccb4c9"
     },
     {
       "path": "light.js",
@@ -400,7 +400,7 @@
     {
       "path": "main.js",
       "bytes": 45024,
-      "sha256": "1423001cd54ba6698e2a8b833546e5c3080eb18f9a8afea05e823042569adbb8",
+      "sha256": "0cd75213e8858aef8e1a25700266bc9712cdeb91d0ea27ff9ae09aa873aeb373",
       "kind": "场景源码"
     },
     {
@@ -443,25 +443,25 @@
       "path": "serpent-turntable.html",
       "kind": "三视角联动转台",
       "bytes": 13109,
-      "sha256": "37bcd68e5a8b24c938cd266707d82e6f0d55d097365e81ecd58a2d9efea9d5b8"
+      "sha256": "96064b1e4f2630772144c394a21932a160f63dd4cd921ecdf9ed4805d27943f7"
     },
     {
       "path": "serpent.html",
       "kind": "单体六视角与白模",
       "bytes": 21912,
-      "sha256": "6105c0ff97cf94c77429f1e31aa20845204d53868b7484ab59cb2080282eb02a"
+      "sha256": "da0f0666b34218c5b61b394afcd4860380a269ef718917dfe514e166ca9d980a"
     },
     {
       "path": "serpent.js",
       "kind": "衔尾蛇与两侧吊具",
-      "bytes": 22726,
-      "sha256": "f350d68745e2f5579f6941ff7eb536f60b2368bed32c6bb722b9d90714a02104"
+      "bytes": 22964,
+      "sha256": "125f91f5d55b4be8a2ccf755888a8c1d1fc921c254bf1452d48c598da1d0ceda"
     },
     {
       "path": "showcase-court.js",
       "kind": "场景源码",
       "bytes": 23515,
-      "sha256": "ee664f7f5b96e0bf178c34480a374737b82e19b1c825e0a42b7f9940378c2493"
+      "sha256": "fcf21ae0bfd1b0a95e01d392e2ff8bb53d617bf2f59cb771e67cfaf067647278"
     },
     {
       "path": "showcase-garden.js",
@@ -479,19 +479,19 @@
       "path": "showcase-view.js",
       "kind": "场景源码",
       "bytes": 24604,
-      "sha256": "85b4b5902da4211136c6e4fe954309c5acef2dd0deded1e029f6d3284c9a2983"
+      "sha256": "92a5c723f1b1680ac670abdbfcf2ae7bea64c48026cb1d96c59b7d5f9b005693"
     },
     {
       "path": "showcase-world.js",
       "kind": "三域共用几何、光照与地面碰撞",
       "bytes": 16179,
-      "sha256": "902fc6df65cc2a45ce05a36f5ebdd51f18fc6198e30abd792a920697f84369df"
+      "sha256": "56dc46cda9f9da2d4e02e5d25e45c83c6805bfa849974c3a91eba5e238bff208"
     },
     {
       "path": "showcase.html",
       "kind": "运行入口",
       "bytes": 20725,
-      "sha256": "dc32d9abfd97033a46eb1bb63a07e6f330043d3bb46946b40e07507019053009"
+      "sha256": "329a9a44a0129f5afe8833252315bd5be4dd9a0d2096af36ea2a06558d6decf3"
     },
     {
       "path": "stills/atlas-r10.webp",
@@ -519,8 +519,8 @@
     },
     {
       "path": "stills/cBack.webp",
-      "bytes": 13584,
-      "sha256": "dfffaf2c178dc87f4923d1a1c144ba433e9af6e7ca293afa917c67c1928665b0",
+      "bytes": 13206,
+      "sha256": "aefc524a5db363bceab9534540f1b8d3bf04d71592e14b71513aa7500d2173c2",
       "kind": "WebGL 实景截帧"
     },
     {
@@ -549,8 +549,8 @@
     },
     {
       "path": "stills/cHigh.webp",
-      "bytes": 16938,
-      "sha256": "e783d6697213bc13dd25fed166bf85e9be8d108de8cae331f24cc6c794519ab1",
+      "bytes": 16482,
+      "sha256": "9947a7cf2763124dac8796f64498a39dd8d095fad127c972ec44c38d1d3089a1",
       "kind": "WebGL 实景截帧"
     },
     {
@@ -597,8 +597,8 @@
     },
     {
       "path": "stills/cSnake.webp",
-      "bytes": 11922,
-      "sha256": "51c7536d70ae81499e8d2c32e931a89f214570d285a8b4ad0566bf355c27ea53",
+      "bytes": 12120,
+      "sha256": "3b62c61a369502a94570bdd12b223d06d27f6214bf04fdfbc42007d31f6e2dea",
       "kind": "WebGL 实景截帧"
     },
     {
@@ -621,8 +621,8 @@
     },
     {
       "path": "stills/court.webp",
-      "bytes": 15356,
-      "sha256": "4cf250d325a2bf0ac9003226bc19fd37fcd79905989f3738518c9b4ad3df40a9",
+      "bytes": 15366,
+      "sha256": "4e43f262b5105935b9e32cae397755d6f0dd9596a9e1f337b1812f96f8f80aa3",
       "kind": "WebGL 实景截帧"
     },
     {
@@ -693,8 +693,8 @@
     },
     {
       "path": "stills/hero.webp",
-      "bytes": 120932,
-      "sha256": "f0085f4665db48a816d0b062ff8c9c4108592e4bd5ba72b84d6adb0429624782",
+      "bytes": 121734,
+      "sha256": "f5e5128c7ba798655a9c57b38f3360b28136330f7ca91fba6d3cc3229973691d",
       "kind": "WebGL 实景截帧"
     },
     {
@@ -794,6 +794,12 @@
       "sha256": "437b1fd6920ec35e31852bace10c3ccf072d6589ceb2eb8addbf9fc3dae83df2"
     },
     {
+      "path": "stills/serpent-back-r28.webp",
+      "kind": "对侧同一机位前后对照",
+      "bytes": 161616,
+      "sha256": "daafa1005189407f1c71949f0846ef8160e1fe3001b6727129becc1084a3412e"
+    },
+    {
       "path": "stills/serpent-front-r24.webp",
       "kind": "水平正视与远望对照",
       "bytes": 206786,
@@ -818,6 +824,12 @@
       "sha256": "6ac1f4f8deb91ba03560ed321ac2991e7902f98b8d6c48540953800ba3cd196b"
     },
     {
+      "path": "stills/serpent-front-r28.webp",
+      "kind": "水平正视与远望对照",
+      "bytes": 215768,
+      "sha256": "11517c738e01fcb0ac58b3fbf13afe61f2c22da1125816765065cdbf2df29389"
+    },
+    {
       "path": "stills/serpent-measures-r24.webp",
       "kind": "两圈开口尺寸",
       "bytes": 278340,
@@ -840,6 +852,18 @@
       "kind": "交叉处斜视对照",
       "bytes": 155508,
       "sha256": "d9696a1e6510d709c94b6667d25b09521435c6265f47e0671ae8a59b94f5b3d3"
+    },
+    {
+      "path": "stills/serpent-oblique-r28.webp",
+      "kind": "交叉处斜视对照",
+      "bytes": 162644,
+      "sha256": "c3e0c261ef263e9c39f0f05723dc224157a354a1f0263b2cc8f8a03bd1d54f39"
+    },
+    {
+      "path": "stills/serpent-profile-r28.webp",
+      "kind": "对侧白模和暖金透视对照",
+      "bytes": 150528,
+      "sha256": "58698a84d7234a5194b8f5b87c0753965260d112123385e9f135d60a71fbd468"
     },
     {
       "path": "stills/serpent-r22.webp",
@@ -878,6 +902,12 @@
       "sha256": "2d95810081961cbbb5bbff94e6fbb9b12fa9c26e83ece26c2c4eadc7c48cf9b4"
     },
     {
+      "path": "stills/serpent-r28.webp",
+      "kind": "暖金六视图",
+      "bytes": 265640,
+      "sha256": "411383578fe1cd6c7d611bb0e5edbaf8a7ea01287e4413a887e26a5e7afa52b4"
+    },
+    {
       "path": "stills/serpent-white-r24.webp",
       "kind": "白模六视图",
       "bytes": 99388,
@@ -900,6 +930,12 @@
       "kind": "白模六视图",
       "bytes": 103180,
       "sha256": "7b2086ac5188d5dd098a3b3d3dbe251655a9deb602c6103a260b641438b70e6a"
+    },
+    {
+      "path": "stills/serpent-white-r28.webp",
+      "kind": "白模六视图",
+      "bytes": 101870,
+      "sha256": "139345f47d516c6094cf48c2cf393f2e7d7214781572c5f0d72eecd9289e7365"
     },
     {
       "path": "stills/showcase-hd-r12.webp",
@@ -942,6 +978,12 @@
       "kind": "庭内六种站立构图",
       "bytes": 359116,
       "sha256": "86d70b8485804c2d5229bb7ba0a95fa171c88d4afbfb477f7433c60369a07e23"
+    },
+    {
+      "path": "stills/standing-r28.webp",
+      "kind": "庭内六种站立构图",
+      "bytes": 372180,
+      "sha256": "b75a4052afd9cef44ca8f64f2a54ddb64807a6a47787aabcb1f53b42cf4d7c5a"
     },
     {
       "path": "stills/steps-r8.webp",
@@ -1014,9 +1056,9 @@
       "left",
       "right"
     ],
-    "stills": "stills/serpent-r27.webp",
-    "whiteStills": "stills/serpent-white-r27.webp",
-    "frontStills": "stills/serpent-front-r27.webp",
+    "stills": "stills/serpent-r28.webp",
+    "whiteStills": "stills/serpent-white-r28.webp",
+    "frontStills": "stills/serpent-front-r28.webp",
     "suspensionVisibleInInspector": false,
     "farEye": [
       0,
@@ -1037,7 +1079,7 @@
       "bite"
     ],
     "eyeHeight": 1.63,
-    "standingStills": "stills/standing-r27.webp",
+    "standingStills": "stills/standing-r28.webp",
     "loopReach": 1.331,
     "loopDepth": 0.95,
     "maxBodyWidth": 0.163,
@@ -1049,29 +1091,30 @@
     "ceilingHeight": 11.28,
     "supports": [
       [
-        -1.3407,
-        3.7704,
-        -0.0599
+        -1.3304,
+        3.7932,
+        -0.08
       ],
       [
-        1.3504,
-        4.1668,
-        -0.0799
+        1.3351,
+        4.1912,
+        -0.0282
       ]
     ],
-    "supportHeightDifference": 0.3964,
-    "crossingClearanceEstimate": 0.0369,
+    "supportHeightDifference": 0.3981,
+    "crossingClearanceEstimate": 0.033,
     "sampleCount": 2400,
     "triangles": {
-      "standard": 98560,
-      "compact": 46072
+      "standard": 98972,
+      "compact": 46248
     },
-    "obliqueStills": "stills/serpent-oblique-r27.webp",
+    "obliqueStills": "stills/serpent-oblique-r28.webp",
     "obliqueDirection": [
       -8.08068,
       3.35887,
       -4.83948
     ],
-    "backStills": "stills/serpent-back-r27.webp"
+    "backStills": "stills/serpent-back-r28.webp",
+    "profileStills": "stills/serpent-profile-r28.webp"
   }
 }

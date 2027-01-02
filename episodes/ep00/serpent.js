@@ -1,7 +1,7 @@
 // EP00 • one suspended ouroboros. Coordinates are metres about the centre of the ring.
 import * as T from 'three';
 import {mergeGeometries} from '../../assets/props/vendor/three-r170/utils/BufferGeometryUtils.js';
-import {scaleMaterial} from './serpent-skin.js?v=r27';
+import {scaleMaterial} from './serpent-skin.js?v=r28';
 
 const {PI,sin,cos,abs,max,min,pow,sign}=Math,tau=2*PI;
 const V=(...a)=>new T.Vector3(...a);
@@ -11,7 +11,7 @@ const rows=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n,i));
 
 // From the entrance (+Z), +X is the right side of the short end.
 // The span, both drops and the bite share this frame in both halls.
-const bite=1.015;
+const bite=1.1;
 export const along=V(1,0,0);
 
 // Pairs of half-frame slopes keep the same standing mark and sightline on
@@ -25,25 +25,25 @@ export const stands={
  back:mark('对侧',-1.28,-10.65,3.96,.174,.10),
  far:mark('远望',0,6.32,3.96,.296,.177),
  hall:mark('厅内全景',0,9.85,2.75,.464,.358),
- bite:mark('咬合特写',1.18,3.15,4.443,.122,.081,1.092,.293)
+ bite:mark('咬合特写',1.108,3.15,4.416,.122,.081,1.013,.343)
 };
 export function standFov(stand,aspect,clearWidth=1,clearHeight=1){
  return Math.atan(max(stand.tall/clearHeight,stand.wide/(aspect*clearWidth)))*360/PI;
 }
 const vertical=V(0,1,0);
-// Periodic spine fitted in 3D to both ends of the long table, the plan
-// and the elevation. Each row is [sin XYZ, cos XYZ] in metres for one
-// harmonic. The curve and its derivatives close smoothly at the bite.
+// A single periodic spine in 3D. Each row is [sin XYZ, cos XYZ] in metres.
+// Balance the projected crossover and the radii of both outer bends from
+// both ends of the long table while keeping a clear gap between the runs.
 const harmonics=[
- [1.26240030,.14202045,.02355507,.06828384,.00109206,.02415157],
- [.01128332,.39926771,.43736421,.00262508,.05681494,.06586834],
- [-.08847715,-.01741432,.08201794,.00382871,-.01885063,.07152225],
- [-.03321187,-.00681519,.03528529,.00143028,.01762351,.06435144],
- [-.02411712,-.01427911,-.00845791,-.00761914,-.01756323,-.00041304],
- [-.00245487,-.00371686,-.01446821,-.00850706,-.00259459,-.00374808],
- [.00280728,-.00228825,-.01473001,-.00201654,-.00765321,.01285161],
- [.00803844,-.00138395,-.01148007,-.00830340,.00375686,.00259499],
- [.00509412,.00574538,-.00792163,-.00193532,-.00600809,.00474464],
+ [1.24118972,.09721102,.02015971,.01699711,-.01272734,.01654927],
+ [-.04216578,.46217162,.45663483,-.00844648,.02913149,.03161669],
+ [-.12453322,-.05045882,.05874294,.02257491,-.01420727,.04924102],
+ [-.00789077,.00006743,.00930344,-.01509604,.01468919,.02600304],
+ [-.04194796,-.00773899,-.01084619,-.01181803,-.01951191,.00754464],
+ [.00677613,-.01341499,-.01084982,-.00106705,-.00176163,-.01042633],
+ [-.00234918,-.00248218,-.01447291,-.00611782,-.00284839,.02063634],
+ [.01130141,-.00149683,-.00621415,.00162289,-.00174785,.00113397],
+ [.00027544,.00554265,-.00402237,.00100884,.00230086,.00992755],
 ];
 class Spine extends T.Curve {
  getPoint(t,out=V()){
@@ -88,7 +88,7 @@ export function section(s){
  const point=(x,y)=>p.clone().addScaledVector(w,x).addScaledVector(n,y);
  // The neck fills gradually behind the cheek. Preserve a round trunk
  // through the crossover, then draw the last bend into the bite.
- const shoulder=ease(u,.014,.045),broad=ease(u,.024,.083);
+ const shoulder=ease(u,.009,.032),broad=ease(u,.022,.062);
  const swell=ease(u,.058,.155)*(1-ease(u,.762,.938));
  const muscle=swell*(.004+.0035*cos(2*tau*(u-.184)));
  const taper=ease(u,.821,.97),tail=ease(u,.935,.989);
@@ -250,7 +250,9 @@ function parts(parent){
 const headScale=1.008;
 function headSection(s){
  // Work in head-local units, including the curved centre of each section.
- const f=section(s*headScale);
+ // Lengthen the nape behind the hinge. This keeps the eyes, snout,
+ // fangs and bite fixed while the last shields taper into the neck.
+ const f=section((s+.100*ease(s,.097,.275))*headScale);
  f.p.divideScalar(headScale);
  return f;
 }
@@ -261,13 +263,13 @@ function headSection(s){
 const skull=[
  [-.119,.006,.028,.036],[-.108,.035,.020,.057],[-.088,.057,.018,.066],
  [-.044,.070,.010,.074],[.016,.086,-.002,.088],[.075,.106,-.009,.093],
- [.115,.112,-.015,.089],[.159,.103,-.025,.077],[.208,.083,-.028,.058],
+ [.115,.112,-.015,.089],[.159,.101,-.025,.079],[.208,.078,-.033,.058],
  [.254,.061,-.023,.032],[.278,.022,-.011,.014]
 ];
 const mandible=[
  [-.095,.005,-.045,-.041],[-.090,.032,-.059,-.039],[-.067,.057,-.07,-.032],
  [-.024,.070,-.071,-.028],[.036,.084,-.067,-.018],[.105,.10,-.058,.003],
- [.157,.095,-.058,.018],[.209,.073,-.046,.022],[.249,.042,-.025,.011]
+ [.157,.093,-.059,.018],[.209,.073,-.055,.022],[.249,.042,-.025,.011]
 ];
 function profile(keys,s){
  let i=1;while(i<keys.length-1&&keys[i][0]<s)i++;
@@ -346,6 +348,7 @@ function head(parts,m,compact){
  shield(skull,-.047,.022,PI/2,.51,.006,m.gold);
  shield(skull,.017,.136,PI/2,.34,.0085,m.gold);
  shield(skull,.136,.237,PI/2,.28,.0057,m.gold);
+ shield(mandible,.144,.221,-PI/2,.249,.0035,m.gold);
  for(const side of [-1,1]){
   const angle=a=>side===1?a:PI-a;
   const cheek=(jaw,s,e,a,h,r,g,lean=0)=>shield(jaw,s,e,angle(a),h,r,g,side*lean);
@@ -362,11 +365,11 @@ function head(parts,m,compact){
   cheek(skull,.164,.223,-.18,.202,.0041,m.gold,-.24);
   cheek(skull,.038,.082,.115,.233,.0048,m.gold,-.18);
   cheek(skull,-.075,-.034,.107,.14,.0044,m.gold);
-  cheek(mandible,.154,.215,-.04,.62,.0042,m.gold,-.34);
+  cheek(mandible,.154,.229,-.04,.62,.0042,m.gold,-.34);
   cheek(mandible,.103,.13,-.03,.677,.004,m.gold,-.26);
   cheek(mandible,.126,.158,.035,.65,.0036,m.gold,-.2);
   cheek(mandible,.105,.142,-.901,.42,.0038,m.gold,-.19);
-  cheek(mandible,.131,.195,-.877,.45,.004,m.gold,-.25);
+  cheek(mandible,.131,.214,-.877,.45,.004,m.gold,-.25);
   cheek(skull,.207,.253,.185,.39,.004,m.gold,-.26);
   cheek(skull,.188,.246,.905,.21,.0043,m.gold,-.17);
   // The lips meet in short, rounded plates at the snout. They lengthen
@@ -383,7 +386,7 @@ function head(parts,m,compact){
   cheek(mandible,-.089,-.068,-.44,.64,.004,m.gold,-.16);
   for(let j=0;j<5;j++){
    const a=-.071+.052*j;
-   cheek(mandible,a,a+.053,-1.35,.23,.0032,m.gold,-.14);
+   cheek(mandible,a,a+(j===4?.081:.053),-1.35,.23,.0032,m.gold,-.14);
   }
   // Recessed amber iris, upright pupil, eyelid and a swept supraocular ridge.
   function feature(s,a,lift,forward){
